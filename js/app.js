@@ -5,27 +5,57 @@
 'use strict';
 
 // ══════════════════════════════════════════
-// THEME MANAGEMENT
+// THEME MANAGEMENT (Enforce Pure White Theme)
 // ══════════════════════════════════════════
 function initTheme() {
-  const saved = localStorage.getItem('pa-theme') || 'dark';
-  document.documentElement.setAttribute('data-theme', saved);
-  updateThemeIcon(saved);
+  document.documentElement.setAttribute('data-theme', 'light');
+  localStorage.setItem('pa-theme', 'light');
+  updateThemeIcon('light');
 }
 
 function toggleTheme() {
-  const current = document.documentElement.getAttribute('data-theme');
-  const next = current === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('pa-theme', next);
-  updateThemeIcon(next);
+  // Pure white theme enforced throughout platform
+  document.documentElement.setAttribute('data-theme', 'light');
+  localStorage.setItem('pa-theme', 'light');
+  updateThemeIcon('light');
 }
 
 function updateThemeIcon(theme) {
   const icon = document.getElementById('themeIcon');
   if (!icon) return;
-  icon.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
+  icon.setAttribute('data-lucide', 'sun');
   if (window.lucide) lucide.createIcons();
+}
+
+// ══════════════════════════════════════════
+// LIVE RESOURCE STATUS MANAGEMENT
+// ══════════════════════════════════════════
+function getLiveStatus() {
+  try {
+    const saved = localStorage.getItem('physics_live_status');
+    return saved ? JSON.parse(saved) : { exam: true, pdf: true, test: true, mock: true };
+  } catch (e) {
+    return { exam: true, pdf: true, test: true, mock: true };
+  }
+}
+
+function setLiveStatus(key, isLive) {
+  const status = getLiveStatus();
+  status[key] = !!isLive;
+  localStorage.setItem('physics_live_status', JSON.stringify(status));
+  updateLiveBadges();
+}
+
+function updateLiveBadges() {
+  const status = getLiveStatus();
+  document.querySelectorAll('.live-pill[data-live]').forEach(pill => {
+    const key = pill.getAttribute('data-live');
+    if (key && status[key] === false) {
+      pill.style.display = 'none';
+    } else {
+      pill.style.display = 'inline-flex';
+    }
+  });
 }
 
 // ══════════════════════════════════════════
@@ -831,6 +861,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Core
   initTheme();
   initNavbar();
+  updateLiveBadges();
 
   // Page-specific
   if (document.getElementById('particleCanvas')) initParticles();

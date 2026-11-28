@@ -1,9 +1,9 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Dashboard – Physics Academy Management</title>
+  <title>Admin Dashboard â€“ Physics Academy Management</title>
   <meta name="description" content="Secure administrative control portal for Physics Academy. Manage exams, question banks, PDF uploads, video lectures, and student analytics." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -123,6 +123,56 @@
             <div class="stat-icon" style="background:#F97316;"><i data-lucide="monitor" width="20" height="20"></i></div>
             <div class="stat-value">36</div>
             <div class="stat-label">Active Online Exams</div>
+          </div>
+        </div>
+
+        <div class="glass-card" style="padding:28px; margin-bottom:28px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <div>
+              <h3 style="font-size:1.2rem; margin-bottom:4px; display:flex; align-items:center; gap:8px;">
+                <span class="live-pill" style="margin-top:0;"><span class="live-dot"></span>LIVE</span> Navigation &amp; Resource Status Controls
+              </h3>
+              <p style="font-size:0.875rem; color:var(--text-secondary);">Administrator control for the blinking red LIVE status indicators across the main navbar and learning resource cards.</p>
+            </div>
+            <button class="btn-outline" onclick="resetAllLiveStatus()" style="font-size:0.8rem; padding:6px 14px;">Reset All to LIVE</button>
+          </div>
+          
+          <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px;">
+            <div style="border:1.5px solid #2563EB; border-radius:12px; padding:16px; background:#FFFFFF;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong>Online Exam</strong>
+                <span class="live-pill" id="badgeExam"><span class="live-dot"></span>LIVE</span>
+              </div>
+              <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px;">CBT Examination Portal</p>
+              <button class="btn-primary" id="btnToggleExam" onclick="toggleAdminLive('exam')" style="width:100%; justify-content:center; padding:8px; font-size:0.85rem;">Status: ACTIVE</button>
+            </div>
+
+            <div style="border:1.5px solid #EC4899; border-radius:12px; padding:16px; background:#FFFFFF;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong>PDF Books</strong>
+                <span class="live-pill" id="badgePdf"><span class="live-dot"></span>LIVE</span>
+              </div>
+              <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px;">Digital Physics Library</p>
+              <button class="btn-primary" id="btnTogglePdf" onclick="toggleAdminLive('pdf')" style="width:100%; justify-content:center; padding:8px; font-size:0.85rem; background:linear-gradient(135deg,#EC4899,#F97316);">Status: ACTIVE</button>
+            </div>
+
+            <div style="border:1.5px solid #10B981; border-radius:12px; padding:16px; background:#FFFFFF;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong>Test Series</strong>
+                <span class="live-pill" id="badgeTest"><span class="live-dot"></span>LIVE</span>
+              </div>
+              <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px;">Topic &amp; Full Tests</p>
+              <button class="btn-primary" id="btnToggleTest" onclick="toggleAdminLive('test')" style="width:100%; justify-content:center; padding:8px; font-size:0.85rem; background:linear-gradient(135deg,#10B981,#06B6D4);">Status: ACTIVE</button>
+            </div>
+
+            <div style="border:1.5px solid #F97316; border-radius:12px; padding:16px; background:#FFFFFF;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong>Mock Test</strong>
+                <span class="live-pill" id="badgeMock"><span class="live-dot"></span>LIVE</span>
+              </div>
+              <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px;">Simulated Exam Drills</p>
+              <button class="btn-primary" id="btnToggleMock" onclick="toggleAdminLive('mock')" style="width:100%; justify-content:center; padding:8px; font-size:0.85rem; background:linear-gradient(135deg,#F97316,#FBBF24);">Status: ACTIVE</button>
+            </div>
           </div>
         </div>
 
@@ -413,6 +463,39 @@
       localStorage.removeItem('pa-user');
       window.location.href = 'login.html';
     }
+
+    // LIVE Status Controls
+    function syncAdminLiveUI() {
+      const status = getLiveStatus();
+      ['exam', 'pdf', 'test', 'mock'].forEach(key => {
+        const isLive = status[key] !== false;
+        const badge = document.getElementById('badge' + key.charAt(0).toUpperCase() + key.slice(1));
+        const btn = document.getElementById('btnToggle' + key.charAt(0).toUpperCase() + key.slice(1));
+        if (badge) badge.style.display = isLive ? 'inline-flex' : 'none';
+        if (btn) {
+          btn.textContent = isLive ? 'Status: ACTIVE (LIVE)' : 'Status: HIDDEN (OFF)';
+          btn.style.opacity = isLive ? '1' : '0.6';
+        }
+      });
+    }
+
+    function toggleAdminLive(key) {
+      const status = getLiveStatus();
+      const next = !(status[key] !== false);
+      setLiveStatus(key, next);
+      syncAdminLiveUI();
+      showToast(key.toUpperCase() + ' LIVE status changed to ' + (next ? 'ACTIVE' : 'HIDDEN'), 'info');
+    }
+
+    function resetAllLiveStatus() {
+      ['exam', 'pdf', 'test', 'mock'].forEach(k => setLiveStatus(k, true));
+      syncAdminLiveUI();
+      showToast('All LIVE badges reset to ACTIVE.', 'success');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      syncAdminLiveUI();
+    });
   </script>
 </body>
 </html>
