@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mock Tests Simulation – Physics Academy</title>
+  <meta name="description" content="Simulate actual exam conditions with full-length and mini mock tests for CSIR NET, GATE, JEST, TIFR, and IIT JAM Physics. Accurate scoring and percentile rankings." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .mock-type-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .mock-free { background: rgba(16,185,129,0.15); color: #10B981; border: 1px solid rgba(16,185,129,0.3); }
+    .mock-prem { background: rgba(251,191,36,0.15); color: #FBBF24; border: 1px solid rgba(251,191,36,0.3); }
+    .scorecard-banner {
+      background: linear-gradient(135deg, rgba(37,99,235,0.15), rgba(124,58,237,0.15));
+      border: 1px solid rgba(37,99,235,0.3);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 48 48" fill="none" width="42" height="42">
+            <circle cx="24" cy="24" r="6" fill="url(#atomGrad)" opacity="0.9"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad1)" stroke-width="1.5" fill="none"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad2)" stroke-width="1.5" fill="none" transform="rotate(60 24 24)"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad3)" stroke-width="1.5" fill="none" transform="rotate(120 24 24)"/>
+            <circle cx="24" cy="16" r="2.5" fill="#06B6D4"/>
+            <circle cx="34" cy="29" r="2" fill="#EC4899"/>
+            <circle cx="14" cy="29" r="2" fill="#FBBF24"/>
+            <defs>
+              <radialGradient id="atomGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#2563EB"/>
+              </radialGradient>
+              <linearGradient id="orbitGrad1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+              <linearGradient id="orbitGrad2"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#EC4899"/></linearGradient>
+              <linearGradient id="orbitGrad3"><stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">PHYSICS</span>
+          <span class="logo-sub">ACADEMY</span>
+        </div>
+      </a>
+
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="online-exam.html" class="nav-link">Online Exam</a>
+        <a href="pdf-books.html" class="nav-link">PDF Books</a>
+        <a href="test-series.html" class="nav-link">Test Series</a>
+        <a href="mock-test.html" class="nav-link active">Mock Test</a>
+        <a href="lectures.html" class="nav-link">Lectures</a>
+        <a href="previous-years.html" class="nav-link">PYQ Books</a>
+        <a href="practice-books.html" class="nav-link">Practice Books</a>
+        <div class="nav-dropdown">
+          <button class="dropdown-btn">Examinations <span class="chevron">▾</span></button>
+          <div class="dropdown-menu">
+            <div class="dropdown-grid">
+              <a href="exam-csir.html" class="dropdown-item"><span class="di-icon" style="background:#2563EB">🔬</span><div><strong>CSIR NET Physics</strong><small>Joint CSIR-UGC NET</small></div></a>
+              <a href="exam-tifr.html" class="dropdown-item"><span class="di-icon" style="background:#10B981">⚛️</span><div><strong>TIFR Physics</strong><small>GS Admissions</small></div></a>
+              <a href="exam-jest.html" class="dropdown-item"><span class="di-icon" style="background:#7C3AED">🌊</span><div><strong>JEST Physics</strong><small>Joint Screening</small></div></a>
+              <a href="exam-gate.html" class="dropdown-item"><span class="di-icon" style="background:#F97316">🎓</span><div><strong>GATE Physics</strong><small>PH Code</small></div></a>
+              <a href="exam-iitjam.html" class="dropdown-item"><span class="di-icon" style="background:#0EA5E9">🏛️</span><div><strong>IIT JAM Physics</strong><small>MSc Entry</small></div></a>
+              <a href="exam-barc.html" class="dropdown-item"><span class="di-icon" style="background:#EF4444">⚡</span><div><strong>BARC Physics</strong><small>Scientific Officer</small></div></a>
+              <a href="exam-cuet.html" class="dropdown-item"><span class="di-icon" style="background:#0D9488">📚</span><div><strong>CUET PG Physics</strong><small>Central Universities</small></div></a>
+              <a href="exam-set.html" class="dropdown-item"><span class="di-icon" style="background:#4F46E5">🎯</span><div><strong>SET Physics</strong><small>State Eligibility</small></div></a>
+            </div>
+          </div>
+        </div>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-search-btn" onclick="toggleSearch()" aria-label="Search"><i data-lucide="search" width="18" height="18"></i></button>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Theme"><i data-lucide="sun" width="18" height="18" id="themeIcon"></i></button>
+        <a href="dashboard.html" class="btn-nav-login">My Dashboard</a>
+        <a href="login.html" class="btn-nav-register">Login</a>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-container">
+      <input type="text" class="search-input" placeholder="Search mock tests..." oninput="handleSearch(this.value)" />
+      <button onclick="toggleSearch()" class="search-close"><i data-lucide="x" width="20" height="20"></i></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- HERO -->
+  <header class="page-hero">
+    <div class="page-hero-container">
+      <div class="section-badge">Examination Simulator</div>
+      <h1>Official Pattern <span class="gradient-text">Mock Tests</span></h1>
+      <p>True-to-pattern simulated tests featuring exact question patterns, section-wise timing constraints, negative marks calculation, and national percentile projections.</p>
+    </div>
+  </header>
+
+  <!-- MAIN MOCK SECTION -->
+  <section class="section-padding" style="padding-top:20px;">
+    <div class="container">
+      <!-- Performance Banner -->
+      <div class="scorecard-banner glass-card">
+        <div>
+          <div style="font-size:0.85rem; color:var(--accent-cyan); font-weight:700; text-transform:uppercase;">Student Performance Overview</div>
+          <h2 style="font-size:1.6rem; margin:6px 0;">Physics Mock Examination Readiness</h2>
+          <p style="color:var(--text-secondary); font-size:0.9rem; max-width:550px;">Track your average mock scores, accuracy under time pressure, and weak topic clusters before appearing for your national examination.</p>
+        </div>
+        <div style="display:flex; gap:16px;">
+          <div style="text-align:center; padding:12px 20px; background:rgba(255,255,255,0.04); border-radius:var(--radius-md); border:1px solid var(--border-glass);">
+            <div style="font-size:1.8rem; font-weight:800; color:var(--accent-green);">74.2%</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">Avg Accuracy</div>
+          </div>
+          <div style="text-align:center; padding:12px 20px; background:rgba(255,255,255,0.04); border-radius:var(--radius-md); border:1px solid var(--border-glass);">
+            <div style="font-size:1.8rem; font-weight:800; color:var(--accent-yellow);">148.5</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">Avg CSIR Score</div>
+          </div>
+          <div style="text-align:center; padding:12px 20px; background:rgba(255,255,255,0.04); border-radius:var(--radius-md); border:1px solid var(--border-glass);">
+            <div style="font-size:1.8rem; font-weight:800; color:var(--accent-blue);">94th</div>
+            <div style="font-size:0.75rem; color:var(--text-muted);">Estimated %ile</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-bar">
+        <select class="filter-select" id="mockExamFilter" onchange="filterMocks()">
+          <option value="all">All Examinations</option>
+          <option value="CSIR NET">CSIR NET Physical Sciences</option>
+          <option value="GATE">GATE Physics (PH)</option>
+          <option value="TIFR">TIFR GS Physics</option>
+          <option value="JEST">JEST Physics</option>
+          <option value="IIT JAM">IIT JAM Physics</option>
+          <option value="BARC">BARC Scientific Officer</option>
+        </select>
+        <select class="filter-select" id="mockTypeFilter" onchange="filterMocks()">
+          <option value="all">All Formats</option>
+          <option value="Full-Length">Full-Length Examination</option>
+          <option value="Mini Mock">Mini Mock Test</option>
+          <option value="Speed Test">Speed & Accuracy Test</option>
+          <option value="Daily Practice">Daily Practice Test</option>
+        </select>
+        <select class="filter-select" id="mockAccessFilter" onchange="filterMocks()">
+          <option value="all">All Plans</option>
+          <option value="free">Free Mock Tests</option>
+          <option value="premium">Premium Mock Tests</option>
+        </select>
+      </div>
+
+      <!-- Mocks Grid -->
+      <div class="exam-grid" id="mocksGrid" style="grid-template-columns: repeat(3, 1fr);">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <svg viewBox="0 0 48 48" fill="none" width="36" height="36">
+              <circle cx="24" cy="24" r="6" fill="#7C3AED"/>
+              <ellipse cx="24" cy="24" rx="20" ry="8" stroke="#2563EB" stroke-width="1.5" fill="none"/>
+              <ellipse cx="24" cy="24" rx="20" ry="8" stroke="#7C3AED" stroke-width="1.5" fill="none" transform="rotate(60 24 24)"/>
+            </svg>
+            <div>
+              <span class="footer-logo-name">PHYSICS ACADEMY</span>
+              <span class="footer-logo-tag">Master Physics. Achieve Excellence.</span>
+            </div>
+          </div>
+          <p class="footer-desc">India's leading platform for Physics competitive examination preparation. All examination materials provided strictly for educational study purposes.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="online-exam.html">Online Exam</a></li>
+            <li><a href="pdf-books.html">PDF Books</a></li>
+            <li><a href="test-series.html">Test Series</a></li>
+            <li><a href="mock-test.html">Mock Tests</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Examinations</h4>
+          <ul>
+            <li><a href="exam-csir.html">CSIR NET</a></li>
+            <li><a href="exam-tifr.html">TIFR GS</a></li>
+            <li><a href="exam-gate.html">GATE PH</a></li>
+            <li><a href="exam-iitjam.html">IIT JAM</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="pricing.html">Pricing Plans</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2027 Physics Academy. All Rights Reserved. Demonstration mock test platform.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    const mockTestsDatabase = [
+      {
+        id: 1,
+        title: "CSIR NET Physical Sciences – All-India Open Mock 1",
+        exam: "CSIR NET",
+        format: "Full-Length",
+        access: "free",
+        questions: 75,
+        marks: 200,
+        time: 180,
+        desc: "Full Part A, B and C paper structured according to the latest official CSIR syllabus.",
+        gradient: "linear-gradient(135deg, #2563EB, #7C3AED)"
+      },
+      {
+        id: 2,
+        title: "GATE Physics (PH) Complete Simulation Mock 1",
+        exam: "GATE",
+        format: "Full-Length",
+        access: "free",
+        questions: 65,
+        marks: 100,
+        time: 180,
+        desc: "General aptitude + core physics with MCQ, MSQ and NAT virtual calculator simulation.",
+        gradient: "linear-gradient(135deg, #F97316, #FBBF24)"
+      },
+      {
+        id: 3,
+        title: "JEST Physics National Level Screening Mock 1",
+        exam: "JEST",
+        format: "Full-Length",
+        access: "premium",
+        questions: 50,
+        marks: 100,
+        time: 180,
+        desc: "Rigorous problems in quantum, mathematical methods and statistical physics.",
+        gradient: "linear-gradient(135deg, #7C3AED, #EC4899)"
+      },
+      {
+        id: 4,
+        title: "IIT JAM Physics All India Mock Examination 1",
+        exam: "IIT JAM",
+        format: "Full-Length",
+        access: "free",
+        questions: 60,
+        marks: 100,
+        time: 180,
+        desc: "Section A (30 MCQs), Section B (10 MSQs), and Section C (20 NATs) full simulation.",
+        gradient: "linear-gradient(135deg, #0EA5E9, #06B6D4)"
+      },
+      {
+        id: 5,
+        title: "TIFR GS Physics Graduate Admission Mock Test",
+        exam: "TIFR",
+        format: "Full-Length",
+        access: "premium",
+        questions: 40,
+        marks: 120,
+        time: 180,
+        desc: "Concept-intensive questions testing deep foundational physics principles.",
+        gradient: "linear-gradient(135deg, #10B981, #06B6D4)"
+      },
+      {
+        id: 6,
+        title: "BARC Scientific Officer Speed & Accuracy Challenge",
+        exam: "BARC",
+        format: "Speed Test",
+        access: "premium",
+        questions: 100,
+        marks: 300,
+        time: 120,
+        desc: "100 rapid questions testing quick calculation reflexes and formula recall.",
+        gradient: "linear-gradient(135deg, #EF4444, #F97316)"
+      },
+      {
+        id: 7,
+        title: "CSIR NET Part A & B Core Mini Mock Test",
+        exam: "CSIR NET",
+        format: "Mini Mock",
+        access: "free",
+        questions: 35,
+        marks: 80,
+        time: 75,
+        desc: "Fast diagnostic test for aptitude and general undergraduate physics core.",
+        gradient: "linear-gradient(135deg, #2563EB, #06B6D4)"
+      },
+      {
+        id: 8,
+        title: "Daily Physics Concept Drill & Rapid Fire Test",
+        exam: "CSIR NET",
+        format: "Daily Practice",
+        access: "free",
+        questions: 15,
+        marks: 30,
+        time: 25,
+        desc: "Fresh daily practice set to keep your problem-solving momentum sharp.",
+        gradient: "linear-gradient(135deg, #4F46E5, #7C3AED)"
+      },
+      {
+        id: 9,
+        title: "GATE Physics Full-Length Advanced Mock 2",
+        exam: "GATE",
+        format: "Full-Length",
+        access: "premium",
+        questions: 65,
+        marks: 100,
+        time: 180,
+        desc: "High difficulty NAT and MSQ questions to test upper-tier percentile preparation.",
+        gradient: "linear-gradient(135deg, #F97316, #EF4444)"
+      }
+    ];
+
+    function filterMocks() {
+      const examVal = document.getElementById('mockExamFilter').value;
+      const typeVal = document.getElementById('mockTypeFilter').value;
+      const accVal = document.getElementById('mockAccessFilter').value;
+
+      const filtered = mockTestsDatabase.filter(m => {
+        const mExam = (examVal === 'all') || (m.exam === examVal);
+        const mType = (typeVal === 'all') || (m.format === typeVal);
+        const mAcc = (accVal === 'all') || (m.access === accVal);
+        return mExam && mType && mAcc;
+      });
+
+      renderMocks(filtered);
+    }
+
+    function renderMocks(mocks) {
+      const grid = document.getElementById('mocksGrid');
+      if (mocks.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:60px; color:var(--text-muted);">No mock tests found matching your selected filters.</div>`;
+        return;
+      }
+
+      grid.innerHTML = mocks.map(m => `
+        <div class="exam-card glass-card" style="padding:28px 24px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span class="exam-tag" style="background:${m.gradient}">${m.exam}</span>
+            <span class="mock-type-badge ${m.access === 'free' ? 'mock-free' : 'mock-prem'}">
+              ${m.access === 'free' ? 'FREE MOCK' : 'PREMIUM'}
+            </span>
+          </div>
+
+          <h3 class="exam-name" style="font-size:1.1rem; line-height:1.4;">${m.title}</h3>
+          <p class="exam-desc">${m.desc}</p>
+
+          <div style="display:flex; gap:14px; margin: 12px 0; font-size:0.8rem; color:var(--text-secondary);">
+            <span>⏱ ${m.time} Mins</span>
+            <span>📝 ${m.questions} Questions</span>
+            <span>🎯 ${m.marks} Marks</span>
+          </div>
+
+          <a href="online-exam.html" class="btn-exam" style="background:${m.gradient}; margin-top:auto;">
+            Start Mock Examination <i data-lucide="arrow-right" width="16" height="16"></i>
+          </a>
+        </div>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      filterMocks();
+    });
+  </script>
+</body>
+</html>

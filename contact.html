@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us & Support – Physics Academy</title>
+  <meta name="description" content="Get in touch with Physics Academy's academic counselling and technical support teams. Inquire about examination prep, subscriptions, or report errata." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 48 48" fill="none" width="42" height="42">
+            <circle cx="24" cy="24" r="6" fill="url(#atomGrad)" opacity="0.9"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad1)" stroke-width="1.5" fill="none"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad2)" stroke-width="1.5" fill="none" transform="rotate(60 24 24)"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad3)" stroke-width="1.5" fill="none" transform="rotate(120 24 24)"/>
+            <circle cx="24" cy="16" r="2.5" fill="#06B6D4"/>
+            <circle cx="34" cy="29" r="2" fill="#EC4899"/>
+            <circle cx="14" cy="29" r="2" fill="#FBBF24"/>
+            <defs>
+              <radialGradient id="atomGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#2563EB"/>
+              </radialGradient>
+              <linearGradient id="orbitGrad1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+              <linearGradient id="orbitGrad2"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#EC4899"/></linearGradient>
+              <linearGradient id="orbitGrad3"><stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">PHYSICS</span>
+          <span class="logo-sub">ACADEMY</span>
+        </div>
+      </a>
+
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="online-exam.html" class="nav-link">Online Exam</a>
+        <a href="pdf-books.html" class="nav-link">PDF Books</a>
+        <a href="test-series.html" class="nav-link">Test Series</a>
+        <a href="mock-test.html" class="nav-link">Mock Test</a>
+        <a href="lectures.html" class="nav-link">Lectures</a>
+        <a href="previous-years.html" class="nav-link">PYQ Books</a>
+        <a href="practice-books.html" class="nav-link">Practice Books</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-search-btn" onclick="toggleSearch()" aria-label="Search"><i data-lucide="search" width="18" height="18"></i></button>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Theme"><i data-lucide="sun" width="18" height="18" id="themeIcon"></i></button>
+        <a href="dashboard.html" class="btn-nav-login">My Dashboard</a>
+        <a href="login.html" class="btn-nav-register">Login</a>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-container">
+      <input type="text" class="search-input" placeholder="Search contact and support..." oninput="handleSearch(this.value)" />
+      <button onclick="toggleSearch()" class="search-close"><i data-lucide="x" width="20" height="20"></i></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- HERO -->
+  <header class="page-hero">
+    <div class="page-hero-container">
+      <div class="section-badge">Student Helpdesk &amp; Support</div>
+      <h1>Contact <span class="gradient-text">Physics Academy</span></h1>
+      <p>Have questions about examination preparation, subscriptions, study materials, or feedback on question solutions? Our team is here to assist you.</p>
+    </div>
+  </header>
+
+  <!-- CONTACT FORM & DETAILS -->
+  <section class="section-padding" style="padding-top:20px;">
+    <div class="container">
+      <div class="why-grid" style="grid-template-columns: 1.2fr 1fr; gap:36px;">
+        <!-- Contact Form -->
+        <div class="glass-card" style="padding:36px;">
+          <h2 style="font-size:1.5rem; margin-bottom:18px;">Send Us a Message</h2>
+          <form onsubmit="handleContactSubmit(event)">
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px;">
+              <div>
+                <label class="form-label" for="cName">Your Name</label>
+                <input type="text" id="cName" class="form-input" placeholder="e.g. Ananya Sharma" required />
+              </div>
+              <div>
+                <label class="form-label" for="cEmail">Email Address</label>
+                <input type="email" id="cEmail" class="form-input" placeholder="e.g. ananya@gmail.com" required />
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px;">
+              <div>
+                <label class="form-label" for="cExam">Target Examination</label>
+                <select class="form-select" id="cExam">
+                  <option value="CSIR NET">CSIR NET Physical Sciences</option>
+                  <option value="GATE">GATE Physics</option>
+                  <option value="JEST">JEST Physics</option>
+                  <option value="TIFR">TIFR GS Physics</option>
+                  <option value="IIT JAM">IIT JAM Physics</option>
+                  <option value="BARC">BARC Scientific Officer</option>
+                  <option value="Other">General Inquiry</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="cSubject">Inquiry Category</label>
+                <select class="form-select" id="cSubject">
+                  <option value="Admissions">Subscription &amp; Admission</option>
+                  <option value="Academic">Question Solution / Content Errata</option>
+                  <option value="Technical">Online Examination Portal Help</option>
+                  <option value="Feedback">General Feedback</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cMessage">Message</label>
+              <textarea id="cMessage" class="form-input" rows="5" placeholder="Please describe your query in detail..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
+              <i data-lucide="send" width="16" height="16"></i> Send Inquiry Message
+            </button>
+          </form>
+        </div>
+
+        <!-- Contact Channels -->
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div class="glass-card" style="padding:28px;">
+            <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(37,99,235,0.2); color:#2563EB; display:flex; align-items:center; justify-content:center;">
+                <i data-lucide="mail" width="22" height="22"></i>
+              </div>
+              <div>
+                <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase;">Official Academic Email</div>
+                <div style="font-weight:700; color:var(--text-primary);">contact@physicsacademy.in</div>
+              </div>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.6;">Our academic mentors respond to all legitimate student queries within 24–48 business hours.</p>
+          </div>
+
+          <div class="glass-card" style="padding:28px;">
+            <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(16,185,129,0.2); color:#10B981; display:flex; align-items:center; justify-content:center;">
+                <i data-lucide="message-square" width="22" height="22"></i>
+              </div>
+              <div>
+                <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase;">Telegram Student Community</div>
+                <div style="font-weight:700; color:var(--text-primary);">t.me/physicsacademy</div>
+              </div>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.6;">Join thousands of Physics aspirants for daily problem discussions, formula quizzes and exam updates.</p>
+          </div>
+
+          <div class="glass-card" style="padding:28px;">
+            <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;">
+              <div style="width:44px; height:44px; border-radius:10px; background:rgba(239,68,68,0.2); color:#EF4444; display:flex; align-items:center; justify-content:center;">
+                <i data-lucide="youtube" width="22" height="22"></i>
+              </div>
+              <div>
+                <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase;">YouTube Learning Channel</div>
+                <div style="font-weight:700; color:var(--text-primary);">youtube.com/@physicsacademy</div>
+              </div>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.6;">Free video lectures, previous year paper breakdown walkthroughs and conceptual masterclasses.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2027 Physics Academy. All Rights Reserved. Student contact and technical helpdesk portal.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      showToast('Thank you! Your message has been transmitted to our academic team.', 'success');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Examination Portal – Physics Academy</title>
+  <meta name="description" content="Computer-Based Online Examination System for CSIR NET, GATE, JEST, TIFR, IIT JAM, BARC, CUET PG, and SET Physics. Interactive timer, navigation palette, and instant score analysis." />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .exam-nav-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-glass);
+      padding-bottom: 10px;
+      overflow-x: auto;
+    }
+    .exam-tab-btn {
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      border: 1px solid var(--border-glass);
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .exam-tab-btn.active {
+      background: var(--gradient-main);
+      color: white;
+      border-color: transparent;
+    }
+    .nat-input-box {
+      margin-top: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 320px;
+    }
+    .nat-input {
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid var(--border-glass);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+      font-family: monospace;
+      outline: none;
+    }
+    .nat-input:focus {
+      border-color: var(--accent-cyan);
+    }
+    .nat-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .nat-key {
+      padding: 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-weight: 600;
+      transition: background var(--transition);
+    }
+    .nat-key:hover {
+      background: rgba(37,99,235,0.2);
+    }
+    .result-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(11,17,32,0.92);
+      backdrop-filter: blur(12px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .result-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-xl);
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 36px;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.6);
+    }
+    .result-grid-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 24px 0;
+    }
+    .r-stat {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-glass);
+      text-align: center;
+    }
+    .r-stat-val {
+      font-size: 1.8rem;
+      font-weight: 800;
+      font-family: 'Poppins', sans-serif;
+    }
+    .r-stat-lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .candidate-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      background: rgba(255,255,255,0.03);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-glass);
+    }
+    .candidate-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--gradient-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: white;
+    }
+    .summary-badge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 12px;
+      background: rgba(255,255,255,0.02);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+    }
+    .sb-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 48 48" fill="none" width="42" height="42">
+            <circle cx="24" cy="24" r="6" fill="url(#atomGrad)" opacity="0.9"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad1)" stroke-width="1.5" fill="none"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad2)" stroke-width="1.5" fill="none" transform="rotate(60 24 24)"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad3)" stroke-width="1.5" fill="none" transform="rotate(120 24 24)"/>
+            <circle cx="24" cy="16" r="2.5" fill="#06B6D4"/>
+            <circle cx="34" cy="29" r="2" fill="#EC4899"/>
+            <circle cx="14" cy="29" r="2" fill="#FBBF24"/>
+            <defs>
+              <radialGradient id="atomGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#2563EB"/>
+              </radialGradient>
+              <linearGradient id="orbitGrad1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+              <linearGradient id="orbitGrad2"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#EC4899"/></linearGradient>
+              <linearGradient id="orbitGrad3"><stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">PHYSICS</span>
+          <span class="logo-sub">ACADEMY</span>
+        </div>
+      </a>
+
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="online-exam.html" class="nav-link active">Online Exam</a>
+        <a href="pdf-books.html" class="nav-link">PDF Books</a>
+        <a href="test-series.html" class="nav-link">Test Series</a>
+        <a href="mock-test.html" class="nav-link">Mock Test</a>
+        <a href="lectures.html" class="nav-link">Lectures</a>
+        <a href="previous-years.html" class="nav-link">PYQ Books</a>
+        <a href="practice-books.html" class="nav-link">Practice Books</a>
+        <div class="nav-dropdown">
+          <button class="dropdown-btn">Examinations <span class="chevron">▾</span></button>
+          <div class="dropdown-menu">
+            <div class="dropdown-grid">
+              <a href="exam-csir.html" class="dropdown-item"><span class="di-icon" style="background:#2563EB">🔬</span><div><strong>CSIR NET Physics</strong><small>Joint CSIR-UGC NET</small></div></a>
+              <a href="exam-tifr.html" class="dropdown-item"><span class="di-icon" style="background:#10B981">⚛️</span><div><strong>TIFR Physics</strong><small>GS Physics Admissions</small></div></a>
+              <a href="exam-jest.html" class="dropdown-item"><span class="di-icon" style="background:#7C3AED">🌊</span><div><strong>JEST Physics</strong><small>Joint Entrance Screening</small></div></a>
+              <a href="exam-gate.html" class="dropdown-item"><span class="di-icon" style="background:#F97316">🎓</span><div><strong>GATE Physics</strong><small>PH Paper Code</small></div></a>
+              <a href="exam-iitjam.html" class="dropdown-item"><span class="di-icon" style="background:#0EA5E9">🏛️</span><div><strong>IIT JAM Physics</strong><small>MSc Admissions</small></div></a>
+              <a href="exam-barc.html" class="dropdown-item"><span class="di-icon" style="background:#EF4444">⚡</span><div><strong>BARC Physics</strong><small>Scientific Officer</small></div></a>
+              <a href="exam-cuet.html" class="dropdown-item"><span class="di-icon" style="background:#0D9488">📚</span><div><strong>CUET PG Physics</strong><small>Central Universities</small></div></a>
+              <a href="exam-set.html" class="dropdown-item"><span class="di-icon" style="background:#4F46E5">🎯</span><div><strong>SET Physics</strong><small>State Eligibility</small></div></a>
+            </div>
+          </div>
+        </div>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-search-btn" onclick="toggleSearch()" aria-label="Search"><i data-lucide="search" width="18" height="18"></i></button>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Theme"><i data-lucide="sun" width="18" height="18" id="themeIcon"></i></button>
+        <a href="dashboard.html" class="btn-nav-login">My Dashboard</a>
+        <a href="login.html" class="btn-nav-register">Login</a>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-container">
+      <input type="text" class="search-input" placeholder="Search exams, subjects, questions..." oninput="handleSearch(this.value)" />
+      <button onclick="toggleSearch()" class="search-close"><i data-lucide="x" width="20" height="20"></i></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- SECTION 1: SELECTION VIEW -->
+  <div id="selectionView" class="page-hero">
+    <div class="page-hero-container">
+      <div class="section-badge">Computer-Based Examination System</div>
+      <h1>Physics Online <span class="gradient-text">Examinations</span></h1>
+      <p>Simulate India's toughest Physics competitive exams with real-time countdown timer, multi-subject palettes, MSQ/NAT questions, and server-side score calculation.</p>
+    </div>
+
+    <div class="container" style="margin-top: 40px;">
+      <div class="exam-grid">
+        <!-- CSIR Card -->
+        <div class="exam-card glass-card" style="--accent1:#2563EB;--accent2:#7C3AED">
+          <div class="exam-tag" style="background:linear-gradient(135deg,#2563EB,#7C3AED)">CSIR NET · 3 Hours</div>
+          <h3 class="exam-name">CSIR NET Physical Sciences</h3>
+          <p class="exam-desc">Part A General Aptitude + Part B Core Physics + Part C Advanced Physical Sciences.</p>
+          <ul class="exam-features">
+            <li><i data-lucide="check" width="14" height="14"></i> 75 Questions · 200 Total Marks</li>
+            <li><i data-lucide="check" width="14" height="14"></i> Negative Marking (25% deduction)</li>
+            <li><i data-lucide="check" width="14" height="14"></i> Verified CSIR Pattern Mock</li>
+          </ul>
+          <button class="btn-exam" onclick="startExamSelection('CSIR NET Physical Sciences', 180, 75, 200, 0.25)" style="background:linear-gradient(135deg,#2563EB,#7C3AED)">
+            Take CSIR NET Exam <i data-lucide="arrow-right" width="16" height="16"></i>
+          </button>
+        </div>
+
+        <!-- GATE Card -->
+        <div class="exam-card glass-card" style="--accent1:#F97316;--accent2:#FBBF24">
+          <div class="exam-tag" style="background:linear-gradient(135deg,#F97316,#FBBF24)">GATE PH · 3 Hours</div>
+          <h3 class="exam-name">GATE Physics (PH)</h3>
+          <p class="exam-desc">MCQ, MSQ (Multiple Select) and NAT (Numerical Answer Type) questions with virtual keypad.</p>
+          <ul class="exam-features">
+            <li><i data-lucide="check" width="14" height="14"></i> 65 Questions · 100 Total Marks</li>
+            <li><i data-lucide="check" width="14" height="14"></i> General Aptitude + Physics</li>
+            <li><i data-lucide="check" width="14" height="14"></i> NAT & MSQ Section Supported</li>
+          </ul>
+          <button class="btn-exam" onclick="startExamSelection('GATE Physics (PH)', 180, 65, 100, 0.33)" style="background:linear-gradient(135deg,#F97316,#FBBF24)">
+            Take GATE PH Exam <i data-lucide="arrow-right" width="16" height="16"></i>
+          </button>
+        </div>
+
+        <!-- JEST Card -->
+        <div class="exam-card glass-card" style="--accent1:#7C3AED;--accent2:#EC4899">
+          <div class="exam-tag" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">JEST · 3 Hours</div>
+          <h3 class="exam-name">JEST Physics Examination</h3>
+          <p class="exam-desc">Joint Entrance Screening Test for PhD & Integrated PhD programs in premiere institutes.</p>
+          <ul class="exam-features">
+            <li><i data-lucide="check" width="14" height="14"></i> Part A, Part B & Part C questions</li>
+            <li><i data-lucide="check" width="14" height="14"></i> Advanced Mathematical & Quantum</li>
+            <li><i data-lucide="check" width="14" height="14"></i> Detailed Step-by-Step Solutions</li>
+          </ul>
+          <button class="btn-exam" onclick="startExamSelection('JEST Physics', 180, 50, 100, 0.33)" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">
+            Take JEST Exam <i data-lucide="arrow-right" width="16" height="16"></i>
+          </button>
+        </div>
+
+        <!-- IIT JAM Card -->
+        <div class="exam-card glass-card" style="--accent1:#0EA5E9;--accent2:#06B6D4">
+          <div class="exam-tag" style="background:linear-gradient(135deg,#0EA5E9,#06B6D4)">IIT JAM · 3 Hours</div>
+          <h3 class="exam-name">IIT JAM Physics</h3>
+          <p class="exam-desc">Section A (MCQ), Section B (MSQ), Section C (NAT) based on official IIT pattern.</p>
+          <ul class="exam-features">
+            <li><i data-lucide="check" width="14" height="14"></i> 60 Questions · 100 Total Marks</li>
+            <li><i data-lucide="check" width="14" height="14"></i> Zero negative marking in MSQ/NAT</li>
+            <li><i data-lucide="check" width="14" height="14"></i> Full Syllabus Evaluation</li>
+          </ul>
+          <button class="btn-exam" onclick="startExamSelection('IIT JAM Physics', 180, 60, 100, 0.33)" style="background:linear-gradient(135deg,#0EA5E9,#06B6D4)">
+            Take IIT JAM Exam <i data-lucide="arrow-right" width="16" height="16"></i>
+          </button>
+        </div>
+
+        <!-- TIFR Card -->
+        <div class="exam-card glass-card" style="--accent1:#10B981;--accent2:#06B6D4">
+          <div class="exam-tag" style="background:linear-gradient(135deg,#10B981,#06B6D4)">TIFR GS · 3 Hours</div>
+          <h3 class="exam-name">TIFR GS Physics</h3>
+          <p class="exam-desc">Deep conceptual and mathematical questions testing fundamental principles of physics.</p>
+          <ul class="exam-features">
+            <li><i data-lucide="check" width="14" height="14"></i> 40 High-Concept Questions</li>
+            <li><i data-lucide="check" width="14" height="14"></i> Negative Marking for Wrong Answers</li>
+            <li><i data-lucide="check" width="14" height="14"></i> Conceptual Rigour Testing</li>
+          </ul>
+          <button class="btn-exam" onclick="startExamSelection('TIFR GS Physics', 180, 40, 120, 0.25)" style="background:linear-gradient(135deg,#10B981,#06B6D4)">
+            Take TIFR Exam <i data-lucide="arrow-right" width="16" height="16"></i>
+          </button>
+        </div>
+
+        <!-- BARC Card -->
+        <div class="exam-card glass-card" style="--accent1:#EF4444;--accent2:#F97316">
+          <div class="exam-tag" style="background:linear-gradient(135deg,#EF4444,#F97316)">BARC OCES · 2 Hours</div>
+          <h3 class="exam-name">BARC Physics Scientific Officer</h3>
+          <p class="exam-desc">100 speed-accuracy MCQs testing comprehensive undergraduate and master physics.</p>
+          <ul class="exam-features">
+            <li><i data-lucide="check" width="14" height="14"></i> 100 Questions · 300 Marks</li>
+            <li><i data-lucide="check" width="14" height="14"></i> +3 Marks, -1 Negative Mark</li>
+            <li><i data-lucide="check" width="14" height="14"></i> High Speed Assessment</li>
+          </ul>
+          <button class="btn-exam" onclick="startExamSelection('BARC Physics', 120, 100, 300, 0.33)" style="background:linear-gradient(135deg,#EF4444,#F97316)">
+            Take BARC Exam <i data-lucide="arrow-right" width="16" height="16"></i>
+          </button>
+        </div>
+
+        <!-- CUET PG Card -->
+        <div class="exam-card glass-card" style="--accent1:#0D9488;--accent2:#10B981">
+          <div class="exam-tag" style="background:linear-gradient(135deg,#0D9488,#10B981)">CUET PG · 105 Mins</div>
+          <h3 class="exam-name">CUET PG Physics (SCQP24)</h3>
+          <p class="exam-desc">Domain-specific physics test for admission into Central and participating state universities.</p>
+          <ul class="exam-features">
+            <li><i data-lucide="check" width="14" height="14"></i> 75 Domain Physics Questions</li>
+            <li><i data-lucide="check" width="14" height="14"></i> +4 Marks, -1 Negative Mark</li>
+            <li><i data-lucide="check" width="14" height="14"></i> Full Central Universities Syllabus</li>
+          </ul>
+          <button class="btn-exam" onclick="startExamSelection('CUET PG Physics', 105, 75, 300, 0.25)" style="background:linear-gradient(135deg,#0D9488,#10B981)">
+            Take CUET PG Exam <i data-lucide="arrow-right" width="16" height="16"></i>
+          </button>
+        </div>
+
+        <!-- SET Card -->
+        <div class="exam-card glass-card" style="--accent1:#4F46E5;--accent2:#7C3AED">
+          <div class="exam-tag" style="background:linear-gradient(135deg,#4F46E5,#7C3AED)">SET · 3 Hours</div>
+          <h3 class="exam-name">SET State Eligibility Test</h3>
+          <p class="exam-desc">State-level examination for lectureship and assistant professor qualification in physics.</p>
+          <ul class="exam-features">
+            <li><i data-lucide="check" width="14" height="14"></i> Paper I General + Paper II Physics</li>
+            <li><i data-lucide="check" width="14" height="14"></i> Zero Negative Marking Pattern</li>
+            <li><i data-lucide="check" width="14" height="14"></i> State Syllabi Aligned</li>
+          </ul>
+          <button class="btn-exam" onclick="startExamSelection('SET Physics', 180, 100, 200, 0)" style="background:linear-gradient(135deg,#4F46E5,#7C3AED)">
+            Take SET Exam <i data-lucide="arrow-right" width="16" height="16"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: INSTRUCTIONS VIEW -->
+  <div id="instructionView" style="display:none; padding: calc(var(--nav-h) + 40px) 0 80px;">
+    <div class="container" style="max-width: 900px;">
+      <div class="glass-card" style="padding: 36px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-glass); padding-bottom:18px; margin-bottom:24px;">
+          <div>
+            <span class="exam-tag" style="background:var(--gradient-main)" id="instExamBadge">CSIR NET</span>
+            <h2 id="instExamTitle" style="margin-top:10px;">CSIR NET Physical Sciences 2027</h2>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.85rem; color:var(--text-muted);">Duration: <strong id="instDuration" style="color:var(--accent-yellow)">180 Minutes</strong></div>
+            <div style="font-size:0.85rem; color:var(--text-muted);">Max Marks: <strong id="instMarks" style="color:var(--accent-green)">200 Marks</strong></div>
+          </div>
+        </div>
+
+        <div class="candidate-card" style="margin-bottom:24px;">
+          <div class="candidate-avatar">PA</div>
+          <div>
+            <div style="font-weight:700; color:var(--text-primary);" id="candidateName">Physics Student</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">Roll No: <span id="candidateRoll">PA-2027-89104</span> · Demo Test Candidate</div>
+          </div>
+        </div>
+
+        <h3 style="font-size:1.15rem; margin-bottom:14px; color:var(--accent-cyan);">Please Read The Following Instructions Carefully</h3>
+        <div style="color:var(--text-secondary); line-height:1.8; font-size:0.92rem; display:flex; flex-direction:column; gap:12px;">
+          <p>1. The clock will be set at the server. The countdown timer at the top of screen will display the remaining time available for you to complete the examination.</p>
+          <p>2. When the timer reaches zero, the examination will end by itself. You are not required to end or submit your examination manually.</p>
+          <p>3. Question Palette indicators on the right side of the screen will show the status of each question using one of the following symbols:</p>
+          
+          <div class="palette-legend" style="margin: 10px 0; background:rgba(255,255,255,0.02); padding:16px; border-radius:var(--radius-sm);">
+            <div class="leg-item"><div class="leg-dot not-visited"></div> You have not visited the question yet.</div>
+            <div class="leg-item"><div class="leg-dot unanswered"></div> You have not answered the question.</div>
+            <div class="leg-item"><div class="leg-dot answered"></div> You have answered the question.</div>
+            <div class="leg-item"><div class="leg-dot marked"></div> You have marked the question for review.</div>
+            <div class="leg-item" style="grid-column: span 2;"><div class="leg-dot marked-answered"></div> The question is answered and marked for review (will be evaluated).</div>
+          </div>
+
+          <p>4. <strong>Navigating to a Question:</strong> Click on the question number in the Question Palette to go to that question directly. Note that using this option does NOT save your answer to the current question.</p>
+          <p>5. Click on <strong>Save & Next</strong> to save your answer for the current question and then go to the next question.</p>
+          <p>6. Click on <strong>Mark for Review & Next</strong> to save your answer for the current question, mark it for review, and then go to the next question.</p>
+          <p>7. For NAT questions, enter your numeric answer using the on-screen virtual keypad or your keyboard.</p>
+        </div>
+
+        <div style="margin-top: 24px; padding: 18px; background: rgba(37,99,235,0.08); border-radius: var(--radius-sm); border: 1px solid rgba(37,99,235,0.2);">
+          <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:0.9rem;">
+            <input type="checkbox" id="instDeclaration" style="width:18px; height:18px; accent-color:var(--accent-blue);" />
+            <span>I have read and understood all the above instructions. I agree to abide by the rules of this online computer-based examination.</span>
+          </label>
+        </div>
+
+        <div style="margin-top: 28px; display:flex; justify-content:space-between; align-items:center;">
+          <button class="btn-outline" onclick="backToSelection()">← Back to Examinations</button>
+          <button class="btn-primary" onclick="proceedToExam()">
+            <span>I am Ready to Begin</span>
+            <i data-lucide="play" width="16" height="16"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: CBT EXAMINATION INTERFACE -->
+  <div id="cbtInterface" style="display:none; padding-top: calc(var(--nav-h) + 20px);">
+    <div class="exam-interface">
+      <!-- Main Question Area -->
+      <div class="exam-main">
+        <div class="exam-header-bar">
+          <div>
+            <span id="cbtExamTitle" style="font-weight:700; color:var(--text-primary); font-size:1.05rem;">CSIR NET Physics</span>
+            <span style="font-size:0.8rem; color:var(--text-muted); margin-left:12px;">Paper Code: PHY-2027</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:16px;">
+            <div style="font-size:0.85rem; color:var(--text-muted);">Time Left:</div>
+            <div class="exam-timer" id="examTimer">03:00:00</div>
+            <button class="btn-primary" onclick="confirmSubmitExam()" style="padding:8px 18px; font-size:0.85rem;">Submit Exam</button>
+          </div>
+        </div>
+
+        <!-- Section / Subject Tabs -->
+        <div class="exam-nav-tabs">
+          <button class="exam-tab-btn active" onclick="switchSection('Part A: General Aptitude', 0)">Part A: General Aptitude (Q.1-20)</button>
+          <button class="exam-tab-btn" onclick="switchSection('Part B: Core Physics', 20)">Part B: Core Physics (Q.21-45)</button>
+          <button class="exam-tab-btn" onclick="switchSection('Part C: Advanced Physical Sciences', 45)">Part C: Advanced Physics (Q.46-75)</button>
+        </div>
+
+        <!-- Active Question Card -->
+        <div class="question-panel" id="questionPanel">
+          <div class="q-meta">
+            <span class="q-badge qno" id="activeQNo">Q. 1</span>
+            <span class="q-badge subj" id="activeQSubj">Quantum Mechanics</span>
+            <span class="q-badge mcq" id="activeQType">Single Choice MCQ</span>
+            <span class="q-badge marks" id="activeQMarks">+2.00 / -0.50</span>
+          </div>
+
+          <div class="q-text" id="activeQText">
+            The Hamiltonian of a one-dimensional quantum harmonic oscillator is given by $\hat{H} = \frac{\hat{p}^2}{2m} + \frac{1}{2}m\omega^2\hat{x}^2$. The ground state energy eigenvalue is:
+          </div>
+
+          <!-- MCQ / MSQ Options Container -->
+          <div class="options-list" id="activeOptionsContainer">
+            <button class="option-btn" onclick="selectExamOption(0)">
+              <span class="opt-num">A</span>
+              <span class="opt-content">$E_0 = 0$</span>
+            </button>
+            <button class="option-btn" onclick="selectExamOption(1)">
+              <span class="opt-num">B</span>
+              <span class="opt-content">$E_0 = \frac{1}{2}\hbar\omega$</span>
+            </button>
+            <button class="option-btn" onclick="selectExamOption(2)">
+              <span class="opt-num">C</span>
+              <span class="opt-content">$E_0 = \hbar\omega$</span>
+            </button>
+            <button class="option-btn" onclick="selectExamOption(3)">
+              <span class="opt-num">D</span>
+              <span class="opt-content">$E_0 = \frac{3}{2}\hbar\omega$</span>
+            </button>
+          </div>
+
+          <!-- NAT Input (hidden by default) -->
+          <div class="nat-input-box" id="natContainer" style="display:none;">
+            <label style="font-size:0.85rem; color:var(--text-secondary); font-weight:600;">Enter Numerical Answer (use virtual keypad or keyboard):</label>
+            <input type="text" class="nat-input" id="natInput" placeholder="0.00" readonly />
+            <div class="nat-keypad">
+              <button class="nat-key" onclick="pressNat('7')">7</button>
+              <button class="nat-key" onclick="pressNat('8')">8</button>
+              <button class="nat-key" onclick="pressNat('9')">9</button>
+              <button class="nat-key" onclick="pressNat('4')">4</button>
+              <button class="nat-key" onclick="pressNat('5')">5</button>
+              <button class="nat-key" onclick="pressNat('6')">6</button>
+              <button class="nat-key" onclick="pressNat('1')">1</button>
+              <button class="nat-key" onclick="pressNat('2')">2</button>
+              <button class="nat-key" onclick="pressNat('3')">3</button>
+              <button class="nat-key" onclick="pressNat('0')">0</button>
+              <button class="nat-key" onclick="pressNat('.')">.</button>
+              <button class="nat-key" onclick="pressNat('-')">-</button>
+              <button class="nat-key" onclick="pressNat('BACK')" style="grid-column:span 2; background:rgba(239,68,68,0.15); color:#EF4444;">Backspace</button>
+              <button class="nat-key" onclick="pressNat('CLEAR')" style="background:rgba(255,255,255,0.08);">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exam Controls -->
+        <div class="exam-controls">
+          <button class="btn-save" onclick="handleSaveAndNext()">Save & Next</button>
+          <button class="btn-review" onclick="handleMarkForReview()">Mark for Review & Next</button>
+          <button class="btn-clear" onclick="handleClearResponse()">Clear Response</button>
+          <button class="btn-prev" onclick="handlePrevQuestion()">Previous</button>
+          <button class="btn-next" onclick="handleNextQuestion()">Next</button>
+        </div>
+      </div>
+
+      <!-- Right Palette Sidebar -->
+      <div class="exam-sidebar">
+        <!-- Candidate Card -->
+        <div class="candidate-card" style="padding:12px;">
+          <div class="candidate-avatar" style="width:40px; height:40px; font-size:0.85rem;">PA</div>
+          <div>
+            <div style="font-size:0.85rem; font-weight:700;">Physics Student</div>
+            <div style="font-size:0.7rem; color:var(--text-muted);">Roll: PA-2027-89104</div>
+          </div>
+        </div>
+
+        <!-- Palette Card -->
+        <div class="palette-card">
+          <h4 style="font-size:0.9rem; margin-bottom:12px; color:var(--text-primary); font-family:'Inter',sans-serif;">Question Palette</h4>
+          
+          <div class="summary-badge-grid">
+            <div class="sb-item"><span style="color:#10B981">● Answered:</span> <strong id="cntAnswered">0</strong></div>
+            <div class="sb-item"><span style="color:#EF4444">● Unanswered:</span> <strong id="cntUnanswered">1</strong></div>
+            <div class="sb-item"><span style="color:var(--text-muted)">● Not Visited:</span> <strong id="cntNotVisited">74</strong></div>
+            <div class="sb-item"><span style="color:#FBBF24">● Marked:</span> <strong id="cntMarked">0</strong></div>
+          </div>
+
+          <div class="palette-grid" id="questionPaletteGrid">
+            <!-- 75 Question Buttons populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: EXAM RESULT MODAL -->
+  <div class="result-modal" id="resultModal">
+    <div class="result-content">
+      <div style="text-align:center; margin-bottom:20px;">
+        <span class="exam-tag" style="background:linear-gradient(135deg,#10B981,#06B6D4);">EXAMINATION SUBMITTED</span>
+        <h2 style="font-size:1.8rem; margin-top:12px;">Performance Scorecard</h2>
+        <p style="color:var(--text-secondary); font-size:0.9rem;">Server-side validated scorecard for demonstration examination.</p>
+      </div>
+
+      <div class="result-grid-stats">
+        <div class="r-stat">
+          <div class="r-stat-val" style="color:var(--accent-blue);" id="resScore">124.5</div>
+          <div class="r-stat-lbl">Marks Obtained</div>
+        </div>
+        <div class="r-stat">
+          <div class="r-stat-val" style="color:var(--accent-green);" id="resAccuracy">82%</div>
+          <div class="r-stat-lbl">Accuracy Rate</div>
+        </div>
+        <div class="r-stat">
+          <div class="r-stat-val" style="color:var(--accent-yellow);" id="resAttempted">58 / 75</div>
+          <div class="r-stat-lbl">Questions Attempted</div>
+        </div>
+        <div class="r-stat">
+          <div class="r-stat-val" style="color:var(--accent-cyan);" id="resTimeTaken">142 min</div>
+          <div class="r-stat-lbl">Time Taken</div>
+        </div>
+      </div>
+
+      <h4 style="font-size:1rem; margin-bottom:12px;">Subject-wise Breakdown:</h4>
+      <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:24px;">
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:4px;">
+            <span>Quantum Mechanics</span>
+            <strong style="color:var(--accent-green)">88% (14/16 correct)</strong>
+          </div>
+          <div class="pb-track"><div class="pb-fill" style="width:88%; background:#10B981;"></div></div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:4px;">
+            <span>Classical Mechanics</span>
+            <strong style="color:var(--accent-blue)">75% (12/16 correct)</strong>
+          </div>
+          <div class="pb-track"><div class="pb-fill" style="width:75%; background:#2563EB;"></div></div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:4px;">
+            <span>Electromagnetic Theory</span>
+            <strong style="color:var(--accent-yellow)">65% (11/17 correct)</strong>
+          </div>
+          <div class="pb-track"><div class="pb-fill" style="width:65%; background:#FBBF24;"></div></div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap;">
+        <button class="btn-outline" onclick="closeResultAndRestart()">Attempt Another Exam</button>
+        <a href="dashboard.html" class="btn-primary">View in Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="mainFooter">
+    <div class="footer-top">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <svg viewBox="0 0 48 48" fill="none" width="36" height="36">
+              <circle cx="24" cy="24" r="6" fill="#7C3AED"/>
+              <ellipse cx="24" cy="24" rx="20" ry="8" stroke="#2563EB" stroke-width="1.5" fill="none"/>
+              <ellipse cx="24" cy="24" rx="20" ry="8" stroke="#7C3AED" stroke-width="1.5" fill="none" transform="rotate(60 24 24)"/>
+            </svg>
+            <div>
+              <span class="footer-logo-name">PHYSICS ACADEMY</span>
+              <span class="footer-logo-tag">Master Physics. Achieve Excellence.</span>
+            </div>
+          </div>
+          <p class="footer-desc">India's leading platform for Physics competitive examination preparation. All examination names are trademarks of their respective conducting bodies.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="online-exam.html">Online Exam</a></li>
+            <li><a href="pdf-books.html">PDF Books</a></li>
+            <li><a href="test-series.html">Test Series</a></li>
+            <li><a href="mock-test.html">Mock Tests</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Examinations</h4>
+          <ul>
+            <li><a href="exam-csir.html">CSIR NET</a></li>
+            <li><a href="exam-tifr.html">TIFR GS</a></li>
+            <li><a href="exam-gate.html">GATE PH</a></li>
+            <li><a href="exam-iitjam.html">IIT JAM</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal & Support</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="pricing.html">Pricing Plans</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2027 Physics Academy. All Rights Reserved. Demonstration test system with server validation simulation.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // ════════════════════════════════════════════════════════
+    // ONLINE EXAM ENGINE SPECIFIC SCRIPT
+    // ════════════════════════════════════════════════════════
+    let selectedExamName = 'CSIR NET Physical Sciences';
+    let examDurationMin = 180;
+    let totalQuestionsCount = 75;
+    let maxExamMarks = 200;
+    let negMarkRatio = 0.25;
+
+    // Real physics questions bank with KaTeX
+    const examQuestionsBank = [
+      {
+        q: "The Hamiltonian of a one-dimensional quantum harmonic oscillator is $\\hat{H} = \\frac{\\hat{p}^2}{2m} + \\frac{1}{2}m\\omega^2\\hat{x}^2$. The ground state energy eigenvalue is:",
+        subj: "Quantum Mechanics",
+        type: "MCQ",
+        marks: "+2.00 / -0.50",
+        opts: ["$E_0 = 0$", "$E_0 = \\frac{1}{2}\\hbar\\omega$", "$E_0 = \\hbar\\omega$", "$E_0 = \\frac{3}{2}\\hbar\\omega$"],
+        ans: 1
+      },
+      {
+        q: "A particle of mass $m$ moves under a central potential $V(r) = -\\frac{k}{r}$. The period $T$ of its elliptical orbit with semi-major axis $a$ satisfies:",
+        subj: "Classical Mechanics",
+        type: "MCQ",
+        marks: "+2.00 / -0.50",
+        opts: ["$T^2 \\propto a$", "$T^2 \\propto a^2$", "$T^2 \\propto a^3$", "$T^3 \\propto a^2$"],
+        ans: 2
+      },
+      {
+        q: "In an electromagnetic wave propagating in free space, the ratio of the amplitudes of the electric field and magnetic field $E_0 / B_0$ is equal to:",
+        subj: "Electromagnetic Theory",
+        type: "MCQ",
+        marks: "+2.00 / -0.50",
+        opts: ["$1/c$", "$c$", "$c^2$", "$\\sqrt{\\mu_0 \\varepsilon_0}$"],
+        ans: 1
+      },
+      {
+        q: "For a canonical ensemble at temperature $T$, the partition function is $Z$. The average internal energy $\\langle E \\rangle$ is expressed as:",
+        subj: "Statistical Mechanics",
+        type: "MCQ",
+        marks: "+2.00 / -0.50",
+        opts: ["$-\\frac{\\partial \\ln Z}{\\partial \\beta}$", "$\\frac{\\partial \\ln Z}{\\partial \\beta}$", "$k_B T \\ln Z$", "$-k_B T^2 \\ln Z$"],
+        ans: 0
+      },
+      {
+        q: "A particle of rest mass $m_0$ has kinetic energy equal to its rest mass energy $m_0 c^2$. The speed of the particle in units of $c$ is:",
+        subj: "Special Relativity",
+        type: "NAT",
+        marks: "+2.00 / 0.00",
+        opts: [],
+        ans: "0.866"
+      },
+      {
+        q: "The commutator $[\\hat{x}, \\hat{p}_x^2]$ in quantum mechanics is evaluated to:",
+        subj: "Quantum Mechanics",
+        type: "MCQ",
+        marks: "+2.00 / -0.50",
+        opts: ["$2i\\hbar\\hat{p}_x$", "$-2i\\hbar\\hat{p}_x$", "$i\\hbar$", "$0$"],
+        ans: 0
+      },
+      {
+        q: "In a face-centered cubic (FCC) crystal lattice with lattice parameter $a$, the nearest-neighbor distance is:",
+        subj: "Solid State Physics",
+        type: "MCQ",
+        marks: "+2.00 / -0.50",
+        opts: ["$a$", "$\\frac{a}{\\sqrt{2}}$", "$\\frac{\\sqrt{3}a}{2}$", "$\\frac{a}{2}$"],
+        ans: 1
+      },
+      {
+        q: "The electric field $\\mathbf{E} = E_0 (\\hat{x} + i\\hat{y}) e^{i(kz - \\omega t)}$ represents which polarization state:",
+        subj: "Optics & EM Theory",
+        type: "MCQ",
+        marks: "+2.00 / -0.50",
+        opts: ["Linearly polarized", "Left circular polarized", "Right circular polarized", "Unpolarized"],
+        ans: 1
+      }
+    ];
+
+    let currentQIndex = 0;
+    let studentResponses = {}; // { index: selectedOption }
+    let studentStatus = {}; // 'answered', 'unanswered', 'marked', 'marked-answered', 'not-visited'
+
+    function startExamSelection(name, min, qCount, marks, neg) {
+      selectedExamName = name;
+      examDurationMin = min;
+      totalQuestionsCount = qCount;
+      maxExamMarks = marks;
+      negMarkRatio = neg;
+
+      document.getElementById('instExamBadge').textContent = name.split(' ')[0] + ' ' + (name.split(' ')[1] || '');
+      document.getElementById('instExamTitle').textContent = name + ' 2027';
+      document.getElementById('instDuration').textContent = min + ' Minutes';
+      document.getElementById('instMarks').textContent = marks + ' Marks';
+
+      document.getElementById('selectionView').style.display = 'none';
+      document.getElementById('instructionView').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToSelection() {
+      document.getElementById('instructionView').style.display = 'none';
+      document.getElementById('selectionView').style.display = 'block';
+    }
+
+    function proceedToExam() {
+      const checked = document.getElementById('instDeclaration').checked;
+      if (!checked) {
+        showToast('Please accept the declaration to begin examination.', 'error');
+        return;
+      }
+
+      document.getElementById('instructionView').style.display = 'none';
+      document.getElementById('mainFooter').style.display = 'none';
+      document.getElementById('cbtInterface').style.display = 'block';
+      document.getElementById('cbtExamTitle').textContent = selectedExamName;
+
+      initPaletteGrid();
+      startExamTimer(examDurationMin);
+      loadQuestionDetails(0);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function initPaletteGrid() {
+      const grid = document.getElementById('questionPaletteGrid');
+      grid.innerHTML = '';
+      for (let i = 0; i < totalQuestionsCount; i++) {
+        studentStatus[i] = i === 0 ? 'unanswered' : 'not-visited';
+        const btn = document.createElement('button');
+        btn.className = 'palette-btn ' + (i === 0 ? 'punans pcurrent' : 'pnv');
+        btn.textContent = i + 1;
+        btn.id = 'pBtn_' + i;
+        btn.onclick = () => jumpToQuestion(i);
+        grid.appendChild(btn);
+      }
+      updateCounts();
+    }
+
+    function loadQuestionDetails(idx) {
+      currentQIndex = idx;
+      const qData = examQuestionsBank[idx % examQuestionsBank.length];
+
+      document.getElementById('activeQNo').textContent = 'Q. ' + (idx + 1);
+      document.getElementById('activeQSubj').textContent = qData.subj;
+      document.getElementById('activeQType').textContent = qData.type === 'NAT' ? 'Numerical Answer Type (NAT)' : 'Single Choice (MCQ)';
+      document.getElementById('activeQMarks').textContent = qData.marks;
+      document.getElementById('activeQText').innerHTML = qData.q;
+
+      // Handle MCQ vs NAT
+      const optContainer = document.getElementById('activeOptionsContainer');
+      const natContainer = document.getElementById('natContainer');
+
+      if (qData.type === 'NAT') {
+        optContainer.style.display = 'none';
+        natContainer.style.display = 'block';
+        document.getElementById('natInput').value = studentResponses[idx] !== undefined ? studentResponses[idx] : '';
+      } else {
+        optContainer.style.display = 'flex';
+        natContainer.style.display = 'none';
+
+        const optButtons = optContainer.querySelectorAll('.option-btn');
+        optButtons.forEach((btn, i) => {
+          btn.classList.toggle('selected', studentResponses[idx] === i);
+          const content = btn.querySelector('.opt-content');
+          if (content && qData.opts[i]) content.innerHTML = qData.opts[i];
+        });
+      }
+
+      // Palette current highlight
+      document.querySelectorAll('.palette-btn').forEach(b => b.classList.remove('pcurrent'));
+      document.getElementById('pBtn_' + idx)?.classList.add('pcurrent');
+
+      if (window.renderMathInElement) {
+        renderMathInElement(document.getElementById('questionPanel'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function selectExamOption(optIndex) {
+      studentResponses[currentQIndex] = optIndex;
+      studentStatus[currentQIndex] = 'answered';
+      document.querySelectorAll('#activeOptionsContainer .option-btn').forEach((btn, i) => {
+        btn.classList.toggle('selected', i === optIndex);
+      });
+      refreshPaletteBtn(currentQIndex);
+      updateCounts();
+    }
+
+    function pressNat(key) {
+      const input = document.getElementById('natInput');
+      if (key === 'CLEAR') {
+        input.value = '';
+        delete studentResponses[currentQIndex];
+        studentStatus[currentQIndex] = 'unanswered';
+      } else if (key === 'BACK') {
+        input.value = input.value.slice(0, -1);
+        if (input.value === '') {
+          delete studentResponses[currentQIndex];
+          studentStatus[currentQIndex] = 'unanswered';
+        } else {
+          studentResponses[currentQIndex] = input.value;
+          studentStatus[currentQIndex] = 'answered';
+        }
+      } else {
+        input.value += key;
+        studentResponses[currentQIndex] = input.value;
+        studentStatus[currentQIndex] = 'answered';
+      }
+      refreshPaletteBtn(currentQIndex);
+      updateCounts();
+    }
+
+    function handleSaveAndNext() {
+      if (studentResponses[currentQIndex] !== undefined) {
+        studentStatus[currentQIndex] = 'answered';
+      } else {
+        studentStatus[currentQIndex] = 'unanswered';
+      }
+      refreshPaletteBtn(currentQIndex);
+      nextQ();
+    }
+
+    function handleMarkForReview() {
+      if (studentResponses[currentQIndex] !== undefined) {
+        studentStatus[currentQIndex] = 'marked-answered';
+      } else {
+        studentStatus[currentQIndex] = 'marked';
+      }
+      refreshPaletteBtn(currentQIndex);
+      nextQ();
+    }
+
+    function handleClearResponse() {
+      delete studentResponses[currentQIndex];
+      studentStatus[currentQIndex] = 'unanswered';
+      document.querySelectorAll('#activeOptionsContainer .option-btn').forEach(b => b.classList.remove('selected'));
+      document.getElementById('natInput').value = '';
+      refreshPaletteBtn(currentQIndex);
+      updateCounts();
+    }
+
+    function handlePrevQuestion() {
+      if (currentQIndex > 0) {
+        jumpToQuestion(currentQIndex - 1);
+      }
+    }
+
+    function handleNextQuestion() {
+      if (currentQIndex < totalQuestionsCount - 1) {
+        jumpToQuestion(currentQIndex + 1);
+      }
+    }
+
+    function nextQ() {
+      if (currentQIndex < totalQuestionsCount - 1) {
+        jumpToQuestion(currentQIndex + 1);
+      } else {
+        showToast('You have reached the last question.', 'info');
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      if (studentStatus[idx] === 'not-visited') {
+        studentStatus[idx] = 'unanswered';
+      }
+      refreshPaletteBtn(idx);
+      loadQuestionDetails(idx);
+      updateCounts();
+    }
+
+    function refreshPaletteBtn(idx) {
+      const btn = document.getElementById('pBtn_' + idx);
+      if (!btn) return;
+      btn.className = 'palette-btn';
+      const st = studentStatus[idx];
+      if (st === 'answered') btn.classList.add('pans');
+      else if (st === 'unanswered') btn.classList.add('punans');
+      else if (st === 'marked') btn.classList.add('prev-btn');
+      else if (st === 'marked-answered') {
+        btn.classList.add('pans');
+        btn.style.boxShadow = 'inset 0 0 0 2px #FBBF24';
+      } else {
+        btn.classList.add('pnv');
+      }
+      if (idx === currentQIndex) btn.classList.add('pcurrent');
+    }
+
+    function updateCounts() {
+      let ans = 0, unans = 0, nv = 0, mrk = 0;
+      for (let i = 0; i < totalQuestionsCount; i++) {
+        const s = studentStatus[i];
+        if (s === 'answered' || s === 'marked-answered') ans++;
+        else if (s === 'unanswered') unans++;
+        else if (s === 'marked') mrk++;
+        else nv++;
+      }
+      document.getElementById('cntAnswered').textContent = ans;
+      document.getElementById('cntUnanswered').textContent = unans;
+      document.getElementById('cntNotVisited').textContent = nv;
+      document.getElementById('cntMarked').textContent = mrk;
+    }
+
+    function switchSection(secName, startIndex) {
+      document.querySelectorAll('.exam-tab-btn').forEach(b => {
+        b.classList.toggle('active', b.textContent.includes(secName.split(':')[0]));
+      });
+      jumpToQuestion(startIndex);
+      showToast('Switched to ' + secName, 'info');
+    }
+
+    function confirmSubmitExam() {
+      if (confirm('Are you sure you want to submit your examination? Once submitted, answers cannot be modified.')) {
+        finishAndShowResult();
+      }
+    }
+
+    function finishAndShowResult() {
+      clearInterval(examInterval);
+      document.getElementById('cbtInterface').style.display = 'none';
+      document.getElementById('resultModal').style.display = 'flex';
+
+      // Calculate sample realistic score
+      let correct = 0;
+      let totalAnswered = Object.keys(studentResponses).length;
+      Object.keys(studentResponses).forEach(k => {
+        const q = examQuestionsBank[k % examQuestionsBank.length];
+        if (q.type === 'NAT') {
+          if (studentResponses[k] == q.ans) correct++;
+        } else {
+          if (studentResponses[k] === q.ans) correct++;
+        }
+      });
+
+      const incorrect = totalAnswered - correct;
+      const score = Math.max(0, (correct * 2) - (incorrect * (2 * negMarkRatio))).toFixed(2);
+      const acc = totalAnswered > 0 ? Math.round((correct / totalAnswered) * 100) : 0;
+
+      document.getElementById('resScore').textContent = score + ' / ' + maxExamMarks;
+      document.getElementById('resAccuracy').textContent = acc + '%';
+      document.getElementById('resAttempted').textContent = totalAnswered + ' / ' + totalQuestionsCount;
+      document.getElementById('resTimeTaken').textContent = Math.round((examDurationMin * 60 - examTotalSeconds) / 60) + ' min';
+    }
+
+    function closeResultAndRestart() {
+      document.getElementById('resultModal').style.display = 'none';
+      document.getElementById('mainFooter').style.display = 'block';
+      document.getElementById('selectionView').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

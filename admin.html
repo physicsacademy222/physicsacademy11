@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – Physics Academy Management</title>
+  <meta name="description" content="Secure administrative control portal for Physics Academy. Manage exams, question banks, PDF uploads, video lectures, and student analytics." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .admin-tab-content { display: none; }
+    .admin-tab-content.active { display: block; }
+    .admin-data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 16px;
+    }
+    .admin-data-table th, .admin-data-table td {
+      padding: 12px 14px;
+      border: 1px solid var(--border-glass);
+      text-align: left;
+    }
+    .admin-data-table th {
+      background: rgba(37,99,235,0.15);
+      color: var(--accent-cyan);
+    }
+    .action-btn {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-glass);
+    }
+    .btn-edit { background: rgba(37,99,235,0.2); color: var(--accent-blue); }
+    .btn-del { background: rgba(239,68,68,0.2); color: #EF4444; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 48 48" fill="none" width="42" height="42">
+            <circle cx="24" cy="24" r="6" fill="url(#atomGrad)" opacity="0.9"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="#EF4444" stroke-width="1.5" fill="none"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="#F97316" stroke-width="1.5" fill="none" transform="rotate(60 24 24)"/>
+            <defs>
+              <radialGradient id="atomGrad"><stop offset="0%" stop-color="#EF4444"/><stop offset="100%" stop-color="#F97316"/></radialGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name" style="background:linear-gradient(135deg,#EF4444,#F97316); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">PHYSICS ACADEMY</span>
+          <span class="logo-sub" style="color:#EF4444;">ADMINISTRATION</span>
+        </div>
+      </a>
+
+      <div style="margin-left:auto; display:flex; align-items:center; gap:12px;">
+        <span class="mock-type-badge mock-prem">ROLE: ADMINISTRATOR</span>
+        <a href="dashboard.html" class="btn-outline" style="padding:6px 12px; font-size:0.8rem;">Student View</a>
+        <button onclick="handleAdminLogout()" class="btn-outline" style="padding:6px 12px; font-size:0.8rem; border-color:#EF4444; color:#EF4444;">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- DASHBOARD LAYOUT -->
+  <div class="dashboard-layout">
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-nav">
+        <a href="javascript:void(0)" class="sidebar-link active" onclick="showAdminSection('secOverview', this)"><i data-lucide="layout-dashboard" width="18" height="18"></i><span class="sl-label">Overview</span></a>
+        <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secQuestions', this)"><i data-lucide="file-question" width="18" height="18"></i><span class="sl-label">Question Bank</span></a>
+        <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secBooks', this)"><i data-lucide="book-open" width="18" height="18"></i><span class="sl-label">Manage PDF Books</span></a>
+        <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secExams', this)"><i data-lucide="award" width="18" height="18"></i><span class="sl-label">Manage Examinations</span></a>
+        <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secBulk', this)"><i data-lucide="upload" width="18" height="18"></i><span class="sl-label">Bulk Import (JSON/CSV)</span></a>
+        <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secNotifs', this)"><i data-lucide="bell" width="18" height="18"></i><span class="sl-label">Official Notifications</span></a>
+        <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secSettings', this)"><i data-lucide="settings" width="18" height="18"></i><span class="sl-label">Site Configuration</span></a>
+      </div>
+    </aside>
+
+    <main class="dashboard-content">
+      <!-- 1. OVERVIEW -->
+      <section id="secOverview" class="admin-tab-content active">
+        <div class="dash-welcome">
+          <div>
+            <h2>Platform Administration Console</h2>
+            <p>Manage curriculum, question repositories, book uploads and examination configurations.</p>
+          </div>
+          <button class="btn-primary" onclick="showAdminSection('secQuestions', document.querySelectorAll('.sidebar-link')[1])">
+            <i data-lucide="plus" width="16" height="16"></i> Add New Question
+          </button>
+        </div>
+
+        <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom:28px;">
+          <div class="stat-card">
+            <div class="stat-icon" style="background:#2563EB;"><i data-lucide="users" width="20" height="20"></i></div>
+            <div class="stat-value">4,820</div>
+            <div class="stat-label">Registered Students</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:#7C3AED;"><i data-lucide="file-question" width="20" height="20"></i></div>
+            <div class="stat-value">5,450</div>
+            <div class="stat-label">Total Questions Bank</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:#10B981;"><i data-lucide="book" width="20" height="20"></i></div>
+            <div class="stat-value">148</div>
+            <div class="stat-label">Published PDF Books</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:#F97316;"><i data-lucide="monitor" width="20" height="20"></i></div>
+            <div class="stat-value">36</div>
+            <div class="stat-label">Active Online Exams</div>
+          </div>
+        </div>
+
+        <div class="glass-card" style="padding:28px;">
+          <h3 style="font-size:1.15rem; margin-bottom:14px;">Recent System Log & Updates</h3>
+          <ul class="exam-features">
+            <li><i data-lucide="check" width="14" height="14"></i> 25 New Quantum Mechanics questions added to CSIR NET 2027 Question Bank.</li>
+            <li><i data-lucide="check" width="14" height="14"></i> "Mathematical Physics Master Derivation Book" published in PDF Library.</li>
+            <li><i data-lucide="check" width="14" height="14"></i> GATE Physics 2027 Virtual Calculator and NAT parser validated.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 2. QUESTION BANK -->
+      <section id="secQuestions" class="admin-tab-content">
+        <h2 style="font-size:1.5rem; margin-bottom:16px;">Add New Question with KaTeX Math</h2>
+        
+        <div class="glass-card" style="padding:28px; margin-bottom:28px;">
+          <form onsubmit="handleCreateQuestion(event)">
+            <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:16px;">
+              <div>
+                <label class="form-label">Examination Target</label>
+                <select class="form-select" id="qTargetExam" required>
+                  <option value="CSIR NET">CSIR NET Physical Sciences</option>
+                  <option value="GATE">GATE Physics</option>
+                  <option value="JEST">JEST Physics</option>
+                  <option value="TIFR">TIFR GS Physics</option>
+                  <option value="IIT JAM">IIT JAM Physics</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label">Subject</label>
+                <select class="form-select" id="qSubject" required>
+                  <option value="Quantum Mechanics">Quantum Mechanics</option>
+                  <option value="Classical Mechanics">Classical Mechanics</option>
+                  <option value="Electromagnetic Theory">Electromagnetic Theory</option>
+                  <option value="Mathematical Physics">Mathematical Physics</option>
+                  <option value="Statistical Mechanics">Statistical Mechanics</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label">Question Type</label>
+                <select class="form-select" id="qType" required>
+                  <option value="MCQ">Single Choice MCQ</option>
+                  <option value="MSQ">Multiple Select (MSQ)</option>
+                  <option value="NAT">Numerical Answer Type (NAT)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Question Text (KaTeX equations supported, e.g. $\hat{H}\psi = E\psi$)</label>
+              <textarea class="form-input" id="qTextInput" rows="3" placeholder="Enter question description..." required></textarea>
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px;">
+              <div>
+                <label class="form-label">Option A</label>
+                <input type="text" class="form-input" id="qOptA" placeholder="Option A text or LaTeX..." required />
+              </div>
+              <div>
+                <label class="form-label">Option B</label>
+                <input type="text" class="form-input" id="qOptB" placeholder="Option B text or LaTeX..." required />
+              </div>
+              <div>
+                <label class="form-label">Option C</label>
+                <input type="text" class="form-input" id="qOptC" placeholder="Option C text or LaTeX..." required />
+              </div>
+              <div>
+                <label class="form-label">Option D</label>
+                <input type="text" class="form-input" id="qOptD" placeholder="Option D text or LaTeX..." required />
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:16px;">
+              <div>
+                <label class="form-label">Correct Option</label>
+                <select class="form-select" id="qCorrectOpt" required>
+                  <option value="A">Option A</option>
+                  <option value="B">Option B</option>
+                  <option value="C">Option C</option>
+                  <option value="D">Option D</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label">Marks (Positive)</label>
+                <input type="number" step="0.5" class="form-input" value="2.0" required />
+              </div>
+              <div>
+                <label class="form-label">Negative Marks (Deduction)</label>
+                <input type="number" step="0.25" class="form-input" value="0.5" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Complete Step-by-Step Mathematical Derivation</label>
+              <textarea class="form-input" rows="3" placeholder="Step-by-step mathematical derivation..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary"><i data-lucide="check" width="16" height="16"></i> Save Question to Database</button>
+          </form>
+        </div>
+
+        <h3 style="font-size:1.15rem; margin-bottom:12px;">Active Questions Repository</h3>
+        <table class="admin-data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Exam</th>
+              <th>Subject</th>
+              <th>Question Summary</th>
+              <th>Type</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#1092</td>
+              <td>CSIR NET</td>
+              <td>Quantum Mechanics</td>
+              <td>Harmonic oscillator ground state energy eigenvalue...</td>
+              <td>MCQ</td>
+              <td><button class="action-btn btn-edit">Edit</button> <button class="action-btn btn-del" onclick="showToast('Deleted', 'error')">Delete</button></td>
+            </tr>
+            <tr>
+              <td>#1093</td>
+              <td>GATE</td>
+              <td>Classical Mechanics</td>
+              <td>Central force effective potential and stability...</td>
+              <td>NAT</td>
+              <td><button class="action-btn btn-edit">Edit</button> <button class="action-btn btn-del" onclick="showToast('Deleted', 'error')">Delete</button></td>
+            </tr>
+            <tr>
+              <td>#1094</td>
+              <td>JEST</td>
+              <td>Electrodynamics</td>
+              <td>Poynting vector flux through coaxial cable...</td>
+              <td>MCQ</td>
+              <td><button class="action-btn btn-edit">Edit</button> <button class="action-btn btn-del" onclick="showToast('Deleted', 'error')">Delete</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 3. MANAGE PDF BOOKS -->
+      <section id="secBooks" class="admin-tab-content">
+        <h2 style="font-size:1.5rem; margin-bottom:16px;">Publish PDF Study Material</h2>
+        <div class="glass-card" style="padding:28px;">
+          <form onsubmit="handleBookUpload(event)">
+            <div style="display:grid; grid-template-columns: 2fr 1fr; gap:16px; margin-bottom:16px;">
+              <div>
+                <label class="form-label">Book Title</label>
+                <input type="text" class="form-input" placeholder="e.g. Advanced Statistical Physics Notes" required />
+              </div>
+              <div>
+                <label class="form-label">Access Tier</label>
+                <select class="form-select">
+                  <option value="free">Free Access</option>
+                  <option value="premium">Premium Access</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:16px;">
+              <div>
+                <label class="form-label">Target Examination</label>
+                <select class="form-select">
+                  <option>CSIR NET Physical Sciences</option>
+                  <option>GATE Physics</option>
+                  <option>IIT JAM Physics</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label">Subject</label>
+                <select class="form-select">
+                  <option>Quantum Mechanics</option>
+                  <option>Classical Mechanics</option>
+                  <option>Solid State Physics</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label">Upload PDF Document</label>
+                <input type="file" class="form-input" accept=".pdf" />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary"><i data-lucide="upload" width="16" height="16"></i> Upload &amp; Publish</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 4. BULK IMPORT -->
+      <section id="secBulk" class="admin-tab-content">
+        <h2 style="font-size:1.5rem; margin-bottom:16px;">Bulk Import Questions (JSON / CSV)</h2>
+        <div class="glass-card" style="padding:28px;">
+          <p style="color:var(--text-secondary); margin-bottom:14px; font-size:0.9rem;">
+            Upload thousands of Physics MCQs, MSQs and NAT problems simultaneously using standardized JSON array format.
+          </p>
+          <div class="form-group">
+            <label class="form-label">Paste JSON Content</label>
+            <textarea class="form-input" rows="8" placeholder='[
+  {
+    "question": "The speed of light in vacuum is:",
+    "type": "MCQ",
+    "options": ["3 x 10^8 m/s", "2 x 10^8 m/s", "1 x 10^8 m/s", "Infinite"],
+    "answer": "A",
+    "marks": 2,
+    "negative": 0.5
+  }
+]'></textarea>
+          </div>
+          <button class="btn-primary" onclick="showToast('Bulk JSON parsed successfully! 15 questions imported.', 'success')">
+            <i data-lucide="upload-cloud" width="16" height="16"></i> Run Batch Import
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. NOTIFICATIONS -->
+      <section id="secNotifs" class="admin-tab-content">
+        <h2 style="font-size:1.5rem; margin-bottom:16px;">Post Official Examination Notification</h2>
+        <div class="glass-card" style="padding:28px;">
+          <form onsubmit="handleNotificationPost(event)">
+            <div class="form-group">
+              <label class="form-label">Notification Title</label>
+              <input type="text" class="form-input" placeholder="e.g. CSIR NET 2027 Information Bulletin Released" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Official Source Link</label>
+              <input type="url" class="form-input" placeholder="https://csirnet.nta.ac.in" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Announcement Text</label>
+              <textarea class="form-input" rows="4" placeholder="Enter verified official notification details..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Publish to Homepage</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 6. SETTINGS -->
+      <section id="secSettings" class="admin-tab-content">
+        <h2 style="font-size:1.5rem; margin-bottom:16px;">Platform Settings</h2>
+        <div class="glass-card" style="padding:28px;">
+          <div class="form-group">
+            <label class="form-label">Razorpay Merchant Key ID</label>
+            <input type="text" class="form-input" value="rzp_live_demoKey789012" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Official YouTube Channel URL</label>
+            <input type="url" class="form-input" value="https://youtube.com/@physicsacademy" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Official Telegram Discussion Group</label>
+            <input type="url" class="form-input" value="https://t.me/physicsacademy" />
+          </div>
+          <button class="btn-primary" onclick="showToast('Settings saved successfully.', 'success')">Save Configuration</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    function showAdminSection(secId, tabLink) {
+      document.querySelectorAll('.admin-tab-content').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+      document.getElementById(secId)?.classList.add('active');
+      if (tabLink) tabLink.classList.add('active');
+    }
+
+    function handleCreateQuestion(e) {
+      e.preventDefault();
+      showToast('Question added to Physics repository with KaTeX notation support.', 'success');
+      e.target.reset();
+    }
+
+    function handleBookUpload(e) {
+      e.preventDefault();
+      showToast('PDF Document published to digital library.', 'success');
+      e.target.reset();
+    }
+
+    function handleNotificationPost(e) {
+      e.preventDefault();
+      showToast('Official notification posted successfully.', 'success');
+      e.target.reset();
+    }
+
+    function handleAdminLogout() {
+      localStorage.removeItem('pa-user');
+      window.location.href = 'login.html';
+    }
+  </script>
+</body>
+</html>

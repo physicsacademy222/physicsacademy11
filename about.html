@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us – Physics Academy</title>
+  <meta name="description" content="Learn about Physics Academy's academic vision, scientific philosophy, and technological platform designed for Physics competitive examinations in India." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 48 48" fill="none" width="42" height="42">
+            <circle cx="24" cy="24" r="6" fill="url(#atomGrad)" opacity="0.9"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad1)" stroke-width="1.5" fill="none"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad2)" stroke-width="1.5" fill="none" transform="rotate(60 24 24)"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad3)" stroke-width="1.5" fill="none" transform="rotate(120 24 24)"/>
+            <circle cx="24" cy="16" r="2.5" fill="#06B6D4"/>
+            <circle cx="34" cy="29" r="2" fill="#EC4899"/>
+            <circle cx="14" cy="29" r="2" fill="#FBBF24"/>
+            <defs>
+              <radialGradient id="atomGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#2563EB"/>
+              </radialGradient>
+              <linearGradient id="orbitGrad1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+              <linearGradient id="orbitGrad2"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#EC4899"/></linearGradient>
+              <linearGradient id="orbitGrad3"><stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">PHYSICS</span>
+          <span class="logo-sub">ACADEMY</span>
+        </div>
+      </a>
+
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="online-exam.html" class="nav-link">Online Exam</a>
+        <a href="pdf-books.html" class="nav-link">PDF Books</a>
+        <a href="test-series.html" class="nav-link">Test Series</a>
+        <a href="mock-test.html" class="nav-link">Mock Test</a>
+        <a href="lectures.html" class="nav-link">Lectures</a>
+        <a href="previous-years.html" class="nav-link">PYQ Books</a>
+        <a href="practice-books.html" class="nav-link">Practice Books</a>
+        <a href="about.html" class="nav-link active">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-search-btn" onclick="toggleSearch()" aria-label="Search"><i data-lucide="search" width="18" height="18"></i></button>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Theme"><i data-lucide="sun" width="18" height="18" id="themeIcon"></i></button>
+        <a href="dashboard.html" class="btn-nav-login">My Dashboard</a>
+        <a href="login.html" class="btn-nav-register">Login</a>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-container">
+      <input type="text" class="search-input" placeholder="Search Physics Academy..." oninput="handleSearch(this.value)" />
+      <button onclick="toggleSearch()" class="search-close"><i data-lucide="x" width="20" height="20"></i></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- HERO -->
+  <header class="page-hero">
+    <div class="page-hero-container">
+      <div class="section-badge">Academic Excellence &amp; Integrity</div>
+      <h1>About <span class="gradient-text">Physics Academy</span></h1>
+      <p>India's comprehensive learning platform dedicated to advancing physics education, rigorous mathematical derivations, and targeted competitive examination preparation.</p>
+    </div>
+  </header>
+
+  <!-- ABOUT CONTENT -->
+  <section class="section-padding" style="padding-top:20px;">
+    <div class="container" style="max-width:960px;">
+      <div class="glass-card" style="padding:36px; margin-bottom:32px;">
+        <h2 style="font-size:1.6rem; margin-bottom:14px;">Our Academic Mission</h2>
+        <p style="color:var(--text-secondary); line-height:1.8; font-size:0.95rem; margin-bottom:16px;">
+          Physics Academy was established with a singular focus: to provide students across India with an authoritative, mathematically rigorous, and technologically advanced learning ecosystem for national and state-level competitive physics examinations.
+        </p>
+        <p style="color:var(--text-secondary); line-height:1.8; font-size:0.95rem;">
+          Competitive physics examinations such as CSIR NET, GATE, JEST, and TIFR demand more than surface-level formula memorization; they require deep conceptual clarity, mathematical fluency with vector calculus, complex analysis, linear operators, and continuous problem-solving stamina.
+        </p>
+      </div>
+
+      <div class="why-grid" style="grid-template-columns: 1fr 1fr; margin-bottom:32px;">
+        <div class="glass-card" style="padding:28px;">
+          <div style="width:48px; height:48px; border-radius:12px; background:rgba(37,99,235,0.2); display:flex; align-items:center; justify-content:center; color:#2563EB; margin-bottom:14px;">
+            <i data-lucide="compass" width="24" height="24"></i>
+          </div>
+          <h3 style="font-size:1.15rem; margin-bottom:8px;">Zero-Skipped Derivations</h3>
+          <p style="color:var(--text-secondary); line-height:1.7; font-size:0.88rem;">
+            Every solution in our question bank includes complete continuous mathematical steps, intermediate algebra, integral evaluations and explicit formula references rendered using KaTeX.
+          </p>
+        </div>
+
+        <div class="glass-card" style="padding:28px;">
+          <div style="width:48px; height:48px; border-radius:12px; background:rgba(16,185,129,0.2); display:flex; align-items:center; justify-content:center; color:#10B981; margin-bottom:14px;">
+            <i data-lucide="shield-check" width="24" height="24"></i>
+          </div>
+          <h3 style="font-size:1.15rem; margin-bottom:8px;">Commitment to Authenticity</h3>
+          <p style="color:var(--text-secondary); line-height:1.7; font-size:0.88rem;">
+            We do not publish fabricated student testimonials, fake rank claims, or unverified exam dates. All previous year question materials are clearly distinguished as verified official papers or memory-based practice sets.
+          </p>
+        </div>
+      </div>
+
+      <!-- Seven Learning Pillars -->
+      <div class="glass-card" style="padding:36px;">
+        <h3 style="font-size:1.4rem; margin-bottom:18px;">The Seven Pillars of Physics Academy</h3>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+          <div style="display:flex; gap:12px; font-size:0.9rem; color:var(--text-secondary);">
+            <i data-lucide="check-circle" width="18" height="18" style="color:var(--accent-blue); flex-shrink:0;"></i>
+            <span><strong>Online Examination:</strong> Full CBT simulation with countdown timer and color palette.</span>
+          </div>
+          <div style="display:flex; gap:12px; font-size:0.9rem; color:var(--text-secondary);">
+            <i data-lucide="check-circle" width="18" height="18" style="color:var(--accent-purple); flex-shrink:0;"></i>
+            <span><strong>PDF Digital Library:</strong> Complete theory guides and formula books with in-browser reader.</span>
+          </div>
+          <div style="display:flex; gap:12px; font-size:0.9rem; color:var(--text-secondary);">
+            <i data-lucide="check-circle" width="18" height="18" style="color:var(--accent-cyan); flex-shrink:0;"></i>
+            <span><strong>Test Series:</strong> Chapter-wise, topic-wise, and unit-level difficulty drills.</span>
+          </div>
+          <div style="display:flex; gap:12px; font-size:0.9rem; color:var(--text-secondary);">
+            <i data-lucide="check-circle" width="18" height="18" style="color:var(--accent-pink); flex-shrink:0;"></i>
+            <span><strong>Mock Tests:</strong> Official exam pattern simulations with accuracy analysis.</span>
+          </div>
+          <div style="display:flex; gap:12px; font-size:0.9rem; color:var(--text-secondary);">
+            <i data-lucide="check-circle" width="18" height="18" style="color:var(--accent-yellow); flex-shrink:0;"></i>
+            <span><strong>Lecture Series:</strong> Comprehensive video courses and live problem-solving classes.</span>
+          </div>
+          <div style="display:flex; gap:12px; font-size:0.9rem; color:var(--text-secondary);">
+            <i data-lucide="check-circle" width="18" height="18" style="color:var(--accent-green); flex-shrink:0;"></i>
+            <span><strong>Previous Years Books:</strong> 15-year verified question archives with solutions.</span>
+          </div>
+          <div style="display:flex; gap:12px; font-size:0.9rem; color:var(--text-secondary); grid-column: span 2;">
+            <i data-lucide="check-circle" width="18" height="18" style="color:var(--accent-orange); flex-shrink:0;"></i>
+            <span><strong>Practice Books Library:</strong> 5,000+ topic-wise MCQs, MSQs and NAT problems.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2027 Physics Academy. All Rights Reserved. Built with educational dedication for Physics students across India.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

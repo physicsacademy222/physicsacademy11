@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration – Physics Academy</title>
+  <meta name="description" content="Register your account on Physics Academy to unlock CSIR NET, GATE, JEST, TIFR and IIT JAM online examinations, PDF library and lecture series." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .pwd-meter {
+      height: 4px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 2px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+    .pwd-meter-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+  </style>
+</head>
+<body class="auth-page">
+
+  <div class="hero-bg">
+    <canvas id="particleCanvas"></canvas>
+    <div class="hero-glow glow-1"></div>
+    <div class="hero-glow glow-2"></div>
+  </div>
+
+  <div class="auth-card glass-card" style="max-width:520px;">
+    <a href="index.html" class="auth-logo">
+      <svg viewBox="0 0 48 48" fill="none" width="36" height="36">
+        <circle cx="24" cy="24" r="6" fill="#7C3AED"/>
+        <ellipse cx="24" cy="24" rx="20" ry="8" stroke="#2563EB" stroke-width="1.5" fill="none"/>
+        <ellipse cx="24" cy="24" rx="20" ry="8" stroke="#7C3AED" stroke-width="1.5" fill="none" transform="rotate(60 24 24)"/>
+      </svg>
+      <span class="logo-name" style="font-size:1.15rem;">PHYSICS ACADEMY</span>
+    </a>
+
+    <h1 class="auth-title">Create Student Account</h1>
+    <p class="auth-subtitle">Join India's premier community preparing for Physics competitive examinations</p>
+
+    <form onsubmit="handleRegistration(event)">
+      <div class="form-group">
+        <label class="form-label" for="regName">Full Legal Name</label>
+        <input type="text" id="regName" class="form-input" placeholder="e.g. Vikram Sarabhai" required />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="regEmail">Email Address</label>
+        <input type="email" id="regEmail" class="form-input" placeholder="e.g. vikram@physics.ac.in" required />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="regExam">Primary Examination Target</label>
+        <select class="form-select" id="regExam" required>
+          <option value="CSIR NET Physics">CSIR NET Physical Sciences 2027</option>
+          <option value="GATE Physics">GATE Physics (PH) 2027</option>
+          <option value="TIFR Physics">TIFR GS Physics 2027</option>
+          <option value="JEST Physics">JEST Physics 2027</option>
+          <option value="IIT JAM Physics">IIT JAM Physics 2027</option>
+          <option value="BARC Physics">BARC Scientific Officer</option>
+          <option value="CUET PG Physics">CUET PG Physics</option>
+          <option value="SET Physics">SET State Eligibility Test</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="regPass">Create Password</label>
+        <input type="password" id="regPass" class="form-input" placeholder="Minimum 8 characters" required oninput="checkStrength(this.value)" />
+        <div class="pwd-meter"><div class="pwd-meter-fill" id="pwdMeterFill"></div></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="regConfirm">Confirm Password</label>
+        <input type="password" id="regConfirm" class="form-input" placeholder="Re-enter your password" required />
+      </div>
+
+      <div class="form-group">
+        <label class="form-check">
+          <input type="checkbox" required />
+          <span>I agree to the <a href="about.html" class="form-link">Terms &amp; Academic Integrity Policy</a></span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn-auth">Register &amp; Start Learning</button>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a href="login.html">Sign In</a>
+    </div>
+
+    <div style="margin-top:16px; text-align:center;">
+      <a href="index.html" style="font-size:0.8rem; color:var(--text-muted);">← Back to Physics Academy Homepage</a>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    function checkStrength(pwd) {
+      const fill = document.getElementById('pwdMeterFill');
+      if (pwd.length === 0) { fill.style.width = '0%'; }
+      else if (pwd.length < 6) { fill.style.width = '30%'; fill.style.background = '#EF4444'; }
+      else if (pwd.length < 10) { fill.style.width = '65%'; fill.style.background = '#FBBF24'; }
+      else { fill.style.width = '100%'; fill.style.background = '#10B981'; }
+    }
+
+    function handleRegistration(e) {
+      e.preventDefault();
+      const p1 = document.getElementById('regPass').value;
+      const p2 = document.getElementById('regConfirm').value;
+      const name = document.getElementById('regName').value;
+      const email = document.getElementById('regEmail').value;
+
+      if (p1 !== p2) {
+        showToast('Passwords do not match. Please re-enter.', 'error');
+        return;
+      }
+
+      showToast('Creating your student profile...', 'info');
+      setTimeout(() => {
+        localStorage.setItem('pa-user', JSON.stringify({
+          name: name,
+          email: email,
+          role: 'student'
+        }));
+        showToast('Registration successful! Redirecting to your dashboard...', 'success');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1000);
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

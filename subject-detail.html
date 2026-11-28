@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subject Explorer – Physics Academy</title>
+  <meta name="description" content="Explore comprehensive Physics subjects: complete syllabus, theory derivations, PDF books, video lectures, and practice question banks." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .subj-tab-btn {
+      padding: 10px 22px;
+      border-radius: var(--radius-sm);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid var(--border-glass);
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .subj-tab-btn.active {
+      background: var(--gradient-main);
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 4px 18px rgba(37,99,235,0.3);
+    }
+    .subj-view-panel { display: none; }
+    .subj-view-panel.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 48 48" fill="none" width="42" height="42">
+            <circle cx="24" cy="24" r="6" fill="url(#atomGrad)" opacity="0.9"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad1)" stroke-width="1.5" fill="none"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad2)" stroke-width="1.5" fill="none" transform="rotate(60 24 24)"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad3)" stroke-width="1.5" fill="none" transform="rotate(120 24 24)"/>
+            <circle cx="24" cy="16" r="2.5" fill="#06B6D4"/>
+            <circle cx="34" cy="29" r="2" fill="#EC4899"/>
+            <circle cx="14" cy="29" r="2" fill="#FBBF24"/>
+            <defs>
+              <radialGradient id="atomGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#2563EB"/>
+              </radialGradient>
+              <linearGradient id="orbitGrad1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+              <linearGradient id="orbitGrad2"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#EC4899"/></linearGradient>
+              <linearGradient id="orbitGrad3"><stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">PHYSICS</span>
+          <span class="logo-sub">ACADEMY</span>
+        </div>
+      </a>
+
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="online-exam.html" class="nav-link">Online Exam</a>
+        <a href="pdf-books.html" class="nav-link">PDF Books</a>
+        <a href="test-series.html" class="nav-link">Test Series</a>
+        <a href="mock-test.html" class="nav-link">Mock Test</a>
+        <a href="lectures.html" class="nav-link">Lectures</a>
+        <a href="previous-years.html" class="nav-link">PYQ Books</a>
+        <a href="practice-books.html" class="nav-link">Practice Books</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-search-btn" onclick="toggleSearch()" aria-label="Search"><i data-lucide="search" width="18" height="18"></i></button>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Theme"><i data-lucide="sun" width="18" height="18" id="themeIcon"></i></button>
+        <a href="dashboard.html" class="btn-nav-login">My Dashboard</a>
+        <a href="login.html" class="btn-nav-register">Login</a>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-container">
+      <input type="text" class="search-input" placeholder="Search across all physics subjects..." oninput="handleSearch(this.value)" />
+      <button onclick="toggleSearch()" class="search-close"><i data-lucide="x" width="20" height="20"></i></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- HERO -->
+  <header class="page-hero">
+    <div class="page-hero-container">
+      <div class="section-badge" id="subjBadge">Physics Curriculum 2027</div>
+      <h1 id="subjTitle"><span class="gradient-text">Quantum Mechanics</span></h1>
+      <p id="subjDesc">Fundamental concepts, wave functions, operator algebras, matrix formulations, angular momentum additions, and perturbation theories.</p>
+    </div>
+  </header>
+
+  <!-- SUBJECT DETAIL HUB -->
+  <section class="section-padding" style="padding-top:20px;">
+    <div class="container">
+      <!-- Tab Navigation -->
+      <div class="ts-tab-bar" style="justify-content:center;">
+        <button class="subj-tab-btn active" onclick="switchSubjTab('tabTheory', this)">Core Theory &amp; Formulas</button>
+        <button class="subj-tab-btn" onclick="switchSubjTab('tabBooks', this)">Subject PDF Books</button>
+        <button class="subj-tab-btn" onclick="switchSubjTab('tabLectures', this)">Video Lectures</button>
+        <button class="subj-tab-btn" onclick="switchSubjTab('tabPYQs', this)">Previous Year Questions</button>
+        <button class="subj-tab-btn" onclick="switchSubjTab('tabTests', this)">Practice Tests</button>
+      </div>
+
+      <!-- Tab 1: Theory & Formulas -->
+      <div class="subj-view-panel active" id="tabTheory">
+        <div class="glass-card" style="padding:32px; margin-bottom:28px;">
+          <h3 style="font-size:1.3rem; margin-bottom:14px; color:var(--accent-cyan);">Key Theoretical Foundations &amp; Laws</h3>
+          <div id="theoryFormulasContainer" style="display:grid; grid-template-columns: repeat(2, 1fr); gap:16px;">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: PDF Books -->
+      <div class="subj-view-panel" id="tabBooks">
+        <div class="books-grid" id="subjBooksGrid" style="grid-template-columns: repeat(3, 1fr);">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Tab 3: Video Lectures -->
+      <div class="subj-view-panel" id="tabLectures">
+        <div class="books-grid" id="subjLecturesGrid" style="grid-template-columns: repeat(3, 1fr);">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Tab 4: PYQs -->
+      <div class="subj-view-panel" id="tabPYQs">
+        <div class="glass-card" style="padding:28px; text-align:center;">
+          <h3 style="font-size:1.2rem; margin-bottom:10px;">Solve Verified Previous Year Questions</h3>
+          <p style="color:var(--text-secondary); margin-bottom:20px;">Access all verified questions from CSIR NET, GATE, JEST, and TIFR in this subject.</p>
+          <a href="previous-years.html" class="btn-primary">Open Solved PYQ Library</a>
+        </div>
+      </div>
+
+      <!-- Tab 5: Practice Tests -->
+      <div class="subj-view-panel" id="tabTests">
+        <div class="glass-card" style="padding:28px; text-align:center;">
+          <h3 style="font-size:1.2rem; margin-bottom:10px;">Take Subject Diagnostic Test</h3>
+          <p style="color:var(--text-secondary); margin-bottom:20px;">Evaluate your problem-solving accuracy with a timed chapter-wise test.</p>
+          <a href="online-exam.html" class="btn-primary">Launch Online Examination</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2027 Physics Academy. All Rights Reserved. Comprehensive physics subject curriculum.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    const subjectDataMap = {
+      "Quantum Mechanics": {
+        desc: "Fundamental concepts, wave functions, operator algebra, matrix mechanics, angular momentum, and perturbation theory.",
+        formulas: [
+          { name: "Time-Dependent Schrödinger Equation", math: "i\\hbar\\frac{\\partial\\Psi}{\\partial t} = \\hat{H}\\Psi" },
+          { name: "Probability Current Density", math: "\\mathbf{J} = \\frac{\\hbar}{2mi}(\\Psi^*\\nabla\\Psi - \\Psi\\nabla\\Psi^*)" },
+          { name: "Harmonic Oscillator Eigenenergies", math: "E_n = \\left(n + \\frac{1}{2}\\right)\\hbar\\omega" },
+          { name: "First-Order Energy Perturbation", math: "E_n^{(1)} = \\langle \\psi_n^{(0)} | \\hat{H}' | \\psi_n^{(0)} \\rangle" }
+        ]
+      },
+      "Classical Mechanics": {
+        desc: "Lagrangian & Hamiltonian formalism, central force orbits, rigid body rotation, Poisson brackets, and small oscillations.",
+        formulas: [
+          { name: "Euler-Lagrange Equation", math: "\\frac{d}{dt}\\left(\\frac{\\partial L}{\\partial \\dot{q}_i}\\right) - \\frac{\\partial L}{\\partial q_i} = 0" },
+          { name: "Hamilton's Canonical Equations", math: "\\dot{q}_i = \\frac{\\partial H}{\\partial p_i}, \\quad \\dot{p}_i = -\\frac{\\partial H}{\\partial q_i}" },
+          { name: "Kepler's Harmonic Law", math: "T^2 = \\frac{4\\pi^2}{G(M + m)} a^3" },
+          { name: "Poisson Bracket Time Evolution", math: "\\frac{df}{dt} = \\{f, H\\} + \\frac{\\partial f}{\\partial t}" }
+        ]
+      },
+      "Electromagnetic Theory": {
+        desc: "Maxwell equations, boundary value problems, scalar and vector potentials, wave propagation, and radiation.",
+        formulas: [
+          { name: "Maxwell Equations (Differential)", math: "\\nabla\\cdot\\mathbf{E} = \\frac{\\rho}{\\varepsilon_0}, \\; \\nabla\\times\\mathbf{B} = \\mu_0\\mathbf{J} + \\mu_0\\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}" },
+          { name: "Poynting Vector Energy Flux", math: "\\mathbf{S} = \\frac{1}{\\mu_0}(\\mathbf{E} \\times \\mathbf{B})" },
+          { name: "Lorenz Gauge Condition", math: "\\nabla\\cdot\\mathbf{A} + \\mu_0\\varepsilon_0\\frac{\\partial V}{\\partial t} = 0" },
+          { name: "Electromagnetic Energy Density", math: "u = \\frac{1}{2}\\varepsilon_0 E^2 + \\frac{1}{2\\mu_0} B^2" }
+        ]
+      },
+      "Mathematical Physics": {
+        desc: "Complex analysis, contour integration, Green functions, differential equations, Fourier analysis, and tensor calculus.",
+        formulas: [
+          { name: "Cauchy Residue Theorem", math: "\\oint_C f(z)\\,dz = 2\\pi i \\sum \\operatorname{Res}(f, z_k)" },
+          { name: "Green's Function Definition", math: "\\mathcal{L} G(\\mathbf{r}, \\mathbf{r}') = \\delta(\\mathbf{r} - \\mathbf{r}')" },
+          { name: "Fourier Transform Pair", math: "F(k) = \\frac{1}{\\sqrt{2\\pi}}\\int_{-\\infty}^\\infty f(x)e^{-ikx}dx" },
+          { name: "Rodrigues' Formula (Legendre)", math: "P_n(x) = \\frac{1}{2^n n!}\\frac{d^n}{dx^n}(x^2 - 1)^n" }
+        ]
+      }
+    };
+
+    function switchSubjTab(tabId, btn) {
+      document.querySelectorAll('.subj-view-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.subj-tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId)?.classList.add('active');
+      btn.classList.add('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const subjName = urlParams.get('subj') || 'Quantum Mechanics';
+
+      document.getElementById('subjTitle').innerHTML = `<span class="gradient-text">${subjName}</span>`;
+      document.getElementById('subjBadge').textContent = subjName + ' Curriculum 2027';
+
+      const data = subjectDataMap[subjName] || subjectDataMap["Quantum Mechanics"];
+      document.getElementById('subjDesc').textContent = data.desc;
+
+      const fContainer = document.getElementById('theoryFormulasContainer');
+      fContainer.innerHTML = data.formulas.map(f => `
+        <div class="formula-card">
+          <h4>${f.name}</h4>
+          <div class="math-display">$$${f.math}$$</div>
+        </div>
+      `).join('');
+
+      // Populate Books Tab
+      const bGrid = document.getElementById('subjBooksGrid');
+      bGrid.innerHTML = `
+        <div class="book-card glass-card">
+          <div class="book-cover" style="background:rgba(37,99,235,0.15);">
+            <div class="book-cover-inner" style="background:var(--gradient-main);">
+              <span style="font-size:1.8rem">📖</span>
+              <span>${subjName} Master Theory</span>
+            </div>
+          </div>
+          <div class="book-info">
+            <h4>${subjName}: Complete Study Guide</h4>
+            <div class="book-meta">CSIR NET &amp; GATE · 380 Pages</div>
+            <div class="book-actions"><a href="pdf-books.html" class="book-btn read">Read Online</a></div>
+          </div>
+        </div>
+        <div class="book-card glass-card">
+          <div class="book-cover" style="background:rgba(124,58,237,0.15);">
+            <div class="book-cover-inner" style="background:var(--gradient-pink);">
+              <span style="font-size:1.8rem">📐</span>
+              <span>Formula Handbook</span>
+            </div>
+          </div>
+          <div class="book-info">
+            <h4>${subjName} Rapid Revision &amp; Formulas</h4>
+            <div class="book-meta">All Exams · 120 Pages</div>
+            <div class="book-actions"><a href="pdf-books.html" class="book-btn read">Read Online</a></div>
+          </div>
+        </div>
+      `;
+
+      // Populate Lectures Tab
+      const lGrid = document.getElementById('subjLecturesGrid');
+      lGrid.innerHTML = `
+        <div class="course-card glass-card">
+          <div class="course-thumbnail" style="background:rgba(37,99,235,0.2);">
+            <a href="lectures.html" class="course-play-btn"><i data-lucide="play" width="22" height="22" style="margin-left:3px;"></i></a>
+          </div>
+          <div style="padding:20px;">
+            <h4>${subjName} Comprehensive Video Course</h4>
+            <p style="font-size:0.8rem; color:var(--text-secondary); margin:8px 0;">36 Recorded Lectures with detailed mathematical problem solving.</p>
+            <a href="lectures.html" class="btn-primary" style="padding:8px 16px; font-size:0.85rem;">Watch Lectures</a>
+          </div>
+        </div>
+      `;
+
+      if (window.lucide) lucide.createIcons();
+
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

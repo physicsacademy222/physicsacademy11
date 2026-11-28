@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Physics PDF Library – Physics Academy</title>
+  <meta name="description" content="Access complete Physics theory books, formula books, short notes, previous year question books, and numerical problem collections with built-in PDF reader." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <style>
+    /* PDF Viewer Modal */
+    .pdf-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(11,17,32,0.96);
+      backdrop-filter: blur(14px);
+      z-index: 2500;
+      display: none;
+      flex-direction: column;
+    }
+    .pdf-modal.open {
+      display: flex;
+    }
+    .pdf-toolbar {
+      height: 60px;
+      background: rgba(15,23,42,0.95);
+      border-bottom: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      gap: 16px;
+    }
+    .pdf-tools-left, .pdf-tools-center, .pdf-tools-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pdf-tool-btn {
+      padding: 6px 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition);
+    }
+    .pdf-tool-btn:hover {
+      background: rgba(37,99,235,0.2);
+      color: var(--text-primary);
+    }
+    .pdf-viewer-body {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+    .pdf-sidebar {
+      width: 260px;
+      background: rgba(15,23,42,0.8);
+      border-right: 1px solid var(--border-glass);
+      overflow-y: auto;
+      padding: 16px;
+      transition: width var(--transition);
+    }
+    .pdf-sidebar.hidden {
+      display: none;
+    }
+    .pdf-content-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #070b14;
+    }
+    .pdf-page-sheet {
+      width: 100%;
+      max-width: 800px;
+      min-height: 1000px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 8px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      padding: 48px;
+      margin-bottom: 30px;
+      transition: transform 0.2s ease;
+      transform-origin: top center;
+    }
+    .pdf-bookmark-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background var(--transition);
+    }
+    .pdf-bookmark-item:hover, .pdf-bookmark-item.active {
+      background: rgba(37,99,235,0.15);
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 48 48" fill="none" width="42" height="42">
+            <circle cx="24" cy="24" r="6" fill="url(#atomGrad)" opacity="0.9"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad1)" stroke-width="1.5" fill="none"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad2)" stroke-width="1.5" fill="none" transform="rotate(60 24 24)"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad3)" stroke-width="1.5" fill="none" transform="rotate(120 24 24)"/>
+            <circle cx="24" cy="16" r="2.5" fill="#06B6D4"/>
+            <circle cx="34" cy="29" r="2" fill="#EC4899"/>
+            <circle cx="14" cy="29" r="2" fill="#FBBF24"/>
+            <defs>
+              <radialGradient id="atomGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#2563EB"/>
+              </radialGradient>
+              <linearGradient id="orbitGrad1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+              <linearGradient id="orbitGrad2"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#EC4899"/></linearGradient>
+              <linearGradient id="orbitGrad3"><stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">PHYSICS</span>
+          <span class="logo-sub">ACADEMY</span>
+        </div>
+      </a>
+
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="online-exam.html" class="nav-link">Online Exam</a>
+        <a href="pdf-books.html" class="nav-link active">PDF Books</a>
+        <a href="test-series.html" class="nav-link">Test Series</a>
+        <a href="mock-test.html" class="nav-link">Mock Test</a>
+        <a href="lectures.html" class="nav-link">Lectures</a>
+        <a href="previous-years.html" class="nav-link">PYQ Books</a>
+        <a href="practice-books.html" class="nav-link">Practice Books</a>
+        <div class="nav-dropdown">
+          <button class="dropdown-btn">Examinations <span class="chevron">▾</span></button>
+          <div class="dropdown-menu">
+            <div class="dropdown-grid">
+              <a href="exam-csir.html" class="dropdown-item"><span class="di-icon" style="background:#2563EB">🔬</span><div><strong>CSIR NET Physics</strong><small>Joint CSIR-UGC NET</small></div></a>
+              <a href="exam-tifr.html" class="dropdown-item"><span class="di-icon" style="background:#10B981">⚛️</span><div><strong>TIFR Physics</strong><small>GS Admissions</small></div></a>
+              <a href="exam-jest.html" class="dropdown-item"><span class="di-icon" style="background:#7C3AED">🌊</span><div><strong>JEST Physics</strong><small>Joint Screening</small></div></a>
+              <a href="exam-gate.html" class="dropdown-item"><span class="di-icon" style="background:#F97316">🎓</span><div><strong>GATE Physics</strong><small>PH Code</small></div></a>
+              <a href="exam-iitjam.html" class="dropdown-item"><span class="di-icon" style="background:#0EA5E9">🏛️</span><div><strong>IIT JAM Physics</strong><small>MSc Entry</small></div></a>
+              <a href="exam-barc.html" class="dropdown-item"><span class="di-icon" style="background:#EF4444">⚡</span><div><strong>BARC Physics</strong><small>Scientific Officer</small></div></a>
+              <a href="exam-cuet.html" class="dropdown-item"><span class="di-icon" style="background:#0D9488">📚</span><div><strong>CUET PG Physics</strong><small>Central Universities</small></div></a>
+              <a href="exam-set.html" class="dropdown-item"><span class="di-icon" style="background:#4F46E5">🎯</span><div><strong>SET Physics</strong><small>State Eligibility</small></div></a>
+            </div>
+          </div>
+        </div>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-search-btn" onclick="toggleSearch()" aria-label="Search"><i data-lucide="search" width="18" height="18"></i></button>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Theme"><i data-lucide="sun" width="18" height="18" id="themeIcon"></i></button>
+        <a href="dashboard.html" class="btn-nav-login">My Dashboard</a>
+        <a href="login.html" class="btn-nav-register">Login</a>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-container">
+      <input type="text" class="search-input" placeholder="Search books, chapters, topics..." oninput="handleSearch(this.value)" />
+      <button onclick="toggleSearch()" class="search-close"><i data-lucide="x" width="20" height="20"></i></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- HERO -->
+  <header class="page-hero">
+    <div class="page-hero-container">
+      <div class="section-badge">Digital Physics Library</div>
+      <h1>Comprehensive <span class="gradient-text">PDF Books</span> & Notes</h1>
+      <p>Theory guides, complete formula books, chapter-wise short notes, previous year question books and numerical problem banks equipped with our interactive reader.</p>
+    </div>
+  </header>
+
+  <!-- MAIN LIBRARY CONTENT -->
+  <section class="section-padding" style="padding-top:20px;">
+    <div class="container">
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <select class="filter-select" id="filterExam" onchange="applyBookFilters()">
+          <option value="all">All Examinations</option>
+          <option value="csir">CSIR NET Physics</option>
+          <option value="gate">GATE Physics</option>
+          <option value="tifr">TIFR Physics</option>
+          <option value="jest">JEST Physics</option>
+          <option value="iitjam">IIT JAM Physics</option>
+          <option value="barc">BARC Physics</option>
+          <option value="cuet">CUET PG Physics</option>
+          <option value="set">SET Physics</option>
+        </select>
+
+        <select class="filter-select" id="filterSubject" onchange="applyBookFilters()">
+          <option value="all">All Subjects</option>
+          <option value="Quantum Mechanics">Quantum Mechanics</option>
+          <option value="Classical Mechanics">Classical Mechanics</option>
+          <option value="Electromagnetic Theory">Electromagnetic Theory</option>
+          <option value="Mathematical Physics">Mathematical Physics</option>
+          <option value="Thermodynamics">Thermodynamics</option>
+          <option value="Statistical Mechanics">Statistical Mechanics</option>
+          <option value="Solid State Physics">Solid State Physics</option>
+          <option value="Nuclear & Particle">Nuclear & Particle</option>
+          <option value="Electronics">Electronics</option>
+        </select>
+
+        <select class="filter-select" id="filterType" onchange="applyBookFilters()">
+          <option value="all">All Book Types</option>
+          <option value="Theory Book">Complete Theory Book</option>
+          <option value="Formula Book">Formula Book</option>
+          <option value="Short Notes">Short Notes & Revision</option>
+          <option value="Numerical Book">Numerical Problems</option>
+          <option value="PYQ Book">Previous Year Questions</option>
+        </select>
+
+        <select class="filter-select" id="filterAccess" onchange="applyBookFilters()">
+          <option value="all">All Access</option>
+          <option value="free">Free Access</option>
+          <option value="premium">Premium Access</option>
+        </select>
+
+        <input type="text" class="filter-search" id="bookSearchInput" placeholder="Search book title or keyword..." oninput="applyBookFilters()" />
+      </div>
+
+      <!-- Books Grid -->
+      <div class="books-grid" id="libraryBooksGrid" style="grid-template-columns: repeat(4, 1fr);">
+        <!-- Populated by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- PDF VIEWER MODAL -->
+  <div class="pdf-modal" id="pdfViewerModal">
+    <!-- Toolbar -->
+    <div class="pdf-toolbar">
+      <div class="pdf-tools-left">
+        <button class="pdf-tool-btn" onclick="togglePdfSidebar()"><i data-lucide="menu" width="16" height="16"></i> Index</button>
+        <span style="font-weight:700; color:var(--text-primary); font-size:0.95rem;" id="modalBookTitle">Quantum Mechanics – Complete Theory Guide</span>
+      </div>
+
+      <div class="pdf-tools-center">
+        <button class="pdf-tool-btn" onclick="changePdfPage(-1)"><i data-lucide="chevron-left" width="16" height="16"></i></button>
+        <span style="font-size:0.85rem; color:var(--text-secondary);">Page <input type="number" id="pdfPageInput" value="1" min="1" max="18" style="width:40px; background:transparent; border:1px solid var(--border-glass); color:white; text-align:center; border-radius:4px;" onchange="goToPdfPage(this.value)" /> of <span id="pdfTotalPages">18</span></span>
+        <button class="pdf-tool-btn" onclick="changePdfPage(1)"><i data-lucide="chevron-right" width="16" height="16"></i></button>
+        <span style="color:var(--border-glass)">|</span>
+        <button class="pdf-tool-btn" onclick="zoomPdf(-0.1)"><i data-lucide="zoom-out" width="16" height="16"></i></button>
+        <span style="font-size:0.85rem;" id="zoomLevel">100%</span>
+        <button class="pdf-tool-btn" onclick="zoomPdf(0.1)"><i data-lucide="zoom-in" width="16" height="16"></i></button>
+      </div>
+
+      <div class="pdf-tools-right">
+        <button class="pdf-tool-btn" onclick="bookmarkCurrentPage()"><i data-lucide="bookmark" width="16" height="16"></i> Bookmark</button>
+        <button class="pdf-tool-btn" onclick="downloadPdfAuthorized()"><i data-lucide="download" width="16" height="16"></i> Download</button>
+        <button class="pdf-tool-btn" onclick="toggleFullScreen()"><i data-lucide="maximize" width="16" height="16"></i></button>
+        <button class="pdf-tool-btn" onclick="closePdfModal()" style="background:rgba(239,68,68,0.2); color:#EF4444;"><i data-lucide="x" width="16" height="16"></i> Close</button>
+      </div>
+    </div>
+
+    <!-- Viewer Body -->
+    <div class="pdf-viewer-body">
+      <!-- Chapter Index Sidebar -->
+      <div class="pdf-sidebar" id="pdfSidebar">
+        <h4 style="font-size:0.85rem; color:var(--text-muted); text-transform:uppercase; margin-bottom:12px;">Chapter Bookmarks</h4>
+        <div id="pdfBookmarksList" style="display:flex; flex-direction:column; gap:4px;">
+          <div class="pdf-bookmark-item active" onclick="goToPdfPage(1)">1. Foundations & Wavepacket Dynamics</div>
+          <div class="pdf-bookmark-item" onclick="goToPdfPage(2)">2. The Schrödinger Equation in 1D</div>
+          <div class="pdf-bookmark-item" onclick="goToPdfPage(3)">3. Harmonic Oscillator: Operator Method</div>
+          <div class="pdf-bookmark-item" onclick="goToPdfPage(4)">4. Angular Momentum & Spin Operators</div>
+          <div class="pdf-bookmark-item" onclick="goToPdfPage(5)">5. Hydrogen Atom & Spherical Harmonics</div>
+          <div class="pdf-bookmark-item" onclick="goToPdfPage(6)">6. Time-Independent Perturbation Theory</div>
+        </div>
+      </div>
+
+      <!-- Main Reader Area -->
+      <div class="pdf-content-area" id="pdfScrollArea">
+        <div class="pdf-page-sheet" id="pdfPageSheet">
+          <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border-glass); padding-bottom:12px; margin-bottom:24px;">
+            <div style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">PHYSICS ACADEMY · ADVANCED THEORY SERIES</div>
+            <div style="font-size:0.8rem; color:var(--accent-cyan); font-weight:600;">PAGE <span id="currentSheetPage">1</span></div>
+          </div>
+
+          <div id="pdfDocumentContent">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <svg viewBox="0 0 48 48" fill="none" width="36" height="36">
+              <circle cx="24" cy="24" r="6" fill="#7C3AED"/>
+              <ellipse cx="24" cy="24" rx="20" ry="8" stroke="#2563EB" stroke-width="1.5" fill="none"/>
+              <ellipse cx="24" cy="24" rx="20" ry="8" stroke="#7C3AED" stroke-width="1.5" fill="none" transform="rotate(60 24 24)"/>
+            </svg>
+            <div>
+              <span class="footer-logo-name">PHYSICS ACADEMY</span>
+              <span class="footer-logo-tag">Master Physics. Achieve Excellence.</span>
+            </div>
+          </div>
+          <p class="footer-desc">India's leading platform for Physics competitive examination preparation. All examination materials provided strictly for educational study purposes.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="online-exam.html">Online Exam</a></li>
+            <li><a href="pdf-books.html">PDF Books</a></li>
+            <li><a href="test-series.html">Test Series</a></li>
+            <li><a href="mock-test.html">Mock Tests</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Examinations</h4>
+          <ul>
+            <li><a href="exam-csir.html">CSIR NET</a></li>
+            <li><a href="exam-tifr.html">TIFR GS</a></li>
+            <li><a href="exam-gate.html">GATE PH</a></li>
+            <li><a href="exam-iitjam.html">IIT JAM</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="pricing.html">Pricing Plans</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2027 Physics Academy. All Rights Reserved. Demonstration library content.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // ════════════════════════════════════════════════════════
+    // PDF BOOKS LIBRARY SCRIPT
+    // ════════════════════════════════════════════════════════
+    const completeLibraryBooks = [
+      {
+        id: 1,
+        title: "Quantum Mechanics: Advanced Theory & Problem Solver",
+        exam: "csir",
+        examName: "CSIR NET / GATE",
+        subject: "Quantum Mechanics",
+        type: "Theory Book",
+        access: "free",
+        pages: 384,
+        gradient: "linear-gradient(135deg, #7C3AED, #EC4899)",
+        desc: "Complete wave mechanics, operator algebra, angular momentum, perturbation theory, and scattering."
+      },
+      {
+        id: 2,
+        title: "Classical Mechanics: Lagrangian & Hamiltonian Formalism",
+        exam: "gate",
+        examName: "GATE / CSIR NET",
+        subject: "Classical Mechanics",
+        type: "Theory Book",
+        access: "premium",
+        pages: 310,
+        gradient: "linear-gradient(135deg, #F97316, #FBBF24)",
+        desc: "Generalized coordinates, calculus of variations, Poisson brackets, canonical transforms, and small oscillations."
+      },
+      {
+        id: 3,
+        title: "Mathematical Physics: Master Formula & Derivation Book",
+        exam: "all",
+        examName: "All Examinations",
+        subject: "Mathematical Physics",
+        type: "Formula Book",
+        access: "free",
+        pages: 180,
+        gradient: "linear-gradient(135deg, #2563EB, #06B6D4)",
+        desc: "Complex analysis, contour integration, Green functions, differential equations, and tensor analysis."
+      },
+      {
+        id: 4,
+        title: "Electromagnetic Theory & Maxwell Equations Master Guide",
+        exam: "tifr",
+        examName: "TIFR / JEST",
+        subject: "Electromagnetic Theory",
+        type: "Theory Book",
+        access: "premium",
+        pages: 420,
+        gradient: "linear-gradient(135deg, #10B981, #06B6D4)",
+        desc: "Electrostatics, boundary value problems, Poynting vector, gauge transforms, and relativistic electrodynamics."
+      },
+      {
+        id: 5,
+        title: "Thermodynamics & Statistical Physics Revision Notes",
+        exam: "iitjam",
+        examName: "IIT JAM / CUET PG",
+        subject: "Statistical Mechanics",
+        type: "Short Notes",
+        access: "free",
+        pages: 145,
+        gradient: "linear-gradient(135deg, #EF4444, #F97316)",
+        desc: "Microcanonical, canonical, grand canonical ensembles, Bose-Einstein & Fermi-Dirac distributions."
+      },
+      {
+        id: 6,
+        title: "Solid State Physics: Crystal Structures to Superconductivity",
+        exam: "csir",
+        examName: "CSIR NET / BARC",
+        subject: "Solid State Physics",
+        type: "Theory Book",
+        access: "premium",
+        pages: 295,
+        gradient: "linear-gradient(135deg, #4F46E5, #7C3AED)",
+        desc: "Reciprocal lattice, X-ray diffraction, phonon dispersions, band theory of solids, and BCS theory."
+      },
+      {
+        id: 7,
+        title: "Nuclear and Particle Physics: High Yield Numerical Problems",
+        exam: "barc",
+        examName: "BARC / GATE",
+        subject: "Nuclear & Particle",
+        type: "Numerical Book",
+        access: "premium",
+        pages: 260,
+        gradient: "linear-gradient(135deg, #EF4444, #7C3AED)",
+        desc: "Liquid drop model, shell model, nuclear reactions, quark model, and fundamental particle symmetries."
+      },
+      {
+        id: 8,
+        title: "Digital & Analog Electronics Practical Problem Guide",
+        exam: "gate",
+        examName: "GATE / IIT JAM",
+        subject: "Electronics",
+        type: "Practice Book",
+        access: "free",
+        pages: 220,
+        gradient: "linear-gradient(135deg, #06B6D4, #2563EB)",
+        desc: "Operational amplifiers, feedback circuits, logic gates, Boolean minimization, and microprocessors."
+      },
+      {
+        id: 9,
+        title: "CSIR NET Physics: 15 Years Verified Previous Year Papers",
+        exam: "csir",
+        examName: "CSIR NET",
+        subject: "Quantum Mechanics",
+        type: "PYQ Book",
+        access: "premium",
+        pages: 512,
+        gradient: "linear-gradient(135deg, #2563EB, #7C3AED)",
+        desc: "Year-wise and topic-wise categorized questions with full continuous step-by-step mathematical solutions."
+      },
+      {
+        id: 10,
+        title: "IIT JAM Physics Short Formula Handbook for Rapid Revision",
+        exam: "iitjam",
+        examName: "IIT JAM",
+        subject: "Classical Mechanics",
+        type: "Formula Book",
+        access: "free",
+        pages: 96,
+        gradient: "linear-gradient(135deg, #0EA5E9, #06B6D4)",
+        desc: "Quick lookup tables for all critical formulas, dimensions, physical constants, and shortcuts."
+      },
+      {
+        id: 11,
+        title: "TIFR GS Physics: Advanced Conceptual Questions Bank",
+        exam: "tifr",
+        examName: "TIFR GS",
+        subject: "Mathematical Physics",
+        type: "Numerical Book",
+        access: "premium",
+        pages: 340,
+        gradient: "linear-gradient(135deg, #10B981, #06B6D4)",
+        desc: "Non-standard advanced questions designed to test problem-solving intuition and deep mathematical principles."
+      },
+      {
+        id: 12,
+        title: "CUET PG & SET Physics Complete Syllabus Handbook",
+        exam: "cuet",
+        examName: "CUET PG / SET",
+        subject: "Thermodynamics",
+        type: "Theory Book",
+        access: "free",
+        pages: 280,
+        gradient: "linear-gradient(135deg, #0D9488, #10B981)",
+        desc: "Concise coverage of fundamental mechanics, heat, electromagnetism, modern physics and electronics."
+      }
+    ];
+
+    function renderLibrary(books) {
+      const grid = document.getElementById('libraryBooksGrid');
+      if (!grid) return;
+
+      if (books.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:60px; color:var(--text-muted);">No books found matching your current filter criteria.</div>`;
+        return;
+      }
+
+      grid.innerHTML = books.map(b => `
+        <div class="book-card glass-card">
+          <div class="book-cover" style="background:${b.gradient}18">
+            <div class="book-cover-inner" style="background:${b.gradient}">
+              <div style="font-size:0.65rem; opacity:0.8; letter-spacing:0.1em; text-transform:uppercase;">Physics Academy</div>
+              <div style="font-size:0.85rem; font-weight:800; margin:10px 0; line-height:1.2;">${b.title.split(':')[0]}</div>
+              <div style="font-size:0.65rem; padding:2px 8px; border-radius:100px; background:rgba(0,0,0,0.3);">${b.subject}</div>
+            </div>
+            <div class="book-label ${b.access}">${b.access.toUpperCase()}</div>
+          </div>
+          <div class="book-info">
+            <h4 style="font-size:0.92rem; height:42px; overflow:hidden;">${b.title}</h4>
+            <div class="book-meta">${b.examName} · ${b.pages} Pages</div>
+            <p style="font-size:0.78rem; color:var(--text-secondary); line-height:1.5; margin-bottom:14px; height:36px; overflow:hidden;">${b.desc}</p>
+            <div class="book-actions">
+              <button class="book-btn preview" onclick="openPdfModal('${b.title.replace(/'/g, "\\'")}', ${b.id})">Read Online</button>
+              <button class="book-btn read" onclick="addToMyLibrary('${b.title.replace(/'/g, "\\'")}')">Add to Library</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function applyBookFilters() {
+      const examVal = document.getElementById('filterExam').value;
+      const subjVal = document.getElementById('filterSubject').value;
+      const typeVal = document.getElementById('filterType').value;
+      const accVal = document.getElementById('filterAccess').value;
+      const qVal = document.getElementById('bookSearchInput').value.toLowerCase().trim();
+
+      const filtered = completeLibraryBooks.filter(b => {
+        const mExam = (examVal === 'all') || (b.exam === examVal) || (b.exam === 'all');
+        const mSubj = (subjVal === 'all') || (b.subject === subjVal);
+        const mType = (typeVal === 'all') || (b.type === typeVal);
+        const mAcc = (accVal === 'all') || (b.access === accVal);
+        const mQ = !qVal || b.title.toLowerCase().includes(qVal) || b.desc.toLowerCase().includes(qVal) || b.subject.toLowerCase().includes(qVal);
+        return mExam && mSubj && mType && mAcc && mQ;
+      });
+
+      renderLibrary(filtered);
+    }
+
+    // Modal PDF Viewer controls
+    let currentPdfPage = 1;
+    let currentPdfZoom = 1.0;
+
+    const sampleChapterContent = {
+      1: `
+        <h2 style="color:var(--accent-cyan); font-size:1.5rem; margin-bottom:16px;">Chapter 1: Quantum Wave Functions & Probability Densities</h2>
+        <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:14px;">In non-relativistic quantum mechanics, the state of a physical system at time $t$ is fully described by a complex state function $\\Psi(\\mathbf{r}, t)$ belonging to a separable Hilbert space $\\mathcal{H}$.</p>
+        
+        <h3 style="color:var(--text-primary); font-size:1.15rem; margin:20px 0 10px;">1.1 The Born Interpretation</h3>
+        <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:14px;">The probability $dP$ of finding the particle within a differential volume element $d^3\\mathbf{r} = dx\\,dy\\,dz$ around position $\\mathbf{r}$ at instant $t$ is given by:</p>
+        <div class="math-display">$$dP = |\\Psi(\\mathbf{r}, t)|^2 d^3\\mathbf{r} = \\Psi^*(\\mathbf{r}, t)\\Psi(\\mathbf{r}, t) d^3\\mathbf{r}$$</div>
+        <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:14px;">Because the particle must exist somewhere in all space with certainty, the square-integrability condition mandates:</p>
+        <div class="math-display">$$\\int_{-\\infty}^{\\infty} |\\Psi(\\mathbf{r}, t)|^2 d^3\\mathbf{r} = 1$$</div>
+
+        <h3 style="color:var(--text-primary); font-size:1.15rem; margin:20px 0 10px;">1.2 Probability Current Density</h3>
+        <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:14px;">From the time-dependent Schrödinger equation $i\\hbar\\frac{\\partial\\Psi}{\\partial t} = -\\frac{\\hbar^2}{2m}\\nabla^2\\Psi + V\\Psi$, the local conservation of probability leads to the continuity equation:</p>
+        <div class="math-display">$$\\frac{\\partial \\rho}{\\partial t} + \\nabla \\cdot \\mathbf{J} = 0$$</div>
+        <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:14px;">Where the probability current density vector $\\mathbf{J}(\\mathbf{r}, t)$ is defined continuously as:</p>
+        <div class="math-display">$$\\mathbf{J} = \\frac{\\hbar}{2mi} \\left( \\Psi^* \\nabla \\Psi - \\Psi \\nabla \\Psi^* \\right) = \\frac{\\hbar}{m} \\operatorname{Im}(\\Psi^* \\nabla \\Psi)$$</div>
+      `,
+      2: `
+        <h2 style="color:var(--accent-cyan); font-size:1.5rem; margin-bottom:16px;">Chapter 2: The One-Dimensional Infinite Potential Well</h2>
+        <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:14px;">Consider an electron trapped in a rigid box of length $L$ where $V(x) = 0$ for $0 < x < L$ and $V(x) = \\infty$ elsewhere.</p>
+        
+        <h3 style="color:var(--text-primary); font-size:1.15rem; margin:20px 0 10px;">2.1 Stationary State Wavefunctions</h3>
+        <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:14px;">Imposing the boundary conditions $\\psi(0) = \\psi(L) = 0$ yields the normalized eigenfunctions:</p>
+        <div class="math-display">$$\\psi_n(x) = \\sqrt{\\frac{2}{L}} \\sin\\left( \\frac{n\\pi x}{L} \\right), \\quad n = 1, 2, 3, \\dots$$</div>
+        
+        <h3 style="color:var(--text-primary); font-size:1.15rem; margin:20px 0 10px;">2.2 Quantized Energy Spectrum</h3>
+        <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:14px;">The corresponding discrete energy eigenvalues are strictly positive and non-zero (zero-point energy):</p>
+        <div class="math-display">$$E_n = \\frac{n^2 \\pi^2 \\hbar^2}{2mL^2} = \\frac{n^2 h^2}{8mL^2}$$</div>
+        <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:14px;">Notice that the energy level spacing increases quadratically with $n$ ($\Delta E_{n \\to n+1} = (2n+1)E_1$).</p>
+      `,
+      3: `
+        <h2 style="color:var(--accent-cyan); font-size:1.5rem; margin-bottom:16px;">Chapter 3: Quantum Harmonic Oscillator – Ladder Operators</h2>
+        <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:14px;">The algebraic ladder operator treatment introduced by Dirac provides elegant solutions without solving Hermite differential equations directly.</p>
+        <div class="math-display">$$\\hat{a} = \\sqrt{\\frac{m\\omega}{2\\hbar}} \\left( \\hat{x} + \\frac{i\\hat{p}}{m\\omega} \\right), \\quad \\hat{a}^\\dagger = \\sqrt{\\frac{m\\omega}{2\\hbar}} \\left( \\hat{x} - \\frac{i\\hat{p}}{m\\omega} \\right)$$</div>
+        <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:14px;">The fundamental canonical commutation relation yields:</p>
+        <div class="math-display">$$[\\hat{a}, \\hat{a}^\\dagger] = 1$$</div>
+        <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:14px;">And the Hamiltonian simplifies to the number operator form:</p>
+        <div class="math-display">$$\\hat{H} = \\hbar\\omega\\left( \\hat{a}^\\dagger \\hat{a} + \\frac{1}{2} \\right) = \\hbar\\omega\\left( \\hat{N} + \\frac{1}{2} \\right)$$</div>
+      `
+    };
+
+    function openPdfModal(title, id) {
+      document.getElementById('modalBookTitle').textContent = title;
+      document.getElementById('pdfViewerModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+      goToPdfPage(1);
+    }
+
+    function closePdfModal() {
+      document.getElementById('pdfViewerModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function goToPdfPage(pg) {
+      pg = parseInt(pg);
+      if (isNaN(pg) || pg < 1) pg = 1;
+      if (pg > 3) pg = 3; // demo limits
+      currentPdfPage = pg;
+      document.getElementById('pdfPageInput').value = pg;
+      document.getElementById('currentSheetPage').textContent = pg;
+
+      const contentBox = document.getElementById('pdfDocumentContent');
+      contentBox.innerHTML = sampleChapterContent[pg] || sampleChapterContent[1];
+
+      // Update sidebar bookmarks active state
+      document.querySelectorAll('.pdf-bookmark-item').forEach((item, idx) => {
+        item.classList.toggle('active', idx + 1 === pg);
+      });
+
+      if (window.renderMathInElement) {
+        renderMathInElement(contentBox, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+      document.getElementById('pdfScrollArea').scrollTop = 0;
+    }
+
+    function changePdfPage(delta) {
+      goToPdfPage(currentPdfPage + delta);
+    }
+
+    function zoomPdf(delta) {
+      currentPdfZoom = Math.min(1.8, Math.max(0.6, currentPdfZoom + delta));
+      document.getElementById('pdfPageSheet').style.transform = `scale(${currentPdfZoom})`;
+      document.getElementById('zoomLevel').textContent = Math.round(currentPdfZoom * 100) + '%';
+    }
+
+    function togglePdfSidebar() {
+      document.getElementById('pdfSidebar').classList.toggle('hidden');
+    }
+
+    function bookmarkCurrentPage() {
+      showToast(`🔖 Bookmarked Page ${currentPdfPage} in your personal notebook!`, 'success');
+    }
+
+    function downloadPdfAuthorized() {
+      showToast(`📥 Downloading sample PDF for personal educational study...`, 'info');
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.getElementById('pdfViewerModal').requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function addToMyLibrary(title) {
+      showToast(`📚 "${title.substring(0, 24)}..." added to your student library!`, 'success');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderLibrary(completeLibraryBooks);
+    });
+  </script>
+</body>
+</html>

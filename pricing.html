@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subscription Plans & Pricing – Physics Academy</title>
+  <meta name="description" content="Affordable and transparent subscription plans for CSIR NET, GATE, JEST, and IIT JAM Physics competitive examination preparation." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+      font-size: 0.9rem;
+    }
+    .comparison-table th, .comparison-table td {
+      padding: 14px 18px;
+      border: 1px solid var(--border-glass);
+      text-align: center;
+    }
+    .comparison-table th {
+      background: rgba(37,99,235,0.15);
+      color: var(--accent-cyan);
+    }
+    .comparison-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .check-yes { color: var(--accent-green); font-weight: 800; }
+    .check-no { color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 48 48" fill="none" width="42" height="42">
+            <circle cx="24" cy="24" r="6" fill="url(#atomGrad)" opacity="0.9"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad1)" stroke-width="1.5" fill="none"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad2)" stroke-width="1.5" fill="none" transform="rotate(60 24 24)"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad3)" stroke-width="1.5" fill="none" transform="rotate(120 24 24)"/>
+            <circle cx="24" cy="16" r="2.5" fill="#06B6D4"/>
+            <circle cx="34" cy="29" r="2" fill="#EC4899"/>
+            <circle cx="14" cy="29" r="2" fill="#FBBF24"/>
+            <defs>
+              <radialGradient id="atomGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#2563EB"/>
+              </radialGradient>
+              <linearGradient id="orbitGrad1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+              <linearGradient id="orbitGrad2"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#EC4899"/></linearGradient>
+              <linearGradient id="orbitGrad3"><stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">PHYSICS</span>
+          <span class="logo-sub">ACADEMY</span>
+        </div>
+      </a>
+
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="online-exam.html" class="nav-link">Online Exam</a>
+        <a href="pdf-books.html" class="nav-link">PDF Books</a>
+        <a href="test-series.html" class="nav-link">Test Series</a>
+        <a href="mock-test.html" class="nav-link">Mock Test</a>
+        <a href="lectures.html" class="nav-link">Lectures</a>
+        <a href="previous-years.html" class="nav-link">PYQ Books</a>
+        <a href="practice-books.html" class="nav-link">Practice Books</a>
+        <div class="nav-dropdown">
+          <button class="dropdown-btn">Examinations <span class="chevron">▾</span></button>
+          <div class="dropdown-menu">
+            <div class="dropdown-grid">
+              <a href="exam-csir.html" class="dropdown-item"><span class="di-icon" style="background:#2563EB">🔬</span><div><strong>CSIR NET Physics</strong><small>Joint CSIR-UGC NET</small></div></a>
+              <a href="exam-tifr.html" class="dropdown-item"><span class="di-icon" style="background:#10B981">⚛️</span><div><strong>TIFR Physics</strong><small>GS Admissions</small></div></a>
+              <a href="exam-jest.html" class="dropdown-item"><span class="di-icon" style="background:#7C3AED">🌊</span><div><strong>JEST Physics</strong><small>Joint Screening</small></div></a>
+              <a href="exam-gate.html" class="dropdown-item"><span class="di-icon" style="background:#F97316">🎓</span><div><strong>GATE Physics</strong><small>PH Code</small></div></a>
+              <a href="exam-iitjam.html" class="dropdown-item"><span class="di-icon" style="background:#0EA5E9">🏛️</span><div><strong>IIT JAM Physics</strong><small>MSc Entry</small></div></a>
+              <a href="exam-barc.html" class="dropdown-item"><span class="di-icon" style="background:#EF4444">⚡</span><div><strong>BARC Physics</strong><small>Scientific Officer</small></div></a>
+              <a href="exam-cuet.html" class="dropdown-item"><span class="di-icon" style="background:#0D9488">📚</span><div><strong>CUET PG Physics</strong><small>Central Universities</small></div></a>
+              <a href="exam-set.html" class="dropdown-item"><span class="di-icon" style="background:#4F46E5">🎯</span><div><strong>SET Physics</strong><small>State Eligibility</small></div></a>
+            </div>
+          </div>
+        </div>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-search-btn" onclick="toggleSearch()" aria-label="Search"><i data-lucide="search" width="18" height="18"></i></button>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Theme"><i data-lucide="sun" width="18" height="18" id="themeIcon"></i></button>
+        <a href="dashboard.html" class="btn-nav-login">My Dashboard</a>
+        <a href="login.html" class="btn-nav-register">Login</a>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-container">
+      <input type="text" class="search-input" placeholder="Search plans & features..." oninput="handleSearch(this.value)" />
+      <button onclick="toggleSearch()" class="search-close"><i data-lucide="x" width="20" height="20"></i></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- HERO -->
+  <header class="page-hero">
+    <div class="page-hero-container">
+      <div class="section-badge">Transparent Learning Plans</div>
+      <h1>Choose Your <span class="gradient-text">Preparation Journey</span></h1>
+      <p>Flexible and configurable learning plans tailored for individual examination preparation or full multi-examination access.</p>
+    </div>
+  </header>
+
+  <!-- PRICING SECTION -->
+  <section class="section-padding" style="padding-top:20px;">
+    <div class="container">
+      <!-- 4 Configurable Pricing Cards -->
+      <div class="pricing-grid">
+        <!-- Plan 1 -->
+        <div class="pricing-card">
+          <div class="pricing-name">Free Learning Plan</div>
+          <div class="pricing-price">₹0</div>
+          <div class="pricing-period">Forever Free</div>
+          <p class="pricing-note">Ideal for beginning your preparation and exploring fundamental concepts.</p>
+          <div class="pricing-features">
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> Daily Physics Questions</div>
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> Free Theory Notes (Selected)</div>
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> 1 Full-Length Mock Test</div>
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> Formula Handbook Access</div>
+            <div class="pf-item excluded"><i data-lucide="x" width="16" height="16"></i> Complete Test Series</div>
+            <div class="pf-item excluded"><i data-lucide="x" width="16" height="16"></i> 15 Years Solved PYQ Bank</div>
+          </div>
+          <a href="register.html" class="btn-pricing outline">Get Started Free</a>
+        </div>
+
+        <!-- Plan 2 -->
+        <div class="pricing-card">
+          <div class="pricing-name">Premium Learning Plan</div>
+          <div class="pricing-price">Configurable</div>
+          <div class="pricing-period">Per Academic Session</div>
+          <p class="pricing-note">Complete access to digital library, topic tests and video lecture modules.</p>
+          <div class="pricing-features">
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> All 18 Physics Subjects Notes</div>
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> Complete PDF Books Library</div>
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> Chapter &amp; Topic Test Series</div>
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> Detailed Mathematical Solutions</div>
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> Student Analytics Dashboard</div>
+            <div class="pf-item excluded"><i data-lucide="x" width="16" height="16"></i> 1-on-1 Doubt Clearing</div>
+          </div>
+          <a href="contact.html" class="btn-pricing outline">Inquire for Pricing</a>
+        </div>
+
+        <!-- Plan 3 (Popular) -->
+        <div class="pricing-card popular">
+          <div class="pricing-badge">MOST POPULAR</div>
+          <div class="pricing-name">Complete Examination Prep</div>
+          <div class="pricing-price">Configurable</div>
+          <div class="pricing-period">Target 2027 Examination</div>
+          <p class="pricing-note">Targeted preparation for one designated examination (e.g. CSIR NET or GATE).</p>
+          <div class="pricing-features">
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> Dedicated Exam Curriculum</div>
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> 15 Years Solved PYQs (Step-by-Step)</div>
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> Full-Length Simulated CBT Mocks</div>
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> Complete Video Lecture Series</div>
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> All India Percentile Projections</div>
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> Offline PDF Reader Access</div>
+          </div>
+          <a href="contact.html" class="btn-pricing filled">Inquire for Plan</a>
+        </div>
+
+        <!-- Plan 4 -->
+        <div class="pricing-card">
+          <div class="pricing-name">All Physics Exams Plan</div>
+          <div class="pricing-price">Configurable</div>
+          <div class="pricing-period">All 8 Exams Included</div>
+          <p class="pricing-note">Unrestricted access across all national and state Physics examinations.</p>
+          <div class="pricing-features">
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> All 8 Competitive Exam Portals</div>
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> 100+ Full Length Mock Exams</div>
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> Complete Question Repository (5,000+)</div>
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> Priority Technical Support</div>
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> Live Doubt Discussion Access</div>
+            <div class="pf-item included"><i data-lucide="check" width="16" height="16"></i> Interview Preparation Modules</div>
+          </div>
+          <a href="contact.html" class="btn-pricing outline">Inquire for All Access</a>
+        </div>
+      </div>
+
+      <!-- Comparison Matrix -->
+      <div class="section-header" style="margin-top:70px; margin-bottom:20px;">
+        <h2 class="section-title">Features <span class="gradient-text">Comparison Matrix</span></h2>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="comparison-table glass-card">
+          <thead>
+            <tr>
+              <th>Features &amp; Capabilities</th>
+              <th>Free Plan</th>
+              <th>Premium Plan</th>
+              <th>Complete Exam Prep</th>
+              <th>All Exams Plan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Daily Practice Questions</td>
+              <td><span class="check-yes">✓</span></td>
+              <td><span class="check-yes">✓</span></td>
+              <td><span class="check-yes">✓</span></td>
+              <td><span class="check-yes">✓</span></td>
+            </tr>
+            <tr>
+              <td>PDF Theory Books</td>
+              <td>Limited Sample</td>
+              <td><span class="check-yes">✓ All Subjects</span></td>
+              <td><span class="check-yes">✓ All Subjects</span></td>
+              <td><span class="check-yes">✓ Unrestricted</span></td>
+            </tr>
+            <tr>
+              <td>Step-by-Step KaTeX Math Solutions</td>
+              <td><span class="check-yes">✓</span></td>
+              <td><span class="check-yes">✓</span></td>
+              <td><span class="check-yes">✓</span></td>
+              <td><span class="check-yes">✓</span></td>
+            </tr>
+            <tr>
+              <td>Full-Length CBT Mock Tests</td>
+              <td>1 Test</td>
+              <td>10 Tests</td>
+              <td>30+ Targeted Tests</td>
+              <td>100+ All Exams</td>
+            </tr>
+            <tr>
+              <td>15 Years Verified PYQs</td>
+              <td><span class="check-no">—</span></td>
+              <td><span class="check-yes">✓</span></td>
+              <td><span class="check-yes">✓</span></td>
+              <td><span class="check-yes">✓</span></td>
+            </tr>
+            <tr>
+              <td>Complete Video Lecture Series</td>
+              <td><span class="check-no">—</span></td>
+              <td>Core Modules</td>
+              <td><span class="check-yes">✓ Full Series</span></td>
+              <td><span class="check-yes">✓ All 8 Exams</span></td>
+            </tr>
+            <tr>
+              <td>Integrated Razorpay Support</td>
+              <td>—</td>
+              <td><span class="check-yes">✓</span></td>
+              <td><span class="check-yes">✓</span></td>
+              <td><span class="check-yes">✓</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Razorpay Notice -->
+      <div style="margin-top:30px; padding:18px 24px; background:rgba(37,99,235,0.08); border-radius:var(--radius-md); border:1px solid rgba(37,99,235,0.2); font-size:0.85rem; color:var(--text-secondary);">
+        <strong>Payment Integration Note:</strong> Subscription fees are processed securely in Indian Rupees (INR) via Razorpay. Actual prices are configurable by platform administrators according to institutional requirements.
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2027 Physics Academy. All Rights Reserved. Subscription pricing is configurable by administrators.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

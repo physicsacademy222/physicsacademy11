@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physics Practice Books Library – Physics Academy</title>
+  <meta name="description" content="Dedicated Physics practice library featuring topic-wise MCQs, chapter-wise numerical calculations, and conceptual problem sets with full step-by-step solutions." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 48 48" fill="none" width="42" height="42">
+            <circle cx="24" cy="24" r="6" fill="url(#atomGrad)" opacity="0.9"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad1)" stroke-width="1.5" fill="none"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad2)" stroke-width="1.5" fill="none" transform="rotate(60 24 24)"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad3)" stroke-width="1.5" fill="none" transform="rotate(120 24 24)"/>
+            <circle cx="24" cy="16" r="2.5" fill="#06B6D4"/>
+            <circle cx="34" cy="29" r="2" fill="#EC4899"/>
+            <circle cx="14" cy="29" r="2" fill="#FBBF24"/>
+            <defs>
+              <radialGradient id="atomGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#2563EB"/>
+              </radialGradient>
+              <linearGradient id="orbitGrad1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+              <linearGradient id="orbitGrad2"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#EC4899"/></linearGradient>
+              <linearGradient id="orbitGrad3"><stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">PHYSICS</span>
+          <span class="logo-sub">ACADEMY</span>
+        </div>
+      </a>
+
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="online-exam.html" class="nav-link">Online Exam</a>
+        <a href="pdf-books.html" class="nav-link">PDF Books</a>
+        <a href="test-series.html" class="nav-link">Test Series</a>
+        <a href="mock-test.html" class="nav-link">Mock Test</a>
+        <a href="lectures.html" class="nav-link">Lectures</a>
+        <a href="previous-years.html" class="nav-link">PYQ Books</a>
+        <a href="practice-books.html" class="nav-link active">Practice Books</a>
+        <div class="nav-dropdown">
+          <button class="dropdown-btn">Examinations <span class="chevron">▾</span></button>
+          <div class="dropdown-menu">
+            <div class="dropdown-grid">
+              <a href="exam-csir.html" class="dropdown-item"><span class="di-icon" style="background:#2563EB">🔬</span><div><strong>CSIR NET Physics</strong><small>Joint CSIR-UGC NET</small></div></a>
+              <a href="exam-tifr.html" class="dropdown-item"><span class="di-icon" style="background:#10B981">⚛️</span><div><strong>TIFR Physics</strong><small>GS Admissions</small></div></a>
+              <a href="exam-jest.html" class="dropdown-item"><span class="di-icon" style="background:#7C3AED">🌊</span><div><strong>JEST Physics</strong><small>Joint Screening</small></div></a>
+              <a href="exam-gate.html" class="dropdown-item"><span class="di-icon" style="background:#F97316">🎓</span><div><strong>GATE Physics</strong><small>PH Code</small></div></a>
+              <a href="exam-iitjam.html" class="dropdown-item"><span class="di-icon" style="background:#0EA5E9">🏛️</span><div><strong>IIT JAM Physics</strong><small>MSc Entry</small></div></a>
+              <a href="exam-barc.html" class="dropdown-item"><span class="di-icon" style="background:#EF4444">⚡</span><div><strong>BARC Physics</strong><small>Scientific Officer</small></div></a>
+              <a href="exam-cuet.html" class="dropdown-item"><span class="di-icon" style="background:#0D9488">📚</span><div><strong>CUET PG Physics</strong><small>Central Universities</small></div></a>
+              <a href="exam-set.html" class="dropdown-item"><span class="di-icon" style="background:#4F46E5">🎯</span><div><strong>SET Physics</strong><small>State Eligibility</small></div></a>
+            </div>
+          </div>
+        </div>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-search-btn" onclick="toggleSearch()" aria-label="Search"><i data-lucide="search" width="18" height="18"></i></button>
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Theme"><i data-lucide="sun" width="18" height="18" id="themeIcon"></i></button>
+        <a href="dashboard.html" class="btn-nav-login">My Dashboard</a>
+        <a href="login.html" class="btn-nav-register">Login</a>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-container">
+      <input type="text" class="search-input" placeholder="Search practice sets & numericals..." oninput="handleSearch(this.value)" />
+      <button onclick="toggleSearch()" class="search-close"><i data-lucide="x" width="20" height="20"></i></button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+
+  <!-- HERO -->
+  <header class="page-hero">
+    <div class="page-hero-container">
+      <div class="section-badge">Mastery Through Problem Solving</div>
+      <h1>Physics <span class="gradient-text">Practice Books</span> Library</h1>
+      <p>5,000+ topic-wise MCQs, advanced numerical calculations, conceptual brainteasers, and difficulty-graded practice sets with complete mathematical solutions.</p>
+    </div>
+  </header>
+
+  <!-- PRACTICE BOOKS -->
+  <section class="section-padding" style="padding-top:20px;">
+    <div class="container">
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <select class="filter-select" id="pbSubject" onchange="filterPracticeBooks()">
+          <option value="all">All Subjects</option>
+          <option value="Quantum Mechanics">Quantum Mechanics</option>
+          <option value="Classical Mechanics">Classical Mechanics</option>
+          <option value="Electromagnetic Theory">Electromagnetic Theory</option>
+          <option value="Mathematical Physics">Mathematical Physics</option>
+          <option value="Thermodynamics">Thermodynamics & Stat Mech</option>
+          <option value="Solid State Physics">Solid State Physics</option>
+          <option value="Nuclear & Particle">Nuclear & Particle</option>
+        </select>
+        <select class="filter-select" id="pbType" onchange="filterPracticeBooks()">
+          <option value="all">All Practice Types</option>
+          <option value="Topic-wise MCQs">Topic-wise MCQs</option>
+          <option value="Numerical Problems">Chapter-wise Numericals</option>
+          <option value="Conceptual Sets">Conceptual Challenges</option>
+          <option value="Formula-Based">Formula-Based Rapid Drill</option>
+        </select>
+        <select class="filter-select" id="pbLevel" onchange="filterPracticeBooks()">
+          <option value="all">All Difficulties</option>
+          <option value="Beginner">Beginner / Foundation</option>
+          <option value="Moderate">Moderate / NET Level</option>
+          <option value="Advanced">Advanced / GATE-JEST Level</option>
+        </select>
+        <input type="text" class="filter-search" id="pbSearch" placeholder="Search by topic or book..." oninput="filterPracticeBooks()" />
+      </div>
+
+      <!-- Practice Books Grid -->
+      <div class="books-grid" id="practiceBooksGrid" style="grid-template-columns: repeat(4, 1fr);">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE LIVE DRILL SECTION -->
+  <section class="section-padding" style="background:var(--bg-secondary);">
+    <div class="container" style="max-width:880px;">
+      <div class="section-header">
+        <div class="section-badge">Interactive Problem Solver</div>
+        <h2 class="section-title">Solve a <span class="gradient-text">Practice Question Now</span></h2>
+        <p class="section-desc">Experience our detailed continuous calculations with zero skipped steps.</p>
+      </div>
+
+      <div class="glass-card" style="padding:32px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:16px;">
+          <span class="exam-tag" style="background:linear-gradient(135deg,#7C3AED,#EC4899);">Quantum Mechanics · Numerical Practice</span>
+          <span style="font-size:0.8rem; color:var(--accent-yellow); font-weight:700;">Difficulty: Advanced</span>
+        </div>
+
+        <p style="font-size:1.02rem; line-height:1.8; color:var(--text-primary); margin-bottom:14px;">
+          A particle in an infinite square well $0 \le x \le L$ is perturbed by a delta-function potential $V'(x) = \alpha \delta\left(x - \frac{L}{2}\right)$, where $\alpha > 0$. Using first-order time-independent perturbation theory, the first-order energy correction $E_n^{(1)}$ for the even states ($n = 2, 4, 6, \dots$) is:
+        </p>
+
+        <div class="dq-options">
+          <button class="dq-option" onclick="selectPracticeAnswer(this, 'A')">
+            <span class="opt-label">A</span>
+            <span class="opt-text">$E_n^{(1)} = \frac{2\alpha}{L}$</span>
+          </button>
+          <button class="dq-option" onclick="selectPracticeAnswer(this, 'B')">
+            <span class="opt-label">B</span>
+            <span class="opt-text">$E_n^{(1)} = 0$</span>
+          </button>
+          <button class="dq-option" onclick="selectPracticeAnswer(this, 'C')">
+            <span class="opt-label">C</span>
+            <span class="opt-text">$E_n^{(1)} = \frac{\alpha}{L}$</span>
+          </button>
+          <button class="dq-option" onclick="selectPracticeAnswer(this, 'D')">
+            <span class="opt-label">D</span>
+            <span class="opt-text">$E_n^{(1)} = -\frac{2\alpha}{L}$</span>
+          </button>
+        </div>
+
+        <div class="dq-controls">
+          <button class="btn-show-solution" onclick="togglePracticeSol()">
+            <i data-lucide="eye" width="16" height="16"></i> <span id="pracSolBtnText">Show Mathematical Derivation</span>
+          </button>
+          <button class="btn-bookmark-q" onclick="showToast('Practice question saved to notebook!', 'success')">
+            <i data-lucide="bookmark" width="16" height="16"></i> Bookmark
+          </button>
+        </div>
+
+        <div class="dq-solution" id="practiceSolBox" style="display:none; margin-top:20px;">
+          <div style="font-weight:700; color:var(--accent-green); font-size:1rem; margin-bottom:12px;">
+            Correct Answer: B ($E_n^{(1)} = 0$ for all even $n$)
+          </div>
+          <div style="color:var(--text-secondary); line-height:1.8; font-size:0.92rem;">
+            <p><strong>First-Order Perturbation Formula:</strong></p>
+            <div class="math-display">$$E_n^{(1)} = \\langle \psi_n^{(0)} | V' | \\psi_n^{(0)} \\rangle = \\int_0^L \\psi_n^*(x) \\left[ \\alpha \\delta\\left(x - \\frac{L}{2}\\right) \\right] \\psi_n(x)\\,dx$$</div>
+            <p>Using the unperturbed eigenfunctions $\\psi_n(x) = \\sqrt{\\frac{2}{L}}\\sin\\left(\\frac{n\\pi x}{L}\\right)$ and the sifting property of the Dirac delta function $\\int f(x)\\delta(x - x_0)dx = f(x_0)$:</p>
+            <div class="math-display">$$E_n^{(1)} = \\alpha \\left| \\psi_n\\left(\\frac{L}{2}\\right) \\right|^2 = \\frac{2\\alpha}{L} \\sin^2\\left( \\frac{n\\pi}{2} \\right)$$</div>
+            <p>For any even integer $n = 2, 4, 6, \\dots$, $\\frac{n\\pi}{2} = k\\pi$ where $k$ is an integer. Hence:</p>
+            <div class="math-display">$$\\sin(k\\pi) = 0 \\implies E_n^{(1)} = \\frac{2\\alpha}{L}(0)^2 = 0$$</div>
+            <p>Physical Reason: The delta potential is located at the exact midpoint $x = L/2$. All even parity states possess a node (zero amplitude) at $x = L/2$, hence the particle feels zero perturbation at first order!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <svg viewBox="0 0 48 48" fill="none" width="36" height="36">
+              <circle cx="24" cy="24" r="6" fill="#7C3AED"/>
+              <ellipse cx="24" cy="24" rx="20" ry="8" stroke="#2563EB" stroke-width="1.5" fill="none"/>
+              <ellipse cx="24" cy="24" rx="20" ry="8" stroke="#7C3AED" stroke-width="1.5" fill="none" transform="rotate(60 24 24)"/>
+            </svg>
+            <div>
+              <span class="footer-logo-name">PHYSICS ACADEMY</span>
+              <span class="footer-logo-tag">Master Physics. Achieve Excellence.</span>
+            </div>
+          </div>
+          <p class="footer-desc">India's leading platform for Physics competitive examination preparation. All examination materials provided strictly for educational study purposes.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="online-exam.html">Online Exam</a></li>
+            <li><a href="pdf-books.html">PDF Books</a></li>
+            <li><a href="test-series.html">Test Series</a></li>
+            <li><a href="mock-test.html">Mock Tests</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Examinations</h4>
+          <ul>
+            <li><a href="exam-csir.html">CSIR NET</a></li>
+            <li><a href="exam-tifr.html">TIFR GS</a></li>
+            <li><a href="exam-gate.html">GATE PH</a></li>
+            <li><a href="exam-iitjam.html">IIT JAM</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="pricing.html">Pricing Plans</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2027 Physics Academy. All Rights Reserved. Demonstration practice book platform.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    const practiceBooksData = [
+      {
+        id: 1,
+        title: "500 High-Yield MCQs in Quantum Mechanics",
+        subject: "Quantum Mechanics",
+        type: "Topic-wise MCQs",
+        level: "Moderate",
+        count: "500 MCQs",
+        access: "free",
+        gradient: "linear-gradient(135deg, #7C3AED, #EC4899)",
+        desc: "Categorized by wave mechanics, potential barriers, angular momentum and perturbation theory."
+      },
+      {
+        id: 2,
+        title: "Classical Mechanics: Advanced Numerical Calculations",
+        subject: "Classical Mechanics",
+        type: "Numerical Problems",
+        level: "Advanced",
+        count: "350 Problems",
+        access: "premium",
+        gradient: "linear-gradient(135deg, #F97316, #FBBF24)",
+        desc: "Lagrangian mechanics, planetary orbits, rigid body rotation and canonical transformations."
+      },
+      {
+        id: 3,
+        title: "Electromagnetic Theory Conceptual Problem Bank",
+        subject: "Electromagnetic Theory",
+        type: "Conceptual Sets",
+        level: "Moderate",
+        count: "400 Questions",
+        access: "free",
+        gradient: "linear-gradient(135deg, #2563EB, #06B6D4)",
+        desc: "Boundary conditions, electromagnetic radiation, gauge transformations and relativistic electrodynamics."
+      },
+      {
+        id: 4,
+        title: "Mathematical Physics Problem Solving Companion",
+        subject: "Mathematical Physics",
+        type: "Numerical Problems",
+        level: "Advanced",
+        count: "450 Problems",
+        access: "premium",
+        gradient: "linear-gradient(135deg, #4F46E5, #7C3AED)",
+        desc: "Contour integration, differential equations, Fourier series, tensors and matrix algebra."
+      },
+      {
+        id: 5,
+        title: "Thermodynamics & Statistical Mechanics Rapid Drills",
+        subject: "Thermodynamics",
+        type: "Formula-Based",
+        level: "Beginner",
+        count: "300 Questions",
+        access: "free",
+        gradient: "linear-gradient(135deg, #EF4444, #F97316)",
+        desc: "Ensemble theory, partition function calculations, Fermi & Bose distribution applications."
+      },
+      {
+        id: 6,
+        title: "Solid State Physics: Crystallography to Band Theory",
+        subject: "Solid State Physics",
+        type: "Topic-wise MCQs",
+        level: "Moderate",
+        count: "320 MCQs",
+        access: "free",
+        gradient: "linear-gradient(135deg, #10B981, #06B6D4)",
+        desc: "Bragg diffraction, lattice vibrations, Kronig-Penney model and semiconductor physics."
+      },
+      {
+        id: 7,
+        title: "Nuclear & Particle Physics Complete Question Bank",
+        subject: "Nuclear & Particle",
+        type: "Topic-wise MCQs",
+        level: "Advanced",
+        count: "280 Questions",
+        access: "premium",
+        gradient: "linear-gradient(135deg, #EF4444, #7C3AED)",
+        desc: "Semi-empirical mass formula, nuclear models, radioactive decays and quark model symmetries."
+      },
+      {
+        id: 8,
+        title: "All-India Physics Challenge: Advanced Mixed Numericals",
+        subject: "Quantum Mechanics",
+        type: "Numerical Problems",
+        level: "Advanced",
+        count: "200 Challenges",
+        access: "premium",
+        gradient: "linear-gradient(135deg, #2563EB, #EC4899)",
+        desc: "High level multi-subject integrated physics numericals designed for JEST and TIFR toppers."
+      }
+    ];
+
+    function filterPracticeBooks() {
+      const subjVal = document.getElementById('pbSubject').value;
+      const typeVal = document.getElementById('pbType').value;
+      const lvlVal = document.getElementById('pbLevel').value;
+      const qVal = document.getElementById('pbSearch').value.toLowerCase().trim();
+
+      const filtered = practiceBooksData.filter(b => {
+        const mSubj = (subjVal === 'all') || (b.subject === subjVal);
+        const mType = (typeVal === 'all') || (b.type === typeVal);
+        const mLvl = (lvlVal === 'all') || (b.level === lvlVal);
+        const mQ = !qVal || b.title.toLowerCase().includes(qVal) || b.desc.toLowerCase().includes(qVal);
+        return mSubj && mType && mLvl && mQ;
+      });
+
+      renderPracticeBooks(filtered);
+    }
+
+    function renderPracticeBooks(books) {
+      const grid = document.getElementById('practiceBooksGrid');
+      if (books.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:60px; color:var(--text-muted);">No practice books match your filter criteria.</div>`;
+        return;
+      }
+
+      grid.innerHTML = books.map(b => `
+        <div class="book-card glass-card">
+          <div class="book-cover" style="background:${b.gradient}18">
+            <div class="book-cover-inner" style="background:${b.gradient}">
+              <div style="font-size:0.65rem; opacity:0.8;">PRACTICE BOOK</div>
+              <div style="font-size:0.85rem; font-weight:800; margin:8px 0; line-height:1.2;">${b.title.split(':')[0]}</div>
+              <div style="font-size:0.65rem; padding:2px 8px; border-radius:100px; background:rgba(0,0,0,0.3);">${b.count}</div>
+            </div>
+            <div class="book-label ${b.access}">${b.access.toUpperCase()}</div>
+          </div>
+          <div class="book-info">
+            <h4 style="font-size:0.92rem; height:42px; overflow:hidden;">${b.title}</h4>
+            <div class="book-meta">${b.subject} · ${b.level} Level</div>
+            <p style="font-size:0.78rem; color:var(--text-secondary); line-height:1.5; margin-bottom:14px; height:36px; overflow:hidden;">${b.desc}</p>
+            <div class="book-actions">
+              <a href="pdf-books.html" class="book-btn preview">Read Book</a>
+              <a href="online-exam.html" class="book-btn read">Start Drill</a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectPracticeAnswer(btn, opt) {
+      document.querySelectorAll('.dq-option').forEach(b => b.classList.remove('correct', 'selected-wrong'));
+      if (opt === 'B') {
+        btn.classList.add('correct');
+        showToast('✅ Exactly correct! Because even states have a node at L/2.', 'success');
+      } else {
+        btn.classList.add('selected-wrong');
+        document.querySelectorAll('.dq-option').forEach(b => {
+          if (b.textContent.includes('B')) b.classList.add('correct');
+        });
+        showToast('❌ Incorrect. See mathematical derivation below.', 'error');
+      }
+    }
+
+    function togglePracticeSol() {
+      const box = document.getElementById('practiceSolBox');
+      const btn = document.getElementById('pracSolBtnText');
+      const isHidden = box.style.display === 'none';
+      box.style.display = isHidden ? 'block' : 'none';
+      btn.textContent = isHidden ? 'Hide Mathematical Derivation' : 'Show Mathematical Derivation';
+
+      if (isHidden && window.renderMathInElement) {
+        renderMathInElement(box, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      filterPracticeBooks();
+    });
+  </script>
+</body>
+</html>
