@@ -911,34 +911,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   50% { transform: rotate(45deg) translateY(5px); }
 }
 
-/* ── Marquee ── */
-.exam-marquee {
-  overflow: hidden;
-  background: #F8FAFC;
-  border-top: 1px solid #E2E8F0;
-  border-bottom: 1px solid #E2E8F0;
-  padding: 14px 0;
-}
-
-.marquee-track {
-  display: flex;
-  gap: 60px;
-  animation: marqueeScroll 30s linear infinite;
-  width: max-content;
-}
-
-.marquee-track span {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: #334155;
-  white-space: nowrap;
-}
-
-@keyframes marqueeScroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
 /* ══════════════════════════════════════════
    WHY SECTION (Pure White)
 ══════════════════════════════════════════ */
