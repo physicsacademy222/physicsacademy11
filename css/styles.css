@@ -3370,29 +3370,84 @@ img, svg, canvas, video {
   .dash-welcome .btn-primary,
   .dash-welcome .btn-secondary { flex: 1; min-width: 140px; justify-content: center; }
 
-  /* CBT Examination Interface */
+  /* CBT Examination Interface - Zero-Overflow Fluid Layout */
+  #cbtInterface,
+  #selectionView,
+  #instructionView {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .exam-interface {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    padding: 0 10px 36px !important;
+    gap: 14px !important;
+    box-sizing: border-box !important;
+  }
+
+  .exam-main {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    gap: 14px !important;
+  }
+
   .exam-header-bar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 14px 16px;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 12px 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
-  .exam-header-bar > div:first-child {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
+
+  .exam-header-bar > div:first-child,
+  .exam-title-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    box-sizing: border-box !important;
   }
-  .exam-header-bar > div:last-child {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+
+  .exam-header-bar > div:first-child span,
+  .exam-title-wrap span {
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
   }
-  .exam-timer { font-size: 1.15rem; }
+
+  .exam-header-bar > div:last-child,
+  .exam-timer-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    box-sizing: border-box !important;
+  }
+
+  .exam-timer {
+    font-size: 1.15rem !important;
+    letter-spacing: 0.03em !important;
+    white-space: nowrap !important;
+  }
 
   /* CBT Tabs & Filter Bars */
   .exam-nav-tabs, .ts-tab-bar {
@@ -3859,14 +3914,37 @@ img, svg, canvas, video {
 [id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
 
 /* KaTeX sizing & mathematical equation containment */
-.katex { font-size: 1em; }
-.katex-display {
-  margin: 10px 0;
+.katex {
+  font-size: 1em;
   max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-  padding: 4px 0;
+}
+.katex-display {
+  display: block !important;
+  margin: 10px 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding: 4px 0 !important;
+  box-sizing: border-box !important;
+}
+.katex-display > .katex {
+  display: inline-block;
+  text-align: left;
+}
+.katex-mathml {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(1px, 1px, 1px, 1px) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
 }
 
 /* ── Additional Mobile Fixes (Exam Pages, Dashboard, PDF, Lectures) ── */
