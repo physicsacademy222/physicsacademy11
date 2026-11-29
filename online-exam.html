@@ -437,8 +437,8 @@
   <!-- SECTION 2: INSTRUCTIONS VIEW -->
   <div id="instructionView" style="display:none; padding: calc(var(--nav-h) + 40px) 0 80px;">
     <div class="container" style="max-width: 900px;">
-      <div class="glass-card" style="padding: 36px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-glass); padding-bottom:18px; margin-bottom:24px;">
+      <div class="glass-card q-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:1px solid var(--border-glass); padding-bottom:18px; margin-bottom:24px;">
           <div>
             <span class="exam-tag" style="background:var(--gradient-main)" id="instExamBadge">CSIR NET</span>
             <h2 id="instExamTitle" style="margin-top:10px;">CSIR NET Physical Sciences 2027</h2>
@@ -484,7 +484,7 @@
           </label>
         </div>
 
-        <div style="margin-top: 28px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="margin-top: 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
           <button class="btn-outline" onclick="backToSelection()">&larr; Back to Examinations</button>
           <button class="btn-primary" onclick="proceedToExam()">
             <span>I am Ready to Begin</span>
@@ -517,6 +517,17 @@
           <button class="exam-tab-btn active" onclick="switchSection('Part A: General Aptitude', 0)">Part A: General Aptitude (Q.1-20)</button>
           <button class="exam-tab-btn" onclick="switchSection('Part B: Core Physics', 20)">Part B: Core Physics (Q.21-45)</button>
           <button class="exam-tab-btn" onclick="switchSection('Part C: Advanced Physical Sciences', 45)">Part C: Advanced Physics (Q.46-75)</button>
+        </div>
+
+        <!-- Mobile Question Palette Toggle -->
+        <div class="mobile-palette-toggle-bar">
+          <button class="btn-palette-toggle" id="btnPaletteToggle" onclick="toggleMobilePalette()" aria-expanded="false" type="button">
+            <span style="display:flex; align-items:center; gap:8px;">
+              <i data-lucide="grid" width="16" height="16"></i>
+              <span>Question Palette (<strong id="mobilePalCount">0</strong>/75 Answered)</span>
+            </span>
+            <i data-lucide="chevron-down" id="paletteChevron" width="16" height="16" style="transition:transform 0.25s ease;"></i>
+          </button>
         </div>
 
         <!-- Active Question Card -->
@@ -598,7 +609,10 @@
 
         <!-- Palette Card -->
         <div class="palette-card">
-          <h4 style="font-size:0.9rem; margin-bottom:12px; color:var(--text-primary); font-family:'Inter',sans-serif;">Question Palette</h4>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h4 style="font-size:0.9rem; color:var(--text-primary); font-family:'Inter',sans-serif; margin:0;">Question Palette</h4>
+            <button type="button" class="btn-outline mobile-only-inline" style="padding:4px 10px; font-size:0.75rem;" onclick="toggleMobilePalette()">Close &times;</button>
+          </div>
           
           <div class="summary-badge-grid">
             <div class="sb-item"><span style="color:#10B981">● Answered:</span> <strong id="cntAnswered">0</strong></div>
@@ -995,6 +1009,23 @@
       }
     }
 
+    function toggleMobilePalette() {
+      const sidebar = document.querySelector('.exam-sidebar');
+      const chevron = document.getElementById('paletteChevron');
+      const btn = document.getElementById('btnPaletteToggle');
+      if (!sidebar) return;
+      const isOpen = sidebar.classList.toggle('palette-open');
+      if (chevron) {
+        chevron.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+      if (btn) {
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      }
+      if (isOpen) {
+        sidebar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
     function jumpToQuestion(idx) {
       if (studentStatus[idx] === 'not-visited') {
         studentStatus[idx] = 'unanswered';
@@ -1002,6 +1033,10 @@
       refreshPaletteBtn(idx);
       loadQuestionDetails(idx);
       updateCounts();
+      if (window.innerWidth <= 768) {
+        const qPanel = document.getElementById('questionPanel');
+        if (qPanel) qPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
     function refreshPaletteBtn(idx) {
@@ -1034,6 +1069,8 @@
       document.getElementById('cntUnanswered').textContent = unans;
       document.getElementById('cntNotVisited').textContent = nv;
       document.getElementById('cntMarked').textContent = mrk;
+      const mobPal = document.getElementById('mobilePalCount');
+      if (mobPal) mobPal.textContent = ans;
     }
 
     function switchSection(secName, startIndex) {

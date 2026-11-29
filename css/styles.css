@@ -1459,7 +1459,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 ══════════════════════════════════════════ */
 .daily-q-section { background: var(--bg-secondary); }
 
-.daily-q-card {
+.daily-q-card,
+.q-card {
   max-width: 860px;
   margin: 0 auto;
   padding: 36px 40px;
@@ -3006,6 +3007,17 @@ img, svg, canvas, video {
   padding: 8px 16px;
 }
 
+/* Mobile Palette Toggle Bar (Hidden on Desktop) */
+.mobile-palette-toggle-bar {
+  display: none;
+}
+.btn-palette-toggle {
+  display: none;
+}
+.mobile-only-inline {
+  display: none;
+}
+
 /* ── Screen Width <= 1200px ── */
 @media (max-width: 1200px) {
   .exam-grid { grid-template-columns: repeat(3, 1fr); }
@@ -3365,6 +3377,14 @@ img, svg, canvas, video {
     gap: 12px;
     padding: 14px 16px;
   }
+  .exam-header-bar > div:first-child {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
   .exam-header-bar > div:last-child {
     width: 100%;
     display: flex;
@@ -3373,26 +3393,294 @@ img, svg, canvas, video {
     gap: 10px;
   }
   .exam-timer { font-size: 1.15rem; }
-  .question-panel { padding: 20px 16px; }
+
+  /* CBT Tabs & Filter Bars */
+  .exam-nav-tabs, .ts-tab-bar {
+    display: flex !important;
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: thin !important;
+    gap: 8px !important;
+    padding-bottom: 8px !important;
+    width: 100% !important;
+  }
+  .exam-tab-btn, .ts-tab-btn {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-size: 0.82rem !important;
+    padding: 8px 14px !important;
+  }
+  .filter-bar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    padding: 12px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .filter-select, .filter-search {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Mobile Palette Toggle Bar */
+  .mobile-palette-toggle-bar {
+    display: block !important;
+    margin-bottom: 14px !important;
+    width: 100% !important;
+  }
+  .btn-palette-toggle {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    padding: 12px 16px !important;
+    background: var(--bg-glass) !important;
+    border: 1px solid var(--border-glass) !important;
+    border-radius: var(--radius-sm) !important;
+    color: var(--text-primary) !important;
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all var(--transition) !important;
+  }
+  .btn-palette-toggle:hover {
+    background: rgba(37,99,235,0.1) !important;
+    border-color: rgba(37,99,235,0.3) !important;
+  }
+  .mobile-only-inline {
+    display: inline-flex !important;
+  }
+
+  /* Question Panels & Cards */
+  .question-panel, .pyq-card, .daily-q-card, .q-card {
+    padding: 18px 14px !important;
+    border-radius: 12px !important;
+    margin-bottom: 18px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Question Metadata & Badges */
+  .q-meta, .pyq-tag-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    margin-bottom: 14px !important;
+    align-items: center !important;
+  }
+  .q-badge {
+    padding: 4px 8px !important;
+    font-size: 0.72rem !important;
+    border-radius: 4px !important;
+  }
+  .verified-pill {
+    padding: 3px 8px !important;
+    font-size: 0.7rem !important;
+  }
+
+  /* Textbook-Style Question & Solution Typography */
+  .q-text, .dq-qtext, .pyq-sol-box p, .sol-body, .sol-body p {
+    font-size: 15.5px !important;
+    line-height: 1.65 !important;
+    color: var(--text-primary) !important;
+    text-align: justify !important;
+    text-justify: inter-word !important;
+    hyphens: auto !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+  .q-meta, .sol-header, .options-list, .dq-options, .option-btn, .dq-option, .formula-badge-box, .math-display, .katex-display, .exam-tag {
+    text-align: left !important;
+  }
+
+  /* Answer Options (Single-Column & Touch Targets) */
+  .options-list, .dq-options {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    margin: 14px 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .option-btn, .dq-option {
+    display: flex !important;
+    align-items: flex-start !important;
+    min-height: 46px !important;
+    padding: 10px 12px !important;
+    border-radius: 8px !important;
+    gap: 10px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+  }
+  .opt-num, .opt-label {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 0.8rem !important;
+    flex-shrink: 0 !important;
+    margin-top: 1px !important;
+  }
+  .opt-content, .opt-text {
+    font-size: 0.92rem !important;
+    line-height: 1.5 !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  /* Exam Action Controls */
   .exam-controls {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    width: 100%;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
   }
   .btn-save, .btn-review, .btn-clear, .btn-prev, .btn-next {
-    width: 100%;
-    justify-content: center;
-    text-align: center;
-    padding: 10px 12px;
-    font-size: 0.82rem;
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 10px 8px !important;
+    font-size: 0.82rem !important;
+    min-height: 44px !important;
   }
-  .btn-prev { margin-left: 0; }
+  .btn-prev { margin-left: 0 !important; }
+  .btn-save {
+    grid-column: span 2 !important;
+    order: 5 !important;
+    font-size: 0.88rem !important;
+  }
+
+  /* CBT NAT Virtual Keypad */
+  .nat-input-box {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  .nat-input {
+    width: 100% !important;
+    font-size: 1.15rem !important;
+    padding: 10px 14px !important;
+  }
+  .nat-keypad {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 6px !important;
+  }
+  .nat-key {
+    min-height: 44px !important;
+    padding: 10px !important;
+    font-size: 0.95rem !important;
+  }
+
+  /* Flatten Nested Solution Boxes & Formula Badges */
+  .pyq-sol-box, .dq-solution, .solution-box, .sol-container {
+    margin: 16px 0 0 !important;
+    padding: 14px 12px !important;
+    background: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    border-left: 3.5px solid #2563EB !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .formula-badge-box, .key-formula-box {
+    margin: 10px 0 !important;
+    padding: 10px 12px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .math-display {
+    margin: 8px 0 !important;
+    padding: 8px 10px !important;
+    background: rgba(37,99,235,0.04) !important;
+    border-left: 2px solid #2563EB !important;
+    border-radius: 4px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    font-size: 0.95rem !important;
+    text-align: left !important;
+  }
+
+  /* Question Palette */
+  .exam-sidebar {
+    display: none;
+    width: 100% !important;
+  }
+  .exam-sidebar.palette-open {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    animation: slideDown 0.25s ease;
+  }
+  .palette-card {
+    padding: 16px 14px !important;
+    border-radius: 12px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .summary-badge-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+    margin-bottom: 12px !important;
+  }
+  .sb-item { font-size: 0.72rem !important; }
+  .palette-grid {
+    grid-template-columns: repeat(6, 1fr) !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+  .palette-btn {
+    height: 38px !important;
+    width: 100% !important;
+    font-size: 0.8rem !important;
+    border-radius: 6px !important;
+  }
+  .palette-legend {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6px !important;
+    font-size: 0.72rem !important;
+  }
+
+  /* Scorecard & Mock Banners */
+  .scorecard-banner {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 20px 14px !important;
+    gap: 16px !important;
+  }
+  .scorecard-banner > div:last-child {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .scorecard-banner > div:last-child > div {
+    padding: 10px 6px !important;
+    text-align: center !important;
+  }
+  .scorecard-banner h2 { font-size: 1.35rem !important; }
 
   /* Result Modal */
-  .result-modal { padding: 14px; }
-  .result-content { padding: 24px 18px; border-radius: var(--radius-lg); }
-  .result-grid-stats { grid-template-columns: repeat(2, 1fr) !important; gap: 10px; }
+  .result-modal { padding: 12px !important; align-items: flex-start !important; overflow-y: auto !important; }
+  .result-content { padding: 20px 14px !important; border-radius: var(--radius-lg) !important; max-height: 92vh !important; width: 100% !important; margin: auto 0 !important; }
+  .result-grid-stats { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+  .r-stat { padding: 12px 10px !important; }
+  .r-stat-val { font-size: 1.4rem !important; }
 }
 
 /* ── Standard Mobile (<= 480px) ── */
@@ -3447,26 +3735,61 @@ img, svg, canvas, video {
   .stat-value { font-size: 1.4rem; }
   .stat-label { font-size: 0.75rem; }
 
+  /* CBT Examination Mobile Overrides (<= 480px) */
+  .exam-header-bar {
+    padding: 12px 12px !important;
+  }
+  .exam-timer { font-size: 1.05rem !important; }
+  .question-panel { padding: 14px 10px !important; }
+  .q-text, .dq-qtext, .pyq-sol-box p, .sol-body p {
+    font-size: 15px !important;
+  }
+  .option-btn, .dq-option {
+    min-height: 44px !important;
+    padding: 9px 10px !important;
+    font-size: 0.88rem !important;
+  }
+  .opt-num, .opt-label {
+    width: 26px !important;
+    height: 26px !important;
+    font-size: 0.75rem !important;
+  }
+  .btn-save, .btn-review, .btn-clear, .btn-prev, .btn-next {
+    font-size: 0.8rem !important;
+    padding: 9px 6px !important;
+    min-height: 42px !important;
+  }
+
   /* CBT NAT Virtual Keypad */
   .nat-keypad {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 6px !important;
   }
   .nat-key {
-    padding: 10px;
-    font-size: 0.95rem;
+    padding: 10px !important;
+    font-size: 0.95rem !important;
   }
 
   /* CBT Palette Grid */
   .palette-grid {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 5px;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 5px !important;
+  }
+  .palette-btn {
+    height: 36px !important;
+    font-size: 0.76rem !important;
+  }
+  .candidate-card {
+    padding: 10px 12px !important;
+  }
+  .scorecard-banner > div:last-child > div > div:first-child {
+    font-size: 1.3rem !important;
   }
 }
 
 /* ── Ultra-Compact Mobile (320px - 360px) ── */
 @media (max-width: 360px) {
-  .container { padding: 0 10px; }
+  .container { padding: 0 8px !important; }
   .nav-container { padding: 0 8px; }
   .logo-name { font-size: 0.95rem; }
   .logo-sub { font-size: 0.55rem; }
@@ -3482,12 +3805,53 @@ img, svg, canvas, video {
 
   .subject-grid { grid-template-columns: 1fr !important; }
   .stats-grid { grid-template-columns: 1fr !important; }
-  .exam-controls { grid-template-columns: 1fr; }
-  .result-grid-stats { grid-template-columns: 1fr !important; }
+  .exam-controls { grid-template-columns: 1fr !important; gap: 6px !important; }
+  .btn-save { order: -1 !important; }
+  .result-grid-stats { grid-template-columns: 1fr !important; gap: 6px !important; }
 
   .science-illustration {
     width: 250px;
     height: 250px;
+  }
+
+  /* Question & Solution Viewports (320px - 360px) */
+  .question-panel, .pyq-card, .daily-q-card {
+    padding: 12px 8px !important;
+  }
+  .pyq-sol-box, .dq-solution {
+    padding: 10px 8px !important;
+  }
+  .formula-badge-box {
+    padding: 8px 6px !important;
+  }
+  .math-display {
+    padding: 6px 6px !important;
+    font-size: 0.88rem !important;
+  }
+  .palette-grid {
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 4px !important;
+  }
+  .palette-btn {
+    height: 32px !important;
+    font-size: 0.7rem !important;
+    border-radius: 4px !important;
+  }
+  .q-text, .dq-qtext, .pyq-sol-box p, .sol-body p {
+    font-size: 14.5px !important;
+    line-height: 1.6 !important;
+  }
+  .option-btn, .dq-option {
+    padding: 8px 6px !important;
+  }
+  .opt-num, .opt-label {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 0.72rem !important;
+  }
+  .scorecard-banner > div:last-child {
+    grid-template-columns: 1fr !important;
+    gap: 6px !important;
   }
 }
 
