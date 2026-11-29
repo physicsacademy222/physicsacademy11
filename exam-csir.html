@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
@@ -51,6 +51,13 @@
     .paper-pattern-table th {
       background: rgba(37,99,235,0.15);
       color: var(--accent-cyan);
+    }
+    @media (max-width: 768px) {
+      .paper-pattern-table th, .paper-pattern-table td { padding: 8px 10px; font-size: 0.82rem; }
+    }
+    @media (max-width: 480px) {
+      .paper-pattern-table { font-size: 0.75rem; }
+      .paper-pattern-table th, .paper-pattern-table td { padding: 6px 8px; }
     }
   </style>
 </head>
@@ -159,6 +166,10 @@
         <div class="nav-item-wrap">
           <a href="contact.html" class="nav-link">Contact</a>
         </div>
+              <div class="nav-mobile-auth">
+          <a href="login.html" class="btn-mobile-login"><i data-lucide="log-in" width="16" height="16"></i> Login</a>
+          <a href="register.html" class="btn-mobile-register"><i data-lucide="user-plus" width="16" height="16"></i> Get Started</a>
+        </div>
       </div>
 
       <div class="nav-actions">
@@ -197,14 +208,14 @@
   <!-- SECTION: EXAMINATION OVERVIEW & PATTERN -->
   <section class="section-padding" style="padding-top:40px;">
     <div class="container">
-      <div class="why-grid" style="grid-template-columns: 2fr 1fr; margin-bottom:40px;">
+      <div class="exam-split-grid" style="margin-bottom:40px;">
         <div class="glass-card" style="padding:32px;">
           <h2 style="font-size:1.5rem; margin-bottom:12px;">CSIR NET Examination Structure</h2>
           <p style="color:var(--text-secondary); line-height:1.7; font-size:0.92rem;">
             The CSIR UGC NET examination in Physical Sciences is a single-paper Computer-Based Test (CBT) consisting of 200 marks with a duration of 3 hours. The question paper is divided into three distinct sections:
           </p>
 
-          <table class="paper-pattern-table">
+          <div class="table-responsive"><table class="paper-pattern-table">
             <thead>
               <tr>
                 <th>Section</th>

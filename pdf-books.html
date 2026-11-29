@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
@@ -120,6 +120,27 @@
       background: rgba(37,99,235,0.15);
       color: var(--text-primary);
     }
+    @media (max-width: 768px) {
+      .pdf-toolbar {
+        height: auto;
+        padding: 10px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pdf-tools-left, .pdf-tools-center, .pdf-tools-right {
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .pdf-tool-btn { font-size: 0.78rem; padding: 5px 8px; }
+      .pdf-sidebar { width: 200px; }
+      .pdf-content-area { padding: 16px 10px; }
+      .pdf-page-sheet { padding: 24px 16px; min-height: auto; }
+    }
+    @media (max-width: 480px) {
+      .pdf-sidebar { display: none !important; }
+      .pdf-content-area { padding: 10px 6px; }
+      .pdf-page-sheet { padding: 16px 12px; }
+    }
   </style>
 </head>
 <body>
@@ -227,6 +248,10 @@
         <div class="nav-item-wrap">
           <a href="contact.html" class="nav-link">Contact</a>
         </div>
+              <div class="nav-mobile-auth">
+          <a href="login.html" class="btn-mobile-login"><i data-lucide="log-in" width="16" height="16"></i> Login</a>
+          <a href="register.html" class="btn-mobile-register"><i data-lucide="user-plus" width="16" height="16"></i> Get Started</a>
+        </div>
       </div>
 
       <div class="nav-actions">
@@ -305,7 +330,7 @@
       </div>
 
       <!-- Books Grid -->
-      <div class="books-grid" id="libraryBooksGrid" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="books-grid" id="libraryBooksGrid">
         <!-- Populated by JavaScript -->
       </div>
     </div>

@@ -92,6 +92,39 @@ function toggleMobileMenu() {
   const isOpen = menu.classList.toggle('open');
   hamburger?.classList.toggle('active', isOpen);
   document.body.style.overflow = isOpen ? 'hidden' : '';
+
+  // Manage/create backdrop
+  let backdrop = document.getElementById('navBackdrop');
+  if (!backdrop) {
+    backdrop = document.createElement('div');
+    backdrop.id = 'navBackdrop';
+    backdrop.className = 'nav-backdrop';
+    backdrop.addEventListener('click', () => {
+      menu.classList.remove('open');
+      hamburger?.classList.remove('active');
+      document.body.style.overflow = '';
+      backdrop.classList.remove('open');
+    });
+    document.body.appendChild(backdrop);
+  }
+  backdrop.classList.toggle('open', isOpen);
+}
+
+// Mobile Examinations Dropdown toggle (click-based, not hover)
+function initMobileDropdowns() {
+  if (window.innerWidth > 1024) return;
+  document.querySelectorAll('.nav-dropdown').forEach(dd => {
+    const btn = dd.querySelector('.dropdown-btn');
+    if (!btn) return;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = dd.classList.toggle('open');
+      // Close other open dropdowns
+      document.querySelectorAll('.nav-dropdown.open').forEach(other => {
+        if (other !== dd) other.classList.remove('open');
+      });
+    });
+  });
 }
 
 function scrollToTop() {
@@ -862,6 +895,27 @@ document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initNavbar();
   updateLiveBadges();
+  initMobileDropdowns();
+
+  // Re-init mobile dropdowns on resize
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1024) {
+      // Close mobile menu if screen is widened
+      const menu = document.getElementById('navMenu');
+      const hamburger = document.getElementById('hamburger');
+      const backdrop = document.getElementById('navBackdrop');
+      if (menu?.classList.contains('open')) {
+        menu.classList.remove('open');
+        hamburger?.classList.remove('active');
+        document.body.style.overflow = '';
+        backdrop?.classList.remove('open');
+      }
+      // Reset dropdown states
+      document.querySelectorAll('.nav-dropdown.open').forEach(dd => dd.classList.remove('open'));
+    } else {
+      initMobileDropdowns();
+    }
+  }, { passive: true });
 
   // Page-specific
   if (document.getElementById('particleCanvas')) initParticles();

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
@@ -95,6 +95,15 @@
       animation: pulse 1.5s infinite;
     }
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+    @media (max-width: 768px) {
+      .course-thumbnail { height: 150px; }
+      .video-modal { padding: 12px; }
+      .video-player-container { border-radius: var(--radius-md); }
+    }
+    @media (max-width: 480px) {
+      .course-thumbnail { height: 130px; }
+      .video-modal { padding: 8px; }
+    }
   </style>
 </head>
 <body>
@@ -202,6 +211,10 @@
         <div class="nav-item-wrap">
           <a href="contact.html" class="nav-link">Contact</a>
         </div>
+              <div class="nav-mobile-auth">
+          <a href="login.html" class="btn-mobile-login"><i data-lucide="log-in" width="16" height="16"></i> Login</a>
+          <a href="register.html" class="btn-mobile-register"><i data-lucide="user-plus" width="16" height="16"></i> Get Started</a>
+        </div>
       </div>
 
       <div class="nav-actions">
@@ -279,7 +292,7 @@
       </div>
 
       <!-- Course Cards Grid -->
-      <div class="books-grid" id="coursesGrid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="books-grid" id="coursesGrid">
         <!-- Populated by JS -->
       </div>
     </div>

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
@@ -68,6 +68,15 @@
     }
     .tm-item-val { font-weight: 700; font-size: 0.95rem; color: var(--text-primary); }
     .tm-item-lbl { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
+    @media (max-width: 768px) {
+      .test-meta-grid { grid-template-columns: repeat(2, 1fr) !important; }
+      .test-status-pill { position: static; margin-bottom: 6px; display: inline-flex; }
+      .test-card { padding: 18px 14px; }
+    }
+    @media (max-width: 480px) {
+      .test-meta-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 6px; }
+      .ts-tab-btn { padding: 8px 14px; font-size: 0.82rem; }
+    }
   </style>
 </head>
 <body>
@@ -175,6 +184,10 @@
         <div class="nav-item-wrap">
           <a href="contact.html" class="nav-link">Contact</a>
         </div>
+              <div class="nav-mobile-auth">
+          <a href="login.html" class="btn-mobile-login"><i data-lucide="log-in" width="16" height="16"></i> Login</a>
+          <a href="register.html" class="btn-mobile-register"><i data-lucide="user-plus" width="16" height="16"></i> Get Started</a>
+        </div>
       </div>
 
       <div class="nav-actions">
@@ -237,7 +250,7 @@
       </div>
 
       <!-- Tests Grid -->
-      <div class="exam-grid" id="testsGrid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="exam-grid" id="testsGrid">
         <!-- Populated by JS -->
       </div>
     </div>

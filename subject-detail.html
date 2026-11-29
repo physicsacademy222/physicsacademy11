@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
@@ -143,6 +143,10 @@
         <div class="nav-item-wrap">
           <a href="contact.html" class="nav-link">Contact</a>
         </div>
+              <div class="nav-mobile-auth">
+          <a href="login.html" class="btn-mobile-login"><i data-lucide="log-in" width="16" height="16"></i> Login</a>
+          <a href="register.html" class="btn-mobile-register"><i data-lucide="user-plus" width="16" height="16"></i> Get Started</a>
+        </div>
       </div>
 
       <div class="nav-actions">
@@ -188,7 +192,7 @@
       <div class="subj-view-panel active" id="tabTheory">
         <div class="glass-card" style="padding:32px; margin-bottom:28px;">
           <h3 style="font-size:1.3rem; margin-bottom:14px; color:var(--accent-cyan);">Key Theoretical Foundations &amp; Laws</h3>
-          <div id="theoryFormulasContainer" style="display:grid; grid-template-columns: repeat(2, 1fr); gap:16px;">
+          <div id="theoryFormulasContainer" class="grid-2col" style="gap:16px;">
             <!-- Populated by JS -->
           </div>
         </div>
@@ -196,14 +200,14 @@
 
       <!-- Tab 2: PDF Books -->
       <div class="subj-view-panel" id="tabBooks">
-        <div class="books-grid" id="subjBooksGrid" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="books-grid" id="subjBooksGrid">
           <!-- Populated by JS -->
         </div>
       </div>
 
       <!-- Tab 3: Video Lectures -->
       <div class="subj-view-panel" id="tabLectures">
-        <div class="books-grid" id="subjLecturesGrid" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="books-grid" id="subjLecturesGrid">
           <!-- Populated by JS -->
         </div>
       </div>

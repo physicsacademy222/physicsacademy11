@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
@@ -160,6 +160,16 @@
       justify-content: space-between;
       font-size: 0.78rem;
     }
+    @media (max-width: 768px) {
+      .result-grid-stats { grid-template-columns: repeat(2, 1fr) !important; gap: 10px; }
+      .result-content { padding: 20px 14px; border-radius: var(--radius-lg); }
+      .r-stat-val { font-size: 1.4rem; }
+      .exam-timer { font-size: 1rem; }
+    }
+    @media (max-width: 480px) {
+      .result-grid-stats { grid-template-columns: 1fr 1fr !important; }
+      .nat-key { padding: 8px; font-size: 0.9rem; }
+    }
   </style>
 </head>
 <body>
@@ -266,6 +276,10 @@
         </div>
         <div class="nav-item-wrap">
           <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+              <div class="nav-mobile-auth">
+          <a href="login.html" class="btn-mobile-login"><i data-lucide="log-in" width="16" height="16"></i> Login</a>
+          <a href="register.html" class="btn-mobile-register"><i data-lucide="user-plus" width="16" height="16"></i> Get Started</a>
         </div>
       </div>
 

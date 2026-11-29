@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
@@ -103,7 +103,7 @@
           </button>
         </div>
 
-        <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom:28px;">
+        <div class="stats-grid" style="margin-bottom:28px;">
           <div class="stat-card">
             <div class="stat-icon" style="background:#2563EB;"><i data-lucide="users" width="20" height="20"></i></div>
             <div class="stat-value">4,820</div>
@@ -137,7 +137,7 @@
             <button class="btn-outline" onclick="resetAllLiveStatus()" style="font-size:0.8rem; padding:6px 14px;">Reset All to LIVE</button>
           </div>
           
-          <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px;">
+          <div class="dash-metric-grid" style="gap:16px;">
             <div style="border:1.5px solid #2563EB; border-radius:12px; padding:16px; background:#FFFFFF;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                 <strong>Online Exam</strong>
@@ -192,7 +192,7 @@
         
         <div class="glass-card" style="padding:28px; margin-bottom:28px;">
           <form onsubmit="handleCreateQuestion(event)">
-            <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:16px;">
+            <div class="admin-grid-3" style="gap:16px; margin-bottom:16px;">
               <div>
                 <label class="form-label">Examination Target</label>
                 <select class="form-select" id="qTargetExam" required>
@@ -228,7 +228,7 @@
               <textarea class="form-input" id="qTextInput" rows="3" placeholder="Enter question description..." required></textarea>
             </div>
 
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px;">
+            <div class="grid-2col" style="gap:16px; margin-bottom:16px;">
               <div>
                 <label class="form-label">Option A</label>
                 <input type="text" class="form-input" id="qOptA" placeholder="Option A text or LaTeX..." required />
@@ -247,7 +247,7 @@
               </div>
             </div>
 
-            <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:16px;">
+            <div class="admin-grid-3" style="gap:16px; margin-bottom:16px;">
               <div>
                 <label class="form-label">Correct Option</label>
                 <select class="form-select" id="qCorrectOpt" required>
@@ -277,7 +277,7 @@
         </div>
 
         <h3 style="font-size:1.15rem; margin-bottom:12px;">Active Questions Repository</h3>
-        <table class="admin-data-table">
+        <div class="table-responsive"><table class="admin-data-table">
           <thead>
             <tr>
               <th>ID</th>
@@ -322,7 +322,7 @@
         <h2 style="font-size:1.5rem; margin-bottom:16px;">Publish PDF Study Material</h2>
         <div class="glass-card" style="padding:28px;">
           <form onsubmit="handleBookUpload(event)">
-            <div style="display:grid; grid-template-columns: 2fr 1fr; gap:16px; margin-bottom:16px;">
+            <div class="admin-grid-2-1" style="gap:16px; margin-bottom:16px;">
               <div>
                 <label class="form-label">Book Title</label>
                 <input type="text" class="form-input" placeholder="e.g. Advanced Statistical Physics Notes" required />
@@ -335,7 +335,7 @@
                 </select>
               </div>
             </div>
-            <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; margin-bottom:16px;">
+            <div class="admin-grid-3" style="gap:16px; margin-bottom:16px;">
               <div>
                 <label class="form-label">Target Examination</label>
                 <select class="form-select">
