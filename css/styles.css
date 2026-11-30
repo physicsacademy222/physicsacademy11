@@ -1595,6 +1595,29 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 .btn-show-solution:hover { transform: translateY(-1px); filter: brightness(1.1); }
 
+/* PYQ-specific: single full-width Show Solution button */
+.pyq-controls {
+  display: flex;
+}
+.pyq-sol-btn {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #2563EB, #7C3AED);
+  color: white;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  font-family: 'Inter', sans-serif;
+  white-space: nowrap;
+  transition: all var(--transition);
+  box-sizing: border-box;
+}
+.pyq-sol-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+
 .btn-bookmark-q {
   display: inline-flex;
   align-items: center;
@@ -4014,6 +4037,21 @@ img, svg, canvas, video {
     font-size: 0.82rem !important;
     justify-content: center !important;
     text-align: center !important;
+  }
+
+  /* PYQ full-width Show Solution button on mobile */
+  .pyq-controls {
+    display: flex !important;
+    width: 100% !important;
+  }
+  .pyq-sol-btn {
+    width: 100% !important;
+    flex: none !important;
+    padding: 12px 10px !important;
+    font-size: 0.9rem !important;
+    white-space: nowrap !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
   }
 
   /* Book Cards — ensure single-column responsiveness */

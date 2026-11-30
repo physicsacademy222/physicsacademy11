@@ -471,15 +471,9 @@
             `).join('')}
           </div>
 
-          <div class="dq-controls">
-            <button class="btn-show-solution" onclick="togglePyqSolution(${q.id})">
-              <i data-lucide="eye" width="16" height="16"></i> <span id="solLabel_${q.id}">Show Step-by-Step Solution</span>
-            </button>
-            <button class="btn-bookmark-q" onclick="showToast('Question saved to bookmarks!', 'success')">
-              <i data-lucide="bookmark" width="16" height="16"></i> Bookmark
-            </button>
-            <button class="btn-outline" style="padding:10px 14px; font-size:0.8rem;" onclick="showToast('Feedback noted. Our team will verify this question.', 'info')">
-              <i data-lucide="flag" width="14" height="14"></i> Report Error
+          <div class="dq-controls pyq-controls">
+            <button class="btn-show-solution pyq-sol-btn" onclick="togglePyqSolution(${q.id})">
+              <i data-lucide="eye" width="16" height="16"></i> <span id="solLabel_${q.id}">Show Solution</span>
             </button>
           </div>
 
@@ -534,7 +528,7 @@
       const label = document.getElementById('solLabel_' + qId);
       const isHidden = box.style.display === 'none';
       box.style.display = isHidden ? 'block' : 'none';
-      label.textContent = isHidden ? 'Hide Solution' : 'Show Step-by-Step Solution';
+      label.textContent = isHidden ? 'Hide Solution' : 'Show Solution';
 
       if (isHidden && window.renderMathInElement) {
         renderMathInElement(box, {
