@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
@@ -170,6 +170,15 @@
       .result-grid-stats { grid-template-columns: 1fr 1fr !important; }
       .nat-key { padding: 8px; font-size: 0.9rem; }
     }
+    /* ── Math rendering: overflow, sizing, spacing ─────────────────────── */
+    .q-text, #activeQText { line-height: 1.8; overflow-x: auto; word-break: break-word; }
+    .q-text .katex-display, #activeQText .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; margin: 8px 0; }
+    .opt-content { overflow-x: auto; word-break: break-word; flex: 1; }
+    .opt-content .katex-display { overflow-x: auto; overflow-y: hidden; margin: 2px 0; text-align: left; }
+    .option-btn { display: flex; align-items: flex-start; gap: 10px; text-align: left; min-height: 44px; padding: 10px 14px; }
+    .katex { font-size: 1em; }
+    .katex-display { font-size: 1.05em; }
+    @media (max-width: 600px) { .katex { font-size: 0.95em; } .opt-content { font-size: 0.9rem; } }
   </style>
 </head>
 <body>
@@ -910,6 +919,51 @@
       updateCounts();
     }
 
+    // ── Math normalization ───────────────────────────────────────────────────
+    // Converts over-escaped LaTeX (\\( \\) \\[ \\]) → proper delimiters (\( etc.)
+    // and strips stray markdown noise from question/option text before rendering.
+    function normalizeMath(text) {
+      if (!text) return '';
+      // 1. Remove section-heading contamination (safety net for any remaining data issues)
+      text = text.replace(/\n[\s\S]*?(#\s*PART\s+[ABC]|PART\s+[ABC]\s*[-–—]|Questions\s+\d+[–—-]\d+|Each correct answer carries|marks will be deducted)/gi, '');
+      // 2. Remove markdown formatting noise
+      text = text.replace(/\*{3}([^*]*)\*{3}/g, '$1');
+      text = text.replace(/\*{2}([^*]*)\*{2}/g, '$1');
+      text = text.replace(/`{3}[\s\S]*?`{3}/g, '');
+      text = text.replace(/`([^`]*)`/g, '$1');
+      text = text.replace(/^#{1,6}\s+/gm, '');
+      text = text.replace(/^-{3,}\s*$/gm, '');
+      // 3. Normalize display math: \\[ ... \\] → \[ ... \]  (double-backslash → single)
+      //    Also handle triple/quad escaped versions from older data
+      text = text.replace(/\\{2,}\[/g, '\\[');
+      text = text.replace(/\\{2,}\]/g, '\\]');
+      // 4. Normalize inline math: \\( ... \\) → \( ... \)
+      text = text.replace(/\\{2,}\(/g, '\\(');
+      text = text.replace(/\\{2,}\)/g, '\\)');
+      // 5. Normalize LaTeX commands inside math: \\frac → \frac etc.
+      //    Only collapse double-backslash before known LaTeX command names
+      text = text.replace(/\\{2}(frac|sqrt|dfrac|tfrac|cfrac|alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|iota|kappa|lambda|mu|nu|xi|pi|varpi|rho|varrho|sigma|varsigma|tau|upsilon|phi|varphi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Upsilon|Phi|Psi|Omega|partial|nabla|infty|pm|mp|times|div|cdot|circ|bullet|leq|geq|neq|approx|equiv|sim|simeq|propto|left|right|langle|rangle|lvert|rvert|lVert|rVert|begin|end|text|mathrm|mathbf|mathit|mathcal|mathbb|vec|hat|tilde|bar|dot|ddot|int|iint|iiint|oint|sum|prod|lim|max|min|sup|inf|sin|cos|tan|cot|sec|csc|arcsin|arccos|arctan|exp|log|ln|det|tr|ker|dim|forall|exists|hbar|ell|quad|qquad|over|under|underbrace|overbrace|pmatrix|bmatrix|vmatrix|Vmatrix|matrix|cases|align|equation|gather|Re|Im|to|rightarrow|leftarrow|Rightarrow|Leftarrow|leftrightarrow|Leftrightarrow|uparrow|downarrow|oplus|otimes|odot|bra|ket|braket|not|setminus|subset|supset|cup|cap|in|notin|emptyset)(?=[^a-zA-Z]|$)/g, '\\$1');
+      return text.trim();
+    }
+
+    // ── Render math in a DOM element ─────────────────────────────────────────
+    function renderMathIn(el) {
+      if (!el) return;
+      if (window.renderMathInElement) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '\\[', right: '\\]', display: true },
+            { left: '$$', right: '$$', display: true },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '$',  right: '$',  display: false }
+          ],
+          throwOnError: false,
+          errorColor: '#cc0000',
+          strict: false
+        });
+      }
+    }
+
     function loadQuestionDetails(idx) {
       currentQIndex = idx;
       const qList = (activeQuestionsList && activeQuestionsList.length > 0) ? activeQuestionsList : examQuestionsBank;
@@ -919,7 +973,7 @@
       document.getElementById('activeQSubj').textContent = qData.subj || qData.part || 'Physics';
       document.getElementById('activeQType').textContent = qData.type === 'NAT' ? 'Numerical Answer Type (NAT)' : 'Single Choice (MCQ)';
       document.getElementById('activeQMarks').textContent = qData.marksDisplay || (qData.marks ? ('+' + Number(qData.marks).toFixed(2) + ' / -' + Number(qData.negMarks).toFixed(3)) : '+2.00 / -0.50');
-      document.getElementById('activeQText').innerHTML = qData.question || qData.q;
+      document.getElementById('activeQText').innerHTML = normalizeMath(qData.question || qData.q || '');
 
       // Handle MCQ vs NAT
       const optContainer = document.getElementById('activeOptionsContainer');
@@ -939,7 +993,7 @@
           btn.classList.toggle('selected', studentResponses[idx] === i);
           const content = btn.querySelector('.opt-content');
           if (content && optsArray[i] !== undefined) {
-            content.innerHTML = optsArray[i];
+            content.innerHTML = normalizeMath(String(optsArray[i]));
           }
         });
       }
@@ -948,19 +1002,7 @@
       document.querySelectorAll('.palette-btn').forEach(b => b.classList.remove('pcurrent'));
       document.getElementById('pBtn_' + idx)?.classList.add('pcurrent');
 
-      if (window.renderMath) {
-        renderMath(document.getElementById('questionPanel'));
-      } else if (window.renderMathInElement) {
-        renderMathInElement(document.getElementById('questionPanel'), {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false },
-            { left: '\\[', right: '\\]', display: true },
-            { left: '\\(', right: '\\)', display: false }
-          ],
-          throwOnError: false
-        });
-      }
+      renderMathIn(document.getElementById('questionPanel'));
     }
 
     function selectExamOption(optIndex) {
@@ -1266,7 +1308,7 @@
 
           optsHtml += `
             <div style="padding:8px 12px; border-radius:6px; ${optBorder} ${optBg} color:${optColor}">
-              <strong>(${optLetters[oIdx]})</strong> ${optText}
+              <strong>(${optLetters[oIdx]})</strong> ${normalizeMath(String(optText))}
               ${isKey ? ' <strong style="color:#10B981;">[Correct Answer]</strong>' : ''}
               ${isUser && !isKey ? ' <strong style="color:#EF4444;">[Your Choice]</strong>' : ''}
             </div>
@@ -1280,7 +1322,7 @@
               <span style="font-weight:700; font-size:0.9rem; color:var(--text-primary);">Question ${i + 1} (${q.part || 'Physics'} &middot; ${q.subj || ''})</span>
               ${statusBadge}
             </div>
-            <div style="font-size:0.9rem; color:var(--text-primary); margin-bottom:8px; line-height:1.6;">${q.question || q.q}</div>
+            <div style="font-size:0.9rem; color:var(--text-primary); margin-bottom:8px; line-height:1.6;">${normalizeMath(q.question || q.q || '')}</div>
             ${optsHtml}
             <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:6px; display:flex; gap:16px;">
               <span>Your Answer: <strong>${userLetter}</strong></span>
@@ -1291,17 +1333,7 @@
       }
 
       container.innerHTML = html;
-      if (window.renderMathInElement) {
-        renderMathInElement(container, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false },
-            { left: '\\[', right: '\\]', display: true },
-            { left: '\\(', right: '\\)', display: false }
-          ],
-          throwOnError: false
-        });
-      }
+      renderMathIn(container);
     }
 
     function toggleDetailedAnalysis() {
