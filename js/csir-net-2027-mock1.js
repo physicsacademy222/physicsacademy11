@@ -437,12 +437,12 @@ window.csirNet2027Mock1 = {
                           "marks":  3.5,
                           "negMarks":  0.875,
                           "marksDisplay":  "+3.50 / -0.875",
-                          "question":  "The value of the contour integral\n\n\\[ I=\\oint_C \\frac{z^2+1}{z(z-1)(z-3)}\\,\\mathrm{d}z \\]\n\nwhere \\(C\\) is the circle \\(|z|=2\\), traversed anticlockwise, is",
+                          "question":  "The value of the contour integral\n\n\\[ I = \\oint_C \\frac{z^2+1}{z(z-1)(z-3)}\\,\\mathrm{d}z \\]\n\nwhere \\(C\\) is the circle \\(|z|=2\\), traversed anticlockwise, is",
                           "options":  [
-                                          "\\(\\dfrac{2\\pi i}{3}\\)",
-                                          "\\(-\\dfrac{4\\pi i}{3}\\)",
-                                          "\\(\\dfrac{4\\pi i}{3}\\)",
-                                          "\\(-2\\pi i\\)"
+                                          "\\( \\dfrac{2\\pi i}{3} \\)",
+                                          "\\( -\\dfrac{4\\pi i}{3} \\)",
+                                          "\\( \\dfrac{4\\pi i}{3} \\)",
+                                          "\\( -2\\pi i \\)"
                                       ],
                           "correctAnswer":  "B",
                           "correctIndex":  1
@@ -912,7 +912,7 @@ window.csirNet2027Mock1 = {
                           "marks":  5,
                           "negMarks":  1.25,
                           "marksDisplay":  "+5.00 / -1.25",
-                          "question":  "The Fourier transform of a function is defined by\n\n\\[ \\widetilde f(k)= \\int_{-\\infty}^{\\infty} f(x)e^{-ikx}\\,\\mathrm{d}x. \\]\n\nFor the function\n\n\\[ f(x)=x^2e^{-ax^2}, \\qquad a\u003e0, \\]\n\nthe Fourier transform is",
+                          "question":  "The Fourier transform of a function is defined by\n\n\\[ \\tilde{f}(k) = \\int_{-\\infty}^{\\infty} f(x)e^{-ikx}\\,\\mathrm{d}x \\]\n\nFor the function\n\n\\[ f(x)=x^2e^{-ax^2}, \\qquad a\u003e0, \\]\n\nthe Fourier transform is",
                           "options":  [
                                           "\\[ \\sqrt{\\frac{\\pi}{a}} \\left( \\frac{1}{2a}-\\frac{k^2}{4a^2} \\right)e^{-k^2/(4a)} \\]",
                                           "\\[ \\sqrt{\\frac{\\pi}{a}} \\left( \\frac{1}{2a}+\\frac{k^2}{4a^2} \\right)e^{-k^2/(4a)} \\]",
@@ -1273,7 +1273,7 @@ window.csirNet2027Mock1 = {
                           "marks":  5,
                           "negMarks":  1.25,
                           "marksDisplay":  "+5.00 / -1.25",
-                          "question":  "The Helmholtz free energy of a system near a continuous phase transition is\n\n\\[ F(T,M)=F_0(T) +a(T-T_c)M^2+bM^4-hM, \\]\n\nwhere \\(a,b\u003e0\\).\n\nAt zero external field and for \\(T \u003c T_c\\), the equilibrium susceptibility\n\n\\[ \\chi= \\left(\\frac{\\partial M}{\\partial h}\\right)_T \\]\n\nis",
+                          "question":  "The Helmholtz free energy of a system near a continuous phase transition is\n\n\\[ F(T,M)=F_0(T) + a(T-T_c)M^2 + bM^4 - hM, \\]\n\nwhere \\(a,b\u003e0\\).\n\nAt zero external field and for \\(T\u003cT_c\\), what is the equilibrium magnetic susceptibility \\(\\chi=\\left(\\frac{\\partial M}{\\partial h}\\right)_T\\) evaluated at \\(h=0\\)?",
                           "options":  [
                                           "\\[ \\frac{1}{2a(T_c-T)} \\]",
                                           "\\[ \\frac{1}{4a(T_c-T)} \\]",

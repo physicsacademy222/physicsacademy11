@@ -173,9 +173,9 @@
     /* ── Math rendering: overflow, sizing, spacing ─────────────────────── */
     .q-text, #activeQText { line-height: 1.8; overflow-x: auto; word-break: break-word; }
     .q-text .katex-display, #activeQText .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; margin: 8px 0; }
-    .opt-content { overflow-x: auto; word-break: break-word; flex: 1; }
+    .opt-content { overflow: visible; word-break: break-word; flex: 1; }
     .opt-content .katex-display { overflow-x: auto; overflow-y: hidden; margin: 2px 0; text-align: left; }
-    .option-btn { display: flex; align-items: flex-start; gap: 10px; text-align: left; min-height: 44px; padding: 10px 14px; }
+    .option-btn { display: flex; align-items: center; gap: 12px; text-align: left; min-height: 48px; padding: 10px 16px; overflow: visible; }
     .katex { font-size: 1em; }
     .katex-display { font-size: 1.05em; }
     @media (max-width: 600px) { .katex { font-size: 0.95em; } .opt-content { font-size: 0.9rem; } }
@@ -921,16 +921,42 @@
       text = text.replace(/`([^`]*)`/g, '$1');
       text = text.replace(/^#{1,6}\s+/gm, '');
       text = text.replace(/^-{3,}\s*$/gm, '');
-      // 3. Normalize display math: \\[ ... \\] → \[ ... \]  (double-backslash → single)
-      //    Also handle triple/quad escaped versions from older data
+
+      // 3. Clean stray ChatGPT backslashes: \_ -> _
+      text = text.replace(/\\_/g, '_');
+
+      // 4. Normalize display math: \\[ ... \\] → \[ ... \]  (double-backslash → single)
       text = text.replace(/\\{2,}\[/g, '\\[');
       text = text.replace(/\\{2,}\]/g, '\\]');
-      // 4. Normalize inline math: \\( ... \\) → \( ... \)
+      // 5. Normalize inline math: \\( ... \\) → \( ... \)
       text = text.replace(/\\{2,}\(/g, '\\(');
       text = text.replace(/\\{2,}\)/g, '\\)');
-      // 5. Normalize LaTeX commands inside math: \\frac → \frac etc.
+
+      // 6. Normalize LaTeX commands inside math: \\frac → \frac etc.
       //    Only collapse double-backslash before known LaTeX command names
       text = text.replace(/\\{2}(frac|sqrt|dfrac|tfrac|cfrac|alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|iota|kappa|lambda|mu|nu|xi|pi|varpi|rho|varrho|sigma|varsigma|tau|upsilon|phi|varphi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Upsilon|Phi|Psi|Omega|partial|nabla|infty|pm|mp|times|div|cdot|circ|bullet|leq|geq|neq|approx|equiv|sim|simeq|propto|left|right|langle|rangle|lvert|rvert|lVert|rVert|begin|end|text|mathrm|mathbf|mathit|mathcal|mathbb|vec|hat|tilde|bar|dot|ddot|int|iint|iiint|oint|sum|prod|lim|max|min|sup|inf|sin|cos|tan|cot|sec|csc|arcsin|arccos|arctan|exp|log|ln|det|tr|ker|dim|forall|exists|hbar|ell|quad|qquad|over|under|underbrace|overbrace|pmatrix|bmatrix|vmatrix|Vmatrix|matrix|cases|align|equation|gather|Re|Im|to|rightarrow|leftarrow|Rightarrow|Leftarrow|leftrightarrow|Leftrightarrow|uparrow|downarrow|oplus|otimes|odot|bra|ket|braket|not|setminus|subset|supset|cup|cap|in|notin|emptyset)(?=[^a-zA-Z]|$)/g, '\\$1');
+
+      // 7. CRITICAL FIX FOR HTML TAG CONFLICTS:
+      // Prevent browser HTML parser from misinterpreting '<' and '>' inside math (e.g. T<Tc -> <t_c> tag, 0<s<3 -> <s> tag).
+      // Convert '<' and '\<' to '\lt ', and '>' and '\>' to '\gt ' inside math delimiters so KaTeX renders valid math
+      // without creating DOM elements.
+      text = text.replace(/\\\[([\s\S]*?)\\\]/g, (m, inner) => {
+        let clean = inner.replace(/\\?<\s*/g, ' \\lt ').replace(/\\?>\s*/g, ' \\gt ');
+        return '\\[' + clean + '\\]';
+      });
+      text = text.replace(/\\\(([\s\S]*?)\\\)/g, (m, inner) => {
+        let clean = inner.replace(/\\?<\s*/g, ' \\lt ').replace(/\\?>\s*/g, ' \\gt ');
+        return '\\(' + clean + '\\)';
+      });
+      text = text.replace(/\$\$([\s\S]*?)\$\$/g, (m, inner) => {
+        let clean = inner.replace(/\\?<\s*/g, ' \\lt ').replace(/\\?>\s*/g, ' \\gt ');
+        return '$$' + clean + '$$';
+      });
+      text = text.replace(/\$([^\$\n]+?)\$/g, (m, inner) => {
+        let clean = inner.replace(/\\?<\s*/g, ' \\lt ').replace(/\\?>\s*/g, ' \\gt ');
+        return '$' + clean + '$';
+      });
+
       return text.trim();
     }
 
