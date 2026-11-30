@@ -307,6 +307,19 @@
   <script>
     const mockTestsDatabase = [
       {
+        id: "csir-2027-mock1",
+        title: "CSIR NET Physical Sciences 2027 &ndash; Advanced Mock Test 01",
+        exam: "CSIR NET",
+        format: "Full-Length",
+        access: "free",
+        questions: 75,
+        marks: 277.5,
+        time: 180,
+        desc: "Full Part A, B and C paper with advanced difficulty model questions and official negative marking.",
+        gradient: "linear-gradient(135deg, #10B981, #2563EB)",
+        paperKey: "csir-net-2027-mock1"
+      },
+      {
         id: 1,
         title: "CSIR NET Physical Sciences &ndash; All-India Open Mock 1",
         exam: "CSIR NET",
@@ -456,7 +469,7 @@
             <span>🎯 ${m.marks} Marks</span>
           </div>
 
-          <a href="online-exam.html" class="btn-exam" style="background:${m.gradient}; margin-top:auto;">
+          <a href="online-exam.html${m.paperKey ? '?paper=' + m.paperKey : ''}" class="btn-exam" style="background:${m.gradient}; margin-top:auto;">
             Start Mock Examination <i data-lucide="arrow-right" width="16" height="16"></i>
           </a>
         </div>

@@ -312,17 +312,17 @@
     <div class="container" style="margin-top: 40px;">
       <div class="exam-grid">
         <!-- CSIR Card -->
-        <div class="exam-card glass-card" style="--accent1:#2563EB;--accent2:#7C3AED">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#2563EB,#7C3AED)">CSIR NET &middot; 3 Hours</div>
-          <h3 class="exam-name">CSIR NET Physical Sciences</h3>
-          <p class="exam-desc">Part A General Aptitude + Part B Core Physics + Part C Advanced Physical Sciences.</p>
+        <div class="exam-card glass-card" style="--accent1:#10B981;--accent2:#2563EB">
+          <div class="exam-tag" style="background:linear-gradient(135deg,#10B981,#2563EB)">CSIR NET 2027 &middot; 3 Hours</div>
+          <h3 class="exam-name">CSIR NET Physical Sciences 2027 &ndash; Advanced Mock Test 01</h3>
+          <p class="exam-desc">Part A General Aptitude (Q1-20) + Part B Physical Sciences (Q21-45) + Part C Advanced Physical Sciences (Q46-75).</p>
           <ul class="exam-features">
-            <li><i data-lucide="check" width="14" height="14"></i> 75 Questions &middot; 200 Total Marks</li>
-            <li><i data-lucide="check" width="14" height="14"></i> Negative Marking (25% deduction)</li>
-            <li><i data-lucide="check" width="14" height="14"></i> Verified CSIR Pattern Mock</li>
+            <li><i data-lucide="check" width="14" height="14"></i> 75 Questions &middot; 277.5 Maximum Marks</li>
+            <li><i data-lucide="check" width="14" height="14"></i> Part A (+2/-0.5), Part B (+3.5/-0.875), Part C (+5/-1.25)</li>
+            <li><i data-lucide="check" width="14" height="14"></i> Official Model Examination & Auto-Evaluation</li>
           </ul>
-          <button class="btn-exam" onclick="startExamSelection('CSIR NET Physical Sciences', 180, 75, 200, 0.25)" style="background:linear-gradient(135deg,#2563EB,#7C3AED)">
-            Take CSIR NET Exam <i data-lucide="arrow-right" width="16" height="16"></i>
+          <button class="btn-exam" onclick="startExamSelection('CSIR NET Physical Sciences 2027 – Advanced Mock Test 01', 180, 75, 277.5, 0.25, 'csir-net-2027-mock1')" style="background:linear-gradient(135deg,#10B981,#2563EB)">
+            Take Advanced Mock 01 <i data-lucide="arrow-right" width="16" height="16"></i>
           </button>
         </div>
 
@@ -657,29 +657,41 @@
         </div>
       </div>
 
-      <h4 style="font-size:1rem; margin-bottom:12px;">Subject-wise Breakdown:</h4>
-      <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:24px;">
+      <h4 style="font-size:1rem; margin-bottom:12px;">Section & Subject-wise Breakdown:</h4>
+      <div id="resBreakdownContainer" style="display:flex; flex-direction:column; gap:12px; margin-bottom:24px;">
         <div>
           <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:4px;">
-            <span>Quantum Mechanics</span>
-            <strong style="color:var(--accent-green)">88% (14/16 correct)</strong>
+            <span>Part A: General Aptitude (20 Qs)</span>
+            <strong style="color:var(--accent-green)">32.00 / 40.00 Marks</strong>
           </div>
-          <div class="pb-track"><div class="pb-fill" style="width:88%; background:#10B981;"></div></div>
+          <div class="pb-track"><div class="pb-fill" style="width:80%; background:#10B981;"></div></div>
         </div>
         <div>
           <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:4px;">
-            <span>Classical Mechanics</span>
-            <strong style="color:var(--accent-blue)">75% (12/16 correct)</strong>
+            <span>Part B: Core Physical Sciences (25 Qs)</span>
+            <strong style="color:var(--accent-blue)">63.00 / 87.50 Marks</strong>
           </div>
-          <div class="pb-track"><div class="pb-fill" style="width:75%; background:#2563EB;"></div></div>
+          <div class="pb-track"><div class="pb-fill" style="width:72%; background:#2563EB;"></div></div>
         </div>
         <div>
           <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:4px;">
-            <span>Electromagnetic Theory</span>
-            <strong style="color:var(--accent-yellow)">65% (11/17 correct)</strong>
+            <span>Part C: Advanced Physical Sciences (30 Qs)</span>
+            <strong style="color:var(--accent-yellow)">110.00 / 150.00 Marks</strong>
           </div>
-          <div class="pb-track"><div class="pb-fill" style="width:65%; background:#FBBF24;"></div></div>
+          <div class="pb-track"><div class="pb-fill" style="width:73%; background:#FBBF24;"></div></div>
         </div>
+      </div>
+
+      <!-- Toggle Detailed Analysis & Solutions / Answer Key -->
+      <div style="margin: 20px 0 16px; text-align: center;">
+        <button type="button" class="btn-primary" id="btnToggleAnalysis" onclick="toggleDetailedAnalysis()" style="background:linear-gradient(135deg, #10B981, #2563EB); width:100%; justify-content:center; padding:12px; font-size:0.95rem;">
+          <i data-lucide="check-circle" width="18" height="18"></i>
+          <span>View Detailed Question Analysis & Answer Key (75 Questions)</span>
+        </button>
+      </div>
+
+      <div id="detailedReviewContainer" style="display:none; max-height: 440px; overflow-y: auto; margin-bottom: 20px; padding: 16px; background: rgba(15,23,42,0.03); border: 1.5px solid var(--border-glass); border-radius: var(--radius-md);">
+        <!-- Populated on exam submit -->
       </div>
 
       <div style="display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap;">
@@ -743,18 +755,21 @@
     </div>
   </footer>
 
+  <script src="js/csir-net-2027-mock1.js"></script>
   <script src="js/app.js"></script>
   <script>
     // ════════════════════════════════════════════════════════
     // ONLINE EXAM ENGINE SPECIFIC SCRIPT
     // ════════════════════════════════════════════════════════
-    let selectedExamName = 'CSIR NET Physical Sciences';
+    let selectedExamName = 'CSIR NET Physical Sciences 2027 – Advanced Mock Test 01';
+    let currentPaperKey = 'csir-net-2027-mock1';
     let examDurationMin = 180;
     let totalQuestionsCount = 75;
-    let maxExamMarks = 200;
+    let maxExamMarks = 277.5;
     let negMarkRatio = 0.25;
+    let activeQuestionsList = (window.csirNet2027Mock1 && window.csirNet2027Mock1.questions) ? window.csirNet2027Mock1.questions : [];
 
-    // Real physics questions bank with KaTeX
+    // Real physics questions bank fallback with KaTeX
     const examQuestionsBank = [
       {
         q: "The Hamiltonian of a one-dimensional quantum harmonic oscillator is $\\hat{H} = \\frac{\\hat{p}^2}{2m} + \\frac{1}{2}m\\omega^2\\hat{x}^2$. The ground state energy eigenvalue is:",
@@ -826,17 +841,27 @@
     let studentResponses = {}; // { index: selectedOption }
     let studentStatus = {}; // 'answered', 'unanswered', 'marked', 'marked-answered', 'not-visited'
 
-    function startExamSelection(name, min, qCount, marks, neg) {
+    function startExamSelection(name, min, qCount, marks, neg, paperKey) {
       selectedExamName = name;
       examDurationMin = min;
       totalQuestionsCount = qCount;
       maxExamMarks = marks;
       negMarkRatio = neg;
+      currentPaperKey = paperKey || (name.includes('CSIR NET') ? 'csir-net-2027-mock1' : '');
+
+      if ((currentPaperKey === 'csir-net-2027-mock1' || name.includes('CSIR NET')) && window.csirNet2027Mock1 && window.csirNet2027Mock1.questions) {
+        activeQuestionsList = window.csirNet2027Mock1.questions;
+        totalQuestionsCount = window.csirNet2027Mock1.totalQuestions || 75;
+        maxExamMarks = window.csirNet2027Mock1.maxMarks || 277.5;
+        examDurationMin = window.csirNet2027Mock1.durationMinutes || 180;
+      } else {
+        activeQuestionsList = examQuestionsBank;
+      }
 
       document.getElementById('instExamBadge').textContent = name.split(' ')[0] + ' ' + (name.split(' ')[1] || '');
-      document.getElementById('instExamTitle').textContent = name + ' 2027';
-      document.getElementById('instDuration').textContent = min + ' Minutes';
-      document.getElementById('instMarks').textContent = marks + ' Marks';
+      document.getElementById('instExamTitle').textContent = name;
+      document.getElementById('instDuration').textContent = examDurationMin + ' Minutes';
+      document.getElementById('instMarks').textContent = maxExamMarks + ' Marks';
 
       document.getElementById('selectionView').style.display = 'none';
       document.getElementById('instructionView').style.display = 'block';
@@ -859,6 +884,10 @@
       document.getElementById('mainFooter').style.display = 'none';
       document.getElementById('cbtInterface').style.display = 'block';
       document.getElementById('cbtExamTitle').textContent = selectedExamName;
+
+      // Reset test responses
+      studentResponses = {};
+      studentStatus = {};
 
       initPaletteGrid();
       startExamTimer(examDurationMin);
@@ -883,13 +912,14 @@
 
     function loadQuestionDetails(idx) {
       currentQIndex = idx;
-      const qData = examQuestionsBank[idx % examQuestionsBank.length];
+      const qList = (activeQuestionsList && activeQuestionsList.length > 0) ? activeQuestionsList : examQuestionsBank;
+      const qData = qList[idx % qList.length];
 
       document.getElementById('activeQNo').textContent = 'Q. ' + (idx + 1);
-      document.getElementById('activeQSubj').textContent = qData.subj;
+      document.getElementById('activeQSubj').textContent = qData.subj || qData.part || 'Physics';
       document.getElementById('activeQType').textContent = qData.type === 'NAT' ? 'Numerical Answer Type (NAT)' : 'Single Choice (MCQ)';
-      document.getElementById('activeQMarks').textContent = qData.marks;
-      document.getElementById('activeQText').innerHTML = qData.q;
+      document.getElementById('activeQMarks').textContent = qData.marksDisplay || (qData.marks ? ('+' + Number(qData.marks).toFixed(2) + ' / -' + Number(qData.negMarks).toFixed(3)) : '+2.00 / -0.50');
+      document.getElementById('activeQText').innerHTML = qData.question || qData.q;
 
       // Handle MCQ vs NAT
       const optContainer = document.getElementById('activeOptionsContainer');
@@ -904,10 +934,13 @@
         natContainer.style.display = 'none';
 
         const optButtons = optContainer.querySelectorAll('.option-btn');
+        const optsArray = qData.options || qData.opts || [];
         optButtons.forEach((btn, i) => {
           btn.classList.toggle('selected', studentResponses[idx] === i);
           const content = btn.querySelector('.opt-content');
-          if (content && qData.opts[i]) content.innerHTML = qData.opts[i];
+          if (content && optsArray[i] !== undefined) {
+            content.innerHTML = optsArray[i];
+          }
         });
       }
 
@@ -921,7 +954,9 @@
         renderMathInElement(document.getElementById('questionPanel'), {
           delimiters: [
             { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false }
+            { left: '$', right: '$', display: false },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '\\(', right: '\\)', display: false }
           ],
           throwOnError: false
         });
@@ -1094,26 +1129,193 @@
       document.getElementById('cbtInterface').style.display = 'none';
       document.getElementById('resultModal').style.display = 'flex';
 
-      // Calculate sample realistic score
+      const qList = (activeQuestionsList && activeQuestionsList.length > 0) ? activeQuestionsList : examQuestionsBank;
+      
       let correct = 0;
-      let totalAnswered = Object.keys(studentResponses).length;
-      Object.keys(studentResponses).forEach(k => {
-        const q = examQuestionsBank[k % examQuestionsBank.length];
-        if (q.type === 'NAT') {
-          if (studentResponses[k] == q.ans) correct++;
+      let incorrect = 0;
+      let unattempted = 0;
+      let totalMarksObtained = 0.0;
+      let totalAttempted = 0;
+
+      let sectionBreakdown = {
+        'Part A': { title: 'Part A: General Aptitude', correct: 0, total: 20, marksObtained: 0, maxMarks: 40 },
+        'Part B': { title: 'Part B: Core Physical Sciences', correct: 0, total: 25, marksObtained: 0, maxMarks: 87.5 },
+        'Part C': { title: 'Part C: Advanced Physical Sciences', correct: 0, total: 30, marksObtained: 0, maxMarks: 150 }
+      };
+
+      for (let i = 0; i < totalQuestionsCount; i++) {
+        const q = qList[i % qList.length];
+        const resp = studentResponses[i];
+        const part = q.part || (i < 20 ? 'Part A' : (i < 45 ? 'Part B' : 'Part C'));
+        const qMark = Number(q.marks || 2.0);
+        const qNeg = Number(q.negMarks !== undefined ? q.negMarks : (qMark * negMarkRatio));
+
+        if (resp !== undefined && resp !== null && resp !== '') {
+          totalAttempted++;
+          let isCorrect = false;
+          if (q.type === 'NAT') {
+            isCorrect = (parseFloat(resp) === parseFloat(q.correctAnswer || q.ans));
+          } else {
+            const expIdx = q.correctIndex !== undefined ? q.correctIndex : q.ans;
+            isCorrect = (resp === expIdx);
+          }
+
+          if (isCorrect) {
+            correct++;
+            totalMarksObtained += qMark;
+            if (sectionBreakdown[part]) {
+              sectionBreakdown[part].correct++;
+              sectionBreakdown[part].marksObtained += qMark;
+            }
+          } else {
+            incorrect++;
+            totalMarksObtained -= qNeg;
+            if (sectionBreakdown[part]) {
+              sectionBreakdown[part].marksObtained -= qNeg;
+            }
+          }
         } else {
-          if (studentResponses[k] === q.ans) correct++;
+          unattempted++;
         }
-      });
+      }
 
-      const incorrect = totalAnswered - correct;
-      const score = Math.max(0, (correct * 2) - (incorrect * (2 * negMarkRatio))).toFixed(2);
-      const acc = totalAnswered > 0 ? Math.round((correct / totalAnswered) * 100) : 0;
+      const scoreDisplay = Math.max(0, totalMarksObtained).toFixed(2);
+      const acc = totalAttempted > 0 ? Math.round((correct / totalAttempted) * 100) : 0;
+      const timeTakenMin = Math.max(1, Math.round((examDurationMin * 60 - examTotalSeconds) / 60));
 
-      document.getElementById('resScore').textContent = score + ' / ' + maxExamMarks;
+      document.getElementById('resScore').textContent = scoreDisplay + ' / ' + maxExamMarks;
       document.getElementById('resAccuracy').textContent = acc + '%';
-      document.getElementById('resAttempted').textContent = totalAnswered + ' / ' + totalQuestionsCount;
-      document.getElementById('resTimeTaken').textContent = Math.round((examDurationMin * 60 - examTotalSeconds) / 60) + ' min';
+      document.getElementById('resAttempted').textContent = totalAttempted + ' / ' + totalQuestionsCount;
+      document.getElementById('resTimeTaken').textContent = timeTakenMin + ' min';
+
+      // Render Section-wise breakdown
+      const breakdownEl = document.getElementById('resBreakdownContainer');
+      if (breakdownEl) {
+        let bHtml = '';
+        Object.keys(sectionBreakdown).forEach(key => {
+          const sec = sectionBreakdown[key];
+          const pct = sec.total > 0 ? Math.max(0, Math.round((sec.correct / sec.total) * 100)) : 0;
+          const secMarks = Math.max(0, sec.marksObtained).toFixed(2);
+          bHtml += `
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:4px;">
+                <span><strong>${sec.title}</strong> (${sec.correct}/${sec.total} Correct)</span>
+                <strong style="color:var(--accent-green)">${secMarks} / ${sec.maxMarks} Marks (${pct}%)</strong>
+              </div>
+              <div class="pb-track"><div class="pb-fill" style="width:${pct}%; background:var(--gradient-main);"></div></div>
+            </div>
+          `;
+        });
+        breakdownEl.innerHTML = bHtml;
+      }
+
+      // Build Detailed Review & Solutions (Answers shown strictly after submission)
+      buildDetailedReview(qList);
+    }
+
+    function buildDetailedReview(qList) {
+      const container = document.getElementById('detailedReviewContainer');
+      if (!container) return;
+
+      let html = '<h4 style="margin:0 0 16px; font-size:1.1rem; color:var(--text-primary); border-bottom:1px solid var(--border-glass); padding-bottom:8px;">Question-wise Answer Key & Detailed Review</h4>';
+      
+      const optLetters = ['A', 'B', 'C', 'D'];
+
+      for (let i = 0; i < totalQuestionsCount; i++) {
+        const q = qList[i % qList.length];
+        const resp = studentResponses[i];
+        const hasResp = resp !== undefined && resp !== null && resp !== '';
+        const expIdx = q.correctIndex !== undefined ? q.correctIndex : q.ans;
+        const expLetter = q.correctAnswer || optLetters[expIdx] || 'A';
+        const userLetter = hasResp ? (optLetters[resp] || resp) : 'Not Attempted';
+        
+        let isCorrect = false;
+        if (hasResp) {
+          if (q.type === 'NAT') {
+            isCorrect = (parseFloat(resp) === parseFloat(q.correctAnswer || q.ans));
+          } else {
+            isCorrect = (resp === expIdx);
+          }
+        }
+
+        let statusBadge = '';
+        if (!hasResp) {
+          statusBadge = '<span style="background:rgba(148,163,184,0.2); color:#64748B; font-weight:700; padding:3px 8px; border-radius:4px; font-size:0.75rem;">Not Attempted (0.00)</span>';
+        } else if (isCorrect) {
+          statusBadge = `<span style="background:rgba(16,185,129,0.15); color:#10B981; font-weight:700; padding:3px 8px; border-radius:4px; font-size:0.75rem;">Correct (+${q.marks})</span>`;
+        } else {
+          statusBadge = `<span style="background:rgba(239,68,68,0.15); color:#EF4444; font-weight:700; padding:3px 8px; border-radius:4px; font-size:0.75rem;">Incorrect (-${q.negMarks})</span>`;
+        }
+
+        const opts = q.options || q.opts || [];
+        let optsHtml = '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0; font-size:0.85rem;">';
+        opts.forEach((optText, oIdx) => {
+          const isUser = hasResp && resp === oIdx;
+          const isKey = expIdx === oIdx;
+          let optBorder = 'border:1px solid #E2E8F0;';
+          let optBg = 'background:#F8FAFC;';
+          let optColor = '#1E293B;';
+
+          if (isKey) {
+            optBorder = 'border:1.5px solid #10B981;';
+            optBg = 'background:rgba(16,185,129,0.12);';
+          } else if (isUser && !isCorrect) {
+            optBorder = 'border:1.5px solid #EF4444;';
+            optBg = 'background:rgba(239,68,68,0.1);';
+          }
+
+          optsHtml += `
+            <div style="padding:8px 12px; border-radius:6px; ${optBorder} ${optBg} color:${optColor}">
+              <strong>(${optLetters[oIdx]})</strong> ${optText}
+              ${isKey ? ' <strong style="color:#10B981;">[Correct Answer]</strong>' : ''}
+              ${isUser && !isKey ? ' <strong style="color:#EF4444;">[Your Choice]</strong>' : ''}
+            </div>
+          `;
+        });
+        optsHtml += '</div>';
+
+        html += `
+          <div style="padding:14px; margin-bottom:14px; background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+              <span style="font-weight:700; font-size:0.9rem; color:var(--text-primary);">Question ${i + 1} (${q.part || 'Physics'} &middot; ${q.subj || ''})</span>
+              ${statusBadge}
+            </div>
+            <div style="font-size:0.9rem; color:var(--text-primary); margin-bottom:8px; line-height:1.6;">${q.question || q.q}</div>
+            ${optsHtml}
+            <div style="font-size:0.82rem; color:var(--text-secondary); margin-top:6px; display:flex; gap:16px;">
+              <span>Your Answer: <strong>${userLetter}</strong></span>
+              <span>Official Key: <strong style="color:#10B981;">(${expLetter})</strong></span>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+      if (window.renderMathInElement) {
+        renderMathInElement(container, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function toggleDetailedAnalysis() {
+      const container = document.getElementById('detailedReviewContainer');
+      const btn = document.getElementById('btnToggleAnalysis');
+      if (!container) return;
+      const isHidden = container.style.display === 'none';
+      container.style.display = isHidden ? 'block' : 'none';
+      if (btn) {
+        btn.innerHTML = isHidden 
+          ? '<i data-lucide="chevron-up" width="18" height="18"></i> <span>Hide Question Analysis & Answer Key</span>' 
+          : '<i data-lucide="check-circle" width="18" height="18"></i> <span>View Detailed Question Analysis & Answer Key (75 Questions)</span>';
+        if (window.lucide) lucide.createIcons();
+      }
     }
 
     function closeResultAndRestart() {
@@ -1121,6 +1323,15 @@
       document.getElementById('mainFooter').style.display = 'block';
       document.getElementById('selectionView').style.display = 'block';
     }
+
+    // Auto-initialize if opened with paper query parameter
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const paper = urlParams.get('paper') || urlParams.get('mock') || urlParams.get('exam');
+      if (paper === 'csir-net-2027-mock1' || paper === 'csir-2027-mock1' || paper === '10' || paper === 'csir') {
+        startExamSelection('CSIR NET Physical Sciences 2027 – Advanced Mock Test 01', 180, 75, 277.5, 0.25, 'csir-net-2027-mock1');
+      }
+    });
   </script>
 </body>
 </html>
