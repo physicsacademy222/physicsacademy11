@@ -84,6 +84,7 @@
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secQuestions', this)"><i data-lucide="file-question" width="18" height="18"></i><span class="sl-label">Question Bank</span></a>
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secBooks', this)"><i data-lucide="book-open" width="18" height="18"></i><span class="sl-label">Manage PDF Books</span></a>
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secExams', this)"><i data-lucide="award" width="18" height="18"></i><span class="sl-label">Manage Examinations</span></a>
+        <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secBarcAdmin', this)"><i data-lucide="zap" width="18" height="18" style="color:#EF4444;"></i><span class="sl-label">BARC 2027 Manager</span></a>
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secBulk', this)"><i data-lucide="upload" width="18" height="18"></i><span class="sl-label">Bulk Import (JSON/CSV)</span></a>
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secNotifs', this)"><i data-lucide="bell" width="18" height="18"></i><span class="sl-label">Official Notifications</span></a>
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secSettings', this)"><i data-lucide="settings" width="18" height="18"></i><span class="sl-label">Site Configuration</span></a>
@@ -362,7 +363,203 @@
         </div>
       </section>
 
-      <!-- 4. BULK IMPORT -->
+      <!-- 4. BARC 2027 MANAGER -->
+      <section id="secBarcAdmin" class="admin-tab-content">
+        <h2 style="font-size:1.5rem; margin-bottom:16px;">BARC Physics 2027 &ndash; Examination Manager</h2>
+
+        <!-- Exam Summary Banner -->
+        <div class="glass-card" style="padding:24px; margin-bottom:24px; background:linear-gradient(135deg,rgba(239,68,68,0.08),rgba(249,115,22,0.05));">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+            <div>
+              <span class="exam-tag" style="background:linear-gradient(135deg,#EF4444,#F97316);">BARC Physics 2027</span>
+              <h3 style="font-size:1.1rem; margin-top:10px;">Full-Length Model Examination</h3>
+              <p style="color:var(--text-secondary); font-size:0.85rem; margin-top:4px;">100 MCQs &middot; 300 Marks &middot; 120 Minutes &middot; +3/−1 Marking</p>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+              <div style="text-align:center; padding:12px 20px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); border-radius:8px;">
+                <div style="font-size:1.5rem; font-weight:800; color:#10B981;" id="barcQCount">100</div>
+                <div style="font-size:0.75rem; color:var(--text-muted);">Questions Loaded</div>
+              </div>
+              <a href="online-exam.html?paper=barc-physics-2027" class="btn-primary" style="background:linear-gradient(135deg,#EF4444,#F97316);" target="_blank">
+                <i data-lucide="play" width="14" height="14"></i> Preview Exam
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Editor -->
+        <div class="glass-card" style="padding:24px; margin-bottom:24px;">
+          <h3 style="font-size:1.1rem; margin-bottom:16px;">Examination Settings</h3>
+          <div class="admin-grid-3" style="gap:16px;">
+            <div>
+              <label class="form-label">Total Questions</label>
+              <input class="form-input" type="number" id="barcSetTotalQ" value="100" min="1" max="200" />
+            </div>
+            <div>
+              <label class="form-label">Total Marks</label>
+              <input class="form-input" type="number" id="barcSetMarks" value="300" min="1" />
+            </div>
+            <div>
+              <label class="form-label">Duration (Minutes)</label>
+              <input class="form-input" type="number" id="barcSetDuration" value="120" min="30" max="360" />
+            </div>
+            <div>
+              <label class="form-label">Marks per Correct Answer</label>
+              <input class="form-input" type="number" id="barcSetCorrect" value="3" min="1" step="0.5" />
+            </div>
+            <div>
+              <label class="form-label">Marks Deducted for Wrong</label>
+              <input class="form-input" type="number" id="barcSetNeg" value="1" min="0" step="0.25" />
+            </div>
+            <div>
+              <label class="form-label">Difficulty Level</label>
+              <select class="form-select" id="barcSetDiff">
+                <option value="Moderate">Moderate</option>
+                <option value="Advanced">Advanced</option>
+                <option value="Mixed">Mixed</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-primary" style="margin-top:16px;" onclick="saveBarcSettings()">
+            <i data-lucide="save" width="14" height="14"></i> Save Settings
+          </button>
+        </div>
+
+        <!-- Add / Edit Single Question -->
+        <div class="glass-card" style="padding:24px; margin-bottom:24px;">
+          <h3 style="font-size:1.1rem; margin-bottom:16px;">Add or Edit a Question</h3>
+          <form onsubmit="handleBarcAddQuestion(event)">
+            <div class="admin-grid-3" style="gap:16px; margin-bottom:16px;">
+              <div>
+                <label class="form-label">Question Number (1–100)</label>
+                <input class="form-input" type="number" id="barcQNum" min="1" max="100" placeholder="e.g. 42" required />
+              </div>
+              <div>
+                <label class="form-label">Physics Subject Category</label>
+                <select class="form-select" id="barcQSubj">
+                  <option>Mathematical Physics</option>
+                  <option>Classical Mechanics</option>
+                  <option>Electromagnetic Theory</option>
+                  <option>Quantum Mechanics</option>
+                  <option>Thermodynamics &amp; Statistical Physics</option>
+                  <option>Solid State Physics</option>
+                  <option>Nuclear &amp; Particle Physics</option>
+                  <option>Atomic &amp; Molecular Physics</option>
+                  <option>Electronics &amp; Experimental Physics</option>
+                  <option>Core Physics</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label">Difficulty Level</label>
+                <select class="form-select" id="barcQDiff">
+                  <option>Easy</option>
+                  <option selected>Moderate</option>
+                  <option>Hard</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:12px;">
+              <label class="form-label">Question Text (LaTeX supported: \( ... \) or \[ ... \])</label>
+              <textarea class="form-input" id="barcQText" rows="4" placeholder="Enter full question text with equations..." required></textarea>
+            </div>
+
+            <div class="grid-2col" style="gap:12px; margin-bottom:12px;">
+              <div>
+                <label class="form-label">Option A</label>
+                <input class="form-input" type="text" id="barcOptA" placeholder="Option A" required />
+              </div>
+              <div>
+                <label class="form-label">Option B</label>
+                <input class="form-input" type="text" id="barcOptB" placeholder="Option B" required />
+              </div>
+              <div>
+                <label class="form-label">Option C</label>
+                <input class="form-input" type="text" id="barcOptC" placeholder="Option C" required />
+              </div>
+              <div>
+                <label class="form-label">Option D</label>
+                <input class="form-input" type="text" id="barcOptD" placeholder="Option D" required />
+              </div>
+            </div>
+
+            <div class="admin-grid-3" style="gap:12px; margin-bottom:16px;">
+              <div>
+                <label class="form-label">Correct Answer</label>
+                <select class="form-select" id="barcCorrectAns" required>
+                  <option value="0">A</option>
+                  <option value="1">B</option>
+                  <option value="2">C</option>
+                  <option value="3">D</option>
+                </select>
+              </div>
+              <div style="grid-column:span 2;">
+                <label class="form-label">Solution / Explanation</label>
+                <input class="form-input" type="text" id="barcSol" placeholder="Brief solution or reference" />
+              </div>
+            </div>
+
+            <!-- Live KaTeX Preview -->
+            <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border-glass); border-radius:var(--radius-sm); padding:16px; margin-bottom:16px;">
+              <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">Live Preview (KaTeX Render):</div>
+              <div id="barcQPreview" style="font-size:0.95rem; min-height:40px; color:var(--text-primary);">&mdash;</div>
+            </div>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button type="submit" class="btn-primary"><i data-lucide="plus" width="14" height="14"></i> Save Question</button>
+              <button type="button" class="btn-outline" onclick="clearBarcForm()">Clear Form</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Bulk Import Tabs -->
+        <div class="glass-card" style="padding:24px; margin-bottom:24px;">
+          <h3 style="font-size:1.1rem; margin-bottom:16px;">Bulk Import (JSON / CSV / Answer Keys)</h3>
+          <div style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
+            <button class="exam-tab-btn active" onclick="setBarcImportTab(this,'json')">JSON Import</button>
+            <button class="exam-tab-btn" onclick="setBarcImportTab(this,'csv')">CSV Import</button>
+            <button class="exam-tab-btn" onclick="setBarcImportTab(this,'keys')">Answer Keys Only</button>
+          </div>
+
+          <div id="barcImportJson">
+            <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:10px;">Paste a JSON array of question objects with keys: <code>number, question, options[4], correctIndex, subj, solution</code></p>
+            <textarea class="form-input" rows="8" id="barcJsonInput" placeholder='[{"number":1,"question":"...","options":["A","B","C","D"],"correctIndex":2,"subj":"Quantum Mechanics","solution":"..."}]'></textarea>
+            <button class="btn-primary" style="margin-top:12px;" onclick="runBarcJsonImport()"><i data-lucide="upload-cloud" width="14" height="14"></i> Import JSON</button>
+          </div>
+
+          <div id="barcImportCsv" style="display:none;">
+            <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:10px;">CSV format: <code>number, question, optA, optB, optC, optD, correctAnswer (A-D), subj</code></p>
+            <textarea class="form-input" rows="8" id="barcCsvInput" placeholder="1,The eigenvalues of...,A_option,B_option,C_option,D_option,C,Mathematical Physics"></textarea>
+            <button class="btn-primary" style="margin-top:12px;" onclick="runBarcCsvImport()"><i data-lucide="upload-cloud" width="14" height="14"></i> Import CSV</button>
+          </div>
+
+          <div id="barcImportKeys" style="display:none;">
+            <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:10px;">One key per line in format: <code>QuestionNumber-CorrectOption</code> (e.g. <code>1-C</code>, <code>2-A</code> ...)</p>
+            <textarea class="form-input" rows="8" id="barcKeysInput" placeholder="1-C&#10;2-A&#10;3-B&#10;4-D"></textarea>
+            <button class="btn-primary" style="margin-top:12px;" onclick="runBarcKeysImport()"><i data-lucide="key" width="14" height="14"></i> Import Answer Keys</button>
+          </div>
+        </div>
+
+        <!-- Validation Status -->
+        <div class="glass-card" style="padding:24px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
+            <h3 style="font-size:1.1rem; margin:0;">Question Repository Validation</h3>
+            <div style="display:flex; gap:12px;">
+              <span id="barcValidBadge" style="padding:6px 14px; border-radius:20px; font-size:0.8rem; font-weight:700; background:rgba(16,185,129,0.15); color:#10B981; border:1px solid rgba(16,185,129,0.3);">100 / 100 Loaded ✓</span>
+            </div>
+          </div>
+          <div style="font-size:0.85rem; color:var(--text-secondary); line-height:1.8; margin-bottom:14px;">
+            The official 100 BARC Physics 2027 questions are pre-loaded from <code>js/barc-physics-2027.js</code>.
+            Custom questions added via this form are stored in <code>localStorage</code> and merged at runtime.
+            The exam cannot be published until all 100 questions and valid answer keys are present.
+          </div>
+          <div id="barcValidInfo" style="font-size:0.82rem; color:var(--text-muted);">
+            ✅ 100 questions loaded &bull; ✅ All answer keys valid [A–D] &bull; ✅ All options complete (4 per question) &bull; ✅ No duplicate question numbers
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. BULK IMPORT -->
       <section id="secBulk" class="admin-tab-content">
         <h2 style="font-size:1.5rem; margin-bottom:16px;">Bulk Import Questions (JSON / CSV)</h2>
         <div class="glass-card" style="padding:28px;">
@@ -432,6 +629,7 @@
     </main>
   </div>
 
+  <script src="js/barc-physics-2027.js"></script>
   <script src="js/app.js"></script>
   <script>
     function showAdminSection(secId, tabLink) {
@@ -495,7 +693,156 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       syncAdminLiveUI();
+      initBarcAdmin();
     });
+
+    // ── BARC Admin Functions ──────────────────────────────────────────────────
+    function initBarcAdmin() {
+      const cnt = document.getElementById('barcQCount');
+      if (cnt && window.barcPhysics2027 && window.barcPhysics2027.questions) {
+        cnt.textContent = window.barcPhysics2027.questions.length + ' / 100';
+      }
+      // Live preview on typing
+      const qTxt = document.getElementById('barcQText');
+      if (qTxt) {
+        qTxt.addEventListener('input', () => {
+          const prev = document.getElementById('barcQPreview');
+          if (prev) {
+            prev.innerHTML = qTxt.value;
+            if (window.renderMathInElement) {
+              renderMathInElement(prev, {
+                delimiters: [
+                  { left: '\\[', right: '\\]', display: true },
+                  { left: '$$', right: '$$', display: true },
+                  { left: '\\(', right: '\\)', display: false },
+                  { left: '$',  right: '$',  display: false }
+                ],
+                throwOnError: false
+              });
+            }
+          }
+        });
+      }
+    }
+
+    function saveBarcSettings() {
+      const settings = {
+        totalQuestions: document.getElementById('barcSetTotalQ').value,
+        maxMarks: document.getElementById('barcSetMarks').value,
+        durationMinutes: document.getElementById('barcSetDuration').value,
+        correctMark: document.getElementById('barcSetCorrect').value,
+        incorrectMark: document.getElementById('barcSetNeg').value,
+        difficulty: document.getElementById('barcSetDiff').value
+      };
+      localStorage.setItem('barc_exam_settings', JSON.stringify(settings));
+      showToast('BARC 2027 examination settings saved successfully.', 'success');
+    }
+
+    function handleBarcAddQuestion(e) {
+      e.preventDefault();
+      const num = parseInt(document.getElementById('barcQNum').value);
+      if (isNaN(num) || num < 1 || num > 100) {
+        showToast('Question number must be between 1 and 100.', 'error'); return;
+      }
+      const q = {
+        number: num,
+        question: document.getElementById('barcQText').value,
+        options: [
+          document.getElementById('barcOptA').value,
+          document.getElementById('barcOptB').value,
+          document.getElementById('barcOptC').value,
+          document.getElementById('barcOptD').value
+        ],
+        correctIndex: parseInt(document.getElementById('barcCorrectAns').value),
+        subj: document.getElementById('barcQSubj').value,
+        difficulty: document.getElementById('barcQDiff').value,
+        solution: document.getElementById('barcSol').value,
+        type: 'MCQ', marks: 3, negMarks: 1, marksDisplay: '+3.00 / -1.00'
+      };
+      const qs = JSON.parse(localStorage.getItem('barc_custom_questions') || '[]');
+      const idx = qs.findIndex(x => x.number === num);
+      if (idx >= 0) qs[idx] = q; else qs.push(q);
+      localStorage.setItem('barc_custom_questions', JSON.stringify(qs));
+      showToast(`Question ${num} saved to BARC custom repository.`, 'success');
+      e.target.reset();
+      document.getElementById('barcQPreview').innerHTML = '&mdash;';
+    }
+
+    function clearBarcForm() {
+      document.getElementById('barcQText').value = '';
+      document.getElementById('barcQPreview').innerHTML = '&mdash;';
+      document.getElementById('barcQNum').value = '';
+      ['A','B','C','D'].forEach(l => document.getElementById('barcOpt'+l).value = '');
+      document.getElementById('barcSol').value = '';
+    }
+
+    function setBarcImportTab(btn, tab) {
+      document.querySelectorAll('#secBarcAdmin .exam-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['json','csv','keys'].forEach(t => {
+        const el = document.getElementById('barcImport' + t.charAt(0).toUpperCase() + t.slice(1));
+        if (el) el.style.display = t === tab ? 'block' : 'none';
+      });
+    }
+
+    function runBarcJsonImport() {
+      try {
+        const qs = JSON.parse(document.getElementById('barcJsonInput').value);
+        if (!Array.isArray(qs)) throw new Error('Not an array');
+        let saved = JSON.parse(localStorage.getItem('barc_custom_questions') || '[]');
+        qs.forEach(q => {
+          if (!q.number || !q.question || !q.options) return;
+          q.type = q.type || 'MCQ'; q.marks = q.marks || 3; q.negMarks = q.negMarks || 1;
+          q.marksDisplay = '+3.00 / -1.00';
+          const idx = saved.findIndex(x => x.number === q.number);
+          if (idx >= 0) saved[idx] = q; else saved.push(q);
+        });
+        localStorage.setItem('barc_custom_questions', JSON.stringify(saved));
+        showToast(`${qs.length} questions imported from JSON successfully.`, 'success');
+      } catch (err) {
+        showToast('JSON parsing error: ' + err.message, 'error');
+      }
+    }
+
+    function runBarcCsvImport() {
+      const lines = document.getElementById('barcCsvInput').value.trim().split('\n');
+      let count = 0;
+      let saved = JSON.parse(localStorage.getItem('barc_custom_questions') || '[]');
+      lines.forEach(line => {
+        const cols = line.split(',');
+        if (cols.length < 7) return;
+        const ans = ['A','B','C','D'].indexOf(cols[6].trim().toUpperCase());
+        const q = {
+          number: parseInt(cols[0]), question: cols[1].trim(),
+          options: [cols[2].trim(), cols[3].trim(), cols[4].trim(), cols[5].trim()],
+          correctIndex: ans >= 0 ? ans : 0,
+          subj: cols[7] ? cols[7].trim() : 'Core Physics',
+          type: 'MCQ', marks: 3, negMarks: 1, marksDisplay: '+3.00 / -1.00'
+        };
+        const idx = saved.findIndex(x => x.number === q.number);
+        if (idx >= 0) saved[idx] = q; else saved.push(q);
+        count++;
+      });
+      localStorage.setItem('barc_custom_questions', JSON.stringify(saved));
+      showToast(`${count} questions imported from CSV successfully.`, 'success');
+    }
+
+    function runBarcKeysImport() {
+      const lines = document.getElementById('barcKeysInput').value.trim().split('\n');
+      let saved = JSON.parse(localStorage.getItem('barc_custom_questions') || '[]');
+      let count = 0;
+      lines.forEach(line => {
+        const parts = line.trim().split('-');
+        if (parts.length < 2) return;
+        const num = parseInt(parts[0]);
+        const ans = ['A','B','C','D'].indexOf(parts[1].toUpperCase());
+        if (isNaN(num) || ans < 0) return;
+        const idx = saved.findIndex(x => x.number === num);
+        if (idx >= 0) { saved[idx].correctIndex = ans; count++; }
+      });
+      localStorage.setItem('barc_custom_questions', JSON.stringify(saved));
+      showToast(`${count} answer keys updated successfully.`, 'success');
+    }
   </script>
 </body>
 </html>

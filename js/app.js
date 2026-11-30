@@ -805,8 +805,14 @@ function startExamTimer(totalMinutes) {
 }
 
 function autoSubmitExam() {
-  showToast('⏱ Time expired! Your exam has been submitted automatically.', 'info');
-  setTimeout(() => window.location.href = 'exam-result.html', 2000);
+  showToast('⏱ Time expired! Your examination has been submitted automatically.', 'info');
+  setTimeout(() => {
+    if (typeof finishAndShowResult === 'function') {
+      finishAndShowResult();
+    } else {
+      window.location.href = 'online-exam.html';
+    }
+  }, 1800);
 }
 
 // ══════════════════════════════════════════

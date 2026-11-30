@@ -404,6 +404,12 @@
           <div><div style="font-weight:700; font-size:0.88rem;">PYQ Archive</div><div style="font-size:0.75rem; color:var(--text-muted);">15 years questions</div></div>
         </a>
       </div>
+
+      <!-- Recent Mock Test Attempts (from localStorage) -->
+      <h3 style="font-size:1.15rem; margin-bottom:16px; margin-top:32px;">Recent Mock Test Attempts</h3>
+      <div id="examHistoryContainer" class="glass-card" style="padding:24px;">
+        <p style="color:var(--text-muted); font-size:0.9rem; text-align:center; padding:20px 0;">No test attempts yet. <a href="online-exam.html" style="color:var(--accent-blue);">Start your first exam &rarr;</a></p>
+      </div>
     </main>
   </div>
 
@@ -426,7 +432,53 @@
       if (user.name) {
         document.getElementById('dashUserName').textContent = user.name;
       }
+      renderExamHistory();
     });
+
+    function renderExamHistory() {
+      const container = document.getElementById('examHistoryContainer');
+      if (!container) return;
+      let hist = [];
+      try { hist = JSON.parse(localStorage.getItem('physicsAcademy_examHistory') || '[]'); } catch (e) {}
+
+      if (!hist || hist.length === 0) {
+        container.innerHTML = '<p style="color:var(--text-muted); font-size:0.9rem; text-align:center; padding:20px 0;">No test attempts yet. <a href="online-exam.html" style="color:var(--accent-blue);">Start your first exam &rarr;</a></p>';
+        return;
+      }
+
+      const scoreColor = (sc, mx) => {
+        const pct = mx > 0 ? (parseFloat(sc) / mx) * 100 : 0;
+        return pct >= 70 ? '#10B981' : (pct >= 40 ? '#FBBF24' : '#EF4444');
+      };
+
+      container.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          ${hist.slice(0, 10).map(h => {
+            const pct = h.maxMarks > 0 ? Math.round((parseFloat(h.score) / h.maxMarks) * 100) : 0;
+            const col = scoreColor(h.score, h.maxMarks);
+            const isBarc = (h.paperKey || '').includes('barc');
+            const grad = isBarc ? 'linear-gradient(135deg,#EF4444,#F97316)' : 'linear-gradient(135deg,#10B981,#2563EB)';
+            return `<div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:14px 18px; background:rgba(255,255,255,0.02); border:1px solid var(--border-glass); border-radius:var(--radius-sm); transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(255,255,255,0.15)'" onmouseout="this.style.borderColor='var(--border-glass)'">
+              <div style="display:flex; align-items:center; gap:14px; min-width:0;">
+                <span class="exam-tag" style="background:${grad}; white-space:nowrap; flex-shrink:0;">${isBarc ? 'BARC' : 'CSIR NET'}</span>
+                <div style="min-width:0;">
+                  <div style="font-weight:600; font-size:0.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${h.examName}</div>
+                  <div style="font-size:0.75rem; color:var(--text-muted);">${h.date} &middot; ${h.timeTaken} min &middot; ${h.attempted}/${h.total} attempted</div>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:20px; flex-shrink:0;">
+                <div style="text-align:right;">
+                  <div style="font-size:1.1rem; font-weight:800; color:${col};">${h.score} / ${h.maxMarks}</div>
+                  <div style="font-size:0.72rem; color:var(--text-muted);">${h.accuracy}% accuracy &middot; ${pct}%</div>
+                </div>
+                <a href="online-exam.html?paper=${h.paperKey || ''}" class="btn-outline" style="padding:5px 12px; font-size:0.78rem; white-space:nowrap;">
+                  Reattempt
+                </a>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>`;
+    }
   </script>
 </body>
 </html>
