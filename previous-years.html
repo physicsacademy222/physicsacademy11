@@ -60,17 +60,24 @@
     }
     @media (max-width: 768px) {
       .pyq-card {
-        padding: 18px 14px;
+        padding: 18px 12px;
         margin-bottom: 18px;
       }
       .pyq-sol-box {
-        margin-top: 16px;
-        padding: 14px 12px;
-        border-left-width: 3px;
+        margin-top: 14px;
+        padding: 14px 0 0;
+        background: transparent !important;
+        border: none !important;
+        border-top: 1px solid #E2E8F0 !important;
+        border-radius: 0 !important;
       }
       .formula-badge-box {
         padding: 10px 12px;
         margin: 10px 0;
+        background: #F8FAFC !important;
+        border: 1px solid #E2E8F0 !important;
+        border-left: 3.5px solid var(--accent-yellow) !important;
+        border-radius: 6px !important;
       }
     }
     @media (max-width: 360px) {
@@ -78,10 +85,10 @@
         padding: 12px 8px;
       }
       .pyq-sol-box {
-        padding: 10px 8px;
+        padding: 10px 0 0;
       }
       .formula-badge-box {
-        padding: 8px 6px;
+        padding: 8px 8px;
       }
     }
   </style>
@@ -346,13 +353,26 @@
         solution: `
           <p><strong>Step 1: Identify Energy Eigenvalues</strong></p>
           <p>For a particle in a 1D box of width $L$, the energy eigenvalues are given by:</p>
-          <div class="math-display">$$E_1 = \\frac{\\pi^2\\hbar^2}{2mL^2}, \\quad E_2 = \\frac{4\\pi^2\\hbar^2}{2mL^2} = \\frac{2\\pi^2\\hbar^2}{mL^2}$$</div>
+          <div class="math-display">$$\\begin{aligned}
+E_1 &= \\frac{\\pi^2\\hbar^2}{2mL^2} \\\\[6pt]
+E_2 &= \\frac{4\\pi^2\\hbar^2}{2mL^2} = \\frac{2\\pi^2\\hbar^2}{mL^2}
+\\end{aligned}$$</div>
 
           <p><strong>Step 2: Probability of Measurement</strong></p>
-          <p>The state vector is already normalized since $|c_1|^2 + |c_2|^2 = \\left(\\frac{1}{\\sqrt{2}}\\right)^2 + \\left(\\frac{1}{\\sqrt{2}}\\right)^2 = \\frac{1}{2} + \\frac{1}{2} = 1$.</p>
+          <p>The state vector is normalized since the expansion coefficients satisfy:</p>
+          <div class="math-display">$$\\begin{aligned}
+|c_1|^2 + |c_2|^2 &= \\left(\\frac{1}{\\sqrt{2}}\\right)^2 + \\left(\\frac{1}{\\sqrt{2}}\\right)^2 \\\\[6pt]
+&= \\frac{1}{2} + \\frac{1}{2} = 1
+\\end{aligned}$$</div>
 
           <p><strong>Step 3: Calculate Expectation Value of Energy</strong></p>
-          <div class="math-display">$$\\langle H \\rangle = |c_1|^2 E_1 + |c_2|^2 E_2 = \\frac{1}{2}\\left( \\frac{\\pi^2\\hbar^2}{2mL^2} \\right) + \\frac{1}{2}\\left( \\frac{4\\pi^2\\hbar^2}{2mL^2} \\right) = \\frac{5\\pi^2\\hbar^2}{4mL^2}$$</div>
+          <p>Applying the expectation value formula with vertical calculation:</p>
+          <div class="math-display">$$\\begin{aligned}
+\\langle H \\rangle &= |c_1|^2 E_1 + |c_2|^2 E_2 \\\\[6pt]
+&= \\frac{1}{2}\\left( \\frac{\\pi^2\\hbar^2}{2mL^2} \\right) + \\frac{1}{2}\\left( \\frac{4\\pi^2\\hbar^2}{2mL^2} \\right) \\\\[6pt]
+&= \\frac{\\pi^2\\hbar^2}{4mL^2} + \\frac{4\\pi^2\\hbar^2}{4mL^2} \\\\[6pt]
+&= \\frac{5\\pi^2\\hbar^2}{4mL^2}
+\\end{aligned}$$</div>
           <p>Since the Hamiltonian $\\hat{H}$ is time-independent, $[\\hat{H}, \\hat{H}] = 0$, the expectation value of energy is strictly conserved and independent of time $t$.</p>
         `
       },
@@ -378,14 +398,31 @@
         formulas: "$\\frac{\\partial V_{\\text{eff}}}{\\partial \\theta} = 0, \\quad \\frac{\\partial^2 V_{\\text{eff}}}{\\partial \\theta^2} > 0$",
         solution: `
           <p><strong>Step 1: Effective Potential</strong></p>
-          <p>The effective potential is $V_{\\text{eff}}(\\theta) = -\\frac{1}{2}mR^2\\omega^2\\sin^2\\theta - mgR\\cos\\theta$.</p>
+          <p>The effective potential $V_{\\text{eff}}(\\theta)$ from the Lagrangian is:</p>
+          <div class="math-display">$$V_{\\text{eff}}(\\theta) = -\\frac{1}{2}mR^2\\omega^2\\sin^2\\theta - mgR\\cos\\theta$$</div>
 
           <p><strong>Step 2: Equilibrium Points</strong></p>
-          <div class="math-display">$$\\frac{\\partial V_{\\text{eff}}}{\\partial \\theta} = -mR^2\\omega^2\\sin\\theta\\cos\\theta + mgR\\sin\\theta = mR\\sin\\theta(g - R\\omega^2\\cos\\theta) = 0$$</div>
-          <p>This yields $\\sin\\theta = 0 \\implies \\theta = 0$ (vertical downward) or $\\cos\\theta_0 = \\frac{g}{R\\omega^2}$.</p>
+          <p>Setting the first derivative of the effective potential with respect to $\\theta$ to zero:</p>
+          <div class="math-display">$$\\begin{aligned}
+\\frac{\\partial V_{\\text{eff}}}{\\partial \\theta} &= -mR^2\\omega^2\\sin\\theta\\cos\\theta + mgR\\sin\\theta \\\\[6pt]
+&= mR\\sin\\theta\\left(g - R\\omega^2\\cos\\theta\\right) \\\\[6pt]
+&= 0
+\\end{aligned}$$</div>
+          <p>This yields the two equilibrium conditions:</p>
+          <div class="math-display">$$\\begin{aligned}
+\\sin\\theta &= 0 \\implies \\theta = 0 \\quad \\text{(vertical downward)} \\\\[6pt]
+\\cos\\theta_0 &= \\frac{g}{R\\omega^2} \\quad \\text{(non-zero equilibrium)}
+\\end{aligned}$$</div>
 
           <p><strong>Step 3: Condition for Real Non-Zero Equilibrium</strong></p>
-          <p>For a non-zero angle $\\theta_0 \\neq 0$ to exist, we must have $|\cos\\theta_0| \\le 1$, meaning $\\frac{g}{R\\omega^2} \\le 1 \\implies \\omega \\ge \\sqrt{\\frac{g}{R}}$. Hence $\\omega_c = \\sqrt{\\frac{g}{R}}$.</p>
+          <p>For a non-zero angle $\\theta_0 \\neq 0$ to exist in the real domain, we require:</p>
+          <div class="math-display">$$\\begin{aligned}
+|\\cos\\theta_0| &\\le 1 \\\\[6pt]
+\\implies \\frac{g}{R\\omega^2} &\\le 1 \\\\[6pt]
+\\implies \\omega^2 &\\ge \\frac{g}{R} \\\\[6pt]
+\\implies \\omega &\\ge \\sqrt{\\frac{g}{R}} \\\\[6pt]
+\\implies \\omega_c &= \\sqrt{\\frac{g}{R}}
+\\end{aligned}$$</div>
         `
       },
       {
@@ -410,19 +447,31 @@
         formulas: "$\\mathbf{S} = \\frac{1}{\\mu_0}(\\mathbf{E} \\times \\mathbf{B}), \\quad P = \\int \\mathbf{S} \\cdot d\\mathbf{a}$",
         solution: `
           <p><strong>Step 1: Electric Field in Coaxial Geometry</strong></p>
+          <p>Using Gauss's law for cylindrical symmetry:</p>
           <div class="math-display">$$E(r) = \\frac{V}{\\ln(b/a)} \\frac{1}{r} \\hat{r}$$</div>
 
           <p><strong>Step 2: Magnetic Field via Ampère's Law</strong></p>
+          <p>For the region $a < r < b$ enclosing current $I$:</p>
           <div class="math-display">$$B(r) = \\frac{\\mu_0 I}{2\\pi r} \\hat{\\phi}$$</div>
 
           <p><strong>Step 3: Poynting Vector Direction & Magnitude</strong></p>
-          <div class="math-display">$$\\mathbf{S} = \\frac{1}{\\mu_0}(\\mathbf{E} \\times \\mathbf{B}) = \\frac{VI}{2\\pi\\ln(b/a)} \\frac{1}{r^2} \\hat{z}$$</div>
+          <p>Calculating the energy flux density vector:</p>
+          <div class="math-display">$$\\begin{aligned}
+\\mathbf{S} &= \\frac{1}{\\mu_0}\\left(\\mathbf{E} \\times \\mathbf{B}\\right) \\\\[6pt]
+&= \\frac{1}{\\mu_0}\\left( \\frac{V}{\\ln(b/a)} \\frac{1}{r} \\hat{r} \\times \\frac{\\mu_0 I}{2\\pi r} \\hat{\\phi} \\right) \\\\[6pt]
+&= \\frac{VI}{2\\pi\\ln(b/a)} \\frac{1}{r^2} \\hat{z}
+\\end{aligned}$$</div>
 
           <p><strong>Step 4: Integrate Over Cross-Sectional Area</strong></p>
-          <div class="math-display">$$P = \\int_a^b \\left( \\frac{VI}{2\\pi\\ln(b/a)} \\frac{1}{r^2} \\right) (2\\pi r\\,dr) = \\frac{VI}{\\ln(b/a)} \\int_a^b \\frac{dr}{r} = \\frac{VI}{\\ln(b/a)} \\ln\\left(\\frac{b}{a}\\right) = VI$$</div>
+          <p>Integrating the Poynting flux over the annular area between $r = a$ and $r = b$:</p>
+          <div class="math-display">$$\\begin{aligned}
+P &= \\int_a^b \\left( \\frac{VI}{2\\pi\\ln(b/a)} \\frac{1}{r^2} \\right) (2\\pi r\\,dr) \\\\[6pt]
+&= \\frac{VI}{\\ln(b/a)} \\int_a^b \\frac{dr}{r} \\\\[6pt]
+&= \\frac{VI}{\\ln(b/a)} \\left[\\ln r\\right]_a^b \\\\[6pt]
+&= \\frac{VI}{\\ln(b/a)} \\ln\\left(\\frac{b}{a}\\right) \\\\[6pt]
+&= VI
+\\end{aligned}$$</div>
           <p>This explicitly verifies Poynting's theorem: electromagnetic field energy flux correctly reproduces macroscopic electrical circuit power $P = VI$.</p>
-        `
-      }
     ];
 
     function filterPYQs() {
@@ -496,7 +545,9 @@
 
       if (window.lucide) lucide.createIcons();
 
-      if (window.renderMathInElement) {
+      if (window.renderMath) {
+        renderMath(container);
+      } else if (window.renderMathInElement) {
         renderMathInElement(container, {
           delimiters: [
             { left: '$$', right: '$$', display: true },
@@ -530,14 +581,18 @@
       box.style.display = isHidden ? 'block' : 'none';
       label.textContent = isHidden ? 'Hide Solution' : 'Show Solution';
 
-      if (isHidden && window.renderMathInElement) {
-        renderMathInElement(box, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false }
-          ],
-          throwOnError: false
-        });
+      if (isHidden) {
+        if (window.renderMath) {
+          renderMath(box);
+        } else if (window.renderMathInElement) {
+          renderMathInElement(box, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
       }
     }
 

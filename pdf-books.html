@@ -662,7 +662,10 @@
         
         <h3 style="color:var(--text-primary); font-size:1.15rem; margin:20px 0 10px;">1.1 The Born Interpretation</h3>
         <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:14px;">The probability $dP$ of finding the particle within a differential volume element $d^3\\mathbf{r} = dx\\,dy\\,dz$ around position $\\mathbf{r}$ at instant $t$ is given by:</p>
-        <div class="math-display">$$dP = |\\Psi(\\mathbf{r}, t)|^2 d^3\\mathbf{r} = \\Psi^*(\\mathbf{r}, t)\\Psi(\\mathbf{r}, t) d^3\\mathbf{r}$$</div>
+        <div class="math-display">$$\\begin{aligned}
+dP &= |\\Psi(\\mathbf{r}, t)|^2 d^3\\mathbf{r} \\\\[6pt]
+&= \\Psi^*(\\mathbf{r}, t)\\Psi(\\mathbf{r}, t) d^3\\mathbf{r}
+\\end{aligned}$$</div>
         <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:14px;">Because the particle must exist somewhere in all space with certainty, the square-integrability condition mandates:</p>
         <div class="math-display">$$\\int_{-\\infty}^{\\infty} |\\Psi(\\mathbf{r}, t)|^2 d^3\\mathbf{r} = 1$$</div>
 
@@ -670,7 +673,10 @@
         <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:14px;">From the time-dependent Schrödinger equation $i\\hbar\\frac{\\partial\\Psi}{\\partial t} = -\\frac{\\hbar^2}{2m}\\nabla^2\\Psi + V\\Psi$, the local conservation of probability leads to the continuity equation:</p>
         <div class="math-display">$$\\frac{\\partial \\rho}{\\partial t} + \\nabla \\cdot \\mathbf{J} = 0$$</div>
         <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:14px;">Where the probability current density vector $\\mathbf{J}(\\mathbf{r}, t)$ is defined continuously as:</p>
-        <div class="math-display">$$\\mathbf{J} = \\frac{\\hbar}{2mi} \\left( \\Psi^* \\nabla \\Psi - \\Psi \\nabla \\Psi^* \\right) = \\frac{\\hbar}{m} \\operatorname{Im}(\\Psi^* \\nabla \\Psi)$$</div>
+        <div class="math-display">$$\\begin{aligned}
+\\mathbf{J} &= \\frac{\\hbar}{2mi} \\left( \\Psi^* \\nabla \\Psi - \\Psi \\nabla \\Psi^* \\right) \\\\[6pt]
+&= \\frac{\\hbar}{m} \\operatorname{Im}(\\Psi^* \\nabla \\Psi)
+\\end{aligned}$$</div>
       `,
       2: `
         <h2 style="color:var(--accent-cyan); font-size:1.5rem; margin-bottom:16px;">Chapter 2: The One-Dimensional Infinite Potential Well</h2>
@@ -688,11 +694,17 @@
       3: `
         <h2 style="color:var(--accent-cyan); font-size:1.5rem; margin-bottom:16px;">Chapter 3: Quantum Harmonic Oscillator &ndash; Ladder Operators</h2>
         <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:14px;">The algebraic ladder operator treatment introduced by Dirac provides elegant solutions without solving Hermite differential equations directly.</p>
-        <div class="math-display">$$\\hat{a} = \\sqrt{\\frac{m\\omega}{2\\hbar}} \\left( \\hat{x} + \\frac{i\\hat{p}}{m\\omega} \\right), \\quad \\hat{a}^\\dagger = \\sqrt{\\frac{m\\omega}{2\\hbar}} \\left( \\hat{x} - \\frac{i\\hat{p}}{m\\omega} \\right)$$</div>
+        <div class="math-display">$$\\begin{aligned}
+\\hat{a} &= \\sqrt{\\frac{m\\omega}{2\\hbar}} \\left( \\hat{x} + \\frac{i\\hat{p}}{m\\omega} \\right) \\\\[6pt]
+\\hat{a}^\\dagger &= \\sqrt{\\frac{m\\omega}{2\\hbar}} \\left( \\hat{x} - \\frac{i\\hat{p}}{m\\omega} \\right)
+\\end{aligned}$$</div>
         <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:14px;">The fundamental canonical commutation relation yields:</p>
         <div class="math-display">$$[\\hat{a}, \\hat{a}^\\dagger] = 1$$</div>
         <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:14px;">And the Hamiltonian simplifies to the number operator form:</p>
-        <div class="math-display">$$\\hat{H} = \\hbar\\omega\\left( \\hat{a}^\\dagger \\hat{a} + \\frac{1}{2} \\right) = \\hbar\\omega\\left( \\hat{N} + \\frac{1}{2} \\right)$$</div>
+        <div class="math-display">$$\\begin{aligned}
+\\hat{H} &= \\hbar\\omega\\left( \\hat{a}^\\dagger \\hat{a} + \\frac{1}{2} \\right) \\\\[6pt]
+&= \\hbar\\omega\\left( \\hat{N} + \\frac{1}{2} \\right)
+\\end{aligned}$$</div>
       `
     };
 
@@ -724,7 +736,9 @@
         item.classList.toggle('active', idx + 1 === pg);
       });
 
-      if (window.renderMathInElement) {
+      if (window.renderMath) {
+        renderMath(contentBox);
+      } else if (window.renderMathInElement) {
         renderMathInElement(contentBox, {
           delimiters: [
             { left: '$$', right: '$$', display: true },

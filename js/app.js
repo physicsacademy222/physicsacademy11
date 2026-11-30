@@ -527,14 +527,18 @@ function toggleDQSolution() {
   if (!sol) return;
   sol.style.display = dqSolutionVisible ? 'block' : 'none';
   if (btn) btn.textContent = dqSolutionVisible ? 'Hide Solution' : 'Show Solution';
-  if (dqSolutionVisible && window.renderMathInElement) {
-    renderMathInElement(sol, {
-      delimiters: [
-        { left: '$$', right: '$$', display: true },
-        { left: '$', right: '$', display: false },
-      ],
-      throwOnError: false
-    });
+  if (dqSolutionVisible) {
+    if (typeof renderMath === 'function') {
+      renderMath(sol);
+    } else if (window.renderMathInElement) {
+      renderMathInElement(sol, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false },
+        ],
+        throwOnError: false
+      });
+    }
   }
 }
 
@@ -681,11 +685,83 @@ function initScrollAnimations() {
 }
 
 // ══════════════════════════════════════════
-// KATEX RENDER
+// RESPONSIVE VERTICAL MATHEMATICAL FORMATTING SYSTEM
 // ══════════════════════════════════════════
-function renderMath() {
+function formatVerticalDerivations(root) {
+  const container = root || document.body;
+  if (!container) return;
+  const isMobile = window.innerWidth <= 768;
+
+  const mathBoxes = container.querySelectorAll('.math-display');
+  mathBoxes.forEach(box => {
+    if (!box.dataset.rawMath) {
+      const txt = box.textContent.trim();
+      if (txt.startsWith('$$') && txt.endsWith('$$')) {
+        box.dataset.rawMath = txt;
+      }
+    }
+
+    if (!box.dataset.rawMath) return;
+    const raw = box.dataset.rawMath;
+
+    if (isMobile) {
+      let inner = raw.slice(2, -2).trim();
+      if (!inner.includes('\\begin{aligned}') && 
+          !inner.includes('\\begin{align}') && 
+          !inner.includes('\\begin{split}') && 
+          !inner.includes('\\begin{gather}') && 
+          !inner.includes('\\begin{matrix}')) {
+        
+        let braceDepth = 0;
+        let parenDepth = 0;
+        let equalsIndices = [];
+        for (let i = 0; i < inner.length; i++) {
+          const ch = inner[i];
+          if (ch === '{') braceDepth++;
+          else if (ch === '}') braceDepth--;
+          else if (ch === '(') parenDepth++;
+          else if (ch === ')') parenDepth--;
+          else if (braceDepth === 0 && parenDepth === 0 && ch === '=') {
+            const prev = i > 0 ? inner[i - 1] : '';
+            const next = i < inner.length - 1 ? inner[i + 1] : '';
+            if (prev !== '\\' && prev !== '<' && prev !== '>' && prev !== '!' && next !== '=') {
+              equalsIndices.push(i);
+            }
+          }
+        }
+
+        if ((equalsIndices.length >= 2) || (equalsIndices.length >= 1 && inner.length > 55)) {
+          let parts = [];
+          let last = 0;
+          for (let idx of equalsIndices) {
+            parts.push(inner.substring(last, idx).trim());
+            last = idx + 1;
+          }
+          parts.push(inner.substring(last).trim());
+
+          if (parts.length >= 2) {
+            let aligned = '\\begin{aligned}\n' + parts[0] + ' &= ' + parts[1];
+            for (let k = 2; k < parts.length; k++) {
+              aligned += ' \\\\[6pt]\n&= ' + parts[k];
+            }
+            aligned += '\n\\end{aligned}';
+            box.textContent = '$$' + aligned + '$$';
+          }
+        }
+      }
+    } else {
+      if (box.dataset.rawMath) {
+        box.textContent = box.dataset.rawMath;
+      }
+    }
+  });
+}
+
+function renderMath(target) {
   if (!window.renderMathInElement) return;
-  renderMathInElement(document.body, {
+  const container = target || document.body;
+  formatVerticalDerivations(container);
+  renderMathInElement(container, {
     delimiters: [
       { left: '$$', right: '$$', display: true },
       { left: '$', right: '$', display: false },
@@ -696,6 +772,8 @@ function renderMath() {
     output: 'html',
   });
 }
+window.renderMath = renderMath;
+window.formatVerticalDerivations = formatVerticalDerivations;
 
 // ══════════════════════════════════════════
 // EXAM TIMER (for online-exam.html)

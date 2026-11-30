@@ -231,12 +231,9 @@
           </button>
         </div>
 
-        <div class="dq-controls">
-          <button class="btn-show-solution" onclick="togglePracticeSol()">
-            <i data-lucide="eye" width="16" height="16"></i> <span id="pracSolBtnText">Show Mathematical Derivation</span>
-          </button>
-          <button class="btn-bookmark-q" onclick="showToast('Practice question saved to notebook!', 'success')">
-            <i data-lucide="bookmark" width="16" height="16"></i> Bookmark
+        <div class="dq-controls" style="display:flex; justify-content:center; margin-top:12px;">
+          <button class="btn-show-solution" onclick="togglePracticeSol()" style="width:100%; max-width:100%; display:block; text-align:center; white-space:nowrap;">
+            <span id="pracSolBtnText">Show Solution</span>
           </button>
         </div>
 
@@ -246,11 +243,20 @@
           </div>
           <div style="color:var(--text-secondary); line-height:1.8; font-size:0.92rem;">
             <p><strong>First-Order Perturbation Formula:</strong></p>
-            <div class="math-display">$$E_n^{(1)} = \\langle \psi_n^{(0)} | V' | \\psi_n^{(0)} \\rangle = \\int_0^L \\psi_n^*(x) \\left[ \\alpha \\delta\\left(x - \\frac{L}{2}\\right) \\right] \\psi_n(x)\\,dx$$</div>
-            <p>Using the unperturbed eigenfunctions $\\psi_n(x) = \\sqrt{\\frac{2}{L}}\\sin\\left(\\frac{n\\pi x}{L}\\right)$ and the sifting property of the Dirac delta function $\\int f(x)\\delta(x - x_0)dx = f(x_0)$:</p>
-            <div class="math-display">$$E_n^{(1)} = \\alpha \\left| \\psi_n\\left(\\frac{L}{2}\\right) \\right|^2 = \\frac{2\\alpha}{L} \\sin^2\\left( \\frac{n\\pi}{2} \\right)$$</div>
-            <p>For any even integer $n = 2, 4, 6, \\dots$, $\\frac{n\\pi}{2} = k\\pi$ where $k$ is an integer. Hence:</p>
-            <div class="math-display">$$\\sin(k\\pi) = 0 \\implies E_n^{(1)} = \\frac{2\\alpha}{L}(0)^2 = 0$$</div>
+            <div class="math-display">$$\begin{aligned}
+E_n^{(1)} &= \langle \psi_n^{(0)} | V' | \psi_n^{(0)} \rangle \\[6pt]
+&= \int_0^L \psi_n^*(x) \left[ \alpha \delta\left(x - \frac{L}{2}\right) \right] \psi_n(x)\,dx
+\end{aligned}$$</div>
+            <p>Using the unperturbed eigenfunctions $\psi_n(x) = \sqrt{\frac{2}{L}}\sin\left(\frac{n\pi x}{L}\right)$ and the sifting property of the Dirac delta function $\int f(x)\delta(x - x_0)dx = f(x_0)$:</p>
+            <div class="math-display">$$\begin{aligned}
+E_n^{(1)} &= \alpha \left| \psi_n\left(\frac{L}{2}\right) \right|^2 \\[6pt]
+&= \frac{2\alpha}{L} \sin^2\left( \frac{n\pi}{2} \right)
+\end{aligned}$$</div>
+            <p>For any even integer $n = 2, 4, 6, \dots$, $\frac{n\pi}{2} = k\pi$ where $k$ is an integer. Hence:</p>
+            <div class="math-display">$$\begin{aligned}
+\sin(k\pi) &= 0 \\[6pt]
+\implies E_n^{(1)} &= \frac{2\alpha}{L}(0)^2 = 0
+\end{aligned}$$</div>
             <p>Physical Reason: The delta potential is located at the exact midpoint $x = L/2$. All even parity states possess a node (zero amplitude) at $x = L/2$, hence the particle feels zero perturbation at first order!</p>
           </div>
         </div>
@@ -471,16 +477,20 @@
       const btn = document.getElementById('pracSolBtnText');
       const isHidden = box.style.display === 'none';
       box.style.display = isHidden ? 'block' : 'none';
-      btn.textContent = isHidden ? 'Hide Mathematical Derivation' : 'Show Mathematical Derivation';
+      btn.textContent = isHidden ? 'Hide Solution' : 'Show Solution';
 
-      if (isHidden && window.renderMathInElement) {
-        renderMathInElement(box, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false }
-          ],
-          throwOnError: false
-        });
+      if (isHidden) {
+        if (window.renderMath) {
+          renderMath(box);
+        } else if (window.renderMathInElement) {
+          renderMathInElement(box, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
       }
     }
 

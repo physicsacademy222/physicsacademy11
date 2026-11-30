@@ -966,9 +966,12 @@
             <div class="math-display">$$\langle p \rangle = \int_0^L \psi_n^*(x)\left(-i\hbar\frac{d}{dx}\right)\psi_n(x)\,dx$$</div>
             <p>Substituting $\psi_n(x) = \sqrt{\frac{2}{L}} \sin\left(\frac{n\pi x}{L}\right)$:</p>
             <div class="math-display">$$\frac{d\psi_n}{dx} = \sqrt{\frac{2}{L}} \cdot \frac{n\pi}{L} \cos\left(\frac{n\pi x}{L}\right)$$</div>
-            <div class="math-display">$$\langle p \rangle = -i\hbar \cdot \frac{2}{L} \cdot \frac{n\pi}{L} \int_0^L \sin\left(\frac{n\pi x}{L}\right)\cos\left(\frac{n\pi x}{L}\right)\,dx$$</div>
-            <p>Using the identity $\sin\theta\cos\theta = \frac{1}{2}\sin 2\theta$:</p>
-            <div class="math-display">$$\langle p \rangle = -i\hbar \cdot \frac{n\pi}{L^2} \int_0^L \sin\left(\frac{2n\pi x}{L}\right)\,dx = 0$$</div>
+            <p>Using the identity $\sin\theta\cos\theta = \frac{1}{2}\sin 2\theta$ and evaluating the expectation value:</p>
+            <div class="math-display">$$\begin{aligned}
+\langle p \rangle &= -i\hbar \cdot \frac{2}{L} \cdot \frac{n\pi}{L} \int_0^L \sin\left(\frac{n\pi x}{L}\right)\cos\left(\frac{n\pi x}{L}\right)\,dx \\[6pt]
+&= -i\hbar \cdot \frac{n\pi}{L^2} \int_0^L \sin\left(\frac{2n\pi x}{L}\right)\,dx \\[6pt]
+&= 0
+\end{aligned}$$</div>
             <p>Since the integral of $\sin\left(\frac{2n\pi x}{L}\right)$ over one complete period is zero. This result is consistent with the fact that the energy eigenstates are standing waves  --  they represent equal superposition of left-moving and right-moving waves.</p>
           </div>
         </div>

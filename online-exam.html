@@ -915,7 +915,9 @@
       document.querySelectorAll('.palette-btn').forEach(b => b.classList.remove('pcurrent'));
       document.getElementById('pBtn_' + idx)?.classList.add('pcurrent');
 
-      if (window.renderMathInElement) {
+      if (window.renderMath) {
+        renderMath(document.getElementById('questionPanel'));
+      } else if (window.renderMathInElement) {
         renderMathInElement(document.getElementById('questionPanel'), {
           delimiters: [
             { left: '$$', right: '$$', display: true },

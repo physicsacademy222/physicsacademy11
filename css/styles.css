@@ -3565,14 +3565,24 @@ img, svg, canvas, video {
     font-size: 15.5px !important;
     line-height: 1.65 !important;
     color: var(--text-primary) !important;
-    text-align: justify !important;
-    text-justify: inter-word !important;
-    hyphens: auto !important;
-    word-break: break-word !important;
+    text-align: left !important;
+    text-align-last: left !important;
+    word-spacing: normal !important;
+    letter-spacing: normal !important;
+    hyphens: manual !important;
+    word-break: normal !important;
     overflow-wrap: break-word !important;
   }
   .q-meta, .sol-header, .options-list, .dq-options, .option-btn, .dq-option, .formula-badge-box, .math-display, .katex-display, .exam-tag {
     text-align: left !important;
+  }
+  .sol-header,
+  .pyq-sol-box h1, .pyq-sol-box h2, .pyq-sol-box h3, .pyq-sol-box h4,
+  .sol-body h1, .sol-body h2, .sol-body h3, .sol-body h4,
+  .pyq-sol-box strong, .sol-body strong {
+    text-align: left !important;
+    word-spacing: normal !important;
+    letter-spacing: normal !important;
   }
 
   /* Answer Options (Single-Column & Touch Targets) */
@@ -3654,24 +3664,25 @@ img, svg, canvas, video {
     font-size: 0.95rem !important;
   }
 
-  /* Flatten Nested Solution Boxes & Formula Badges */
+  /* Flatten Nested Solution Boxes & Professional Vertical Math (Mobile) */
   .pyq-sol-box, .dq-solution, .solution-box, .sol-container {
     margin: 16px 0 0 !important;
-    padding: 14px 12px !important;
-    background: #F8FAFC !important;
-    border: 1px solid #E2E8F0 !important;
-    border-left: 3.5px solid #2563EB !important;
-    border-radius: 8px !important;
+    padding: 14px 0 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-top: 1.5px solid var(--border-glass) !important;
+    border-radius: 0 !important;
     box-shadow: none !important;
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
   }
   .formula-badge-box, .key-formula-box {
-    margin: 10px 0 !important;
+    margin: 12px 0 !important;
     padding: 10px 12px !important;
-    background: #FFFFFF !important;
+    background: #F8FAFC !important;
     border: 1px solid #E2E8F0 !important;
+    border-left: 3.5px solid var(--accent-yellow) !important;
     border-radius: 6px !important;
     box-shadow: none !important;
     width: 100% !important;
@@ -3679,18 +3690,20 @@ img, svg, canvas, video {
     box-sizing: border-box !important;
   }
   .math-display {
-    margin: 8px 0 !important;
-    padding: 8px 10px !important;
-    background: rgba(37,99,235,0.04) !important;
-    border-left: 2px solid #2563EB !important;
-    border-radius: 4px !important;
+    margin: 10px 0 !important;
+    padding: 4px 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-left: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
     overflow-x: auto !important;
     -webkit-overflow-scrolling: touch !important;
-    font-size: 0.95rem !important;
-    text-align: left !important;
+    font-size: 1.02rem !important;
+    text-align: center !important;
   }
 
   /* Question Palette */
@@ -3821,6 +3834,8 @@ img, svg, canvas, video {
   .question-panel { padding: 14px 10px !important; }
   .q-text, .dq-qtext, .pyq-sol-box p, .sol-body p {
     font-size: 15px !important;
+    text-align: left !important;
+    word-spacing: normal !important;
   }
   .option-btn, .dq-option {
     min-height: 44px !important;
@@ -3897,14 +3912,20 @@ img, svg, canvas, video {
     padding: 12px 8px !important;
   }
   .pyq-sol-box, .dq-solution {
-    padding: 10px 8px !important;
+    padding: 10px 0 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-top: 1px solid #E2E8F0 !important;
   }
   .formula-badge-box {
-    padding: 8px 6px !important;
+    padding: 8px 8px !important;
   }
   .math-display {
-    padding: 6px 6px !important;
-    font-size: 0.88rem !important;
+    padding: 4px 0 !important;
+    font-size: 0.95rem !important;
+    background: transparent !important;
+    border: none !important;
+    text-align: center !important;
   }
   .palette-grid {
     grid-template-columns: repeat(5, 1fr) !important;
@@ -3918,6 +3939,8 @@ img, svg, canvas, video {
   .q-text, .dq-qtext, .pyq-sol-box p, .sol-body p {
     font-size: 14.5px !important;
     line-height: 1.6 !important;
+    text-align: left !important;
+    word-spacing: normal !important;
   }
   .option-btn, .dq-option {
     padding: 8px 6px !important;
