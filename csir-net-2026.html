@@ -1104,24 +1104,80 @@
       return str.replace(/\\\\\[/g, '\\[').replace(/\\\\\]/g, '\\]').replace(/\\\\\(/g, '\\(').replace(/\\\\\)/g, '\\)');
     }
 
-    // Fetch questions from data/csir-net-2026.json
+    // Fetch questions from data/csir-net-2026.json with robust error handling and cache busting
     async function loadPaperData() {
+      const listEl = document.getElementById('questionsList');
       try {
-        const res = await fetch('data/csir-net-2026.json');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        allQuestions = data.questions || [];
+        // Cache-busting query parameter + no-cache headers to prevent stale browser/service-worker caching
+        const cacheBuster = '?v=202606_r' + Date.now();
+        const res = await fetch('data/csir-net-2026.json' + cacheBuster, {
+          cache: 'no-cache',
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (!res.ok) {
+          throw new Error(`HTTP_${res.status}: Failed to fetch dataset (Status ${res.status} ${res.statusText})`);
+        }
+
+        const rawText = await res.text();
+        
+        // Detect if server returned an HTML error page instead of JSON
+        if (rawText.trim().startsWith('<')) {
+          throw new Error('FORMAT_ERROR: Server returned HTML error page instead of JSON dataset.');
+        }
+
+        let data;
+        try {
+          data = JSON.parse(rawText);
+        } catch (jsonErr) {
+          throw new Error(`JSON_SYNTAX_ERROR: ${jsonErr.message}`);
+        }
+
+        if (!data || !Array.isArray(data.questions) || data.questions.length === 0) {
+          throw new Error('EMPTY_DATASET: The questions array is missing or empty in data/csir-net-2026.json.');
+        }
+
+        allQuestions = data.questions;
         buildPalette();
         renderQuestions();
         updateScoreTracker();
       } catch (err) {
         console.error('Failed to load CSIR NET 2026 data:', err);
-        document.getElementById('questionsList').innerHTML = `
-          <div style="background:#FEE2E2; border:1px solid #FECACA; padding:24px; border-radius:12px; color:#DC2626; text-align:center;">
-            <h3>Unable to load question dataset</h3>
-            <p style="margin-top:8px;">Please check data/csir-net-2026.json path or reload the page.</p>
-          </div>
-        `;
+        
+        let errorTitle = 'Unable to Load Question Dataset';
+        let errorDetail = err.message || 'Unknown error occurred.';
+        let troubleshooting = 'Please check data/csir-net-2026.json path or reload the page.';
+
+        if (err.message.startsWith('HTTP_')) {
+          errorTitle = 'Network / HTTP Error';
+          troubleshooting = 'The server could not locate data/csir-net-2026.json. Please verify file placement and server permissions.';
+        } else if (err.message.startsWith('FORMAT_ERROR')) {
+          errorTitle = 'Invalid Response Format';
+          troubleshooting = 'The request was routed to an HTML fallback instead of the JSON file.';
+        } else if (err.message.startsWith('JSON_SYNTAX_ERROR')) {
+          errorTitle = 'JSON Syntax Error';
+          troubleshooting = 'The JSON file contains a syntax error. Please run scripts/validate_dataset.ps1 to diagnose.';
+        } else if (err.message.startsWith('EMPTY_DATASET')) {
+          errorTitle = 'Dataset Empty';
+          troubleshooting = 'The JSON file was parsed but contains no questions.';
+        }
+
+        if (listEl) {
+          listEl.innerHTML = `
+            <div style="background:#FEF2F2; border:1.5px solid #FCA5A5; padding:32px 24px; border-radius:16px; color:#991B1B; text-align:center; max-width:640px; margin:40px auto; box-shadow:0 4px 12px rgba(239,68,68,0.1);">
+              <i data-lucide="alert-octagon" width="44" height="44" style="color:#DC2626; margin-bottom:12px;"></i>
+              <h3 style="font-family:'Poppins',sans-serif; font-size:1.25rem; font-weight:700; color:#991B1B; margin:0 0 8px;">${errorTitle}</h3>
+              <p style="font-size:0.92rem; color:#B91C1C; margin:0 0 12px; font-family:'JetBrains Mono',monospace; background:rgba(255,255,255,0.6); padding:8px 12px; border-radius:6px; word-break:break-word;">${errorDetail}</p>
+              <p style="font-size:0.88rem; color:#7F1D1D; margin:0 0 20px;">${troubleshooting}</p>
+              <button onclick="loadPaperData()" class="btn btn-primary btn-sm" style="display:inline-flex; align-items:center; gap:8px;">
+                <i data-lucide="refresh-cw" width="16" height="16"></i> Retry Loading
+              </button>
+            </div>
+          `;
+          if (window.lucide) lucide.createIcons();
+        }
       }
     }
 
