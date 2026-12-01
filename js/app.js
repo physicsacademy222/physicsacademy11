@@ -781,38 +781,56 @@ window.formatVerticalDerivations = formatVerticalDerivations;
 let examInterval = null;
 let examTotalSeconds = 0;
 
-function startExamTimer(totalMinutes) {
-  examTotalSeconds = totalMinutes * 60;
+function startExamTimer(totalMinutes, remainingSecondsOverride) {
+  window.__examAutoSubmitted = false;
+  examTotalSeconds = (typeof remainingSecondsOverride === 'number' && Number.isFinite(remainingSecondsOverride))
+    ? Math.max(0, Math.floor(remainingSecondsOverride))
+    : Math.round(totalMinutes * 60);
   const timerEl = document.getElementById('examTimer');
   if (!timerEl) return;
 
+  const updateDisplay = () => {
+    const sec = Math.max(0, examTotalSeconds);
+    const h = Math.floor(sec / 3600).toString().padStart(2, '0');
+    const m = Math.floor((sec % 3600) / 60).toString().padStart(2, '0');
+    const s = (sec % 60).toString().padStart(2, '0');
+    timerEl.textContent = `${h}:${m}:${s}`;
+    timerEl.classList.toggle('warning', sec <= 300);
+  };
+
   clearInterval(examInterval);
+  updateDisplay();
+  if (examTotalSeconds <= 0) {
+    autoSubmitExam(true);
+    return;
+  }
+
   examInterval = setInterval(() => {
     examTotalSeconds--;
     if (examTotalSeconds <= 0) {
       clearInterval(examInterval);
-      timerEl.textContent = '00:00:00';
-      timerEl.classList.add('warning');
+      examTotalSeconds = 0;
+      updateDisplay();
       autoSubmitExam();
       return;
     }
-    const h = Math.floor(examTotalSeconds / 3600).toString().padStart(2, '0');
-    const m = Math.floor((examTotalSeconds % 3600) / 60).toString().padStart(2, '0');
-    const s = (examTotalSeconds % 60).toString().padStart(2, '0');
-    timerEl.textContent = `${h}:${m}:${s}`;
-    if (examTotalSeconds <= 300) timerEl.classList.add('warning');
+    updateDisplay();
   }, 1000);
 }
 
-function autoSubmitExam() {
+function autoSubmitExam(immediate = false) {
+  if (window.__examAutoSubmitted) return;
+  window.__examAutoSubmitted = true;
   showToast('⏱ Time expired! Your examination has been submitted automatically.', 'info');
-  setTimeout(() => {
+  const triggerSubmit = () => {
     if (typeof finishAndShowResult === 'function') {
       finishAndShowResult();
     } else {
       window.location.href = 'online-exam.html';
     }
-  }, 1800);
+  };
+  if (immediate) triggerSubmit();
+  else setTimeout(triggerSubmit, 1800);
 }
 
 // ══════════════════════════════════════════
