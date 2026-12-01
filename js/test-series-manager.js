@@ -1,0 +1,1518 @@
+/**
+ * Physics Academy — Online Test Series 2026-2027 Shared Platform Module
+ * Manages the 5 official ₹99 INR test series packages (70 configurable test slots),
+ * strict key separation, server-verified enrollment & Razorpay flow, KaTeX formatting,
+ * MCQ/MSQ/NAT evaluation, post-test analytics, dashboard aggregation & Admin CRUD.
+ *
+ * Content integrity:
+ * - Zero auto-generated dummy examination questions; empty slots show Coming Soon / Scheduled.
+ * - Zero fake payment unlocks; client-side state never bypasses server verification.
+ * - Zero invented demo scores, ranks, percentiles, or student counts.
+ */
+(function (global) {
+  'use strict';
+
+  const STORAGE_KEYS = {
+    packages: 'pa_ts_packages_v1',
+    slots: 'pa_ts_slots_v1',
+    questions: 'pa_ts_questions_v1',
+    keys: 'pa_ts_keys_v1',
+    enrollments: 'pa_ts_enrollments_v1',
+    attempts: 'pa_ts_attempts_v1',
+    liveAttemptPrefix: 'pa_ts_live_'
+  };
+
+  // Common features shown across Test Series details & overview
+  const COMMON_FEATURES = [
+    'High-quality examination-oriented questions',
+    'Original questions based on previous-year examination patterns',
+    'Well-explained detailed solutions',
+    'Complete stepwise mathematical calculations',
+    'Concept-based explanations',
+    'Real-time examination interface',
+    'Real CBT-based examination simulation',
+    'Complete relevant syllabus coverage',
+    'Structured online tests',
+    'Topic-wise, unit-wise, mixed-topic, half-syllabus & full-length tests',
+    'Comprehensive subject practice',
+    'Overall & subject-wise performance analysis',
+    'Topic-wise strengths and weaknesses',
+    'Accuracy, speed & time management analysis',
+    'Examination strategy improvement',
+    'Question-wise time analysis',
+    'Instant results after submission',
+    'Correct answer review & detailed explanations',
+    'Previous attempt history & reattempt facility',
+    'Progress tracking across mobile, tablet & desktop'
+  ];
+
+  // Five official ₹99 INR packages totalling 70 configurable online tests
+  const DEFAULT_PACKAGES = [
+    {
+      slug: 'csir-net-physics-dec-2026',
+      title: 'CSIR NET Physics December 2026',
+      examination: 'CSIR-UGC NET',
+      examFilter: 'CSIR NET',
+      subject: 'Physical Sciences',
+      subjectFilter: 'Physics',
+      session: 'December 2026',
+      totalTests: 10,
+      priceInr: 99,
+      testPattern: 'Part A, Part B and Part C',
+      difficulty: 'Examination-oriented',
+      mode: 'Online CBT',
+      questionTypes: 'MCQ (Part A, B & C)',
+      coverage: 'Complete Physical Sciences syllabus',
+      validity: 'Until the December 2026 examination, subject to administrator configuration',
+      description: 'Targeted 10-test online CBT test series engineered for CSIR-UGC NET Physical Sciences December 2026, covering Part A aptitude alongside core and advanced Part B & Part C physics modules with stepwise mathematical solutions.',
+      themeKey: 'royal-violet',
+      gradient: 'linear-gradient(135deg, #2563EB 0%, #7C3AED 100%)',
+      accentColor: '#2563EB',
+      secondaryColor: '#7C3AED',
+      softBg: 'rgba(37, 99, 235, 0.08)',
+      defaultDurationMin: 180,
+      defaultMaxMarks: 200,
+      defaultPositiveMarks: 3.5,
+      defaultNegativeMarks: 0.875,
+      defaultSections: [
+        { name: 'Part A – General Aptitude', positiveMarks: 2, negativeMarks: 0.5 },
+        { name: 'Part B – Core Physical Sciences', positiveMarks: 3.5, negativeMarks: 0.875 },
+        { name: 'Part C – Advanced Physical Sciences', positiveMarks: 5, negativeMarks: 1.25 }
+      ],
+      topics: [
+        'Mathematical Physics',
+        'Classical Mechanics',
+        'Quantum Mechanics',
+        'Electromagnetic Theory',
+        'Thermodynamics and Statistical Mechanics',
+        'Electronics and Experimental Methods',
+        'Atomic and Molecular Physics',
+        'Solid State Physics',
+        'Nuclear and Particle Physics',
+        'General Aptitude'
+      ],
+      highlights: [
+        '10 Structured Online CBT Tests (₹99 Complete Package)',
+        'Part A, Part B & Part C Real Exam Simulation',
+        'Configurable Topic, Unit, Mixed & Full-Length Tests',
+        'Complete Stepwise Mathematical Solutions',
+        'Topic-Wise Strengths & Accuracy Diagnostics',
+        'Question-Wise Time Tracking & Reattempt Access'
+      ],
+      syllabus: [
+        {
+          unit: 'Mathematical Physics',
+          details: 'Vector calculus, curvilinear coordinates, tensors, linear algebra and eigenvalue problems $\\det(A-\\lambda I)=0$, Fourier & Laplace transforms, Green’s functions, complex analysis & residue theorem $\\oint_C f(z)\\,dz = 2\\pi i\\sum \\text{Res}$, special functions ($P_n, J_n, H_n, L_n$).'
+        },
+        {
+          unit: 'Classical Mechanics',
+          details: 'Newtonian mechanics, generalized coordinates, Euler-Lagrange equations $\\frac{d}{dt}\\left(\\frac{\\partial L}{\\partial \\dot{q}_i}\\right)-\\frac{\\partial L}{\\partial q_i}=0$, Hamilton’s equations, Poisson brackets, canonical transformations, rigid body dynamics, small oscillations, central force problems & special relativity.'
+        },
+        {
+          unit: 'Quantum Mechanics',
+          details: 'Wave-particle duality, Schrödinger equation $\\hat{H}\\psi=E\\psi$, Dirac bra-ket formalism $\\langle n|\\hat{A}|m\\rangle$, canonical commutators $[\\hat{x},\\hat{p}_x]=i\\hbar$, angular momentum & spin, perturbation theory, variational & WKB methods, scattering theory, relativistic quantum mechanics.'
+        },
+        {
+          unit: 'Electromagnetic Theory',
+          details: 'Electrostatics, magnetostatics, boundary-value problems, Maxwell’s equations $\\nabla\\cdot\\mathbf{E}=\\frac{\\rho}{\\varepsilon_0}$ and $\\nabla\\times\\mathbf{B}=\\mu_0\\mathbf{J}+\\mu_0\\varepsilon_0\\frac{\\partial\\mathbf{E}}{\\partial t}$, Poynting theorem, waveguides, radiation from accelerating charges & Lorentz covariance.'
+        },
+        {
+          unit: 'Thermodynamics & Statistical Mechanics',
+          details: 'Laws of thermodynamics, thermodynamic potentials, phase transitions & Clausius-Clapeyron relation, microcanonical, canonical ($Z=\\sum_r e^{-\\beta E_r}$) & grand canonical ensembles, ideal Bose/Fermi gases, Ising model & random walks.'
+        },
+        {
+          unit: 'Electronics & Experimental Methods',
+          details: 'Semiconductor devices, BJT/FET amplifiers, operational amplifiers, digital logic gates, flip-flops, A/D & D/A conversion, lock-in amplifiers, error analysis & nuclear/optical detectors.'
+        },
+        {
+          unit: 'Atomic, Molecular, Solid State & Nuclear Physics',
+          details: 'LS & jj coupling, Zeeman/Stark effects, rotational-vibrational-Raman spectra, crystal lattices & reciprocal space, Bloch theorem & band theory, BCS superconductivity, shell model, radioactive decay & elementary particles.'
+        },
+        {
+          unit: 'General Aptitude (Part A)',
+          details: 'Numerical ability, graphical data analysis, quantitative reasoning, probability, combinatorics, geometry and scientific reasoning.'
+        }
+      ]
+    },
+    {
+      slug: 'csir-net-ga-dec-2026',
+      title: 'CSIR NET General Aptitude December 2026',
+      examination: 'CSIR-UGC NET',
+      examFilter: 'CSIR NET',
+      subject: 'General Aptitude – Part A',
+      subjectFilter: 'General Aptitude',
+      session: 'December 2026',
+      totalTests: 20,
+      priceInr: 99,
+      testPattern: 'Part A General Aptitude (20 Qs Pattern)',
+      difficulty: 'Examination-oriented',
+      mode: 'Online CBT',
+      questionTypes: 'MCQ (Single Correct)',
+      coverage: 'Complete Part A syllabus',
+      validity: 'Until the December 2026 examination, subject to administrator configuration',
+      description: 'Dedicated 20-test General Aptitude (Part A) online CBT series designed to maximize speed, numerical accuracy and reasoning precision for CSIR-UGC NET Physical Sciences and sister streams.',
+      themeKey: 'cyan-teal',
+      gradient: 'linear-gradient(135deg, #0891B2 0%, #0D9488 100%)',
+      accentColor: '#06B6D4',
+      secondaryColor: '#0D9488',
+      softBg: 'rgba(6, 182, 212, 0.09)',
+      defaultDurationMin: 30,
+      defaultMaxMarks: 40,
+      defaultPositiveMarks: 2,
+      defaultNegativeMarks: 0.5,
+      defaultSections: [
+        { name: 'Part A – General Aptitude', positiveMarks: 2, negativeMarks: 0.5 }
+      ],
+      topics: [
+        'Numerical Ability',
+        'Quantitative Aptitude',
+        'Logical Reasoning',
+        'Analytical Reasoning',
+        'Data Interpretation',
+        'Graphical Analysis',
+        'Number Series',
+        'Probability',
+        'Permutations and Combinations',
+        'Geometry and Mensuration',
+        'Scientific Reasoning',
+        'Time, Speed and Distance'
+      ],
+      highlights: [
+        '20 Structured Part A Online CBT Tests (₹99 Package)',
+        'Fast Numerical & Quantitative Problem Drills',
+        'Graphical Analysis & Data Interpretation Practice',
+        'Complete Stepwise Mathematical & Logical Solutions',
+        'Per-Question Speed & Time Management Analytics',
+        'Configurable Topic, Mixed & Full Part A Tests'
+      ],
+      syllabus: [
+        {
+          unit: 'Numerical & Quantitative Aptitude',
+          details: 'Percentages, ratios, averages, mixtures, logarithms, exponents, progressive series $\\sum_{k=1}^n k^p$, quadratic & linear inequalities, time-work and time-speed-distance.'
+        },
+        {
+          unit: 'Probability & Combinatorics',
+          details: 'Fundamental counting principle, permutations $n!/(n-r)!$, combinations $\\binom{n}{r}$, conditional probability $P(A|B)=\\frac{P(A\\cap B)}{P(B)}$, Bayes’ theorem & expected values.'
+        },
+        {
+          unit: 'Geometry, Mensuration & Graphical Analysis',
+          details: 'Euclidean triangles, circles, conic properties, 2D/3D areas & volumes, slope and intercept inference from scientific plots, bar/pie/scatter data interpretation.'
+        },
+        {
+          unit: 'Logical, Analytical & Scientific Reasoning',
+          details: 'Pattern recognition, deductive puzzles, observational inference, dimensional reasoning, monotonicity checks & order-of-magnitude estimation.'
+        }
+      ]
+    },
+    {
+      slug: 'tifr-physics-2027',
+      title: 'TIFR Physics 2027',
+      examination: 'TIFR Graduate School Entrance Examination',
+      examFilter: 'TIFR',
+      subject: 'Physics',
+      subjectFilter: 'Physics',
+      session: '2027',
+      totalTests: 10,
+      priceInr: 99,
+      testPattern: 'TIFR GS Section A & Section B (Conceptual & Analytical)',
+      difficulty: 'Conceptual and Advanced',
+      mode: 'Online CBT',
+      questionTypes: 'MCQ & NAT (Configurable)',
+      coverage: 'Complete relevant TIFR Physics syllabus',
+      validity: 'Until the TIFR GS 2027 examination, subject to administrator configuration',
+      description: 'Concept-intensive 10-test CBT series modeled for TIFR GS Physics 2027, emphasizing first-principles derivations, asymptotic limits, physical intuition and multi-step analytical reasoning.',
+      themeKey: 'deep-indigo',
+      gradient: 'linear-gradient(135deg, #1E3A8A 0%, #4F46E5 100%)',
+      accentColor: '#1E40AF',
+      secondaryColor: '#4F46E5',
+      softBg: 'rgba(79, 70, 229, 0.08)',
+      defaultDurationMin: 180,
+      defaultMaxMarks: 150,
+      defaultPositiveMarks: 3,
+      defaultNegativeMarks: 1,
+      defaultSections: [
+        { name: 'Section A – Core Physics', positiveMarks: 3, negativeMarks: 1 },
+        { name: 'Section B – Advanced Physics', positiveMarks: 5, negativeMarks: 1 }
+      ],
+      topics: [
+        'Mathematical Methods',
+        'Classical Mechanics',
+        'Quantum Mechanics',
+        'Electricity and Magnetism',
+        'Thermodynamics',
+        'Statistical Mechanics',
+        'General Physics',
+        'Electronics',
+        'Experimental Physics',
+        'Advanced Conceptual Problem-Solving'
+      ],
+      highlights: [
+        '10 Conceptual & Advanced Physics Tests (₹99 Package)',
+        'First-Principles & Analytical Derivation Focus',
+        'Configurable Section A & Section B Marking Rules',
+        'Detailed Stepwise Solutions & Formula Insights',
+        'Topic Strength & Weakness Heat Breakdown',
+        'Question-Wise Time Spent & Attempt History'
+      ],
+      syllabus: [
+        {
+          unit: 'Mathematical Methods & General Physics',
+          details: 'Differential equations, complex contour integrals, Taylor/asymptotic expansions, Fourier analysis, dimensional analysis, error propagation & scaling arguments.'
+        },
+        {
+          unit: 'Classical & Quantum Mechanics',
+          details: 'Variational mechanics $\\delta\\int L\\,dt=0$, coupled oscillators, nonlinear stability, wave mechanics, bound/scattering states, operator matrices $\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$, identical particles & symmetry.'
+        },
+        {
+          unit: 'Electricity, Magnetism & Statistical Physics',
+          details: 'Image charges, boundary conditions, electromagnetic wave propagation & dispersion, kinetic theory, thermodynamic cycles, quantum statistics & fluctuation phenomena.'
+        },
+        {
+          unit: 'Electronics & Experimental Physics',
+          details: 'Circuit transients, feedback op-amps, noise & signal filtering, interferometry, spectroscopy and experimental data interpretation.'
+        }
+      ]
+    },
+    {
+      slug: 'gate-ga-2027',
+      title: 'GATE General Aptitude 2027',
+      examination: 'GATE',
+      examFilter: 'GATE',
+      subject: 'General Aptitude',
+      subjectFilter: 'General Aptitude',
+      session: '2027',
+      totalTests: 20,
+      priceInr: 99,
+      testPattern: 'Verbal, Quantitative, Analytical & Spatial Aptitude',
+      difficulty: 'Examination-oriented',
+      mode: 'Online CBT',
+      questionTypes: 'MCQ (1-Mark & 2-Mark Pattern)',
+      coverage: 'Complete GATE General Aptitude syllabus',
+      validity: 'Until the GATE 2027 examination, subject to administrator configuration',
+      description: 'Comprehensive 20-test GATE General Aptitude CBT training suite engineered to help aspirants secure consistent full marks across Verbal, Quantitative, Analytical and Spatial Aptitude.',
+      themeKey: 'orange-amber',
+      gradient: 'linear-gradient(135deg, #EA580C 0%, #F59E0B 100%)',
+      accentColor: '#EA580C',
+      secondaryColor: '#F59E0B',
+      softBg: 'rgba(249, 115, 22, 0.09)',
+      defaultDurationMin: 25,
+      defaultMaxMarks: 15,
+      defaultPositiveMarks: 1,
+      defaultNegativeMarks: 0.333,
+      defaultSections: [
+        { name: 'GA Section I (1-Mark Questions)', positiveMarks: 1, negativeMarks: 0.3333 },
+        { name: 'GA Section II (2-Mark Questions)', positiveMarks: 2, negativeMarks: 0.6667 }
+      ],
+      topics: [
+        'Verbal Aptitude',
+        'English Grammar',
+        'Vocabulary',
+        'Reading Comprehension',
+        'Quantitative Aptitude',
+        'Numerical Computation',
+        'Data Interpretation',
+        'Analytical Aptitude',
+        'Logical Reasoning',
+        'Spatial Aptitude',
+        'Geometry',
+        'Probability and Statistics'
+      ],
+      highlights: [
+        '20 Structured GATE General Aptitude Tests (₹99 Package)',
+        'Covers Verbal, Quantitative, Analytical & Spatial GA',
+        'Exact 1-Mark (−1/3) & 2-Mark (−2/3) Negative Marking Support',
+        'Detailed Step-by-Step Explanations & Solutions',
+        'Speed & Accuracy Progression Analytics',
+        'Topic & Difficulty Breakdown After Submission'
+      ],
+      syllabus: [
+        {
+          unit: 'Verbal Aptitude',
+          details: 'Basic English grammar (tenses, articles, prepositions, subject-verb agreement), analogies, idioms, contextual vocabulary & reading comprehension passages.'
+        },
+        {
+          unit: 'Quantitative Aptitude',
+          details: 'Data interpretation (bar graphs, pie charts, tables), numerical computation & estimation, ratios, percentages, powers, exponents, logarithms, series, mensuration & geometry.'
+        },
+        {
+          unit: 'Analytical Aptitude',
+          details: 'Logic, deduction and induction, analogy, numerical relations and reasoning under constraints.'
+        },
+        {
+          unit: 'Spatial Aptitude',
+          details: 'Transformation of shapes (translation, rotation, scaling, mirroring, assembling, grouping), paper folding, cutting and 2D/3D patterns.'
+        },
+        {
+          unit: 'Probability and Statistics',
+          details: 'Mean, median, mode, standard deviation $\\sigma = \\sqrt{\\frac{1}{N}\\sum (x_i-\\bar{x})^2}$, discrete & continuous distributions, conditional probability.'
+        }
+      ]
+    },
+    {
+      slug: 'iit-jam-physics-2027',
+      title: 'IIT JAM Physics 2027',
+      examination: 'IIT JAM',
+      examFilter: 'IIT JAM',
+      subject: 'Physics',
+      subjectFilter: 'Physics',
+      session: '2027',
+      totalTests: 10,
+      priceInr: 99,
+      testPattern: 'Section A (MCQ), Section B (MSQ) and Section C (NAT)',
+      difficulty: 'Examination-oriented',
+      mode: 'Online CBT',
+      questionTypes: 'MCQ, MSQ and NAT',
+      coverage: 'Complete relevant IIT JAM Physics syllabus',
+      validity: 'Until the IIT JAM 2027 examination, subject to administrator configuration',
+      description: 'Structured 10-test IIT JAM Physics 2027 CBT test series featuring native MCQ, MSQ (no partial marking) and NAT (virtual numeric keypad + unit display) question engines with complete derivations.',
+      themeKey: 'emerald-teal',
+      gradient: 'linear-gradient(135deg, #059669 0%, #0D9488 100%)',
+      accentColor: '#10B981',
+      secondaryColor: '#0D9488',
+      softBg: 'rgba(16, 185, 129, 0.09)',
+      defaultDurationMin: 180,
+      defaultMaxMarks: 100,
+      defaultPositiveMarks: 1,
+      defaultNegativeMarks: 0.3333,
+      defaultSections: [
+        { name: 'Section A – MCQ (Single Correct)', positiveMarks: 2, negativeMarks: 0.6667 },
+        { name: 'Section B – MSQ (Multiple Select)', positiveMarks: 2, negativeMarks: 0 },
+        { name: 'Section C – NAT (Numerical Answer)', positiveMarks: 2, negativeMarks: 0 }
+      ],
+      topics: [
+        'Mathematical Methods',
+        'Mechanics and General Properties of Matter',
+        'Oscillations, Waves and Optics',
+        'Electricity and Magnetism',
+        'Kinetic Theory and Thermodynamics',
+        'Modern Physics',
+        'Solid State Physics',
+        'Devices and Electronics'
+      ],
+      highlights: [
+        '10 Structured IIT JAM CBT Tests (₹99 Package)',
+        'Full Support for MCQ, MSQ & NAT Question Formats',
+        'Stepwise Mathematical Derivations & Conceptual Clarity',
+        'Section-Wise & Topic-Wise Strength Analysis',
+        'Accurate −1/3 & −2/3 Negative Marking Rules for Section A',
+        'Reattempt, Answer Review & Progress Tracking'
+      ],
+      syllabus: [
+        {
+          unit: 'Mathematical Methods',
+          details: 'Calculus of single & multiple variables, partial derivatives, Jacobian, vectors & gradient/divergence/curl, divergence & Stokes’ theorems, first & linear differential equations, matrices $\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}$, Taylor series.'
+        },
+        {
+          unit: 'Mechanics & General Properties of Matter',
+          details: 'Newton’s laws, rotating frames, Coriolis force, conservation laws, central forces & Kepler’s laws, rigid body dynamics, moment of inertia, elasticity, surface tension & viscosity.'
+        },
+        {
+          unit: 'Oscillations, Waves & Optics',
+          details: 'Damped & forced oscillations, resonance, Lissajous figures, wave equation, Doppler effect, interference, Newton’s rings, Fraunhofer diffraction, polarization & double refraction.'
+        },
+        {
+          unit: 'Electricity, Magnetism & Thermodynamics',
+          details: 'Gauss’s law, dielectrics, Biot-Savart & Ampere’s law, electromagnetic induction, AC circuits, laws of thermodynamics, Carnot cycle, Maxwell relations, Maxwell-Boltzmann/Bose-Einstein/Fermi-Dirac statistics.'
+        },
+        {
+          unit: 'Modern Physics, Solid State & Electronics',
+          details: 'Special relativity, Bohr atom, de Broglie waves, Schrödinger equation $\\hat{H}\\psi=E\\psi$, nuclear stability, crystal structure, X-ray diffraction, diodes, Zener regulator, BJT biasing, op-amps & Boolean algebra.'
+        }
+      ]
+    }
+  ];
+
+  // Scientific inline SVG watermarks per package theme (original Physics Academy art)
+  function getPackageIllustrationSvg(pkg) {
+    const color = pkg.accentColor || '#2563EB';
+    const sec = pkg.secondaryColor || '#7C3AED';
+    switch (pkg.themeKey) {
+      case 'royal-violet':
+        return `<svg viewBox="0 0 120 120" fill="none" class="ts-card-motif" aria-hidden="true">
+          <ellipse cx="60" cy="60" rx="46" ry="18" stroke="${color}" stroke-width="1.6" transform="rotate(-24 60 60)"/>
+          <ellipse cx="60" cy="60" rx="46" ry="18" stroke="${sec}" stroke-width="1.6" transform="rotate(36 60 60)"/>
+          <ellipse cx="60" cy="60" rx="46" ry="18" stroke="${color}" stroke-width="1.4" stroke-dasharray="4 4" transform="rotate(96 60 60)"/>
+          <circle cx="60" cy="60" r="8" fill="${sec}" opacity="0.25"/>
+          <circle cx="60" cy="60" r="4" fill="${color}"/>
+        </svg>`;
+      case 'cyan-teal':
+        return `<svg viewBox="0 0 120 120" fill="none" class="ts-card-motif" aria-hidden="true">
+          <path d="M12 88 L34 62 L56 70 L78 36 L106 24" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="20" y="74" width="12" height="30" rx="3" fill="${sec}" opacity="0.2"/>
+          <rect x="44" y="54" width="12" height="50" rx="3" fill="${color}" opacity="0.22"/>
+          <rect x="68" y="42" width="12" height="62" rx="3" fill="${sec}" opacity="0.25"/>
+          <circle cx="78" cy="36" r="4" fill="${color}"/>
+          <circle cx="106" cy="24" r="4.5" fill="${sec}"/>
+        </svg>`;
+      case 'deep-indigo':
+        return `<svg viewBox="0 0 120 120" fill="none" class="ts-card-motif" aria-hidden="true">
+          <path d="M10 60 Q28 18 46 60 T82 60 T112 60" stroke="${color}" stroke-width="2.2" fill="none"/>
+          <path d="M10 60 Q28 96 46 60 T82 60 T112 60" stroke="${sec}" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/>
+          <line x1="10" y1="60" x2="112" y2="60" stroke="${sec}" stroke-width="1" opacity="0.4"/>
+          <text x="72" y="28" fill="${sec}" font-size="18" font-family="serif" font-style="italic">&#968;</text>
+        </svg>`;
+      case 'orange-amber':
+        return `<svg viewBox="0 0 120 120" fill="none" class="ts-card-motif" aria-hidden="true">
+          <polygon points="60,16 102,42 86,92 34,92 18,42" stroke="${color}" stroke-width="1.8" fill="none"/>
+          <polygon points="60,30 88,48 78,80 42,80 32,48" stroke="${sec}" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+          <circle cx="60" cy="58" r="10" stroke="${color}" stroke-width="1.8"/>
+          <text x="53" y="63" fill="${sec}" font-size="14" font-weight="700">&#931;</text>
+        </svg>`;
+      default:
+        return `<svg viewBox="0 0 120 120" fill="none" class="ts-card-motif" aria-hidden="true">
+          <rect x="20" y="24" width="80" height="72" rx="12" stroke="${color}" stroke-width="1.6" opacity="0.7"/>
+          <path d="M24 72 C42 36, 58 88, 76 48 S96 58, 100 34" stroke="${sec}" stroke-width="2.2" fill="none"/>
+          <circle cx="48" cy="48" r="3.5" fill="${color}"/>
+          <circle cx="76" cy="48" r="3.5" fill="${sec}"/>
+        </svg>`;
+    }
+  }
+
+  function getPackageIconSvg(pkg) {
+    switch (pkg.themeKey) {
+      case 'royal-violet':
+        return `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></svg>`;
+      case 'cyan-teal':
+        return `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-7"/></svg>`;
+      case 'deep-indigo':
+        return `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12c2.5-6 5.5-6 8 0s5.5 6 8 0 2.5-3 4 0"/><circle cx="12" cy="12" r="9" opacity="0.35"/></svg>`;
+      case 'orange-amber':
+        return `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 20 7 20 17 12 22 4 17 4 7 12 2"/><circle cx="12" cy="12" r="3"/></svg>`;
+      default:
+        return `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16"/><path d="M4 15c3-7 6-7 8 0s5 7 8-2"/><circle cx="12" cy="5" r="2"/></svg>`;
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function sanitizeAssetUrl(url) {
+    const raw = String(url || '').trim();
+    if (!raw) return '';
+    if (/^(https?:\/\/|images\/|\/images\/|data:image\/(png|jpeg|jpg|webp|svg\+xml);base64,)/i.test(raw)) {
+      return raw;
+    }
+    return '';
+  }
+
+  function readJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed !== null && parsed !== undefined ? parsed : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function writeJson(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function createDefaultSlotsForPackage(pkg) {
+    const slots = [];
+    const total = Number(pkg.totalTests || 10);
+    for (let i = 1; i <= total; i++) {
+      const numStr = String(i).padStart(2, '0');
+      slots.push({
+        id: `${pkg.slug}__test-${numStr}`,
+        packageSlug: pkg.slug,
+        slotNumber: i,
+        title: `Test ${numStr}`,
+        testCategory: 'topic',
+        sections: clone(pkg.defaultSections || [{ name: 'Physics', positiveMarks: 4, negativeMarks: 1 }]),
+        durationMinutes: pkg.defaultDurationMin || 90,
+        maxMarks: 0,
+        positiveMarks: pkg.defaultPositiveMarks !== undefined ? pkg.defaultPositiveMarks : 4,
+        negativeMarks: pkg.defaultNegativeMarks !== undefined ? pkg.defaultNegativeMarks : 1,
+        difficulty: pkg.difficulty || 'Examination-oriented',
+        attemptLimit: 3,
+        status: 'coming_soon', // 'coming_soon' | 'scheduled' | 'draft' | 'published'
+        scheduledAt: '',
+        instructions: '',
+        updatedAt: null
+      });
+    }
+    return slots;
+  }
+
+  function loadPackages() {
+    const stored = readJson(STORAGE_KEYS.packages, null);
+    if (!Array.isArray(stored) || stored.length === 0) {
+      const seeded = clone(DEFAULT_PACKAGES);
+      writeJson(STORAGE_KEYS.packages, seeded);
+      return seeded;
+    }
+    // Preserve official 5 packages & allow admin overrides/custom additions without duplicates
+    const map = {};
+    DEFAULT_PACKAGES.forEach((p) => { map[p.slug] = clone(p); });
+    stored.forEach((p) => {
+      if (p && p.slug) {
+        map[p.slug] = Object.assign({}, map[p.slug] || {}, p);
+      }
+    });
+    return Object.values(map);
+  }
+
+  function savePackage(pkgUpdate) {
+    if (!pkgUpdate || !pkgUpdate.slug) return null;
+    const list = loadPackages();
+    const idx = list.findIndex((p) => p.slug === pkgUpdate.slug);
+    const merged = idx >= 0
+      ? Object.assign({}, list[idx], pkgUpdate)
+      : Object.assign({
+          themeKey: 'royal-violet',
+          gradient: 'linear-gradient(135deg, #2563EB, #7C3AED)',
+          accentColor: '#2563EB',
+          secondaryColor: '#7C3AED',
+          softBg: 'rgba(37, 99, 235, 0.08)',
+          priceInr: 99,
+          totalTests: 10,
+          mode: 'Online CBT',
+          topics: [],
+          highlights: [],
+          syllabus: []
+        }, pkgUpdate);
+    if (idx >= 0) list[idx] = merged;
+    else list.push(merged);
+    writeJson(STORAGE_KEYS.packages, list);
+    ensurePackageSlots(merged.slug);
+    return merged;
+  }
+
+  function getPackageBySlug(slug) {
+    return loadPackages().find((p) => p.slug === slug) || null;
+  }
+
+  function loadAllSlots() {
+    const pkgs = loadPackages();
+    const stored = readJson(STORAGE_KEYS.slots, {});
+    let dirty = false;
+    pkgs.forEach((pkg) => {
+      if (!Array.isArray(stored[pkg.slug]) || stored[pkg.slug].length === 0) {
+        stored[pkg.slug] = createDefaultSlotsForPackage(pkg);
+        dirty = true;
+      } else {
+        // Ensure exact slot count 1..pkg.totalTests
+        const existingMap = {};
+        stored[pkg.slug].forEach((s) => { existingMap[Number(s.slotNumber)] = s; });
+        const normalized = [];
+        for (let i = 1; i <= Number(pkg.totalTests || 10); i++) {
+          const numStr = String(i).padStart(2, '0');
+          normalized.push(existingMap[i] || {
+            id: `${pkg.slug}__test-${numStr}`,
+            packageSlug: pkg.slug,
+            slotNumber: i,
+            title: `Test ${numStr}`,
+            testCategory: 'topic',
+            sections: clone(pkg.defaultSections || [{ name: 'Physics', positiveMarks: 4, negativeMarks: 1 }]),
+            durationMinutes: pkg.defaultDurationMin || 90,
+            maxMarks: 0,
+            positiveMarks: pkg.defaultPositiveMarks !== undefined ? pkg.defaultPositiveMarks : 4,
+            negativeMarks: pkg.defaultNegativeMarks !== undefined ? pkg.defaultNegativeMarks : 1,
+            difficulty: pkg.difficulty || 'Examination-oriented',
+            attemptLimit: 3,
+            status: 'coming_soon',
+            scheduledAt: '',
+            instructions: '',
+            updatedAt: null
+          });
+        }
+        if (normalized.length !== stored[pkg.slug].length) dirty = true;
+        stored[pkg.slug] = normalized;
+      }
+    });
+    if (dirty) writeJson(STORAGE_KEYS.slots, stored);
+    return stored;
+  }
+
+  function ensurePackageSlots(slug) {
+    const all = loadAllSlots();
+    return all[slug] || [];
+  }
+
+  function getSlotsForPackage(slug) {
+    const all = loadAllSlots();
+    return clone(all[slug] || []);
+  }
+
+  function getSlotById(slotId) {
+    if (!slotId) return null;
+    const all = loadAllSlots();
+    for (const slug of Object.keys(all)) {
+      const hit = (all[slug] || []).find((s) => s.id === slotId);
+      if (hit) return clone(hit);
+    }
+    return null;
+  }
+
+  function saveSlotConfig(slotId, patch) {
+    const all = loadAllSlots();
+    for (const slug of Object.keys(all)) {
+      const idx = all[slug].findIndex((s) => s.id === slotId);
+      if (idx >= 0) {
+        const updated = Object.assign({}, all[slug][idx], patch, { updatedAt: new Date().toISOString() });
+        all[slug][idx] = updated;
+        writeJson(STORAGE_KEYS.slots, all);
+        return updated;
+      }
+    }
+    return null;
+  }
+
+  function loadAllQuestionsRaw() {
+    return readJson(STORAGE_KEYS.questions, {});
+  }
+
+  function loadAllKeysRaw() {
+    return readJson(STORAGE_KEYS.keys, {});
+  }
+
+  function getSlotQuestionCount(slotId) {
+    const allQ = loadAllQuestionsRaw();
+    return Array.isArray(allQ[slotId]) ? allQ[slotId].length : 0;
+  }
+
+  function getSlotComputedMaxMarks(slot) {
+    if (!slot) return 0;
+    const allQ = loadAllQuestionsRaw();
+    const qs = Array.isArray(allQ[slot.id]) ? allQ[slot.id] : [];
+    if (Number(slot.maxMarks) > 0) return Number(slot.maxMarks);
+    if (qs.length === 0) return 0;
+    const sum = qs.reduce((acc, q) => acc + Number(q.marks !== undefined ? q.marks : (slot.positiveMarks || 0)), 0);
+    return Number(sum.toFixed(2));
+  }
+
+  function stripKeyFields(q) {
+    if (!q) return q;
+    const copy = clone(q);
+    delete copy.ans;
+    delete copy.correctIndex;
+    delete copy.correctIndices;
+    delete copy.correctAnswer;
+    delete copy.tolerance;
+    delete copy.rangeMin;
+    delete copy.rangeMax;
+    delete copy.conceptualExplanation;
+    delete copy.relevantFormulas;
+    delete copy.stepwiseSolution;
+    delete copy.solutionDiagramUrl;
+    return copy;
+  }
+
+  function getStudentTestQuestions(slotId) {
+    const allQ = loadAllQuestionsRaw();
+    const list = Array.isArray(allQ[slotId]) ? allQ[slotId] : [];
+    return list.map(stripKeyFields);
+  }
+
+  function getAdminSlotQuestionsWithKeys(slotId) {
+    const allQ = loadAllQuestionsRaw();
+    const allK = loadAllKeysRaw();
+    const list = Array.isArray(allQ[slotId]) ? allQ[slotId] : [];
+    const keyMap = allK[slotId] || {};
+    return list.map((q) => Object.assign({}, q, keyMap[q.id] || {}));
+  }
+
+  function addOrUpdateTestQuestion(slotId, item) {
+    if (!slotId || !item) return null;
+    const allQ = loadAllQuestionsRaw();
+    const allK = loadAllKeysRaw();
+    const qArr = Array.isArray(allQ[slotId]) ? allQ[slotId] : [];
+    const kObj = allK[slotId] || {};
+
+    const num = Number(item.number || (qArr.length + 1));
+    const qId = item.id || `${slotId}__q${num}`;
+    const qType = ['MCQ', 'MSQ', 'NAT'].includes(String(item.type || 'MCQ').toUpperCase())
+      ? String(item.type || 'MCQ').toUpperCase()
+      : 'MCQ';
+
+    const cleanQ = {
+      id: qId,
+      number: num,
+      section: item.section || 'Physics',
+      part: item.section || 'Physics',
+      subj: item.subject || item.subj || 'Physics',
+      topic: item.topic || item.subject || 'General Physics',
+      type: qType,
+      difficulty: item.difficulty || 'Moderate',
+      marks: Number(item.marks !== undefined ? item.marks : 4),
+      negMarks: Number(item.negMarks !== undefined ? item.negMarks : (qType === 'MCQ' ? 1 : 0)),
+      question: String(item.question || '').trim(),
+      options: qType === 'NAT' ? [] : (Array.isArray(item.options) ? item.options.slice(0, 4).map((o) => String(o || '').trim()) : ['', '', '', '']),
+      inputUnitLabel: String(item.inputUnitLabel || item.unit || '').trim(),
+      questionDiagramUrl: sanitizeAssetUrl(item.questionDiagramUrl || '')
+    };
+    cleanQ.marksDisplay = `+${cleanQ.marks.toFixed(2)} / -${cleanQ.negMarks.toFixed(2)}`;
+
+    const cleanK = {
+      correctIndex: qType === 'MCQ' ? Number(item.correctIndex !== undefined ? item.correctIndex : 0) : undefined,
+      correctIndices: qType === 'MSQ' && Array.isArray(item.correctIndices) ? item.correctIndices.map(Number) : undefined,
+      correctAnswer: qType === 'NAT' ? String(item.correctAnswer !== undefined ? item.correctAnswer : '').trim() : undefined,
+      tolerance: qType === 'NAT' ? Number(item.tolerance !== undefined ? item.tolerance : 0.01) : undefined,
+      rangeMin: qType === 'NAT' && item.rangeMin !== '' && item.rangeMin !== undefined ? Number(item.rangeMin) : undefined,
+      rangeMax: qType === 'NAT' && item.rangeMax !== '' && item.rangeMax !== undefined ? Number(item.rangeMax) : undefined,
+      conceptualExplanation: String(item.conceptualExplanation || '').trim(),
+      relevantFormulas: String(item.relevantFormulas || '').trim(),
+      stepwiseSolution: String(item.stepwiseSolution || '').trim(),
+      solutionDiagramUrl: sanitizeAssetUrl(item.solutionDiagramUrl || '')
+    };
+
+    const existingIdx = qArr.findIndex((q) => q.id === qId || Number(q.number) === num);
+    if (existingIdx >= 0) qArr[existingIdx] = cleanQ;
+    else qArr.push(cleanQ);
+    qArr.sort((a, b) => Number(a.number) - Number(b.number));
+
+    kObj[qId] = cleanK;
+    allQ[slotId] = qArr;
+    allK[slotId] = kObj;
+    writeJson(STORAGE_KEYS.questions, allQ);
+    writeJson(STORAGE_KEYS.keys, allK);
+    return { question: cleanQ, key: cleanK };
+  }
+
+  function deleteTestQuestion(slotId, qId) {
+    const allQ = loadAllQuestionsRaw();
+    const allK = loadAllKeysRaw();
+    if (Array.isArray(allQ[slotId])) {
+      allQ[slotId] = allQ[slotId].filter((q) => q.id !== qId);
+      allQ[slotId].forEach((q, idx) => { q.number = idx + 1; });
+    }
+    if (allK[slotId]) {
+      delete allK[slotId][qId];
+    }
+    writeJson(STORAGE_KEYS.questions, allQ);
+    writeJson(STORAGE_KEYS.keys, allK);
+  }
+
+  // Parse bulk Markdown or JSON into question items for Admin Test Series importer
+  function parseBulkQuestionsInput(rawText) {
+    const text = String(rawText || '').trim();
+    if (!text) return { items: [], errors: ['Input text is empty.'] };
+
+    if (text.startsWith('[') || text.startsWith('{')) {
+      try {
+        const parsed = JSON.parse(text);
+        const arr = Array.isArray(parsed) ? parsed : (parsed.questions || []);
+        if (!Array.isArray(arr) || arr.length === 0) {
+          return { items: [], errors: ['JSON must be a non-empty array or object with questions[].'] };
+        }
+        return { items: arr, errors: [] };
+      } catch (e) {
+        return { items: [], errors: ['Invalid JSON syntax: ' + e.message] };
+      }
+    }
+
+    // Structured Markdown split by Q1., Q2., etc.
+    const blocks = text.split(/(?:^|\n)(?=Q\d+\s*[.:])/i).map((b) => b.trim()).filter(Boolean);
+    const items = [];
+    const errors = [];
+
+    blocks.forEach((block, bi) => {
+      const lines = block.split(/\r?\n/);
+      const headMatch = lines[0].match(/^Q(\d+)\s*[.:]\s*(.*)$/i);
+      const qNum = headMatch ? parseInt(headMatch[1], 10) : (bi + 1);
+      let firstLine = headMatch ? headMatch[2] : lines[0];
+
+      let type = 'MCQ';
+      let section = 'Physics';
+      let subject = 'Physics';
+      let topic = 'General Physics';
+      let difficulty = 'Moderate';
+      let marks = 4;
+      let negMarks = 1;
+      let unit = '';
+      let qImg = '';
+      let sImg = '';
+      let conceptual = '';
+      let formulas = '';
+      let solution = '';
+      let ansRaw = '';
+      const opts = ['', '', '', ''];
+      const stemLines = [];
+      let activeField = 'stem';
+
+      const allLines = [firstLine, ...lines.slice(1)];
+      for (const lineRaw of allLines) {
+        const l = lineRaw.trim();
+        if (!l && activeField === 'stem') {
+          stemLines.push('');
+          continue;
+        }
+        if (/^Type\s*:\s*/i.test(l)) { type = l.replace(/^Type\s*:\s*/i, '').trim().toUpperCase(); activeField = ''; continue; }
+        if (/^Section\s*:\s*/i.test(l)) { section = l.replace(/^Section\s*:\s*/i, '').trim(); activeField = ''; continue; }
+        if (/^Subject\s*:\s*/i.test(l)) { subject = l.replace(/^Subject\s*:\s*/i, '').trim(); activeField = ''; continue; }
+        if (/^Topic\s*:\s*/i.test(l)) { topic = l.replace(/^Topic\s*:\s*/i, '').trim(); activeField = ''; continue; }
+        if (/^Difficulty\s*:\s*/i.test(l)) { difficulty = l.replace(/^Difficulty\s*:\s*/i, '').trim(); activeField = ''; continue; }
+        if (/^Unit\s*:\s*/i.test(l)) { unit = l.replace(/^Unit\s*:\s*/i, '').trim(); activeField = ''; continue; }
+        if (/^(QuestionImage|Image)\s*:\s*/i.test(l)) { qImg = l.replace(/^(QuestionImage|Image)\s*:\s*/i, '').trim(); activeField = ''; continue; }
+        if (/^(SolutionImage|SolutionDiagram)\s*:\s*/i.test(l)) { sImg = l.replace(/^(SolutionImage|SolutionDiagram)\s*:\s*/i, '').trim(); activeField = ''; continue; }
+        if (/^Marks\s*:\s*/i.test(l)) {
+          const mStr = l.replace(/^Marks\s*:\s*/i, '');
+          const posM = mStr.match(/\+?(\d+(?:\.\d+)?)/);
+          const negM = mStr.match(/-\s*(\d+(?:\.\d+)?)/);
+          if (posM) marks = parseFloat(posM[1]);
+          if (negM) negMarks = parseFloat(negM[1]);
+          activeField = '';
+          continue;
+        }
+        const optMatch = l.match(/^(?:\(([A-Da-d])\)|([A-Da-d])[.)])\s+(.*)$/);
+        if (optMatch) {
+          const letter = (optMatch[1] || optMatch[2]).toUpperCase();
+          opts[letter.charCodeAt(0) - 65] = optMatch[3].trim();
+          activeField = 'opts';
+          continue;
+        }
+        if (/^(?:Correct(?:\s+option|\s+answer)?|Answer)\s*:\s*/i.test(l)) {
+          ansRaw = l.replace(/^(?:Correct(?:\s+option|\s+answer)?|Answer)\s*:\s*/i, '').trim();
+          activeField = '';
+          continue;
+        }
+        if (/^(?:Concept|Explanation)\s*:\s*/i.test(l)) {
+          conceptual = l.replace(/^(?:Concept|Explanation)\s*:\s*/i, '').trim();
+          activeField = 'conceptual';
+          continue;
+        }
+        if (/^(?:Formulas?|Relevant\s+Formulas?)\s*:\s*/i.test(l)) {
+          formulas = l.replace(/^(?:Formulas?|Relevant\s+Formulas?)\s*:\s*/i, '').trim();
+          activeField = 'formulas';
+          continue;
+        }
+        if (/^(?:Solution|Stepwise\s+Solution)\s*:\s*/i.test(l)) {
+          solution = l.replace(/^(?:Solution|Stepwise\s+Solution)\s*:\s*/i, '').trim();
+          activeField = 'solution';
+          continue;
+        }
+
+        if (activeField === 'stem') stemLines.push(lineRaw);
+        else if (activeField === 'conceptual') conceptual += (conceptual ? '\n' : '') + lineRaw;
+        else if (activeField === 'formulas') formulas += (formulas ? '\n' : '') + lineRaw;
+        else if (activeField === 'solution') solution += (solution ? '\n' : '') + lineRaw;
+      }
+
+      const stem = stemLines.join('\n').trim();
+      if (!stem) {
+        errors.push(`Q${qNum}: Missing question statement.`);
+        return;
+      }
+
+      let correctIndex;
+      let correctIndices;
+      let correctAnswer;
+      if (type === 'NAT') {
+        correctAnswer = ansRaw;
+      } else if (type === 'MSQ') {
+        correctIndices = Array.from(new Set(
+          (ansRaw.match(/[A-Da-d]/g) || []).map((ch) => ch.toUpperCase().charCodeAt(0) - 65)
+        ));
+      } else {
+        const ch = (ansRaw.match(/[A-Da-d]/) || ['A'])[0].toUpperCase();
+        correctIndex = ch.charCodeAt(0) - 65;
+      }
+
+      items.push({
+        number: qNum,
+        type,
+        section,
+        subject,
+        topic,
+        difficulty,
+        marks,
+        negMarks: type === 'MCQ' ? negMarks : 0,
+        question: stem,
+        options: opts,
+        inputUnitLabel: unit,
+        questionDiagramUrl: qImg,
+        solutionDiagramUrl: sImg,
+        correctIndex,
+        correctIndices,
+        correctAnswer,
+        conceptualExplanation: conceptual,
+        relevantFormulas: formulas,
+        stepwiseSolution: solution
+      });
+    });
+
+    return { items, errors };
+  }
+
+  // Only resolve keys after CBT submission
+  function resolveTestKeysAfterSubmit(slotId) {
+    const allK = loadAllKeysRaw();
+    return clone(allK[slotId] || {});
+  }
+
+  // ══════════════════════════════════════════
+  // AUTH & SERVER-VERIFIED ENROLLMENTS
+  // ══════════════════════════════════════════
+  function getCurrentUser() {
+    try {
+      const u = JSON.parse(localStorage.getItem('pa-user') || 'null');
+      return u && u.email ? u : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function loadEnrollments() {
+    return readJson(STORAGE_KEYS.enrollments, []);
+  }
+
+  function getUserEnrollment(packageSlug, userEmail) {
+    const email = (userEmail || (getCurrentUser() || {}).email || '').toLowerCase();
+    if (!email || !packageSlug) return null;
+    const list = loadEnrollments();
+    const rec = list.find(
+      (e) => e.packageSlug === packageSlug && String(e.userEmail || '').toLowerCase() === email && e.status === 'active'
+    );
+    if (!rec) return null;
+    if (rec.expiresAt && new Date(rec.expiresAt).getTime() < Date.now()) {
+      return null;
+    }
+    return rec;
+  }
+
+  function isUserEnrolled(packageSlug, userEmail) {
+    return Boolean(getUserEnrollment(packageSlug, userEmail));
+  }
+
+  // Called ONLY by server verification response or authenticated Admin console
+  function recordVerifiedEnrollment(payload) {
+    if (!payload || !payload.packageSlug || !payload.userEmail || !payload.verifiedByServerOrAdmin) {
+      throw new Error('Enrollment requires server-side payment verification or explicit administrator authorization.');
+    }
+    const list = loadEnrollments();
+    const email = String(payload.userEmail).toLowerCase();
+    const existing = list.find(
+      (e) => e.packageSlug === payload.packageSlug && String(e.userEmail || '').toLowerCase() === email && e.status === 'active'
+    );
+    if (existing) return existing;
+
+    const record = {
+      id: payload.id || ('enr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
+      packageSlug: payload.packageSlug,
+      userEmail: email,
+      userName: payload.userName || 'Student',
+      amountPaidInr: Number(payload.amountPaidInr !== undefined ? payload.amountPaidInr : 99),
+      paymentOrderId: payload.paymentOrderId || '',
+      paymentId: payload.paymentId || '',
+      verificationSource: payload.verificationSource || 'server',
+      status: 'active',
+      enrolledAt: payload.enrolledAt || new Date().toISOString(),
+      expiresAt: payload.expiresAt || null
+    };
+    list.unshift(record);
+    writeJson(STORAGE_KEYS.enrollments, list);
+    return record;
+  }
+
+  function updateEnrollmentStatus(enrollmentId, nextStatus, expiresAt) {
+    const list = loadEnrollments();
+    const idx = list.findIndex((e) => e.id === enrollmentId);
+    if (idx < 0) return null;
+    list[idx].status = nextStatus;
+    if (expiresAt !== undefined) list[idx].expiresAt = expiresAt;
+    writeJson(STORAGE_KEYS.enrollments, list);
+    return list[idx];
+  }
+
+  // Sync enrollments from configured backend API when available
+  async function syncEnrollmentsFromServer() {
+    const cfg = global.PA_PLATFORM_CONFIG || {};
+    const diag = typeof global.getGatewayDiagnostics === 'function' ? global.getGatewayDiagnostics() : { isPaymentConfigured: false };
+    const user = getCurrentUser();
+    if (!diag.isPaymentConfigured || !user || !cfg.paymentApiBaseUrl) return loadEnrollments();
+    try {
+      const token = user.accessToken || '';
+      const res = await fetch(`${cfg.paymentApiBaseUrl}${cfg.endpoints.enrollments}`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {}
+      });
+      if (!res.ok) return loadEnrollments();
+      const rows = await res.json();
+      if (Array.isArray(rows)) {
+        rows.forEach((r) => {
+          if (r && r.packageSlug && r.status === 'active') {
+            recordVerifiedEnrollment({
+              id: r.id,
+              packageSlug: r.packageSlug,
+              userEmail: user.email,
+              userName: user.name,
+              amountPaidInr: r.amountPaidInr || 99,
+              paymentOrderId: r.paymentOrderId || '',
+              paymentId: r.paymentId || '',
+              verificationSource: 'server',
+              enrolledAt: r.enrolledAt,
+              expiresAt: r.expiresAt || null,
+              verifiedByServerOrAdmin: true
+            });
+          }
+        });
+      }
+    } catch (e) { /* keep local verified cache if offline */ }
+    return loadEnrollments();
+  }
+
+  // ══════════════════════════════════════════
+  // TEST ATTEMPTS, SCORING & ANALYTICS ENGINE
+  // ══════════════════════════════════════════
+  function loadAttempts() {
+    return readJson(STORAGE_KEYS.attempts, []);
+  }
+
+  function getUserAttempts(userEmail) {
+    const email = (userEmail || (getCurrentUser() || {}).email || '').toLowerCase();
+    const all = loadAttempts();
+    if (!email) return [];
+    return all.filter((a) => String(a.userEmail || '').toLowerCase() === email);
+  }
+
+  function getSlotAttempts(slotId, userEmail) {
+    return getUserAttempts(userEmail).filter((a) => a.slotId === slotId);
+  }
+
+  function hasValidResponse(resp) {
+    if (resp === undefined || resp === null) return false;
+    if (Array.isArray(resp)) return resp.length > 0;
+    if (typeof resp === 'string') return resp.trim() !== '';
+    return true;
+  }
+
+  function parseNumericValue(raw) {
+    const cleaned = String(raw == null ? '' : raw).trim().replace(/,/g, '');
+    if (!cleaned || !/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(cleaned)) return NaN;
+    return Number(cleaned);
+  }
+
+  function gradeQuestion(q, keyObj, resp) {
+    const k = keyObj || {};
+    if (!hasValidResponse(resp)) return { attempted: false, isCorrect: false };
+    const type = String(q.type || 'MCQ').toUpperCase();
+
+    if (type === 'NAT') {
+      const userNum = parseNumericValue(resp);
+      if (!Number.isFinite(userNum)) return { attempted: true, isCorrect: false };
+      if (Number.isFinite(Number(k.rangeMin)) && Number.isFinite(Number(k.rangeMax))) {
+        return { attempted: true, isCorrect: userNum >= Number(k.rangeMin) && userNum <= Number(k.rangeMax) };
+      }
+      const expected = parseNumericValue(k.correctAnswer);
+      const tol = Number.isFinite(Number(k.tolerance)) ? Number(k.tolerance) : 0.01;
+      return { attempted: true, isCorrect: Number.isFinite(expected) && Math.abs(userNum - expected) <= tol };
+    }
+
+    if (type === 'MSQ') {
+      const sel = Array.isArray(resp) ? Array.from(new Set(resp.map(Number))).sort((a, b) => a - b) : [];
+      const ans = Array.isArray(k.correctIndices) ? Array.from(new Set(k.correctIndices.map(Number))).sort((a, b) => a - b) : [];
+      const exact = ans.length > 0 && sel.length === ans.length && sel.every((v, idx) => v === ans[idx]);
+      return { attempted: sel.length > 0, isCorrect: exact };
+    }
+
+    return { attempted: true, isCorrect: Number(resp) === Number(k.correctIndex) };
+  }
+
+  function evaluateAndSaveAttempt({ pkg, slot, questions, keysMap, responses, questionTimesSec, totalTimeSec, user }) {
+    const letters = ['A', 'B', 'C', 'D'];
+    const totalQuestions = questions.length;
+    let attempted = 0;
+    let correct = 0;
+    let incorrect = 0;
+    let unattempted = 0;
+    let positiveMarks = 0;
+    let negativeMarks = 0;
+    let maxMarks = 0;
+
+    const sectionMap = {};
+    const topicMap = {};
+    const diffMap = {};
+    const perQuestion = [];
+
+    questions.forEach((q, idx) => {
+      const qKey = keysMap[q.id] || {};
+      const resp = responses ? responses[idx] : undefined;
+      const posM = Number(q.marks !== undefined ? q.marks : (slot.positiveMarks || 4));
+      const negM = Number(q.negMarks !== undefined ? q.negMarks : (slot.negativeMarks || 0));
+      maxMarks += posM;
+
+      const sec = q.section || q.part || 'Physics';
+      const topic = q.topic || q.subj || 'General Physics';
+      const subj = q.subj || q.subject || topic;
+      const diff = q.difficulty || slot.difficulty || 'Moderate';
+      const timeSec = Number((questionTimesSec && questionTimesSec[idx]) || 0);
+
+      if (!sectionMap[sec]) sectionMap[sec] = { name: sec, correct: 0, incorrect: 0, unattempted: 0, total: 0, marksObtained: 0, maxMarks: 0 };
+      if (!topicMap[topic]) topicMap[topic] = { name: topic, subject: subj, correct: 0, incorrect: 0, attempted: 0, total: 0, marksObtained: 0, maxMarks: 0, timeSec: 0 };
+      if (!diffMap[diff]) diffMap[diff] = { name: diff, correct: 0, incorrect: 0, attempted: 0, total: 0, marksObtained: 0, maxMarks: 0 };
+
+      sectionMap[sec].total++;
+      sectionMap[sec].maxMarks += posM;
+      topicMap[topic].total++;
+      topicMap[topic].maxMarks += posM;
+      topicMap[topic].timeSec += timeSec;
+      diffMap[diff].total++;
+      diffMap[diff].maxMarks += posM;
+
+      const g = gradeQuestion(q, qKey, resp);
+      let status = 'unattempted';
+      let delta = 0;
+
+      if (g.attempted) {
+        attempted++;
+        topicMap[topic].attempted++;
+        diffMap[diff].attempted++;
+        if (g.isCorrect) {
+          correct++;
+          positiveMarks += posM;
+          delta = posM;
+          status = 'correct';
+          sectionMap[sec].correct++;
+          topicMap[topic].correct++;
+          diffMap[diff].correct++;
+        } else {
+          incorrect++;
+          negativeMarks += negM;
+          delta = -negM;
+          status = 'incorrect';
+          sectionMap[sec].incorrect++;
+          topicMap[topic].incorrect++;
+          diffMap[diff].incorrect++;
+        }
+      } else {
+        unattempted++;
+        sectionMap[sec].unattempted++;
+      }
+
+      sectionMap[sec].marksObtained += delta;
+      topicMap[topic].marksObtained += delta;
+      diffMap[diff].marksObtained += delta;
+
+      let selectedDisplay = 'Not Answered';
+      let correctDisplay = '—';
+      if (q.type === 'NAT') {
+        selectedDisplay = g.attempted ? String(resp).trim() : 'Not Answered';
+        correctDisplay = Number.isFinite(Number(qKey.rangeMin)) && Number.isFinite(Number(qKey.rangeMax))
+          ? `${qKey.rangeMin} to ${qKey.rangeMax}`
+          : String(qKey.correctAnswer !== undefined ? qKey.correctAnswer : '—');
+      } else if (q.type === 'MSQ') {
+        const sArr = Array.isArray(resp) ? [...resp].sort((a, b) => a - b) : [];
+        const cArr = Array.isArray(qKey.correctIndices) ? [...qKey.correctIndices].sort((a, b) => a - b) : [];
+        selectedDisplay = sArr.length ? sArr.map((i) => `(${letters[i]})`).join(', ') : 'Not Answered';
+        correctDisplay = cArr.length ? cArr.map((i) => `(${letters[i]})`).join(', ') : '—';
+      } else {
+        selectedDisplay = g.attempted ? `(${letters[Number(resp)]})` : 'Not Answered';
+        correctDisplay = Number.isInteger(Number(qKey.correctIndex)) ? `(${letters[Number(qKey.correctIndex)]})` : '—';
+      }
+
+      perQuestion.push({
+        number: q.number || (idx + 1),
+        id: q.id,
+        type: q.type || 'MCQ',
+        section: sec,
+        subject: subj,
+        topic,
+        difficulty: diff,
+        status,
+        marksObtained: Number(delta.toFixed(2)),
+        maxMarks: Number(posM.toFixed(2)),
+        timeSpentSec: timeSec,
+        question: q.question,
+        options: q.options || [],
+        questionDiagramUrl: q.questionDiagramUrl || '',
+        selectedResponse: resp,
+        selectedDisplay,
+        correctIndex: qKey.correctIndex,
+        correctIndices: qKey.correctIndices,
+        correctDisplay,
+        conceptualExplanation: qKey.conceptualExplanation || '',
+        relevantFormulas: qKey.relevantFormulas || '',
+        stepwiseSolution: qKey.stepwiseSolution || '',
+        solutionDiagramUrl: qKey.solutionDiagramUrl || ''
+      });
+    });
+
+    const netScore = Number((positiveMarks - negativeMarks).toFixed(2));
+    positiveMarks = Number(positiveMarks.toFixed(2));
+    negativeMarks = Number(negativeMarks.toFixed(2));
+    maxMarks = Number(maxMarks.toFixed(2));
+    // Guard against division by zero when no question was attempted
+    const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(2)) : 0;
+    const avgTimePerQuestionSec = totalQuestions > 0 ? Number((Number(totalTimeSec || 0) / totalQuestions).toFixed(1)) : 0;
+
+    const topicBreakdown = Object.values(topicMap).map((t) => ({
+      name: t.name,
+      subject: t.subject,
+      correct: t.correct,
+      incorrect: t.incorrect,
+      attempted: t.attempted,
+      total: t.total,
+      accuracy: t.attempted > 0 ? Number(((t.correct / t.attempted) * 100).toFixed(1)) : 0,
+      marksObtained: Number(t.marksObtained.toFixed(2)),
+      maxMarks: Number(t.maxMarks.toFixed(2)),
+      timeSec: t.timeSec
+    }));
+
+    const strongTopics = topicBreakdown.filter((t) => t.attempted > 0 && t.accuracy >= 70).map((t) => t.name);
+    const weakTopics = topicBreakdown.filter((t) => t.attempted > 0 && t.accuracy < 50).map((t) => t.name);
+
+    const activeUser = user || getCurrentUser() || { email: 'guest', name: 'Guest Student' };
+    const existingForSlot = getSlotAttempts(slot.id, activeUser.email);
+
+    const attemptRecord = {
+      id: 'att_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      packageSlug: pkg.slug,
+      packageTitle: pkg.title,
+      examination: pkg.examination,
+      slotId: slot.id,
+      slotNumber: slot.slotNumber,
+      testTitle: `${pkg.title} – ${slot.title}`,
+      userEmail: String(activeUser.email || '').toLowerCase(),
+      userName: activeUser.name || 'Student',
+      attemptNumber: existingForSlot.length + 1,
+      submittedAt: new Date().toISOString(),
+      dateLabel: new Date().toLocaleDateString('en-IN'),
+      totalQuestions,
+      attempted,
+      correct,
+      incorrect,
+      unattempted,
+      positiveMarks,
+      negativeMarks,
+      score: netScore,
+      maxMarks,
+      percentage: maxMarks > 0 ? Number(((netScore / maxMarks) * 100).toFixed(2)) : 0,
+      accuracy,
+      timeTakenSec: Math.max(0, Math.round(Number(totalTimeSec || 0))),
+      avgTimePerQuestionSec,
+      sectionBreakdown: Object.values(sectionMap),
+      topicBreakdown,
+      difficultyBreakdown: Object.values(diffMap).map((d) => ({
+        name: d.name,
+        correct: d.correct,
+        incorrect: d.incorrect,
+        attempted: d.attempted,
+        total: d.total,
+        accuracy: d.attempted > 0 ? Number(((d.correct / d.attempted) * 100).toFixed(1)) : 0,
+        marksObtained: Number(d.marksObtained.toFixed(2)),
+        maxMarks: Number(d.maxMarks.toFixed(2))
+      })),
+      strongTopics,
+      weakTopics,
+      perQuestion
+    };
+
+    const allAttempts = loadAttempts();
+    allAttempts.unshift(attemptRecord);
+    writeJson(STORAGE_KEYS.attempts, allAttempts.slice(0, 200));
+
+    // Also mirror compact summary into physicsAcademy_examHistory so dashboard recent attempts list stays unified
+    try {
+      const histKey = 'physicsAcademy_examHistory';
+      const hist = JSON.parse(localStorage.getItem(histKey) || '[]');
+      hist.unshift({
+        id: attemptRecord.id,
+        examName: attemptRecord.testTitle,
+        paperKey: `ts__${slot.id}`,
+        packageSlug: pkg.slug,
+        slotId: slot.id,
+        attemptId: attemptRecord.id,
+        date: attemptRecord.dateLabel,
+        score: netScore.toFixed(2),
+        maxMarks: maxMarks.toFixed(2),
+        accuracy: accuracy.toFixed(1),
+        attempted,
+        total: totalQuestions,
+        timeTaken: Math.max(1, Math.round(attemptRecord.timeTakenSec / 60)),
+        correct,
+        incorrect,
+        unattempted
+      });
+      localStorage.setItem(histKey, JSON.stringify(hist.slice(0, 60)));
+    } catch (e) { /* ignore storage quota */ }
+
+    return attemptRecord;
+  }
+
+  function getAttemptById(attemptId) {
+    return loadAttempts().find((a) => a.id === attemptId) || null;
+  }
+
+  function formatDurationMMSS(totalSeconds) {
+    const sec = Math.max(0, Math.round(Number(totalSeconds || 0)));
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    if (h > 0) return `${h}h ${m}m ${s}s`;
+    if (m > 0) return `${m}m ${s}s`;
+    return `${s}s`;
+  }
+
+  // Format rich mathematical Markdown text safely with KaTeX delimiters preserved
+  function formatMathHtml(rawText) {
+    const src = String(rawText || '');
+    if (!src.trim()) return '';
+    // Preserve math blocks while escaping HTML tags
+    const tokens = [];
+    let masked = src.replace(/(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^\n$]+?\$)/g, (m) => {
+      const idx = tokens.length;
+      tokens.push(m);
+      return `@@MATH_${idx}@@`;
+    });
+
+    masked = escapeHtml(masked)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em>$1</em>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\r?\n\r?\n/g, '</p><p>')
+      .replace(/\r?\n/g, '<br/>');
+
+    let out = `<p>${masked}</p>`;
+    out = out.replace(/@@MATH_(\d+)@@/g, (_, idxStr) => tokens[Number(idxStr)] || '');
+    return out;
+  }
+
+  function renderMathInContainer(el) {
+    if (typeof global.renderMath === 'function') {
+      global.renderMath(el || document.body);
+    } else if (typeof global.renderMathInElement === 'function') {
+      global.renderMathInElement(el || document.body, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true }
+        ],
+        throwOnError: false,
+        output: 'html'
+      });
+    }
+  }
+
+  // Compute live overview stats & per-package counts strictly from real records
+  function getOverviewStatistics() {
+    const pkgs = loadPackages();
+    const slotsMap = loadAllSlots();
+    let totalTestsConfigured = 0;
+    let publishedTests = 0;
+    let upcomingTests = 0;
+    pkgs.forEach((p) => {
+      totalTestsConfigured += Number(p.totalTests || 0);
+      const list = slotsMap[p.slug] || [];
+      list.forEach((s) => {
+        const qCount = getSlotQuestionCount(s.id);
+        if (s.status === 'published' && qCount > 0) publishedTests++;
+        else upcomingTests++;
+      });
+    });
+    return {
+      totalPackages: pkgs.length,
+      totalTests: totalTestsConfigured,
+      publishedTests,
+      upcomingTests,
+      packagePriceInr: 99
+    };
+  }
+
+  function getPackageDynamicStats(slug, userEmail) {
+    const pkg = getPackageBySlug(slug);
+    const slots = getSlotsForPackage(slug);
+    const attempts = getUserAttempts(userEmail).filter((a) => a.packageSlug === slug);
+    const completedSlotIds = new Set(attempts.map((a) => a.slotId));
+
+    let availableCount = 0;
+    let upcomingCount = 0;
+    let completedCount = 0;
+
+    slots.forEach((s) => {
+      const qCount = getSlotQuestionCount(s.id);
+      const isReady = s.status === 'published' && qCount > 0;
+      if (isReady) {
+        availableCount++;
+        if (completedSlotIds.has(s.id)) completedCount++;
+      } else {
+        upcomingCount++;
+      }
+    });
+
+    const latestBySlot = {};
+    attempts.forEach((a) => {
+      if (!latestBySlot[a.slotId]) latestBySlot[a.slotId] = a;
+    });
+
+    return {
+      pkg,
+      slots,
+      totalTests: pkg ? pkg.totalTests : slots.length,
+      availableCount,
+      upcomingCount,
+      completedCount,
+      remainingCount: Math.max(0, availableCount - completedCount),
+      enrolled: isUserEnrolled(slug, userEmail),
+      enrollmentRecord: getUserEnrollment(slug, userEmail),
+      attempts,
+      latestBySlot
+    };
+  }
+
+  function buildAuthRedirectUrl(targetRelativeUrl) {
+    const dest = encodeURIComponent(targetRelativeUrl || window.location.href);
+    return `login.html?redirect=${dest}`;
+  }
+
+  // Export clean namespace
+  global.TestSeriesManager = {
+    STORAGE_KEYS,
+    COMMON_FEATURES,
+    DEFAULT_PACKAGES,
+    escapeHtml,
+    sanitizeAssetUrl,
+    loadPackages,
+    savePackage,
+    getPackageBySlug,
+    loadAllSlots,
+    getSlotsForPackage,
+    getSlotById,
+    saveSlotConfig,
+    getSlotQuestionCount,
+    getSlotComputedMaxMarks,
+    getStudentTestQuestions,
+    getAdminSlotQuestionsWithKeys,
+    addOrUpdateTestQuestion,
+    deleteTestQuestion,
+    parseBulkQuestionsInput,
+    resolveTestKeysAfterSubmit,
+    getCurrentUser,
+    loadEnrollments,
+    getUserEnrollment,
+    isUserEnrolled,
+    recordVerifiedEnrollment,
+    updateEnrollmentStatus,
+    syncEnrollmentsFromServer,
+    loadAttempts,
+    getUserAttempts,
+    getSlotAttempts,
+    evaluateAndSaveAttempt,
+    getAttemptById,
+    formatDurationMMSS,
+    formatMathHtml,
+    renderMathInContainer,
+    getOverviewStatistics,
+    getPackageDynamicStats,
+    getPackageIllustrationSvg,
+    getPackageIconSvg,
+    buildAuthRedirectUrl
+  };
+})(window);

@@ -3,81 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Physics Test Series Platform &ndash; Physics Academy</title>
-  <meta name="description" content="Chapter-wise, Topic-wise, Subject-wise and Full-Syllabus Physics Test Series for CSIR NET, GATE, JEST, TIFR, IIT JAM, BARC and CUET PG." />
+  <title>Physics Academy Online Test Series 2026–2027 &ndash; CSIR NET, TIFR, GATE &amp; IIT JAM</title>
+  <meta name="description" content="Physics Academy Online Test Series 2026–2027 for CSIR NET Physics, CSIR NET General Aptitude, TIFR Physics 2027, GATE General Aptitude 2027, and IIT JAM Physics 2027 at ₹99 per package." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="css/styles.css" />
-  <style>
-    .ts-tab-bar {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 30px;
-      border-bottom: 1px solid var(--border-glass);
-      padding-bottom: 14px;
-      overflow-x: auto;
-    }
-    .ts-tab-btn {
-      padding: 10px 22px;
-      border-radius: var(--radius-sm);
-      background: rgba(255,255,255,0.04);
-      color: var(--text-secondary);
-      font-weight: 600;
-      font-size: 0.9rem;
-      border: 1px solid var(--border-glass);
-      transition: all var(--transition);
-      white-space: nowrap;
-    }
-    .ts-tab-btn.active {
-      background: var(--gradient-main);
-      color: white;
-      border-color: transparent;
-      box-shadow: 0 4px 20px rgba(37,99,235,0.3);
-    }
-    .test-card {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      position: relative;
-    }
-    .test-status-pill {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 100px;
-    }
-    .status-completed { background: rgba(16,185,129,0.15); color: #10B981; border: 1px solid rgba(16,185,129,0.3); }
-    .status-pending { background: rgba(251,191,36,0.15); color: #FBBF24; border: 1px solid rgba(251,191,36,0.3); }
-    .status-locked { background: rgba(255,255,255,0.06); color: var(--text-muted); border: 1px solid var(--border-glass); }
-    .test-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      padding: 12px;
-      background: rgba(255,255,255,0.02);
-      border-radius: var(--radius-sm);
-      text-align: center;
-    }
-    .tm-item-val { font-weight: 700; font-size: 0.95rem; color: var(--text-primary); }
-    .tm-item-lbl { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
-    @media (max-width: 768px) {
-      .test-meta-grid { grid-template-columns: repeat(2, 1fr) !important; }
-      .test-status-pill { position: static; margin-bottom: 6px; display: inline-flex; }
-      .test-card { padding: 18px 14px; }
-    }
-    @media (max-width: 480px) {
-      .test-meta-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 6px; }
-      .ts-tab-btn { padding: 8px 14px; font-size: 0.82rem; }
-    }
-  </style>
 </head>
 <body>
 
@@ -110,7 +47,7 @@
         </div>
       </a>
 
-            <div class="nav-menu" id="navMenu">
+      <div class="nav-menu" id="navMenu">
         <div class="nav-item-wrap">
           <a href="index.html" class="nav-link"><i data-lucide="home" class="nav-ico" style="color:#2563EB"></i>Home</a>
         </div>
@@ -139,7 +76,7 @@
         <div class="nav-item-wrap">
           <a href="practice-books.html" class="nav-link"><i data-lucide="edit-3" class="nav-ico" style="color:#F59E0B"></i>Practice Books</a>
         </div>
-                <div class="nav-dropdown">
+        <div class="nav-dropdown">
           <button class="nav-link dropdown-btn"><i data-lucide="award" class="nav-ico" style="color:#7C3AED"></i>Examinations <i data-lucide="chevron-down" class="chevron" style="width:14px;height:14px;"></i></button>
           <div class="dropdown-menu">
             <div class="dropdown-grid">
@@ -184,7 +121,7 @@
         <div class="nav-item-wrap">
           <a href="contact.html" class="nav-link">Contact</a>
         </div>
-              <div class="nav-mobile-auth">
+        <div class="nav-mobile-auth">
           <a href="login.html" class="btn-mobile-login"><i data-lucide="log-in" width="16" height="16"></i> Login</a>
           <a href="register.html" class="btn-mobile-register"><i data-lucide="user-plus" width="16" height="16"></i> Get Started</a>
         </div>
@@ -208,50 +145,134 @@
     <div class="search-results" id="searchResults"></div>
   </div>
 
-  <!-- HERO -->
-  <header class="page-hero">
-    <div class="page-hero-container">
-      <div class="section-badge">Comprehensive Evaluation Platform</div>
-      <h1>Physics <span class="gradient-text">Test Series</span> 2027</h1>
-      <p>Benchmark your mastery with chapter-wise tests, unit-level challenges, multi-subject tests and full syllabus mock series designed by experienced physics educators.</p>
+  <!-- 1. TEST SERIES MAIN SECTION -->
+  <header class="ts-hero-section">
+    <div class="container">
+      <div class="section-badge">Physics Academy Online Assessment Platform</div>
+      <h1 style="font-size:clamp(1.85rem,3.6vw,2.75rem); font-weight:900; color:#0F172A; line-height:1.2; margin:10px 0 10px;">
+        Physics Academy Online Test Series <span class="gradient-text">2026&ndash;2027</span>
+      </h1>
+      <p class="ts-hero-subtitle">Prepare Smarter. Practise Better. Achieve Success.</p>
+      <p class="ts-hero-desc">
+        Comprehensive examination-oriented online test series designed to strengthen conceptual understanding, mathematical problem-solving, accuracy, speed and examination confidence. Practise with high-quality questions, detailed solutions, real-time examination simulation and advanced performance analysis.
+      </p>
     </div>
   </header>
 
-  <!-- TEST SERIES MAIN -->
-  <section class="section-padding" style="padding-top:20px;">
+  <!-- 2. SEARCH, FILTERING & FIVE PROMINENT TEST SERIES PACKAGES -->
+  <section class="section-padding" id="tsPackagesSection" style="padding-top:18px; padding-bottom:36px;">
     <div class="container">
-      <!-- Tab Bar -->
-      <div class="ts-tab-bar">
-        <button class="ts-tab-btn active" onclick="switchTestTab('chapter')">Chapter-wise Tests (42)</button>
-        <button class="ts-tab-btn" onclick="switchTestTab('topic')">Topic-wise Tests (28)</button>
-        <button class="ts-tab-btn" onclick="switchTestTab('subject')">Subject-wise Tests (18)</button>
-        <button class="ts-tab-btn" onclick="switchTestTab('unit')">Unit-wise Advanced (12)</button>
-        <button class="ts-tab-btn" onclick="switchTestTab('full')">Full Syllabus Tests (16)</button>
+      <!-- Search & Filters -->
+      <div class="ts-filter-panel">
+        <div class="ts-chip-row" id="tsQuickExamChips">
+          <button type="button" class="ts-filter-chip active" data-quick="all" onclick="setQuickExamChip(this, 'all')">All Examinations</button>
+          <button type="button" class="ts-filter-chip" data-quick="CSIR NET" onclick="setQuickExamChip(this, 'CSIR NET')">CSIR NET</button>
+          <button type="button" class="ts-filter-chip" data-quick="TIFR" onclick="setQuickExamChip(this, 'TIFR')">TIFR</button>
+          <button type="button" class="ts-filter-chip" data-quick="GATE" onclick="setQuickExamChip(this, 'GATE')">GATE</button>
+          <button type="button" class="ts-filter-chip" data-quick="IIT JAM" onclick="setQuickExamChip(this, 'IIT JAM')">IIT JAM</button>
+          <button type="button" class="ts-filter-chip" data-quick="subj:Physics" onclick="setQuickSubjectChip(this, 'Physics')">Physics</button>
+          <button type="button" class="ts-filter-chip" data-quick="subj:General Aptitude" onclick="setQuickSubjectChip(this, 'General Aptitude')">General Aptitude</button>
+        </div>
+
+        <div class="ts-filter-controls">
+          <select class="filter-select" id="tsExamFilter" aria-label="Filter by examination" onchange="applyTestSeriesFilters()">
+            <option value="all">All Examinations</option>
+            <option value="CSIR NET">CSIR NET</option>
+            <option value="TIFR">TIFR</option>
+            <option value="GATE">GATE</option>
+            <option value="IIT JAM">IIT JAM</option>
+          </select>
+
+          <select class="filter-select" id="tsSubjectFilter" aria-label="Filter by subject" onchange="applyTestSeriesFilters()">
+            <option value="all">All Subjects</option>
+            <option value="Physics">Physics</option>
+            <option value="General Aptitude">General Aptitude</option>
+          </select>
+
+          <select class="filter-select" id="tsStatusFilter" aria-label="Filter by test status" onchange="applyTestSeriesFilters()">
+            <option value="all">All Series &amp; Status</option>
+            <option value="enrolled">Enrolled Test Series</option>
+            <option value="available">Available Test Series</option>
+            <option value="completed">Completed Tests</option>
+            <option value="upcoming">Upcoming Tests</option>
+          </select>
+
+          <select class="filter-select" id="tsDifficultyFilter" aria-label="Filter by difficulty" onchange="applyTestSeriesFilters()">
+            <option value="all">All Difficulty Levels</option>
+            <option value="Examination-oriented">Examination-oriented</option>
+            <option value="Conceptual and Advanced">Conceptual and Advanced</option>
+          </select>
+
+          <input type="text" class="filter-search" id="tsSearchInput" placeholder="Search test series, syllabus topic, or exam..." oninput="applyTestSeriesFilters()" />
+        </div>
       </div>
 
-      <!-- Filters -->
-      <div class="filter-bar">
-        <select class="filter-select" id="tsExamFilter" onchange="filterTests()">
-          <option value="all">All Examinations</option>
-          <option value="CSIR NET">CSIR NET Physical Sciences</option>
-          <option value="GATE">GATE Physics</option>
-          <option value="TIFR">TIFR GS</option>
-          <option value="JEST">JEST Physics</option>
-          <option value="IIT JAM">IIT JAM Physics</option>
-          <option value="BARC">BARC Scientific Officer</option>
-        </select>
-        <select class="filter-select" id="tsDiffFilter" onchange="filterTests()">
-          <option value="all">All Difficulty Levels</option>
-          <option value="Easy">Standard / Foundation</option>
-          <option value="Medium">Moderate / Examination Level</option>
-          <option value="Hard">Advanced / High Concept</option>
-        </select>
-        <input type="text" class="filter-search" id="tsSearch" placeholder="Search test title or chapter name..." oninput="filterTests()" />
-      </div>
+      <!-- 5 Packages Grid (3 cols desktop / 2 tablet / 1 mobile) -->
+      <div class="ts-packages-grid" id="tsPackagesGrid"></div>
+    </div>
+  </section>
 
-      <!-- Tests Grid -->
-      <div class="exam-grid" id="testsGrid">
-        <!-- Populated by JS -->
+  <!-- 5. TEST SERIES OVERVIEW STATISTICS -->
+  <section class="section-padding" style="padding-top:16px; padding-bottom:36px;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:22px;">
+        <h2 style="font-size:1.55rem; font-weight:800; color:#0F172A;">Test Series Overview</h2>
+        <p style="color:#475569; font-size:0.9rem;">Live configured counts from the Physics Academy examination repository.</p>
+      </div>
+      <div class="ts-overview-grid" id="tsOverviewGrid"></div>
+    </div>
+  </section>
+
+  <!-- 3. COMMON FEATURES FOR ALL FIVE TEST SERIES -->
+  <section class="section-padding" style="padding-top:14px; padding-bottom:38px; background:#F8FAFC;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:24px;">
+        <div class="section-badge">Included in Every Package</div>
+        <h2 style="font-size:1.55rem; font-weight:800; color:#0F172A; margin-top:8px;">Complete Examination Preparation Ecosystem</h2>
+        <p style="color:#475569; font-size:0.9rem;">Structured testing from topic-wise fundamentals to full-length real CBT simulations with configurable test distribution.</p>
+      </div>
+      <div class="ts-features-grid" id="tsCommonFeaturesGrid"></div>
+    </div>
+  </section>
+
+  <!-- 15. PROMOTIONAL SECTION -->
+  <section class="section-padding" style="padding-top:40px; padding-bottom:54px;">
+    <div class="container">
+      <div class="ts-promo-banner">
+        <div>
+          <span class="ts-brand-pill" style="display:inline-block; margin-bottom:10px;">Physics Academy Official Test Series</span>
+          <h2 style="font-size:clamp(1.5rem,2.8vw,2.15rem); font-weight:900; color:#FFFFFF; line-height:1.25; margin:0 0 12px;">
+            Aim High. Practise Smart. Achieve Success.
+          </h2>
+          <p style="color:rgba(255,255,255,0.92); font-size:0.95rem; line-height:1.7; margin:0;">
+            Strengthen your examination preparation with structured online tests, quality questions, detailed mathematical solutions, real CBT examination simulation and advanced performance analysis.
+          </p>
+          <div class="ts-promo-highlights">
+            <div class="ts-promo-hl">&#10003; Complete Test Series at Just &#8377;99</div>
+            <div class="ts-promo-hl">&#10003; 10 or 20 Structured Tests</div>
+            <div class="ts-promo-hl">&#10003; High-Quality Exam-Oriented Questions</div>
+            <div class="ts-promo-hl">&#10003; Detailed Mathematical Solutions</div>
+            <div class="ts-promo-hl">&#10003; Comprehensive Syllabus Coverage</div>
+            <div class="ts-promo-hl">&#10003; Real-Time CBT Examination</div>
+            <div class="ts-promo-hl">&#10003; Advanced Performance Analysis</div>
+            <div class="ts-promo-hl">&#10003; Improve Accuracy, Speed and Confidence</div>
+          </div>
+          <a href="#tsPackagesSection" class="ts-promo-cta">Explore Test Series &rarr;</a>
+        </div>
+
+        <div class="ts-promo-art" aria-hidden="true">
+          <svg viewBox="0 0 260 220" width="240" height="205" fill="none">
+            <circle cx="130" cy="110" r="88" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="5 5"/>
+            <ellipse cx="130" cy="110" rx="92" ry="34" stroke="rgba(255,255,255,0.55)" stroke-width="2" transform="rotate(-22 130 110)"/>
+            <ellipse cx="130" cy="110" rx="92" ry="34" stroke="rgba(255,255,255,0.45)" stroke-width="2" transform="rotate(38 130 110)"/>
+            <circle cx="130" cy="110" r="18" fill="rgba(255,255,255,0.2)" stroke="#FFFFFF" stroke-width="2"/>
+            <text x="130" y="116" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800">&#968;</text>
+            <path d="M24 184 Q78 148 130 176 T236 142" stroke="#93C5FD" stroke-width="2.5" fill="none"/>
+            <circle cx="64" cy="64" r="5" fill="#FDE68A"/>
+            <circle cx="196" cy="72" r="5" fill="#6EE7B7"/>
+            <circle cx="182" cy="162" r="4.5" fill="#F9A8D4"/>
+          </svg>
+        </div>
       </div>
     </div>
   </section>
@@ -305,243 +326,179 @@
     </div>
     <div class="footer-bottom">
       <div class="container">
-        <p>&copy; 2027 Physics Academy. All Rights Reserved. Demonstration test series platform.</p>
+        <p>&copy; 2027 Physics Academy. All Rights Reserved.</p>
       </div>
     </div>
   </footer>
 
+  <script src="js/platform-config.js"></script>
+  <script src="js/test-series-manager.js"></script>
+  <script src="js/test-series-ui.js"></script>
   <script src="js/app.js"></script>
   <script>
-    const testSeriesDatabase = [
-      {
-        id: 1,
-        category: "chapter",
-        title: "Quantum Mechanics: Operator Algebra & Commutators",
-        exam: "CSIR NET",
-        questions: 25,
-        marks: 50,
-        time: 45,
-        difficulty: "Medium",
-        status: "completed",
-        score: "42/50"
-      },
-      {
-        id: 2,
-        category: "chapter",
-        title: "Classical Mechanics: Lagrangian & Small Oscillations",
-        exam: "GATE",
-        questions: 30,
-        marks: 60,
-        time: 60,
-        difficulty: "Hard",
-        status: "pending",
-        score: null
-      },
-      {
-        id: 3,
-        category: "chapter",
-        title: "Electrodynamics: Maxwell Equations & Boundary Values",
-        exam: "JEST",
-        questions: 25,
-        marks: 50,
-        time: 50,
-        difficulty: "Hard",
-        status: "pending",
-        score: null
-      },
-      {
-        id: 4,
-        category: "chapter",
-        title: "Mathematical Physics: Complex Residue & Contour Integration",
-        exam: "CSIR NET",
-        questions: 20,
-        marks: 40,
-        time: 40,
-        difficulty: "Medium",
-        status: "completed",
-        score: "36/40"
-      },
-      {
-        id: 5,
-        category: "chapter",
-        title: "Statistical Mechanics: Microcanonical & Canonical Ensembles",
-        exam: "TIFR",
-        questions: 25,
-        marks: 75,
-        time: 60,
-        difficulty: "Hard",
-        status: "locked",
-        score: null
-      },
-      {
-        id: 6,
-        category: "chapter",
-        title: "Solid State: Reciprocal Lattice & Brillouin Zones",
-        exam: "IIT JAM",
-        questions: 20,
-        marks: 40,
-        time: 35,
-        difficulty: "Easy",
-        status: "pending",
-        score: null
-      },
-      // Topic Tests
-      {
-        id: 7,
-        category: "topic",
-        title: "Perturbation Theory (Non-degenerate & Degenerate)",
-        exam: "CSIR NET",
-        questions: 15,
-        marks: 30,
-        time: 30,
-        difficulty: "Hard",
-        status: "pending",
-        score: null
-      },
-      {
-        id: 8,
-        category: "topic",
-        title: "Central Force Motion & Kepler Orbits",
-        exam: "GATE",
-        questions: 20,
-        marks: 40,
-        time: 40,
-        difficulty: "Medium",
-        status: "completed",
-        score: "34/40"
-      },
-      // Subject-wise
-      {
-        id: 9,
-        category: "subject",
-        title: "Complete Quantum Mechanics Subject Test",
-        exam: "CSIR NET",
-        questions: 50,
-        marks: 100,
-        time: 120,
-        difficulty: "Hard",
-        status: "pending",
-        score: null
-      },
-      {
-        id: 10,
-        category: "subject",
-        title: "Complete Classical Mechanics Subject Test",
-        exam: "GATE",
-        questions: 50,
-        marks: 100,
-        time: 120,
-        difficulty: "Medium",
-        status: "pending",
-        score: null
-      },
-      // Unit-wise
-      {
-        id: 11,
-        category: "unit",
-        title: "Unit II: Core Theoretical Physics (CM + EM + QM)",
-        exam: "CSIR NET",
-        questions: 60,
-        marks: 150,
-        time: 150,
-        difficulty: "Hard",
-        status: "locked",
-        score: null
-      },
-      // Full syllabus
-      {
-        id: 12,
-        category: "full",
-        title: "CSIR NET Physical Sciences Full Syllabus Mock 1",
-        exam: "CSIR NET",
-        questions: 75,
-        marks: 200,
-        time: 180,
-        difficulty: "Hard",
-        status: "pending",
-        score: null
+    function setQuickExamChip(btn, val) {
+      document.querySelectorAll('#tsQuickExamChips .ts-filter-chip').forEach((b) => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('tsExamFilter').value = val;
+      if (val === 'all') {
+        document.getElementById('tsSubjectFilter').value = 'all';
       }
-    ];
-
-    let currentActiveTab = 'chapter';
-
-    function switchTestTab(tabName) {
-      currentActiveTab = tabName;
-      document.querySelectorAll('.ts-tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('onclick').includes(tabName));
-      });
-      filterTests();
+      applyTestSeriesFilters();
     }
 
-    function filterTests() {
+    function setQuickSubjectChip(btn, subjVal) {
+      document.querySelectorAll('#tsQuickExamChips .ts-filter-chip').forEach((b) => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('tsSubjectFilter').value = subjVal;
+      applyTestSeriesFilters();
+    }
+
+    function applyTestSeriesFilters() {
+      const mgr = window.TestSeriesManager;
+      const pkgs = mgr.loadPackages();
       const examVal = document.getElementById('tsExamFilter').value;
-      const diffVal = document.getElementById('tsDiffFilter').value;
-      const qVal = document.getElementById('tsSearch').value.toLowerCase().trim();
+      const subjVal = document.getElementById('tsSubjectFilter').value;
+      const statusVal = document.getElementById('tsStatusFilter').value;
+      const diffVal = document.getElementById('tsDifficultyFilter').value;
+      const searchVal = (document.getElementById('tsSearchInput').value || '').toLowerCase().trim();
 
-      const filtered = testSeriesDatabase.filter(t => {
-        const mCat = (t.category === currentActiveTab);
-        const mExam = (examVal === 'all') || (t.exam === examVal);
-        const mDiff = (diffVal === 'all') || (t.difficulty === diffVal);
-        const mQ = !qVal || t.title.toLowerCase().includes(qVal) || t.exam.toLowerCase().includes(qVal);
-        return mCat && mExam && mDiff && mQ;
+      const filtered = pkgs.filter((pkg) => {
+        const stats = mgr.getPackageDynamicStats(pkg.slug);
+        if (examVal !== 'all' && pkg.examFilter !== examVal && !pkg.examination.includes(examVal)) return false;
+        if (subjVal !== 'all' && pkg.subjectFilter !== subjVal && !pkg.subject.includes(subjVal)) return false;
+        if (diffVal !== 'all' && pkg.difficulty !== diffVal) return false;
+        if (statusVal === 'enrolled' && !stats.enrolled) return false;
+        if (statusVal === 'available' && stats.availableCount === 0) return false;
+        if (statusVal === 'completed' && stats.completedCount === 0) return false;
+        if (statusVal === 'upcoming' && stats.upcomingCount === 0) return false;
+
+        if (searchVal) {
+          const hay = [
+            pkg.title, pkg.examination, pkg.subject, pkg.session, pkg.testPattern,
+            pkg.coverage, ...(pkg.topics || [])
+          ].join(' ').toLowerCase();
+          if (!hay.includes(searchVal)) return false;
+        }
+        return true;
       });
 
-      renderTests(filtered);
+      renderPackagesGrid(filtered);
     }
 
-    function renderTests(tests) {
-      const grid = document.getElementById('testsGrid');
-      if (tests.length === 0) {
-        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:60px; color:var(--text-muted);">No tests found matching your selected criteria in this category.</div>`;
+    function renderPackagesGrid(packages) {
+      const mgr = window.TestSeriesManager;
+      const grid = document.getElementById('tsPackagesGrid');
+      if (!grid) return;
+
+      if (!packages.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:48px 20px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:16px; color:#475569;">
+          No test series packages matched your selected filters. Try resetting filters or searching another examination.
+        </div>`;
         return;
       }
 
-      grid.innerHTML = tests.map(t => {
-        let statusBadge = '';
-        if (t.status === 'completed') statusBadge = `<span class="test-status-pill status-completed">Completed (${t.score})</span>`;
-        else if (t.status === 'pending') statusBadge = `<span class="test-status-pill status-pending">Not Attempted</span>`;
-        else statusBadge = `<span class="test-status-pill status-locked">Premium</span>`;
+      grid.innerHTML = packages.map((pkg) => {
+        const stats = mgr.getPackageDynamicStats(pkg.slug);
+        const enrolled = stats.enrolled;
+        const primaryBtnLabel = enrolled
+          ? (stats.completedCount > 0 ? 'Continue Test Series' : 'Start Test Series')
+          : `Enroll Now &ndash; &#8377;${pkg.priceInr}`;
+
+        const topicChips = (pkg.topics || []).slice(0, 6).map((t) => `<span class="ts-topic-chip">${mgr.escapeHtml(t)}</span>`).join('');
+        const extraTopics = (pkg.topics || []).length > 6 ? `<span class="ts-topic-chip">+${pkg.topics.length - 6} more</span>` : '';
+        const highlightsHtml = (pkg.highlights || []).slice(0, 6).map((h) => `
+          <li><span class="ts-hl-check" style="color:${pkg.accentColor};">&#10003;</span><span>${mgr.escapeHtml(h)}</span></li>
+        `).join('');
 
         return `
-          <div class="test-card glass-card">
-            ${statusBadge}
-            <div class="exam-tag" style="background:linear-gradient(135deg, #2563EB, #7C3AED); align-self:flex-start;">${t.exam}</div>
-            <h3 style="font-size:1.05rem; margin-top:4px; line-height:1.4;">${t.title}</h3>
-            
-            <div class="test-meta-grid">
-              <div>
-                <div class="tm-item-val">${t.questions}</div>
-                <div class="tm-item-lbl">Questions</div>
+          <article class="ts-pkg-card">
+            <div class="ts-pkg-banner" style="background:${pkg.gradient};">
+              ${mgr.getPackageIllustrationSvg(pkg)}
+              <div class="ts-pkg-top-row">
+                <div class="ts-pkg-icon-box">${mgr.getPackageIconSvg(pkg)}</div>
+                <div class="ts-pkg-badges">
+                  <span class="ts-brand-pill">Physics Academy</span>
+                  <span class="ts-cbt-pill">${mgr.escapeHtml(pkg.mode)}</span>
+                </div>
               </div>
-              <div>
-                <div class="tm-item-val">${t.marks}</div>
-                <div class="tm-item-lbl">Marks</div>
-              </div>
-              <div>
-                <div class="tm-item-val">${t.time}m</div>
-                <div class="tm-item-lbl">Duration</div>
-              </div>
-              <div>
-                <div class="tm-item-val" style="color:${t.difficulty === 'Hard' ? '#EF4444' : t.difficulty === 'Medium' ? '#FBBF24' : '#10B981'}">${t.difficulty}</div>
-                <div class="tm-item-lbl">Level</div>
-              </div>
+              <h2 class="ts-pkg-title">${mgr.escapeHtml(pkg.title)}</h2>
+              <div class="ts-pkg-exam-line">${mgr.escapeHtml(pkg.examination)} &middot; ${mgr.escapeHtml(pkg.subject)}</div>
             </div>
 
-            <div style="margin-top:auto; display:flex; gap:10px;">
-              <a href="online-exam.html" class="btn-primary" style="flex:1; justify-content:center; padding:10px;">
-                ${t.status === 'completed' ? 'Re-attempt Test' : 'Attempt Now'}
-              </a>
-              <button class="btn-outline" style="padding:10px 14px;" onclick="showToast('Syllabus: All foundational topics of ' + '${t.title.split(':')[0]}', 'info')">
-                Syllabus
-              </button>
+            <div class="ts-pkg-body">
+              <div class="ts-pkg-specs">
+                <div class="ts-spec-cell"><span>Session / Year</span><strong>${mgr.escapeHtml(pkg.session)}</strong></div>
+                <div class="ts-spec-cell"><span>Total Tests</span><strong>${pkg.totalTests} Tests (${stats.availableCount} Live)</strong></div>
+                <div class="ts-spec-cell"><span>Pattern / Types</span><strong>${mgr.escapeHtml(pkg.questionTypes || pkg.testPattern)}</strong></div>
+                <div class="ts-spec-cell"><span>Difficulty</span><strong>${mgr.escapeHtml(pkg.difficulty)}</strong></div>
+              </div>
+
+              <div class="ts-pkg-coverage">
+                <strong>Coverage:</strong> ${mgr.escapeHtml(pkg.coverage)} &middot; <strong>Validity:</strong> ${mgr.escapeHtml(pkg.validity)}
+              </div>
+
+              <div class="ts-topics-wrap">${topicChips}${extraTopics}</div>
+
+              <ul class="ts-highlights-list">${highlightsHtml}</ul>
+
+              <div class="ts-pkg-footer">
+                <div class="ts-price-row">
+                  <div>
+                    <span class="ts-price-tag">&#8377;${pkg.priceInr}</span>
+                    <span class="ts-price-note"> Complete ${pkg.totalTests}-Test Package</span>
+                  </div>
+                  ${enrolled ? '<span class="ts-enrolled-pill">Enrolled</span>' : ''}
+                </div>
+
+                ${enrolled
+                  ? `<a href="test-series-detail.html?series=${encodeURIComponent(pkg.slug)}" class="ts-btn-primary" style="background:${pkg.gradient};">${primaryBtnLabel} &rarr;</a>`
+                  : `<button type="button" class="ts-btn-primary" style="background:${pkg.gradient};" onclick="TestSeriesUI.handleEnrollClick('${mgr.escapeHtml(pkg.slug)}')">${primaryBtnLabel}</button>`
+                }
+
+                <div class="ts-btn-secondary-row">
+                  <a href="test-series-detail.html?series=${encodeURIComponent(pkg.slug)}" class="ts-btn-sec">View Test Schedule</a>
+                  <button type="button" class="ts-btn-sec" onclick="TestSeriesUI.openSyllabusModal('${mgr.escapeHtml(pkg.slug)}')">View Syllabus</button>
+                </div>
+              </div>
             </div>
-          </div>
-        `;
+          </article>`;
       }).join('');
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      filterTests();
+    function renderOverviewAndFeatures() {
+      const mgr = window.TestSeriesManager;
+      const ov = mgr.getOverviewStatistics();
+      const ovGrid = document.getElementById('tsOverviewGrid');
+      if (ovGrid) {
+        ovGrid.innerHTML = `
+          <div class="ts-overview-tile"><div class="ts-ov-num">${ov.totalPackages}</div><div class="ts-ov-lbl">Examination Test Series</div><div class="ts-ov-sub">CSIR NET, TIFR, GATE &amp; IIT JAM</div></div>
+          <div class="ts-overview-tile"><div class="ts-ov-num">${ov.totalTests}</div><div class="ts-ov-lbl">Structured Online Tests</div><div class="ts-ov-sub">${ov.publishedTests} Published &middot; ${ov.upcomingTests} Scheduled/Upcoming</div></div>
+          <div class="ts-overview-tile"><div class="ts-ov-num">&#8377;${ov.packagePriceInr}</div><div class="ts-ov-lbl">Per Test Series</div><div class="ts-ov-sub">Complete one-time package fee</div></div>
+          <div class="ts-overview-tile"><div class="ts-ov-num">LaTeX</div><div class="ts-ov-lbl">Detailed Mathematical Solutions</div><div class="ts-ov-sub">Stepwise calculations &amp; concepts</div></div>
+          <div class="ts-overview-tile"><div class="ts-ov-num">CBT</div><div class="ts-ov-lbl">Real CBT Examination Experience</div><div class="ts-ov-sub">MCQ, MSQ &amp; NAT engine</div></div>
+        `;
+      }
+
+      const featGrid = document.getElementById('tsCommonFeaturesGrid');
+      if (featGrid) {
+        featGrid.innerHTML = mgr.COMMON_FEATURES.map((f) => `
+          <div class="ts-feature-item">
+            <span class="ts-feature-ico">&#10003;</span>
+            <span>${mgr.escapeHtml(f)}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await window.TestSeriesManager.syncEnrollmentsFromServer();
+      renderOverviewAndFeatures();
+      applyTestSeriesFilters();
+      const params = new URLSearchParams(window.location.search);
+      const enrollSlug = params.get('enroll');
+      if (enrollSlug && window.TestSeriesManager.getPackageBySlug(enrollSlug)) {
+        window.TestSeriesUI.handleEnrollClick(enrollSlug);
+      }
     });
   </script>
 </body>

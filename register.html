@@ -95,7 +95,7 @@
     </form>
 
     <div class="auth-footer">
-      Already have an account? <a href="login.html">Sign In</a>
+      Already have an account? <a href="login.html" id="authToLoginLink">Sign In</a>
     </div>
 
     <div style="margin-top:16px; text-align:center;">
@@ -105,6 +105,22 @@
 
   <script src="js/app.js"></script>
   <script>
+    function getSafeRedirectUrl() {
+      const raw = new URLSearchParams(window.location.search).get('redirect');
+      if (!raw) return null;
+      const trimmed = raw.trim();
+      if (!trimmed || trimmed.includes('//') || /^javascript:/i.test(trimmed)) return null;
+      return /^[a-zA-Z0-9._/?=&%-]+$/.test(trimmed) ? trimmed : null;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const red = getSafeRedirectUrl();
+      const loginLink = document.getElementById('authToLoginLink');
+      if (red && loginLink) {
+        loginLink.href = 'login.html?redirect=' + encodeURIComponent(red);
+      }
+    });
+
     function checkStrength(pwd) {
       const fill = document.getElementById('pwdMeterFill');
       if (pwd.length === 0) { fill.style.width = '0%'; }
@@ -119,6 +135,7 @@
       const p2 = document.getElementById('regConfirm').value;
       const name = document.getElementById('regName').value;
       const email = document.getElementById('regEmail').value;
+      const safeRedirect = getSafeRedirectUrl();
 
       if (p1 !== p2) {
         showToast('Passwords do not match. Please re-enter.', 'error');
@@ -132,11 +149,11 @@
           email: email,
           role: 'student'
         }));
-        showToast('Registration successful! Redirecting to your dashboard...', 'success');
+        showToast(safeRedirect ? 'Registration successful! Returning to your test series...' : 'Registration successful! Redirecting to your dashboard...', 'success');
         setTimeout(() => {
-          window.location.href = 'dashboard.html';
-        }, 1000);
-      }, 1000);
+          window.location.href = safeRedirect || 'dashboard.html';
+        }, 900);
+      }, 900);
     }
   </script>
 </body>

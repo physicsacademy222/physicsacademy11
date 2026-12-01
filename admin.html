@@ -207,6 +207,8 @@
         <a href="javascript:void(0)" class="sidebar-link" id="navGateAdminLink" onclick="showAdminSection('secGateAdmin', this)"><i data-lucide="graduation-cap" width="18" height="18" style="color:#F97316;"></i><span class="sl-label">GATE 2027 Manager</span></a>
         <a href="javascript:void(0)" class="sidebar-link" id="navCuetAdminLink" onclick="showAdminSection('secCuetAdmin', this)"><i data-lucide="book-open" width="18" height="18" style="color:#0D9488;"></i><span class="sl-label">CUET PG 2027 Manager</span></a>
         <a href="javascript:void(0)" class="sidebar-link" id="navSetAdminLink" onclick="showAdminSection('secSetAdmin', this)"><i data-lucide="target" width="18" height="18" style="color:#4F46E5;"></i><span class="sl-label">SET Physics 2027</span></a>
+        <a href="javascript:void(0)" class="sidebar-link" id="navTestSeriesAdminLink" onclick="showAdminSection('secTestSeriesAdmin', this)"><i data-lucide="layers" width="18" height="18" style="color:#10B981;"></i><span class="sl-label">Test Series 2026-27</span></a>
+        <a href="javascript:void(0)" class="sidebar-link" id="navMockTestAdminLink" onclick="showAdminSection('secMockTestAdmin', this)"><i data-lucide="clock" width="18" height="18" style="color:#F59E0B;"></i><span class="sl-label">Mock Tests 2026-27</span></a>
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secBulk', this)"><i data-lucide="upload" width="18" height="18"></i><span class="sl-label">Bulk Import (JSON/CSV)</span></a>
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secNotifs', this)"><i data-lucide="bell" width="18" height="18"></i><span class="sl-label">Official Notifications</span></a>
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secSettings', this)"><i data-lucide="settings" width="18" height="18"></i><span class="sl-label">Site Configuration</span></a>
@@ -1187,12 +1189,294 @@
       </section>
 
       <!-- 6. SETTINGS -->
+      <!-- TEST SERIES 2026-2027 MANAGER -->
+      <section id="secTestSeriesAdmin" class="admin-tab-content">
+        <div class="dash-welcome" style="margin-bottom:18px;">
+          <div>
+            <h2>Online Test Series 2026&ndash;2027 Manager</h2>
+            <p>Configure the 5 ₹99 test series packages (70 configurable slots), manage Test 01&ndash;Test 10/20 metadata, upload MCQ/MSQ/NAT questions with Unicode/LaTeX solutions and diagrams, authorize enrollments, and monitor student performance.</p>
+          </div>
+          <a href="test-series.html" class="btn-outline" target="_blank" rel="noopener">Open Test Series Page &rarr;</a>
+        </div>
+
+        <div class="ts-report-tabs" id="tsAdminSubTabs" style="margin-bottom:18px;">
+          <button type="button" class="ts-filter-chip active" onclick="switchTsAdminSubTab(this, 'tsAdminTabSlots')">Test Slots &amp; Question Editor</button>
+          <button type="button" class="ts-filter-chip" onclick="switchTsAdminSubTab(this, 'tsAdminTabPackages')">Packages, Pricing &amp; Validity</button>
+          <button type="button" class="ts-filter-chip" onclick="switchTsAdminSubTab(this, 'tsAdminTabEnrollments')">Enrollments &amp; Payments</button>
+          <button type="button" class="ts-filter-chip" onclick="switchTsAdminSubTab(this, 'tsAdminTabPerformance')">Student Performance</button>
+        </div>
+
+        <!-- SUB-TAB 1: SLOTS & QUESTION EDITOR -->
+        <div id="tsAdminTabSlots" class="ts-admin-subpane">
+          <div class="glass-card" style="padding:20px; margin-bottom:18px;">
+            <h3 style="font-size:1.05rem; margin-bottom:12px;">1. Select Package &amp; Configurable Test Slot</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
+              <div class="form-group">
+                <label class="form-label" for="tsAdmPkgSelect">Test Series Package</label>
+                <select id="tsAdmPkgSelect" class="form-input" onchange="onTsAdminPackageChange()"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tsAdmSlotSelect">Test Slot (Test 01&ndash;10 / Test 20)</label>
+                <select id="tsAdmSlotSelect" class="form-input" onchange="onTsAdminSlotChange()"></select>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin-top:10px;">
+              <div class="form-group">
+                <label class="form-label" for="tsSlotTitle">Slot Title</label>
+                <input id="tsSlotTitle" type="text" class="form-input" placeholder="Test 01" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tsSlotCategory">Test Type</label>
+                <select id="tsSlotCategory" class="form-input">
+                  <option value="topic">Topic-wise Test</option>
+                  <option value="unit">Unit-wise Test</option>
+                  <option value="mixed">Mixed-Topic Test</option>
+                  <option value="half">Half-Syllabus Test</option>
+                  <option value="full">Full-Length Test</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tsSlotStatus">Publication State</label>
+                <select id="tsSlotStatus" class="form-input">
+                  <option value="coming_soon">Coming Soon</option>
+                  <option value="scheduled">Scheduled</option>
+                  <option value="draft">Draft (Hidden)</option>
+                  <option value="published">Published (Live for Enrolled)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tsSlotScheduledAt">Scheduled Release Date</label>
+                <input id="tsSlotScheduledAt" type="text" class="form-input" placeholder="e.g. 15 Oct 2026" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tsSlotDuration">Duration (min)</label>
+                <input id="tsSlotDuration" type="number" class="form-input" min="1" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tsSlotMaxMarks">Max Marks (0 = auto sum)</label>
+                <input id="tsSlotMaxMarks" type="number" step="0.25" class="form-input" min="0" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tsSlotPosMark">Default Positive Marks</label>
+                <input id="tsSlotPosMark" type="number" step="0.01" class="form-input" min="0" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tsSlotNegMark">Default Negative Marks</label>
+                <input id="tsSlotNegMark" type="number" step="0.001" class="form-input" min="0" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tsSlotDiff">Difficulty</label>
+                <select id="tsSlotDiff" class="form-input">
+                  <option value="Foundation">Foundation</option>
+                  <option value="Moderate">Moderate</option>
+                  <option value="Examination-oriented">Examination-oriented</option>
+                  <option value="Conceptual and Advanced">Conceptual and Advanced</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tsSlotAttemptLimit">Attempt Limit (0 = Unlimited)</label>
+                <input id="tsSlotAttemptLimit" type="number" class="form-input" min="0" />
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px;">
+              <div class="form-group">
+                <label class="form-label" for="tsSlotSectionsJson">Sections JSON ([{name, positiveMarks, negativeMarks}])</label>
+                <textarea id="tsSlotSectionsJson" class="form-textarea" rows="2"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tsSlotInstructions">Test Instructions (Supports LaTeX/Unicode)</label>
+                <textarea id="tsSlotInstructions" class="form-textarea" rows="2" placeholder="Optional custom instructions rendered on exam launch..."></textarea>
+              </div>
+            </div>
+
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn-primary" onclick="saveTsSlotConfigFromAdmin()">Save Slot Settings &amp; Status</button>
+              <a id="tsAdmPreviewSlotLink" href="online-exam.html" target="_blank" class="btn-outline">Preview/Launch Slot in CBT</a>
+            </div>
+          </div>
+
+          <!-- ADD SINGLE QUESTION FORM -->
+          <div class="glass-card" style="padding:20px; margin-bottom:18px;">
+            <h3 style="font-size:1.05rem; margin-bottom:12px;">2. Add / Edit Question in Selected Slot (Unicode + LaTeX + Diagrams)</h3>
+            <form id="tsAdmQForm" onsubmit="saveTsSingleQuestion(event)">
+              <input type="hidden" id="tsQEditId" value="" />
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(145px, 1fr)); gap:10px;">
+                <div class="form-group"><label class="form-label" for="tsQNum">Q. No.</label><input id="tsQNum" type="number" class="form-input" min="1" required /></div>
+                <div class="form-group"><label class="form-label" for="tsQType">Type</label>
+                  <select id="tsQType" class="form-input" onchange="toggleTsAdminQTypeFields()">
+                    <option value="MCQ">MCQ (Single Choice)</option>
+                    <option value="MSQ">MSQ (Multiple Select)</option>
+                    <option value="NAT">NAT (Numerical Answer)</option>
+                  </select>
+                </div>
+                <div class="form-group"><label class="form-label" for="tsQSection">Section</label><input id="tsQSection" type="text" class="form-input" value="Physics" required /></div>
+                <div class="form-group"><label class="form-label" for="tsQSubject">Subject</label><input id="tsQSubject" type="text" class="form-input" value="Quantum Mechanics" required /></div>
+                <div class="form-group"><label class="form-label" for="tsQTopic">Topic</label><input id="tsQTopic" type="text" class="form-input" value="Commutators" required /></div>
+                <div class="form-group"><label class="form-label" for="tsQDiff">Difficulty</label>
+                  <select id="tsQDiff" class="form-input"><option value="Easy">Easy</option><option value="Moderate" selected>Moderate</option><option value="Hard">Hard</option></select>
+                </div>
+                <div class="form-group"><label class="form-label" for="tsQMarks">+Marks</label><input id="tsQMarks" type="number" step="0.01" class="form-input" value="4" required /></div>
+                <div class="form-group"><label class="form-label" for="tsQNeg">&minus;Neg Marks</label><input id="tsQNeg" type="number" step="0.001" class="form-input" value="1" required /></div>
+              </div>
+
+              <div class="form-group" style="margin-top:8px;">
+                <label class="form-label" for="tsQStem">Question Statement (supports $$...$$, $...$, \begin{pmatrix}...\end{pmatrix}, &psi;, &hbar;, &nabla;)</label>
+                <textarea id="tsQStem" class="form-textarea" rows="3" oninput="updateTsAdminMathPreview()" required></textarea>
+              </div>
+              <div id="tsAdmQPreviewBox" style="padding:12px; border-radius:10px; background:#F8FAFC; border:1px solid #E2E8F0; margin-bottom:10px; font-size:0.88rem;">
+                <em>Live KaTeX Preview appears here...</em>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr auto; gap:10px; align-items:end; margin-bottom:10px;">
+                <div class="form-group"><label class="form-label" for="tsQDiagramUrl">Question Diagram URL / Data URL (optional)</label><input id="tsQDiagramUrl" type="text" class="form-input" placeholder="images/... or https://... or upload PNG/SVG" /></div>
+                <div class="form-group"><label class="form-label" for="tsQDiagramFile">Upload Image</label><input id="tsQDiagramFile" type="file" accept="image/*" class="form-input" onchange="loadAdminImageIntoField(this, 'tsQDiagramUrl')" /></div>
+              </div>
+
+              <div id="tsAdmOptionsGroup">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                  <div class="form-group"><label class="form-label" for="tsQOpt0">Option (A)</label><input id="tsQOpt0" type="text" class="form-input" oninput="updateTsAdminMathPreview()" /></div>
+                  <div class="form-group"><label class="form-label" for="tsQOpt1">Option (B)</label><input id="tsQOpt1" type="text" class="form-input" oninput="updateTsAdminMathPreview()" /></div>
+                  <div class="form-group"><label class="form-label" for="tsQOpt2">Option (C)</label><input id="tsQOpt2" type="text" class="form-input" oninput="updateTsAdminMathPreview()" /></div>
+                  <div class="form-group"><label class="form-label" for="tsQOpt3">Option (D)</label><input id="tsQOpt3" type="text" class="form-input" oninput="updateTsAdminMathPreview()" /></div>
+                </div>
+                <div id="tsAdmMcqKeyRow" class="form-group" style="margin-top:8px;">
+                  <label class="form-label" for="tsQCorrectIdx">Correct Option (MCQ)</label>
+                  <select id="tsQCorrectIdx" class="form-input">
+                    <option value="0">(A)</option><option value="1">(B)</option><option value="2">(C)</option><option value="3">(D)</option>
+                  </select>
+                </div>
+                <div id="tsAdmMsqKeyRow" class="form-group" style="display:none; margin-top:8px;">
+                  <label class="form-label">Correct Options Set (MSQ)</label>
+                  <div style="display:flex; gap:16px; flex-wrap:wrap; padding:8px 0;">
+                    <label><input type="checkbox" class="tsMsqChk" value="0" /> (A)</label>
+                    <label><input type="checkbox" class="tsMsqChk" value="1" /> (B)</label>
+                    <label><input type="checkbox" class="tsMsqChk" value="2" /> (C)</label>
+                    <label><input type="checkbox" class="tsMsqChk" value="3" /> (D)</label>
+                  </div>
+                </div>
+              </div>
+
+              <div id="tsAdmNatGroup" style="display:none; margin-top:8px;">
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px;">
+                  <div class="form-group"><label class="form-label" for="tsQNatAns">NAT Exact Answer</label><input id="tsQNatAns" type="text" class="form-input" placeholder="e.g. 0, -2.5, 1.6e-19" /></div>
+                  <div class="form-group"><label class="form-label" for="tsQNatTol">Tolerance (+/-)</label><input id="tsQNatTol" type="number" step="any" class="form-input" value="0.01" /></div>
+                  <div class="form-group"><label class="form-label" for="tsQNatMin">Range Min (optional)</label><input id="tsQNatMin" type="number" step="any" class="form-input" /></div>
+                  <div class="form-group"><label class="form-label" for="tsQNatMax">Range Max (optional)</label><input id="tsQNatMax" type="number" step="any" class="form-input" /></div>
+                  <div class="form-group"><label class="form-label" for="tsQNatUnit">Unit Label</label><input id="tsQNatUnit" type="text" class="form-input" placeholder="e.g. eV, J/K, m/s" /></div>
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr; gap:8px; margin-top:10px;">
+                <div class="form-group"><label class="form-label" for="tsQConcept">Conceptual Explanation (LaTeX/Unicode)</label><textarea id="tsQConcept" class="form-textarea" rows="2"></textarea></div>
+                <div class="form-group"><label class="form-label" for="tsQFormulas">Relevant Formulas</label><textarea id="tsQFormulas" class="form-textarea" rows="2"></textarea></div>
+                <div class="form-group"><label class="form-label" for="tsQStepwise">Stepwise Mathematical Solution</label><textarea id="tsQStepwise" class="form-textarea" rows="3" oninput="updateTsAdminMathPreview()"></textarea></div>
+                <div style="display:grid; grid-template-columns:1fr auto; gap:10px; align-items:end;">
+                  <div class="form-group"><label class="form-label" for="tsSolDiagramUrl">Solution Illustration / Graph URL (optional)</label><input id="tsSolDiagramUrl" type="text" class="form-input" placeholder="images/... or https://... or upload diagram" /></div>
+                  <div class="form-group"><label class="form-label" for="tsSolDiagramFile">Upload Illustration</label><input id="tsSolDiagramFile" type="file" accept="image/*" class="form-input" onchange="loadAdminImageIntoField(this, 'tsSolDiagramUrl')" /></div>
+                </div>
+              </div>
+
+              <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="submit" class="btn-primary">Save Question to Test Slot</button>
+                <button type="button" class="btn-outline" onclick="resetTsQuestionForm()">Clear / New Question</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- BULK IMPORT + SLOT QUESTIONS LIST -->
+          <div class="glass-card" style="padding:20px; margin-bottom:18px;">
+            <h3 style="font-size:1.05rem; margin-bottom:10px;">3. Bulk Import Questions to Selected Slot (Markdown or JSON)</h3>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:8px;">Paste JSON array or structured Markdown blocks (`Q1.`, `Type: MCQ|MSQ|NAT`, `Section:`, `Subject:`, `Topic:`, `Marks: +4 / -1`, `(A)..(D)`, `Answer:`, `Concept:`, `Formulas:`, `Solution:`):</p>
+            <textarea id="tsBulkImportTextarea" class="form-textarea" rows="5" placeholder="Q1. What is $[\hat{x}, \hat{p}_x]$?&#10;Type: MCQ&#10;Section: Quantum Mechanics&#10;Subject: Quantum Mechanics&#10;Topic: Commutators&#10;Marks: +4 / -1&#10;(A) $0$&#10;(B) $i\hbar$&#10;(C) $-i\hbar$&#10;(D) $1$&#10;Answer: B&#10;Solution: Canonical quantization relation yields $[x, p_x]=i\hbar$."></textarea>
+            <div style="margin-top:10px; display:flex; gap:10px;">
+              <button type="button" class="btn-primary" onclick="runTsBulkImport()">Import Bulk Questions to Slot</button>
+            </div>
+          </div>
+
+          <div class="glass-card" style="padding:20px;">
+            <h3 style="font-size:1.05rem; margin-bottom:12px;">Questions Saved in Selected Slot (<span id="tsAdmSlotQCount">0</span>)</h3>
+            <div id="tsAdmQuestionsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: PACKAGES, PRICING & VALIDITY -->
+        <div id="tsAdminTabPackages" class="ts-admin-subpane" style="display:none;">
+          <div class="glass-card" style="padding:20px;">
+            <h3 style="font-size:1.05rem; margin-bottom:12px;">Create or Edit Test Series Package</h3>
+            <form onsubmit="saveTsPackageFromAdmin(event)">
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px;">
+                <div class="form-group"><label class="form-label" for="tsPkgSlug">Package Slug (ID)</label><input id="tsPkgSlug" type="text" class="form-input" placeholder="e.g. csir-net-physics-dec-2026" required /></div>
+                <div class="form-group"><label class="form-label" for="tsPkgTitle">Package Title</label><input id="tsPkgTitle" type="text" class="form-input" required /></div>
+                <div class="form-group"><label class="form-label" for="tsPkgExam">Examination</label><input id="tsPkgExam" type="text" class="form-input" required /></div>
+                <div class="form-group"><label class="form-label" for="tsPkgSubject">Subject</label><input id="tsPkgSubject" type="text" class="form-input" required /></div>
+                <div class="form-group"><label class="form-label" for="tsPkgSession">Session / Year</label><input id="tsPkgSession" type="text" class="form-input" required /></div>
+                <div class="form-group"><label class="form-label" for="tsPkgTests">Total Tests (Slots)</label><input id="tsPkgTests" type="number" class="form-input" min="1" max="50" required /></div>
+                <div class="form-group"><label class="form-label" for="tsPkgPrice">Complete Package Price (INR)</label><input id="tsPkgPrice" type="number" class="form-input" min="0" required /></div>
+                <div class="form-group"><label class="form-label" for="tsPkgPattern">Test Pattern</label><input id="tsPkgPattern" type="text" class="form-input" required /></div>
+              </div>
+              <div class="form-group" style="margin-top:8px;"><label class="form-label" for="tsPkgValidity">Package Validity Rule</label><input id="tsPkgValidity" type="text" class="form-input" required /></div>
+              <div class="form-group" style="margin-top:8px;"><label class="form-label" for="tsPkgDesc">Description</label><textarea id="tsPkgDesc" class="form-textarea" rows="2"></textarea></div>
+              <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="submit" class="btn-primary">Save Package Configuration</button>
+              </div>
+            </form>
+            <div id="tsAdmPkgCardsList" style="margin-top:18px; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px;"></div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: ENROLLMENTS & PAYMENT RECORDS -->
+        <div id="tsAdminTabEnrollments" class="ts-admin-subpane" style="display:none;">
+          <div class="glass-card" style="padding:20px; margin-bottom:16px;">
+            <h3 style="font-size:1.05rem; margin-bottom:10px;">Authorize / Record Student Enrollment (Admin Override / Offline Verified Payment)</h3>
+            <form onsubmit="handleAdminGrantEnrollment(event)" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; align-items:end;">
+              <div class="form-group"><label class="form-label" for="tsEnrEmail">Student Email</label><input id="tsEnrEmail" type="email" class="form-input" placeholder="student@example.com" required /></div>
+              <div class="form-group"><label class="form-label" for="tsEnrName">Student Name</label><input id="tsEnrName" type="text" class="form-input" placeholder="Student Full Name" required /></div>
+              <div class="form-group"><label class="form-label" for="tsEnrPkgSelect">Package</label><select id="tsEnrPkgSelect" class="form-input"></select></div>
+              <div class="form-group"><label class="form-label" for="tsEnrRef">Payment Reference / Receipt ID</label><input id="tsEnrRef" type="text" class="form-input" placeholder="pay_... or Admin verified" required /></div>
+              <button type="submit" class="btn-primary">Grant Verified Access</button>
+            </form>
+          </div>
+          <div class="glass-card" style="padding:20px;">
+            <h3 style="font-size:1.05rem; margin-bottom:10px;">Enrollment &amp; Verified Payment Records</h3>
+            <div id="tsAdmEnrollmentsList"></div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 4: STUDENT PERFORMANCE RECORDS -->
+        <div id="tsAdminTabPerformance" class="ts-admin-subpane" style="display:none;">
+          <div class="glass-card" style="padding:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <h3 style="font-size:1.05rem; margin:0;">Student Test Series Attempts &amp; Scores</h3>
+              <select id="tsPerfPkgFilter" class="form-input" style="max-width:280px;" onchange="renderTsAdminPerformance()">
+                <option value="all">All Test Series Packages</option>
+              </select>
+            </div>
+            <div id="tsAdmPerformanceList"></div>
+          </div>
+        </div>
+      </section>
+
       <section id="secSettings" class="admin-tab-content">
-        <h2 style="font-size:1.5rem; margin-bottom:16px;">Platform Settings</h2>
+        <h2 style="font-size:1.5rem; margin-bottom:16px;">Platform &amp; Payment Gateway Configuration</h2>
         <div class="glass-card" style="padding:28px;">
+          <div id="cfgGatewayStatusBanner" style="margin-bottom:16px;"></div>
           <div class="form-group">
-            <label class="form-label">Razorpay Merchant Key ID</label>
-            <input type="text" class="form-input" value="rzp_live_demoKey789012" />
+            <label class="form-label" for="cfgRzpKey">Razorpay Public Key ID (leave blank until live merchant account is connected)</label>
+            <input type="text" id="cfgRzpKey" class="form-input" placeholder="e.g. rzp_live_... or rzp_test_..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cfgApiBase">Backend Verification API Base URL</label>
+            <input type="url" id="cfgApiBase" class="form-input" placeholder="e.g. https://api.physicsacademy.online" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cfgSupaUrl">Supabase Project URL</label>
+            <input type="url" id="cfgSupaUrl" class="form-input" placeholder="https://your-project-id.supabase.co" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cfgSupaAnon">Supabase Public Anon Key</label>
+            <input type="text" id="cfgSupaAnon" class="form-input" placeholder="eyJ..." />
           </div>
           <div class="form-group">
             <label class="form-label">Official YouTube Channel URL</label>
@@ -1206,7 +1490,221 @@
             <label class="form-label">Official Support Email</label>
             <input type="email" class="form-input" value="physicsacademy222@gmail.com" />
           </div>
-          <button class="btn-primary" onclick="showToast('Settings saved successfully.', 'success')">Save Configuration</button>
+          <button class="btn-primary" onclick="savePlatformGatewayConfig()">Save Gateway &amp; Backend Configuration</button>
+        </div>
+      </section>
+
+      <!-- MOCK TEST SERIES 2026-2027 MANAGER (SEPARATE FROM TEST SERIES) -->
+      <section id="secMockTestAdmin" class="admin-tab-content">
+        <div class="dash-welcome" style="margin-bottom:18px;">
+          <div>
+            <h2>Full-Length Mock Test Series 2026&ndash;2027 Manager</h2>
+            <p>Manage the 5 full-length Mock Test packages (50 configurable slots), section attempt limits, publication schedules, MCQ/MSQ/NAT questions, Mock Test enrollments/payments &amp; student performance &mdash; strictly separate from Test Series.</p>
+          </div>
+          <a href="mock-test.html" class="btn-outline" target="_blank" rel="noopener">Open Mock Test Page &rarr;</a>
+        </div>
+
+        <div class="ts-report-tabs" id="mtAdminSubTabs" style="margin-bottom:18px;">
+          <button type="button" class="ts-filter-chip active" onclick="switchMtAdminSubTab(this, 'mtAdminTabSlots')">Mock Slots &amp; Question Editor</button>
+          <button type="button" class="ts-filter-chip" onclick="switchMtAdminSubTab(this, 'mtAdminTabPackages')">Mock Packages, Price &amp; Bundles</button>
+          <button type="button" class="ts-filter-chip" onclick="switchMtAdminSubTab(this, 'mtAdminTabEnrollments')">Mock Enrollments &amp; Payments</button>
+          <button type="button" class="ts-filter-chip" onclick="switchMtAdminSubTab(this, 'mtAdminTabPerformance')">Student Mock Performance</button>
+        </div>
+
+        <!-- SUB-TAB 1: MOCK SLOTS & QUESTION EDITOR -->
+        <div id="mtAdminTabSlots" class="mt-admin-subpane">
+          <div class="glass-card" style="padding:20px; margin-bottom:18px;">
+            <h3 style="font-size:1.05rem; margin-bottom:12px;">1. Select Mock Test Package &amp; Slot (01&ndash;10)</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
+              <div class="form-group"><label class="form-label" for="mtAdmPkgSelect">Mock Test Package</label><select id="mtAdmPkgSelect" class="form-input" onchange="onMtAdminPackageChange()"></select></div>
+              <div class="form-group"><label class="form-label" for="mtAdmSlotSelect">Mock Test Slot (01&ndash;10)</label><select id="mtAdmSlotSelect" class="form-input" onchange="onMtAdminSlotChange()"></select></div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin-top:10px;">
+              <div class="form-group"><label class="form-label" for="mtSlotTitle">Mock Test Title</label><input id="mtSlotTitle" type="text" class="form-input" /></div>
+              <div class="form-group"><label class="form-label" for="mtSlotStatus">Publication State</label>
+                <select id="mtSlotStatus" class="form-input">
+                  <option value="coming_soon">Coming Soon</option>
+                  <option value="scheduled">Scheduled</option>
+                  <option value="draft">Draft (Hidden)</option>
+                  <option value="published">Published (Live for Enrolled)</option>
+                </select>
+              </div>
+              <div class="form-group"><label class="form-label" for="mtSlotScheduledAt">Scheduled Release Date</label><input id="mtSlotScheduledAt" type="text" class="form-input" placeholder="e.g. 20 Nov 2026" /></div>
+              <div class="form-group"><label class="form-label" for="mtSlotPublishedAt">Publication Date (if live)</label><input id="mtSlotPublishedAt" type="text" class="form-input" placeholder="Auto-filled on publish" /></div>
+              <div class="form-group"><label class="form-label" for="mtSlotDuration">Duration (minutes)</label><input id="mtSlotDuration" type="number" class="form-input" min="1" /></div>
+              <div class="form-group"><label class="form-label" for="mtSlotMaxMarks">Max Marks (0 = auto cap-aware sum)</label><input id="mtSlotMaxMarks" type="number" step="0.25" class="form-input" min="0" /></div>
+              <div class="form-group"><label class="form-label" for="mtSlotPosMark">Default +Marks</label><input id="mtSlotPosMark" type="number" step="0.01" class="form-input" min="0" /></div>
+              <div class="form-group"><label class="form-label" for="mtSlotNegMark">Default &minus;Neg Marks</label><input id="mtSlotNegMark" type="number" step="0.001" class="form-input" min="0" /></div>
+              <div class="form-group"><label class="form-label" for="mtSlotDiff">Difficulty</label><input id="mtSlotDiff" type="text" class="form-input" /></div>
+              <div class="form-group"><label class="form-label" for="mtSlotAttemptLimit">Max Attempt Limit (0 = Unlimited)</label><input id="mtSlotAttemptLimit" type="number" class="form-input" min="0" /></div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px;">
+              <div class="form-group">
+                <label class="form-label" for="mtSlotSectionsJson">Sections &amp; Attempt Caps JSON ([{name, maxAttemptableQuestions, positiveMarks, negativeMarks}])</label>
+                <textarea id="mtSlotSectionsJson" class="form-textarea" rows="3"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="mtSlotInstructions">Mock Exam Instructions (Unicode + LaTeX)</label>
+                <textarea id="mtSlotInstructions" class="form-textarea" rows="3" placeholder="Section-wise instructions and attempt caps..."></textarea>
+              </div>
+            </div>
+
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn-primary" onclick="saveMtSlotConfigFromAdmin()">Save Mock Slot &amp; Publication State</button>
+              <a id="mtAdmPreviewSlotLink" href="online-exam.html" target="_blank" class="btn-outline">Launch Slot in CBT</a>
+            </div>
+          </div>
+
+          <div class="glass-card" style="padding:20px; margin-bottom:18px;">
+            <h3 style="font-size:1.05rem; margin-bottom:12px;">2. Add / Edit Question in Mock Slot (MCQ, MSQ, NAT + Diagrams + Solutions)</h3>
+            <form id="mtAdmQForm" onsubmit="saveMtSingleQuestion(event)">
+              <input type="hidden" id="mtQEditId" value="" />
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(145px, 1fr)); gap:10px;">
+                <div class="form-group"><label class="form-label" for="mtQNum">Q. No.</label><input id="mtQNum" type="number" class="form-input" min="1" required /></div>
+                <div class="form-group"><label class="form-label" for="mtQType">Type</label>
+                  <select id="mtQType" class="form-input" onchange="toggleMtAdminQTypeFields()">
+                    <option value="MCQ">MCQ</option><option value="MSQ">MSQ</option><option value="NAT">NAT</option>
+                  </select>
+                </div>
+                <div class="form-group"><label class="form-label" for="mtQSection">Section</label><input id="mtQSection" type="text" class="form-input" value="Part B" required /></div>
+                <div class="form-group"><label class="form-label" for="mtQSubject">Subject</label><input id="mtQSubject" type="text" class="form-input" value="Quantum Mechanics" required /></div>
+                <div class="form-group"><label class="form-label" for="mtQTopic">Topic</label><input id="mtQTopic" type="text" class="form-input" value="Eigenvalue Problems" required /></div>
+                <div class="form-group"><label class="form-label" for="mtQDiff">Difficulty</label>
+                  <select id="mtQDiff" class="form-input"><option value="Easy">Easy</option><option value="Moderate" selected>Moderate</option><option value="Hard">Hard</option></select>
+                </div>
+                <div class="form-group"><label class="form-label" for="mtQMarks">+Marks</label><input id="mtQMarks" type="number" step="0.01" class="form-input" value="3.5" required /></div>
+                <div class="form-group"><label class="form-label" for="mtQNeg">&minus;Neg Marks</label><input id="mtQNeg" type="number" step="0.001" class="form-input" value="0.875" required /></div>
+              </div>
+
+              <div class="form-group" style="margin-top:8px;">
+                <label class="form-label" for="mtQStem">Question Statement (LaTeX / Unicode)</label>
+                <textarea id="mtQStem" class="form-textarea" rows="3" oninput="updateMtAdminMathPreview()" required></textarea>
+              </div>
+              <div id="mtAdmQPreviewBox" style="padding:12px; border-radius:10px; background:#F8FAFC; border:1px solid #E2E8F0; margin-bottom:10px; font-size:0.88rem;">
+                <em>Live KaTeX Preview appears here...</em>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr auto; gap:10px; align-items:end; margin-bottom:10px;">
+                <div class="form-group"><label class="form-label" for="mtQDiagramUrl">Question Diagram URL / Data URL</label><input id="mtQDiagramUrl" type="text" class="form-input" placeholder="images/... or https://... or upload image" /></div>
+                <div class="form-group"><label class="form-label" for="mtQDiagramFile">Upload Diagram</label><input id="mtQDiagramFile" type="file" accept="image/*" class="form-input" onchange="loadAdminImageIntoField(this, 'mtQDiagramUrl')" /></div>
+              </div>
+
+              <div id="mtAdmOptionsGroup">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                  <div class="form-group"><label class="form-label" for="mtQOpt0">Option (A)</label><input id="mtQOpt0" type="text" class="form-input" oninput="updateMtAdminMathPreview()" /></div>
+                  <div class="form-group"><label class="form-label" for="mtQOpt1">Option (B)</label><input id="mtQOpt1" type="text" class="form-input" oninput="updateMtAdminMathPreview()" /></div>
+                  <div class="form-group"><label class="form-label" for="mtQOpt2">Option (C)</label><input id="mtQOpt2" type="text" class="form-input" oninput="updateMtAdminMathPreview()" /></div>
+                  <div class="form-group"><label class="form-label" for="mtQOpt3">Option (D)</label><input id="mtQOpt3" type="text" class="form-input" oninput="updateMtAdminMathPreview()" /></div>
+                </div>
+                <div id="mtAdmMcqKeyRow" class="form-group" style="margin-top:8px;">
+                  <label class="form-label" for="mtQCorrectIdx">Correct Option (MCQ)</label>
+                  <select id="mtQCorrectIdx" class="form-input"><option value="0">(A)</option><option value="1">(B)</option><option value="2">(C)</option><option value="3">(D)</option></select>
+                </div>
+                <div id="mtAdmMsqKeyRow" class="form-group" style="display:none; margin-top:8px;">
+                  <label class="form-label">Correct Options Set (MSQ)</label>
+                  <div style="display:flex; gap:16px; flex-wrap:wrap; padding:8px 0;">
+                    <label><input type="checkbox" class="mtMsqChk" value="0" /> (A)</label>
+                    <label><input type="checkbox" class="mtMsqChk" value="1" /> (B)</label>
+                    <label><input type="checkbox" class="mtMsqChk" value="2" /> (C)</label>
+                    <label><input type="checkbox" class="mtMsqChk" value="3" /> (D)</label>
+                  </div>
+                </div>
+              </div>
+
+              <div id="mtAdmNatGroup" style="display:none; margin-top:8px;">
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px;">
+                  <div class="form-group"><label class="form-label" for="mtQNatAns">NAT Exact Answer</label><input id="mtQNatAns" type="text" class="form-input" /></div>
+                  <div class="form-group"><label class="form-label" for="mtQNatTol">Tolerance</label><input id="mtQNatTol" type="number" step="any" class="form-input" value="0.01" /></div>
+                  <div class="form-group"><label class="form-label" for="mtQNatMin">Range Min</label><input id="mtQNatMin" type="number" step="any" class="form-input" /></div>
+                  <div class="form-group"><label class="form-label" for="mtQNatMax">Range Max</label><input id="mtQNatMax" type="number" step="any" class="form-input" /></div>
+                  <div class="form-group"><label class="form-label" for="mtQNatUnit">Unit Label</label><input id="mtQNatUnit" type="text" class="form-input" /></div>
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr; gap:8px; margin-top:10px;">
+                <div class="form-group"><label class="form-label" for="mtQConcept">Conceptual Explanation</label><textarea id="mtQConcept" class="form-textarea" rows="2"></textarea></div>
+                <div class="form-group"><label class="form-label" for="mtQFormulas">Relevant Mathematical Formulas</label><textarea id="mtQFormulas" class="form-textarea" rows="2"></textarea></div>
+                <div class="form-group"><label class="form-label" for="mtQStepwise">Stepwise Mathematical Derivation</label><textarea id="mtQStepwise" class="form-textarea" rows="3" oninput="updateMtAdminMathPreview()"></textarea></div>
+                <div style="display:grid; grid-template-columns:1fr auto; gap:10px; align-items:end;">
+                  <div class="form-group"><label class="form-label" for="mtSolDiagramUrl">Solution Illustration / Plot URL</label><input id="mtSolDiagramUrl" type="text" class="form-input" /></div>
+                  <div class="form-group"><label class="form-label" for="mtSolDiagramFile">Upload Illustration</label><input id="mtSolDiagramFile" type="file" accept="image/*" class="form-input" onchange="loadAdminImageIntoField(this, 'mtSolDiagramUrl')" /></div>
+                </div>
+              </div>
+
+              <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="submit" class="btn-primary">Save Question to Mock Test Slot</button>
+                <button type="button" class="btn-outline" onclick="resetMtQuestionForm()">Clear Form</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="glass-card" style="padding:20px; margin-bottom:18px;">
+            <h3 style="font-size:1.05rem; margin-bottom:10px;">3. Bulk Import Mock Questions (Markdown or JSON)</h3>
+            <textarea id="mtBulkImportTextarea" class="form-textarea" rows="4" placeholder="Paste Q1..Qn Markdown blocks or JSON array..."></textarea>
+            <div style="margin-top:10px;"><button type="button" class="btn-primary" onclick="runMtBulkImport()">Import Bulk Questions into Mock Slot</button></div>
+          </div>
+
+          <div class="glass-card" style="padding:20px;">
+            <h3 style="font-size:1.05rem; margin-bottom:12px;">Questions in Mock Slot (<span id="mtAdmSlotQCount">0</span>)</h3>
+            <div id="mtAdmQuestionsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: MOCK PACKAGES, PRICE & COMBINED BUNDLE -->
+        <div id="mtAdminTabPackages" class="mt-admin-subpane" style="display:none;">
+          <div class="glass-card" style="padding:20px;">
+            <h3 style="font-size:1.05rem; margin-bottom:12px;">Create or Edit Mock Test Package</h3>
+            <form onsubmit="saveMtPackageFromAdmin(event)">
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px;">
+                <div class="form-group"><label class="form-label" for="mtPkgSlug">Package Slug</label><input id="mtPkgSlug" type="text" class="form-input" required /></div>
+                <div class="form-group"><label class="form-label" for="mtPkgTitle">Title</label><input id="mtPkgTitle" type="text" class="form-input" required /></div>
+                <div class="form-group"><label class="form-label" for="mtPkgSub">Subtitle</label><input id="mtPkgSub" type="text" class="form-input" required /></div>
+                <div class="form-group"><label class="form-label" for="mtPkgExam">Examination</label><input id="mtPkgExam" type="text" class="form-input" required /></div>
+                <div class="form-group"><label class="form-label" for="mtPkgSession">Session / Year</label><input id="mtPkgSession" type="text" class="form-input" required /></div>
+                <div class="form-group"><label class="form-label" for="mtPkgTests">Total Mock Tests</label><input id="mtPkgTests" type="number" class="form-input" min="1" max="30" required /></div>
+                <div class="form-group"><label class="form-label" for="mtPkgPrice">Complete Package Price (INR)</label><input id="mtPkgPrice" type="number" class="form-input" min="0" required /></div>
+                <div class="form-group"><label class="form-label" for="mtPkgCombinedSlug">Combined Test Series Slug (optional; blank = strictly separate)</label><input id="mtPkgCombinedSlug" type="text" class="form-input" placeholder="Leave blank to keep Mock Tests strictly separate" /></div>
+              </div>
+              <div class="form-group" style="margin-top:8px;"><label class="form-label" for="mtPkgValidity">Validity Rule</label><input id="mtPkgValidity" type="text" class="form-input" required /></div>
+              <div style="margin-top:10px;"><button type="submit" class="btn-primary">Save Mock Package</button></div>
+            </form>
+            <div id="mtAdmPkgCardsList" style="margin-top:18px; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px;"></div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: MOCK ENROLLMENTS & PAYMENTS -->
+        <div id="mtAdminTabEnrollments" class="mt-admin-subpane" style="display:none;">
+          <div class="glass-card" style="padding:20px; margin-bottom:16px;">
+            <h3 style="font-size:1.05rem; margin-bottom:10px;">Authorize / Record Mock Test Package Enrollment</h3>
+            <form onsubmit="handleAdminGrantMtEnrollment(event)" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; align-items:end;">
+              <div class="form-group"><label class="form-label" for="mtEnrEmail">Student Email</label><input id="mtEnrEmail" type="email" class="form-input" required /></div>
+              <div class="form-group"><label class="form-label" for="mtEnrName">Student Name</label><input id="mtEnrName" type="text" class="form-input" required /></div>
+              <div class="form-group"><label class="form-label" for="mtEnrPkgSelect">Mock Test Package</label><select id="mtEnrPkgSelect" class="form-input"></select></div>
+              <div class="form-group"><label class="form-label" for="mtEnrRef">Payment Reference ID</label><input id="mtEnrRef" type="text" class="form-input" required /></div>
+              <button type="submit" class="btn-primary">Grant Mock Package Access</button>
+            </form>
+          </div>
+          <div class="glass-card" style="padding:20px; margin-bottom:16px;">
+            <h3 style="font-size:1.05rem; margin-bottom:10px;">Mock Test Enrollments Ledger</h3>
+            <div id="mtAdmEnrollmentsList"></div>
+          </div>
+          <div class="glass-card" style="padding:20px;">
+            <h3 style="font-size:1.05rem; margin-bottom:10px;">Mock Test Payment History Records</h3>
+            <div id="mtAdmPaymentsList"></div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 4: MOCK STUDENT PERFORMANCE -->
+        <div id="mtAdminTabPerformance" class="mt-admin-subpane" style="display:none;">
+          <div class="glass-card" style="padding:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <h3 style="font-size:1.05rem; margin:0;">Student Mock Test Attempts &amp; Scorecards</h3>
+              <select id="mtPerfPkgFilter" class="form-input" style="max-width:280px;" onchange="renderMtAdminPerformance()"></select>
+            </div>
+            <div id="mtAdmPerformanceList"></div>
+          </div>
         </div>
       </section>
     </main>
@@ -1218,6 +1716,11 @@
   <script src="js/cuet2027-manager.js"></script>
   <script src="js/set-physics-2027.js"></script>
   <script src="js/set2027-manager.js"></script>
+  <script src="js/platform-config.js"></script>
+  <script src="js/test-series-manager.js"></script>
+  <script src="js/test-series-ui.js"></script>
+  <script src="js/mock-test-manager.js"></script>
+  <script src="js/mock-test-ui.js"></script>
   <script src="js/app.js"></script>
   <script>
     function showAdminSection(secId, tabLink) {
@@ -1285,6 +1788,8 @@
       initGateAdmin();
       initCuetAdmin();
       initSetAdmin();
+      initTestSeriesAdmin();
+      initMockTestAdmin();
       const params = new URLSearchParams(window.location.search);
       const secParam = params.get('sec') || params.get('tab');
       if (secParam === 'gate2027' || secParam === 'gate') {
@@ -1293,6 +1798,10 @@
         showAdminSection('secCuetAdmin', document.getElementById('navCuetAdminLink'));
       } else if (secParam === 'set2027' || secParam === 'set') {
         showAdminSection('secSetAdmin', document.getElementById('navSetAdminLink'));
+      } else if (secParam === 'test-series' || secParam === 'testseries' || secParam === 'ts') {
+        showAdminSection('secTestSeriesAdmin', document.getElementById('navTestSeriesAdminLink'));
+      } else if (secParam === 'mock-test' || secParam === 'mocktest' || secParam === 'mt' || secParam === 'mocks') {
+        showAdminSection('secMockTestAdmin', document.getElementById('navMockTestAdminLink'));
       }
     });
 
@@ -2247,6 +2756,827 @@
         </div>`;
       }).join('');
       Set2027Manager.renderMathIn(prevEl);
+    }
+
+    // ── Test Series 2026-2027 Admin Controller ─────────────────────────────────
+    function switchTsAdminSubTab(btn, paneId) {
+      document.querySelectorAll('#tsAdminSubTabs .ts-filter-chip').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('#secTestSeriesAdmin .ts-admin-subpane').forEach(p => { p.style.display = 'none'; });
+      const pane = document.getElementById(paneId);
+      if (pane) pane.style.display = 'block';
+    }
+
+    function initTestSeriesAdmin() {
+      if (!window.TestSeriesManager) return;
+      loadPlatformGatewaySettingsUI();
+      populateTsAdminPackageSelects();
+      renderTsAdminPackagesList();
+      renderTsAdminEnrollments();
+      renderTsAdminPerformance();
+    }
+
+    function loadPlatformGatewaySettingsUI() {
+      const cfg = window.PA_PLATFORM_CONFIG || {};
+      const diag = typeof window.getGatewayDiagnostics === 'function' ? window.getGatewayDiagnostics() : { isPaymentConfigured: false, missing: [] };
+      const rzp = document.getElementById('cfgRzpKey');
+      const api = document.getElementById('cfgApiBase');
+      const su = document.getElementById('cfgSupaUrl');
+      const sa = document.getElementById('cfgSupaAnon');
+      if (rzp) rzp.value = cfg.razorpayKeyId || '';
+      if (api) api.value = cfg.paymentApiBaseUrl || '';
+      if (su) su.value = cfg.supabaseUrl || '';
+      if (sa) sa.value = cfg.supabaseAnonKey || '';
+      const ban = document.getElementById('cfgGatewayStatusBanner');
+      if (ban) {
+        ban.innerHTML = diag.isPaymentConfigured
+          ? '<div class="ts-gateway-ready">Payment Gateway &amp; Supabase Client Configuration Present. Ensure server endpoints enforce HMAC signature verification.</div>'
+          : `<div class="ts-gateway-warning"><strong>Not Configured Yet:</strong> Missing ${TestSeriesManager.escapeHtml(diag.missing.join(', '))}. Test Series checkout will remain blocked until configured.</div>`;
+      }
+    }
+
+    function savePlatformGatewayConfig() {
+      const next = {
+        razorpayKeyId: (document.getElementById('cfgRzpKey').value || '').trim(),
+        paymentApiBaseUrl: (document.getElementById('cfgApiBase').value || '').trim().replace(/\/+$/, ''),
+        supabaseUrl: (document.getElementById('cfgSupaUrl').value || '').trim().replace(/\/+$/, ''),
+        supabaseAnonKey: (document.getElementById('cfgSupaAnon').value || '').trim()
+      };
+      try { localStorage.setItem('pa_platform_config', JSON.stringify(next)); } catch (e) {}
+      Object.assign(window.PA_PLATFORM_CONFIG, next);
+      loadPlatformGatewaySettingsUI();
+      showToast('Platform gateway configuration updated in browser config.', 'success');
+    }
+
+    function populateTsAdminPackageSelects() {
+      const mgr = window.TestSeriesManager;
+      const pkgs = mgr.loadPackages();
+      const opts = pkgs.map(p => `<option value="${mgr.escapeHtml(p.slug)}">${mgr.escapeHtml(p.title)} (${p.totalTests} Tests · ₹${p.priceInr})</option>`).join('');
+      const sel = document.getElementById('tsAdmPkgSelect');
+      const enrSel = document.getElementById('tsEnrPkgSelect');
+      const perfSel = document.getElementById('tsPerfPkgFilter');
+      if (sel) sel.innerHTML = opts;
+      if (enrSel) enrSel.innerHTML = opts;
+      if (perfSel) perfSel.innerHTML = '<option value="all">All Test Series Packages</option>' + opts;
+      onTsAdminPackageChange();
+    }
+
+    function onTsAdminPackageChange() {
+      const mgr = window.TestSeriesManager;
+      const slug = document.getElementById('tsAdmPkgSelect')?.value;
+      const slots = mgr.getSlotsForPackage(slug);
+      const slotSel = document.getElementById('tsAdmSlotSelect');
+      if (slotSel) {
+        slotSel.innerHTML = slots.map(s => {
+          const qc = mgr.getSlotQuestionCount(s.id);
+          return `<option value="${mgr.escapeHtml(s.id)}">${mgr.escapeHtml(s.title)} [${s.status}${qc > 0 ? ' · ' + qc + ' Qs' : ''}]</option>`;
+        }).join('');
+      }
+      loadPackageIntoAdminForm(slug);
+      onTsAdminSlotChange();
+    }
+
+    function onTsAdminSlotChange() {
+      const mgr = window.TestSeriesManager;
+      const slotId = document.getElementById('tsAdmSlotSelect')?.value;
+      const slot = mgr.getSlotById(slotId);
+      if (!slot) return;
+      document.getElementById('tsSlotTitle').value = slot.title || '';
+      document.getElementById('tsSlotCategory').value = slot.testCategory || 'topic';
+      document.getElementById('tsSlotStatus').value = slot.status || 'coming_soon';
+      document.getElementById('tsSlotScheduledAt').value = slot.scheduledAt || '';
+      document.getElementById('tsSlotDuration').value = slot.durationMinutes || 90;
+      document.getElementById('tsSlotMaxMarks').value = slot.maxMarks || 0;
+      document.getElementById('tsSlotPosMark').value = slot.positiveMarks !== undefined ? slot.positiveMarks : 4;
+      document.getElementById('tsSlotNegMark').value = slot.negativeMarks !== undefined ? slot.negativeMarks : 1;
+      document.getElementById('tsSlotDiff').value = slot.difficulty || 'Examination-oriented';
+      document.getElementById('tsSlotAttemptLimit').value = slot.attemptLimit !== undefined ? slot.attemptLimit : 3;
+      document.getElementById('tsSlotSectionsJson').value = JSON.stringify(slot.sections || [], null, 2);
+      document.getElementById('tsSlotInstructions').value = slot.instructions || '';
+      const prevBtn = document.getElementById('tsAdmPreviewSlotLink');
+      if (prevBtn) prevBtn.href = `online-exam.html?tsSlot=${encodeURIComponent(slot.id)}`;
+
+      resetTsQuestionForm();
+      renderTsSlotQuestionsList(slot.id);
+    }
+
+    function saveTsSlotConfigFromAdmin() {
+      const mgr = window.TestSeriesManager;
+      const slotId = document.getElementById('tsAdmSlotSelect')?.value;
+      let sections = [];
+      try {
+        sections = JSON.parse(document.getElementById('tsSlotSectionsJson').value || '[]');
+      } catch (e) {
+        showToast('Invalid Sections JSON format: ' + e.message, 'error');
+        return;
+      }
+      mgr.saveSlotConfig(slotId, {
+        title: document.getElementById('tsSlotTitle').value.trim() || 'Test',
+        testCategory: document.getElementById('tsSlotCategory').value,
+        status: document.getElementById('tsSlotStatus').value,
+        scheduledAt: document.getElementById('tsSlotScheduledAt').value.trim(),
+        durationMinutes: parseInt(document.getElementById('tsSlotDuration').value || '90', 10),
+        maxMarks: parseFloat(document.getElementById('tsSlotMaxMarks').value || '0'),
+        positiveMarks: parseFloat(document.getElementById('tsSlotPosMark').value || '4'),
+        negativeMarks: parseFloat(document.getElementById('tsSlotNegMark').value || '0'),
+        difficulty: document.getElementById('tsSlotDiff').value,
+        attemptLimit: parseInt(document.getElementById('tsSlotAttemptLimit').value || '0', 10),
+        sections,
+        instructions: document.getElementById('tsSlotInstructions').value
+      });
+      onTsAdminPackageChange();
+      document.getElementById('tsAdmSlotSelect').value = slotId;
+      onTsAdminSlotChange();
+      showToast('Test slot configuration saved.', 'success');
+    }
+
+    function toggleTsAdminQTypeFields() {
+      const type = document.getElementById('tsQType')?.value || 'MCQ';
+      document.getElementById('tsAdmOptionsGroup').style.display = type === 'NAT' ? 'none' : 'block';
+      document.getElementById('tsAdmMcqKeyRow').style.display = type === 'MCQ' ? 'block' : 'none';
+      document.getElementById('tsAdmMsqKeyRow').style.display = type === 'MSQ' ? 'block' : 'none';
+      document.getElementById('tsAdmNatGroup').style.display = type === 'NAT' ? 'block' : 'none';
+    }
+
+    function loadAdminImageIntoField(fileInput, targetInputId) {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        const out = document.getElementById(targetInputId);
+        if (out && typeof reader.result === 'string') out.value = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateTsAdminMathPreview() {
+      const mgr = window.TestSeriesManager;
+      const prev = document.getElementById('tsAdmQPreviewBox');
+      if (!prev || !mgr) return;
+      const stem = document.getElementById('tsQStem')?.value || '';
+      const sol = document.getElementById('tsQStepwise')?.value || '';
+      const type = document.getElementById('tsQType')?.value || 'MCQ';
+      let optsHtml = '';
+      if (type !== 'NAT') {
+        const letters = ['A', 'B', 'C', 'D'];
+        optsHtml = [0, 1, 2, 3].map((i) => {
+          const v = document.getElementById('tsQOpt' + i)?.value || '';
+          return v ? `<div>(${letters[i]}) ${mgr.formatMathHtml(v)}</div>` : '';
+        }).join('');
+      }
+      prev.innerHTML = (stem ? `<div><strong>Stem:</strong> ${mgr.formatMathHtml(stem)}</div>` : '<em>Live KaTeX Preview appears here...</em>') +
+        (optsHtml ? `<div style="margin-top:6px;">${optsHtml}</div>` : '') +
+        (sol ? `<div style="margin-top:6px; border-top:1px dashed #CBD5E1; padding-top:6px;"><strong>Solution:</strong> ${mgr.formatMathHtml(sol)}</div>` : '');
+      mgr.renderMathInContainer(prev);
+    }
+
+    function resetTsQuestionForm() {
+      const mgr = window.TestSeriesManager;
+      const slotId = document.getElementById('tsAdmSlotSelect')?.value;
+      const qs = mgr.getAdminSlotQuestionsWithKeys(slotId);
+      const slot = mgr.getSlotById(slotId) || {};
+      document.getElementById('tsQEditId').value = '';
+      document.getElementById('tsQNum').value = qs.length + 1;
+      document.getElementById('tsQType').value = 'MCQ';
+      document.getElementById('tsQMarks').value = slot.positiveMarks !== undefined ? slot.positiveMarks : 4;
+      document.getElementById('tsQNeg').value = slot.negativeMarks !== undefined ? slot.negativeMarks : 1;
+      document.getElementById('tsQStem').value = '';
+      [0, 1, 2, 3].forEach((i) => { document.getElementById('tsQOpt' + i).value = ''; });
+      document.getElementById('tsQCorrectIdx').value = '0';
+      document.querySelectorAll('.tsMsqChk').forEach((c) => { c.checked = false; });
+      document.getElementById('tsQNatAns').value = '';
+      document.getElementById('tsQNatMin').value = '';
+      document.getElementById('tsQNatMax').value = '';
+      document.getElementById('tsQNatUnit').value = '';
+      document.getElementById('tsQDiagramUrl').value = '';
+      document.getElementById('tsSolDiagramUrl').value = '';
+      document.getElementById('tsQConcept').value = '';
+      document.getElementById('tsQFormulas').value = '';
+      document.getElementById('tsQStepwise').value = '';
+      toggleTsAdminQTypeFields();
+      updateTsAdminMathPreview();
+    }
+
+    function saveTsSingleQuestion(e) {
+      e.preventDefault();
+      const mgr = window.TestSeriesManager;
+      const slotId = document.getElementById('tsAdmSlotSelect')?.value;
+      const type = document.getElementById('tsQType').value;
+      const msqChecked = Array.from(document.querySelectorAll('.tsMsqChk:checked')).map((c) => Number(c.value));
+      mgr.addOrUpdateTestQuestion(slotId, {
+        id: document.getElementById('tsQEditId').value || undefined,
+        number: parseInt(document.getElementById('tsQNum').value, 10),
+        type,
+        section: document.getElementById('tsQSection').value.trim() || 'Physics',
+        subject: document.getElementById('tsQSubject').value.trim() || 'Physics',
+        topic: document.getElementById('tsQTopic').value.trim() || 'General',
+        difficulty: document.getElementById('tsQDiff').value,
+        marks: parseFloat(document.getElementById('tsQMarks').value || '4'),
+        negMarks: type === 'MCQ' ? parseFloat(document.getElementById('tsQNeg').value || '0') : 0,
+        question: document.getElementById('tsQStem').value,
+        questionDiagramUrl: document.getElementById('tsQDiagramUrl').value,
+        options: [0, 1, 2, 3].map((i) => document.getElementById('tsQOpt' + i).value),
+        correctIndex: parseInt(document.getElementById('tsQCorrectIdx').value || '0', 10),
+        correctIndices: msqChecked,
+        correctAnswer: document.getElementById('tsQNatAns').value,
+        tolerance: parseFloat(document.getElementById('tsQNatTol').value || '0.01'),
+        rangeMin: document.getElementById('tsQNatMin').value,
+        rangeMax: document.getElementById('tsQNatMax').value,
+        inputUnitLabel: document.getElementById('tsQNatUnit').value,
+        conceptualExplanation: document.getElementById('tsQConcept').value,
+        relevantFormulas: document.getElementById('tsQFormulas').value,
+        stepwiseSolution: document.getElementById('tsQStepwise').value,
+        solutionDiagramUrl: document.getElementById('tsSolDiagramUrl').value
+      });
+      renderTsSlotQuestionsList(slotId);
+      resetTsQuestionForm();
+      showToast('Question and mathematical solution saved to test slot.', 'success');
+    }
+
+    function runTsBulkImport() {
+      const mgr = window.TestSeriesManager;
+      const slotId = document.getElementById('tsAdmSlotSelect')?.value;
+      const raw = document.getElementById('tsBulkImportTextarea')?.value || '';
+      const { items, errors } = mgr.parseBulkQuestionsInput(raw);
+      if (!items.length) {
+        showToast(errors[0] || 'No valid questions parsed.', 'error');
+        return;
+      }
+      items.forEach((it) => mgr.addOrUpdateTestQuestion(slotId, it));
+      renderTsSlotQuestionsList(slotId);
+      document.getElementById('tsBulkImportTextarea').value = '';
+      showToast(`Imported ${items.length} question(s) into slot.${errors.length ? ' Warnings: ' + errors.length : ''}`, 'success');
+    }
+
+    function editTsSlotQuestion(qId) {
+      const mgr = window.TestSeriesManager;
+      const slotId = document.getElementById('tsAdmSlotSelect')?.value;
+      const q = mgr.getAdminSlotQuestionsWithKeys(slotId).find((x) => x.id === qId);
+      if (!q) return;
+      document.getElementById('tsQEditId').value = q.id;
+      document.getElementById('tsQNum').value = q.number;
+      document.getElementById('tsQType').value = q.type || 'MCQ';
+      document.getElementById('tsQSection').value = q.section || 'Physics';
+      document.getElementById('tsQSubject').value = q.subj || q.subject || 'Physics';
+      document.getElementById('tsQTopic').value = q.topic || 'General';
+      document.getElementById('tsQDiff').value = q.difficulty || 'Moderate';
+      document.getElementById('tsQMarks').value = q.marks;
+      document.getElementById('tsQNeg').value = q.negMarks;
+      document.getElementById('tsQStem').value = q.question || '';
+      [0, 1, 2, 3].forEach((i) => { document.getElementById('tsQOpt' + i).value = (q.options || [])[i] || ''; });
+      document.getElementById('tsQCorrectIdx').value = String(q.correctIndex !== undefined ? q.correctIndex : 0);
+      document.querySelectorAll('.tsMsqChk').forEach((c) => {
+        c.checked = Array.isArray(q.correctIndices) && q.correctIndices.includes(Number(c.value));
+      });
+      document.getElementById('tsQNatAns').value = q.correctAnswer || '';
+      document.getElementById('tsQNatTol').value = q.tolerance !== undefined ? q.tolerance : 0.01;
+      document.getElementById('tsQNatMin').value = q.rangeMin !== undefined ? q.rangeMin : '';
+      document.getElementById('tsQNatMax').value = q.rangeMax !== undefined ? q.rangeMax : '';
+      document.getElementById('tsQNatUnit').value = q.inputUnitLabel || '';
+      document.getElementById('tsQDiagramUrl').value = q.questionDiagramUrl || '';
+      document.getElementById('tsSolDiagramUrl').value = q.solutionDiagramUrl || '';
+      document.getElementById('tsQConcept').value = q.conceptualExplanation || '';
+      document.getElementById('tsQFormulas').value = q.relevantFormulas || '';
+      document.getElementById('tsQStepwise').value = q.stepwiseSolution || '';
+      toggleTsAdminQTypeFields();
+      updateTsAdminMathPreview();
+    }
+
+    function deleteTsSlotQuestion(qId) {
+      const mgr = window.TestSeriesManager;
+      const slotId = document.getElementById('tsAdmSlotSelect')?.value;
+      mgr.deleteTestQuestion(slotId, qId);
+      renderTsSlotQuestionsList(slotId);
+      resetTsQuestionForm();
+      showToast('Question removed from test slot.', 'info');
+    }
+
+    function renderTsSlotQuestionsList(slotId) {
+      const mgr = window.TestSeriesManager;
+      const qs = mgr.getAdminSlotQuestionsWithKeys(slotId);
+      const cntEl = document.getElementById('tsAdmSlotQCount');
+      const listEl = document.getElementById('tsAdmQuestionsList');
+      if (cntEl) cntEl.textContent = String(qs.length);
+      if (!listEl) return;
+      if (!qs.length) {
+        listEl.innerHTML = '<p class="ts-muted">No questions saved in this test slot yet (slot shows Coming Soon / Scheduled to students).</p>';
+        return;
+      }
+      listEl.innerHTML = qs.map((q) => {
+        const letters = ['A', 'B', 'C', 'D'];
+        const ansStr = q.type === 'NAT'
+          ? (q.correctAnswer || `${q.rangeMin}–${q.rangeMax}`)
+          : (q.type === 'MSQ' ? (q.correctIndices || []).map((i) => letters[i]).join(', ') : letters[q.correctIndex]);
+        return `<div style="padding:12px; border:1px solid #E2E8F0; border-radius:10px; background:#FFFFFF;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <div><strong>Q${q.number}.</strong> <span class="ts-pill">${mgr.escapeHtml(q.type)}</span> <span class="ts-pill">${mgr.escapeHtml(q.topic || q.section)}</span> <span style="font-size:0.78rem; color:#059669; font-weight:700;">Key: ${mgr.escapeHtml(ansStr || '—')}</span></div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="action-btn btn-edit" onclick="editTsSlotQuestion('${mgr.escapeHtml(q.id)}')">Edit</button>
+              <button type="button" class="action-btn btn-del" onclick="deleteTsSlotQuestion('${mgr.escapeHtml(q.id)}')">Delete</button>
+            </div>
+          </div>
+          <div style="font-size:0.86rem;">${mgr.formatMathHtml(q.question)}</div>
+        </div>`;
+      }).join('');
+      mgr.renderMathInContainer(listEl);
+    }
+
+    function loadPackageIntoAdminForm(slug) {
+      const p = window.TestSeriesManager.getPackageBySlug(slug);
+      if (!p) return;
+      document.getElementById('tsPkgSlug').value = p.slug || '';
+      document.getElementById('tsPkgTitle').value = p.title || '';
+      document.getElementById('tsPkgExam').value = p.examination || '';
+      document.getElementById('tsPkgSubject').value = p.subject || '';
+      document.getElementById('tsPkgSession').value = p.session || '';
+      document.getElementById('tsPkgTests').value = p.totalTests || 10;
+      document.getElementById('tsPkgPrice').value = p.priceInr !== undefined ? p.priceInr : 99;
+      document.getElementById('tsPkgPattern').value = p.testPattern || '';
+      document.getElementById('tsPkgValidity').value = p.validity || '';
+      document.getElementById('tsPkgDesc').value = p.description || '';
+    }
+
+    function saveTsPackageFromAdmin(e) {
+      e.preventDefault();
+      window.TestSeriesManager.savePackage({
+        slug: document.getElementById('tsPkgSlug').value.trim(),
+        title: document.getElementById('tsPkgTitle').value.trim(),
+        examination: document.getElementById('tsPkgExam').value.trim(),
+        subject: document.getElementById('tsPkgSubject').value.trim(),
+        session: document.getElementById('tsPkgSession').value.trim(),
+        totalTests: parseInt(document.getElementById('tsPkgTests').value || '10', 10),
+        priceInr: parseFloat(document.getElementById('tsPkgPrice').value || '99'),
+        testPattern: document.getElementById('tsPkgPattern').value.trim(),
+        validity: document.getElementById('tsPkgValidity').value.trim(),
+        description: document.getElementById('tsPkgDesc').value.trim()
+      });
+      populateTsAdminPackageSelects();
+      renderTsAdminPackagesList();
+      showToast('Package settings saved and slot count synchronized.', 'success');
+    }
+
+    function renderTsAdminPackagesList() {
+      const mgr = window.TestSeriesManager;
+      const cont = document.getElementById('tsAdmPkgCardsList');
+      if (!cont) return;
+      cont.innerHTML = mgr.loadPackages().map((p) => `
+        <div style="padding:14px; border:1px solid #E2E8F0; border-radius:12px; border-top:4px solid ${p.accentColor};">
+          <strong style="display:block;">${mgr.escapeHtml(p.title)}</strong>
+          <div style="font-size:0.78rem; color:#64748B; margin:4px 0;">${p.totalTests} Tests &middot; ₹${p.priceInr} &middot; ${mgr.escapeHtml(p.session)}</div>
+          <button type="button" class="action-btn btn-edit" onclick="loadPackageIntoAdminForm('${mgr.escapeHtml(p.slug)}')">Edit Package</button>
+        </div>
+      `).join('');
+    }
+
+    function handleAdminGrantEnrollment(e) {
+      e.preventDefault();
+      const mgr = window.TestSeriesManager;
+      mgr.recordVerifiedEnrollment({
+        packageSlug: document.getElementById('tsEnrPkgSelect').value,
+        userEmail: document.getElementById('tsEnrEmail').value.trim(),
+        userName: document.getElementById('tsEnrName').value.trim(),
+        paymentId: document.getElementById('tsEnrRef').value.trim(),
+        amountPaidInr: 99,
+        verificationSource: 'admin',
+        verifiedByServerOrAdmin: true
+      });
+      renderTsAdminEnrollments();
+      e.target.reset();
+      showToast('Verified package enrollment granted by administrator.', 'success');
+    }
+
+    function toggleEnrollmentAdmin(id, status) {
+      window.TestSeriesManager.updateEnrollmentStatus(id, status);
+      renderTsAdminEnrollments();
+      showToast('Enrollment status updated to ' + status, 'info');
+    }
+
+    function renderTsAdminEnrollments() {
+      const mgr = window.TestSeriesManager;
+      const cont = document.getElementById('tsAdmEnrollmentsList');
+      if (!cont) return;
+      const list = mgr.loadEnrollments();
+      if (!list.length) {
+        cont.innerHTML = '<p class="ts-muted">No verified enrollments recorded yet.</p>';
+        return;
+      }
+      cont.innerHTML = `<div style="display:flex; flex-direction:column; gap:8px;">
+        ${list.map((e) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:10px 12px; border:1px solid #E2E8F0; border-radius:10px;">
+            <div>
+              <strong>${mgr.escapeHtml(e.userName)}</strong> (${mgr.escapeHtml(e.userEmail)}) &rarr; <strong>${mgr.escapeHtml(e.packageSlug)}</strong>
+              <div style="font-size:0.75rem; color:#64748B;">₹${e.amountPaidInr} &middot; Ref: ${mgr.escapeHtml(e.paymentId || e.paymentOrderId || '—')} &middot; Source: ${mgr.escapeHtml(e.verificationSource)} &middot; Status: <strong>${mgr.escapeHtml(e.status)}</strong></div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              ${e.status === 'active'
+                ? `<button type="button" class="action-btn btn-del" onclick="toggleEnrollmentAdmin('${mgr.escapeHtml(e.id)}', 'revoked')">Revoke</button>`
+                : `<button type="button" class="action-btn btn-edit" onclick="toggleEnrollmentAdmin('${mgr.escapeHtml(e.id)}', 'active')">Activate</button>`}
+            </div>
+          </div>
+        `).join('')}
+      </div>`;
+    }
+
+    function renderTsAdminPerformance() {
+      const mgr = window.TestSeriesManager;
+      const cont = document.getElementById('tsAdmPerformanceList');
+      if (!cont) return;
+      const filterSlug = document.getElementById('tsPerfPkgFilter')?.value || 'all';
+      const attempts = mgr.loadAttempts().filter((a) => filterSlug === 'all' || a.packageSlug === filterSlug);
+      if (!attempts.length) {
+        cont.innerHTML = '<p class="ts-muted">No student Test Series attempts recorded yet.</p>';
+        return;
+      }
+      cont.innerHTML = `<div style="display:flex; flex-direction:column; gap:8px;">
+        ${attempts.map((a) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:10px 12px; border:1px solid #E2E8F0; border-radius:10px;">
+            <div>
+              <strong>${mgr.escapeHtml(a.userName)}</strong> (${mgr.escapeHtml(a.userEmail)}) &middot; ${mgr.escapeHtml(a.testTitle)} (#${a.attemptNumber})
+              <div style="font-size:0.76rem; color:#64748B;">Score: <strong>${a.score}/${a.maxMarks}</strong> &middot; Accuracy: <strong>${a.accuracy}%</strong> &middot; Time: ${mgr.formatDurationMMSS(a.timeTakenSec)}</div>
+            </div>
+            <button type="button" class="action-btn btn-edit" onclick="TestSeriesUI.openAttemptReportModal('${mgr.escapeHtml(a.id)}')">View Report</button>
+          </div>
+        `).join('')}
+      </div>`;
+    }
+
+    // ── Full-Length Mock Test Series Admin Controller ───────────────────────────
+    function switchMtAdminSubTab(btn, paneId) {
+      document.querySelectorAll('#mtAdminSubTabs .ts-filter-chip').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('#secMockTestAdmin .mt-admin-subpane').forEach(p => { p.style.display = 'none'; });
+      const pane = document.getElementById(paneId);
+      if (pane) pane.style.display = 'block';
+    }
+
+    function initMockTestAdmin() {
+      if (!window.MockTestManager) return;
+      populateMtAdminPackageSelects();
+      renderMtAdminPackagesList();
+      renderMtAdminEnrollments();
+      renderMtAdminPerformance();
+    }
+
+    function populateMtAdminPackageSelects() {
+      const mgr = window.MockTestManager;
+      const pkgs = mgr.loadPackages();
+      const opts = pkgs.map(p => `<option value="${mgr.escapeHtml(p.slug)}">${mgr.escapeHtml(p.title)} (${p.totalTests} Mocks · ₹${p.priceInr})</option>`).join('');
+      const s1 = document.getElementById('mtAdmPkgSelect');
+      const s2 = document.getElementById('mtEnrPkgSelect');
+      const s3 = document.getElementById('mtPerfPkgFilter');
+      if (s1) s1.innerHTML = opts;
+      if (s2) s2.innerHTML = opts;
+      if (s3) s3.innerHTML = '<option value="all">All Mock Test Packages</option>' + opts;
+      onMtAdminPackageChange();
+    }
+
+    function onMtAdminPackageChange() {
+      const mgr = window.MockTestManager;
+      const slug = document.getElementById('mtAdmPkgSelect')?.value;
+      const slots = mgr.getSlotsForPackage(slug);
+      const slotSel = document.getElementById('mtAdmSlotSelect');
+      if (slotSel) {
+        slotSel.innerHTML = slots.map(s => {
+          const qc = mgr.getSlotQuestionCount(s.id);
+          return `<option value="${mgr.escapeHtml(s.id)}">${mgr.escapeHtml(s.title)} [${s.status}${qc > 0 ? ' · ' + qc + ' Qs' : ''}]</option>`;
+        }).join('');
+      }
+      loadMtPackageIntoAdminForm(slug);
+      onMtAdminSlotChange();
+    }
+
+    function onMtAdminSlotChange() {
+      const mgr = window.MockTestManager;
+      const slotId = document.getElementById('mtAdmSlotSelect')?.value;
+      const slot = mgr.getSlotById(slotId);
+      if (!slot) return;
+      document.getElementById('mtSlotTitle').value = slot.title || '';
+      document.getElementById('mtSlotStatus').value = slot.status || 'coming_soon';
+      document.getElementById('mtSlotScheduledAt').value = slot.scheduledAt || '';
+      document.getElementById('mtSlotPublishedAt').value = slot.publishedAt || '';
+      document.getElementById('mtSlotDuration').value = slot.durationMinutes || 180;
+      document.getElementById('mtSlotMaxMarks').value = slot.maxMarks || 0;
+      document.getElementById('mtSlotPosMark').value = slot.positiveMarks !== undefined ? slot.positiveMarks : 3.5;
+      document.getElementById('mtSlotNegMark').value = slot.negativeMarks !== undefined ? slot.negativeMarks : 0.875;
+      document.getElementById('mtSlotDiff').value = slot.difficulty || 'Actual examination-oriented';
+      document.getElementById('mtSlotAttemptLimit').value = slot.attemptLimit !== undefined ? slot.attemptLimit : 3;
+      document.getElementById('mtSlotSectionsJson').value = JSON.stringify(slot.sections || [], null, 2);
+      document.getElementById('mtSlotInstructions').value = slot.instructions || '';
+      const prev = document.getElementById('mtAdmPreviewSlotLink');
+      if (prev) prev.href = `online-exam.html?mtSlot=${encodeURIComponent(slot.id)}`;
+      resetMtQuestionForm();
+      renderMtSlotQuestionsList(slot.id);
+    }
+
+    function saveMtSlotConfigFromAdmin() {
+      const mgr = window.MockTestManager;
+      const slotId = document.getElementById('mtAdmSlotSelect')?.value;
+      let sections = [];
+      try { sections = JSON.parse(document.getElementById('mtSlotSectionsJson').value || '[]'); }
+      catch (e) { showToast('Invalid Sections JSON: ' + e.message, 'error'); return; }
+      mgr.saveSlotConfig(slotId, {
+        title: document.getElementById('mtSlotTitle').value.trim() || 'Mock Test',
+        status: document.getElementById('mtSlotStatus').value,
+        scheduledAt: document.getElementById('mtSlotScheduledAt').value.trim(),
+        publishedAt: document.getElementById('mtSlotPublishedAt').value.trim(),
+        durationMinutes: parseInt(document.getElementById('mtSlotDuration').value || '180', 10),
+        maxMarks: parseFloat(document.getElementById('mtSlotMaxMarks').value || '0'),
+        positiveMarks: parseFloat(document.getElementById('mtSlotPosMark').value || '3.5'),
+        negativeMarks: parseFloat(document.getElementById('mtSlotNegMark').value || '0'),
+        difficulty: document.getElementById('mtSlotDiff').value.trim(),
+        attemptLimit: parseInt(document.getElementById('mtSlotAttemptLimit').value || '0', 10),
+        sections,
+        instructions: document.getElementById('mtSlotInstructions').value
+      });
+      onMtAdminPackageChange();
+      document.getElementById('mtAdmSlotSelect').value = slotId;
+      onMtAdminSlotChange();
+      showToast('Mock test slot configuration saved.', 'success');
+    }
+
+    function toggleMtAdminQTypeFields() {
+      const type = document.getElementById('mtQType')?.value || 'MCQ';
+      document.getElementById('mtAdmOptionsGroup').style.display = type === 'NAT' ? 'none' : 'block';
+      document.getElementById('mtAdmMcqKeyRow').style.display = type === 'MCQ' ? 'block' : 'none';
+      document.getElementById('mtAdmMsqKeyRow').style.display = type === 'MSQ' ? 'block' : 'none';
+      document.getElementById('mtAdmNatGroup').style.display = type === 'NAT' ? 'block' : 'none';
+    }
+
+    function updateMtAdminMathPreview() {
+      const mgr = window.MockTestManager;
+      const prev = document.getElementById('mtAdmQPreviewBox');
+      if (!prev || !mgr) return;
+      const stem = document.getElementById('mtQStem')?.value || '';
+      const sol = document.getElementById('mtQStepwise')?.value || '';
+      const type = document.getElementById('mtQType')?.value || 'MCQ';
+      let optsHtml = '';
+      if (type !== 'NAT') {
+        const letters = ['A', 'B', 'C', 'D'];
+        optsHtml = [0, 1, 2, 3].map((i) => {
+          const v = document.getElementById('mtQOpt' + i)?.value || '';
+          return v ? `<div>(${letters[i]}) ${mgr.formatMathHtml(v)}</div>` : '';
+        }).join('');
+      }
+      prev.innerHTML = (stem ? `<div><strong>Stem:</strong> ${mgr.formatMathHtml(stem)}</div>` : '<em>Live KaTeX Preview appears here...</em>') +
+        (optsHtml ? `<div style="margin-top:6px;">${optsHtml}</div>` : '') +
+        (sol ? `<div style="margin-top:6px; border-top:1px dashed #CBD5E1; padding-top:6px;"><strong>Solution:</strong> ${mgr.formatMathHtml(sol)}</div>` : '');
+      mgr.renderMathInContainer(prev);
+    }
+
+    function resetMtQuestionForm() {
+      const mgr = window.MockTestManager;
+      const slotId = document.getElementById('mtAdmSlotSelect')?.value;
+      const qs = mgr.getAdminSlotQuestionsWithKeys(slotId);
+      const slot = mgr.getSlotById(slotId) || {};
+      document.getElementById('mtQEditId').value = '';
+      document.getElementById('mtQNum').value = qs.length + 1;
+      document.getElementById('mtQType').value = 'MCQ';
+      document.getElementById('mtQMarks').value = slot.positiveMarks !== undefined ? slot.positiveMarks : 3.5;
+      document.getElementById('mtQNeg').value = slot.negativeMarks !== undefined ? slot.negativeMarks : 0.875;
+      document.getElementById('mtQStem').value = '';
+      [0, 1, 2, 3].forEach((i) => { document.getElementById('mtQOpt' + i).value = ''; });
+      document.getElementById('mtQCorrectIdx').value = '0';
+      document.querySelectorAll('.mtMsqChk').forEach((c) => { c.checked = false; });
+      document.getElementById('mtQNatAns').value = '';
+      document.getElementById('mtQNatMin').value = '';
+      document.getElementById('mtQNatMax').value = '';
+      document.getElementById('mtQNatUnit').value = '';
+      document.getElementById('mtQDiagramUrl').value = '';
+      document.getElementById('mtSolDiagramUrl').value = '';
+      document.getElementById('mtQConcept').value = '';
+      document.getElementById('mtQFormulas').value = '';
+      document.getElementById('mtQStepwise').value = '';
+      toggleMtAdminQTypeFields();
+      updateMtAdminMathPreview();
+    }
+
+    function saveMtSingleQuestion(e) {
+      e.preventDefault();
+      const mgr = window.MockTestManager;
+      const slotId = document.getElementById('mtAdmSlotSelect')?.value;
+      const type = document.getElementById('mtQType').value;
+      const msqChecked = Array.from(document.querySelectorAll('.mtMsqChk:checked')).map((c) => Number(c.value));
+      mgr.addOrUpdateMockQuestion(slotId, {
+        id: document.getElementById('mtQEditId').value || undefined,
+        number: parseInt(document.getElementById('mtQNum').value, 10),
+        type,
+        section: document.getElementById('mtQSection').value.trim() || 'Physics',
+        subject: document.getElementById('mtQSubject').value.trim() || 'Physics',
+        topic: document.getElementById('mtQTopic').value.trim() || 'General',
+        difficulty: document.getElementById('mtQDiff').value,
+        marks: parseFloat(document.getElementById('mtQMarks').value || '3.5'),
+        negMarks: type === 'MCQ' ? parseFloat(document.getElementById('mtQNeg').value || '0') : 0,
+        question: document.getElementById('mtQStem').value,
+        questionDiagramUrl: document.getElementById('mtQDiagramUrl').value,
+        options: [0, 1, 2, 3].map((i) => document.getElementById('mtQOpt' + i).value),
+        correctIndex: parseInt(document.getElementById('mtQCorrectIdx').value || '0', 10),
+        correctIndices: msqChecked,
+        correctAnswer: document.getElementById('mtQNatAns').value,
+        tolerance: parseFloat(document.getElementById('mtQNatTol').value || '0.01'),
+        rangeMin: document.getElementById('mtQNatMin').value,
+        rangeMax: document.getElementById('mtQNatMax').value,
+        inputUnitLabel: document.getElementById('mtQNatUnit').value,
+        conceptualExplanation: document.getElementById('mtQConcept').value,
+        relevantFormulas: document.getElementById('mtQFormulas').value,
+        stepwiseSolution: document.getElementById('mtQStepwise').value,
+        solutionDiagramUrl: document.getElementById('mtSolDiagramUrl').value
+      });
+      renderMtSlotQuestionsList(slotId);
+      resetMtQuestionForm();
+      showToast('Mock question & detailed solution saved.', 'success');
+    }
+
+    function runMtBulkImport() {
+      const mgr = window.MockTestManager;
+      const slotId = document.getElementById('mtAdmSlotSelect')?.value;
+      const raw = document.getElementById('mtBulkImportTextarea')?.value || '';
+      const { items, errors } = mgr.parseBulkQuestionsInput(raw);
+      if (!items.length) { showToast(errors[0] || 'No valid questions parsed.', 'error'); return; }
+      items.forEach((it) => mgr.addOrUpdateMockQuestion(slotId, it));
+      renderMtSlotQuestionsList(slotId);
+      document.getElementById('mtBulkImportTextarea').value = '';
+      showToast(`Imported ${items.length} question(s) into mock slot.`, 'success');
+    }
+
+    function editMtSlotQuestion(qId) {
+      const mgr = window.MockTestManager;
+      const slotId = document.getElementById('mtAdmSlotSelect')?.value;
+      const q = mgr.getAdminSlotQuestionsWithKeys(slotId).find((x) => x.id === qId);
+      if (!q) return;
+      document.getElementById('mtQEditId').value = q.id;
+      document.getElementById('mtQNum').value = q.number;
+      document.getElementById('mtQType').value = q.type || 'MCQ';
+      document.getElementById('mtQSection').value = q.section || 'Physics';
+      document.getElementById('mtQSubject').value = q.subj || q.subject || 'Physics';
+      document.getElementById('mtQTopic').value = q.topic || 'General';
+      document.getElementById('mtQDiff').value = q.difficulty || 'Moderate';
+      document.getElementById('mtQMarks').value = q.marks;
+      document.getElementById('mtQNeg').value = q.negMarks;
+      document.getElementById('mtQStem').value = q.question || '';
+      [0, 1, 2, 3].forEach((i) => { document.getElementById('mtQOpt' + i).value = (q.options || [])[i] || ''; });
+      document.getElementById('mtQCorrectIdx').value = String(q.correctIndex !== undefined ? q.correctIndex : 0);
+      document.querySelectorAll('.mtMsqChk').forEach((c) => { c.checked = Array.isArray(q.correctIndices) && q.correctIndices.includes(Number(c.value)); });
+      document.getElementById('mtQNatAns').value = q.correctAnswer || '';
+      document.getElementById('mtQNatTol').value = q.tolerance !== undefined ? q.tolerance : 0.01;
+      document.getElementById('mtQNatMin').value = q.rangeMin !== undefined ? q.rangeMin : '';
+      document.getElementById('mtQNatMax').value = q.rangeMax !== undefined ? q.rangeMax : '';
+      document.getElementById('mtQNatUnit').value = q.inputUnitLabel || '';
+      document.getElementById('mtQDiagramUrl').value = q.questionDiagramUrl || '';
+      document.getElementById('mtSolDiagramUrl').value = q.solutionDiagramUrl || '';
+      document.getElementById('mtQConcept').value = q.conceptualExplanation || '';
+      document.getElementById('mtQFormulas').value = q.relevantFormulas || '';
+      document.getElementById('mtQStepwise').value = q.stepwiseSolution || '';
+      toggleMtAdminQTypeFields();
+      updateMtAdminMathPreview();
+    }
+
+    function deleteMtSlotQuestion(qId) {
+      const slotId = document.getElementById('mtAdmSlotSelect')?.value;
+      window.MockTestManager.deleteMockQuestion(slotId, qId);
+      renderMtSlotQuestionsList(slotId);
+      resetMtQuestionForm();
+      showToast('Question removed from mock slot.', 'info');
+    }
+
+    function renderMtSlotQuestionsList(slotId) {
+      const mgr = window.MockTestManager;
+      const qs = mgr.getAdminSlotQuestionsWithKeys(slotId);
+      const cntEl = document.getElementById('mtAdmSlotQCount');
+      const listEl = document.getElementById('mtAdmQuestionsList');
+      if (cntEl) cntEl.textContent = String(qs.length);
+      if (!listEl) return;
+      if (!qs.length) {
+        listEl.innerHTML = '<p class="ts-muted">No questions uploaded in this Mock Test slot yet (displays Coming Soon to students).</p>';
+        return;
+      }
+      listEl.innerHTML = qs.map((q) => {
+        const letters = ['A', 'B', 'C', 'D'];
+        const ansStr = q.type === 'NAT'
+          ? (q.correctAnswer || `${q.rangeMin}–${q.rangeMax}`)
+          : (q.type === 'MSQ' ? (q.correctIndices || []).map((i) => letters[i]).join(', ') : letters[q.correctIndex]);
+        return `<div style="padding:12px; border:1px solid #E2E8F0; border-radius:10px; background:#FFFFFF;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <div><strong>Q${q.number}.</strong> <span class="ts-pill">${mgr.escapeHtml(q.type)}</span> <span class="ts-pill">${mgr.escapeHtml(q.section)}</span> <span class="ts-pill">${mgr.escapeHtml(q.topic)}</span> <span style="font-size:0.78rem; color:#059669; font-weight:700;">Key: ${mgr.escapeHtml(ansStr || '—')}</span></div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="action-btn btn-edit" onclick="editMtSlotQuestion('${mgr.escapeHtml(q.id)}')">Edit</button>
+              <button type="button" class="action-btn btn-del" onclick="deleteMtSlotQuestion('${mgr.escapeHtml(q.id)}')">Delete</button>
+            </div>
+          </div>
+          <div style="font-size:0.86rem;">${mgr.formatMathHtml(q.question)}</div>
+        </div>`;
+      }).join('');
+      mgr.renderMathInContainer(listEl);
+    }
+
+    function loadMtPackageIntoAdminForm(slug) {
+      const p = window.MockTestManager.getPackageBySlug(slug);
+      if (!p) return;
+      document.getElementById('mtPkgSlug').value = p.slug || '';
+      document.getElementById('mtPkgTitle').value = p.title || '';
+      document.getElementById('mtPkgSub').value = p.subtitle || '';
+      document.getElementById('mtPkgExam').value = p.examination || '';
+      document.getElementById('mtPkgSession').value = p.session || '';
+      document.getElementById('mtPkgTests').value = p.totalTests || 10;
+      document.getElementById('mtPkgPrice').value = p.priceInr !== undefined ? p.priceInr : 99;
+      document.getElementById('mtPkgCombinedSlug').value = p.combinedTestSeriesSlug || '';
+      document.getElementById('mtPkgValidity').value = p.validity || '';
+    }
+
+    function saveMtPackageFromAdmin(e) {
+      e.preventDefault();
+      window.MockTestManager.savePackage({
+        slug: document.getElementById('mtPkgSlug').value.trim(),
+        title: document.getElementById('mtPkgTitle').value.trim(),
+        subtitle: document.getElementById('mtPkgSub').value.trim(),
+        examination: document.getElementById('mtPkgExam').value.trim(),
+        session: document.getElementById('mtPkgSession').value.trim(),
+        totalTests: parseInt(document.getElementById('mtPkgTests').value || '10', 10),
+        priceInr: parseFloat(document.getElementById('mtPkgPrice').value || '99'),
+        combinedTestSeriesSlug: document.getElementById('mtPkgCombinedSlug').value.trim() || null,
+        validity: document.getElementById('mtPkgValidity').value.trim()
+      });
+      populateMtAdminPackageSelects();
+      renderMtAdminPackagesList();
+      showToast('Mock Test package configuration saved.', 'success');
+    }
+
+    function renderMtAdminPackagesList() {
+      const mgr = window.MockTestManager;
+      const cont = document.getElementById('mtAdmPkgCardsList');
+      if (!cont) return;
+      cont.innerHTML = mgr.loadPackages().map((p) => `
+        <div style="padding:14px; border:1px solid #E2E8F0; border-radius:12px; border-top:4px solid ${p.accentColor};">
+          <strong style="display:block;">${mgr.escapeHtml(p.title)}</strong>
+          <div style="font-size:0.78rem; color:#64748B; margin:4px 0;">${p.totalTests} Mock Tests &middot; ₹${p.priceInr}${p.combinedTestSeriesSlug ? ' · Bundle: ' + mgr.escapeHtml(p.combinedTestSeriesSlug) : ' · Separate Package'}</div>
+          <button type="button" class="action-btn btn-edit" onclick="loadMtPackageIntoAdminForm('${mgr.escapeHtml(p.slug)}')">Edit Mock Package</button>
+        </div>
+      `).join('');
+    }
+
+    function handleAdminGrantMtEnrollment(e) {
+      e.preventDefault();
+      const mgr = window.MockTestManager;
+      mgr.recordVerifiedEnrollment({
+        packageSlug: document.getElementById('mtEnrPkgSelect').value,
+        userEmail: document.getElementById('mtEnrEmail').value.trim(),
+        userName: document.getElementById('mtEnrName').value.trim(),
+        paymentId: document.getElementById('mtEnrRef').value.trim(),
+        amountPaidInr: 99,
+        verificationSource: 'admin',
+        verifiedByServerOrAdmin: true
+      });
+      renderMtAdminEnrollments();
+      e.target.reset();
+      showToast('Verified Mock Test package enrollment granted.', 'success');
+    }
+
+    function toggleMtEnrollmentAdmin(id, status) {
+      window.MockTestManager.updateEnrollmentStatus(id, status);
+      renderMtAdminEnrollments();
+      showToast('Mock Test enrollment status updated.', 'info');
+    }
+
+    function renderMtAdminEnrollments() {
+      const mgr = window.MockTestManager;
+      const cont = document.getElementById('mtAdmEnrollmentsList');
+      const payCont = document.getElementById('mtAdmPaymentsList');
+      const list = mgr.loadEnrollments();
+      const pays = mgr.loadPayments();
+      if (cont) {
+        cont.innerHTML = list.length ? `<div style="display:flex; flex-direction:column; gap:8px;">
+          ${list.map((e) => `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:10px 12px; border:1px solid #E2E8F0; border-radius:10px;">
+            <div><strong>${mgr.escapeHtml(e.userName)}</strong> (${mgr.escapeHtml(e.userEmail)}) &rarr; <strong>${mgr.escapeHtml(e.packageTitle || e.packageSlug)}</strong>
+              <div style="font-size:0.75rem; color:#64748B;">₹${e.amountPaidInr} &middot; Ref: ${mgr.escapeHtml(e.paymentId || e.paymentOrderId || '—')} &middot; Status: <strong>${mgr.escapeHtml(e.status)}</strong></div>
+            </div>
+            <div>${e.status === 'active'
+              ? `<button type="button" class="action-btn btn-del" onclick="toggleMtEnrollmentAdmin('${mgr.escapeHtml(e.id)}', 'revoked')">Revoke</button>`
+              : `<button type="button" class="action-btn btn-edit" onclick="toggleMtEnrollmentAdmin('${mgr.escapeHtml(e.id)}', 'active')">Activate</button>`}</div>
+          </div>`).join('')}
+        </div>` : '<p class="ts-muted">No Mock Test enrollments recorded yet.</p>';
+      }
+      if (payCont) {
+        payCont.innerHTML = pays.length ? `<div style="display:flex; flex-direction:column; gap:8px;">
+          ${pays.map((p) => `<div style="padding:9px 12px; border:1px solid #E2E8F0; border-radius:10px; font-size:0.8rem;">
+            <strong>₹${p.amountInr} INR</strong> &middot; ${mgr.escapeHtml(p.packageTitle)} &middot; ${mgr.escapeHtml(p.userEmail)} &middot; Payment ID: <code>${mgr.escapeHtml(p.paymentId)}</code> &middot; Status: <strong>${mgr.escapeHtml(p.status)}</strong>
+          </div>`).join('')}
+        </div>` : '<p class="ts-muted">No Mock Test payment transactions recorded yet.</p>';
+      }
+    }
+
+    function renderMtAdminPerformance() {
+      const mgr = window.MockTestManager;
+      const cont = document.getElementById('mtAdmPerformanceList');
+      if (!cont) return;
+      const filterSlug = document.getElementById('mtPerfPkgFilter')?.value || 'all';
+      const attempts = mgr.loadAttempts().filter((a) => filterSlug === 'all' || a.packageSlug === filterSlug);
+      cont.innerHTML = attempts.length ? `<div style="display:flex; flex-direction:column; gap:8px;">
+        ${attempts.map((a) => `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:10px 12px; border:1px solid #E2E8F0; border-radius:10px;">
+          <div><strong>${mgr.escapeHtml(a.userName)}</strong> (${mgr.escapeHtml(a.userEmail)}) &middot; ${mgr.escapeHtml(a.testTitle)} (#${a.attemptNumber})
+            <div style="font-size:0.76rem; color:#64748B;">Score: <strong>${a.score}/${a.maxMarks} (${a.percentage}%)</strong> &middot; Accuracy: <strong>${a.accuracy}%</strong> &middot; Time: ${mgr.formatDurationMMSS(a.timeTakenSec)}</div>
+          </div>
+          <button type="button" class="action-btn btn-edit" onclick="MockTestUI.openAttemptReportModal('${mgr.escapeHtml(a.id)}')">View Report</button>
+        </div>`).join('')}
+      </div>` : '<p class="ts-muted">No student Mock Test attempts recorded yet.</p>';
     }
   </script>
 </body>

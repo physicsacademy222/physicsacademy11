@@ -10,6 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="css/styles.css" />
   <style>
@@ -195,8 +198,8 @@
         <a href="#overview" class="sidebar-link active" onclick="activateTab(this)"><i data-lucide="layout-dashboard" width="18" height="18"></i><span class="sl-label">Overview</span></a>
         <a href="lectures.html" class="sidebar-link"><i data-lucide="book-open-check" width="18" height="18"></i><span class="sl-label">My Courses</span></a>
         <a href="pdf-books.html" class="sidebar-link"><i data-lucide="library" width="18" height="18"></i><span class="sl-label">My PDF Library</span></a>
-        <a href="test-series.html" class="sidebar-link"><i data-lucide="list-checks" width="18" height="18"></i><span class="sl-label">My Test Series</span></a>
-        <a href="mock-test.html" class="sidebar-link"><i data-lucide="clock" width="18" height="18"></i><span class="sl-label">My Mock Tests</span></a>
+        <a href="#myTestSeriesSection" class="sidebar-link" onclick="activateTab(this)"><i data-lucide="list-checks" width="18" height="18"></i><span class="sl-label">My Test Series</span></a>
+        <a href="#myMockTestsSection" class="sidebar-link" onclick="activateTab(this)"><i data-lucide="clock" width="18" height="18"></i><span class="sl-label">My Mock Tests</span></a>
         <a href="online-exam.html" class="sidebar-link"><i data-lucide="monitor" width="18" height="18"></i><span class="sl-label">Online Exams</span></a>
         <a href="lectures.html" class="sidebar-link"><i data-lucide="play-circle" width="18" height="18"></i><span class="sl-label">My Lecture Series</span></a>
         <a href="#saved" class="sidebar-link" onclick="activateTab(this)"><i data-lucide="bookmark-check" width="18" height="18"></i><span class="sl-label">Saved Questions (14)</span></a>
@@ -224,162 +227,120 @@
         </div>
       </div>
 
-      <!-- 10 Metric Stats Grid -->
-      <div class="stats-grid">
+      <!-- Live Metrics Stats Grid (computed strictly from actual student records) -->
+      <div class="stats-grid" id="dashLiveStatsRow1">
         <div class="stat-card" style="--sc-grad: linear-gradient(90deg,#2563EB,#7C3AED);">
           <div class="stat-icon" style="background:#2563EB;"><i data-lucide="check-circle" width="20" height="20"></i></div>
-          <div class="stat-value">18</div>
+          <div class="stat-value" id="dashValAttempted">0</div>
           <div class="stat-label">Tests Attempted</div>
-          <div class="stat-trend up">&uarr; +3 this week</div>
+          <div class="stat-trend up" id="dashSubAttempted">From recorded attempts</div>
         </div>
 
         <div class="stat-card" style="--sc-grad: linear-gradient(90deg,#10B981,#06B6D4);">
           <div class="stat-icon" style="background:#10B981;"><i data-lucide="target" width="20" height="20"></i></div>
-          <div class="stat-value">72.4%</div>
+          <div class="stat-value" id="dashValAvgScore">0%</div>
           <div class="stat-label">Average Score</div>
-          <div class="stat-trend up">&uarr; +4.2% improvement</div>
+          <div class="stat-trend up" id="dashSubAvgScore">Best: &mdash;</div>
         </div>
 
         <div class="stat-card" style="--sc-grad: linear-gradient(90deg,#F97316,#FBBF24);">
           <div class="stat-icon" style="background:#F97316;"><i data-lucide="clock" width="20" height="20"></i></div>
-          <div class="stat-value">64.5h</div>
-          <div class="stat-label">Study Hours Logged</div>
-          <div class="stat-trend up">&uarr; 8.2h this week</div>
+          <div class="stat-value" id="dashValStudyTime">0m</div>
+          <div class="stat-label">Exam Practice Time</div>
+          <div class="stat-trend up" id="dashSubStudyTime">Logged test duration</div>
         </div>
 
         <div class="stat-card" style="--sc-grad: linear-gradient(90deg,#EC4899,#7C3AED);">
           <div class="stat-icon" style="background:#EC4899;"><i data-lucide="zap" width="20" height="20"></i></div>
-          <div class="stat-value">84.0%</div>
-          <div class="stat-label">Accuracy Rate</div>
-          <div class="stat-trend up">Above Target</div>
+          <div class="stat-value" id="dashValAccuracy">0%</div>
+          <div class="stat-label">Average Accuracy</div>
+          <div class="stat-trend up" id="dashSubAccuracy">Correct / Attempted</div>
         </div>
       </div>
 
-      <!-- Secondary Stats Row -->
-      <div class="stats-grid" style="margin-bottom:32px;">
-        <div class="stat-card" style="--sc-grad: linear-gradient(90deg,#4F46E5,#2563EB);">
-          <div class="stat-icon" style="background:#4F46E5;"><i data-lucide="play-circle" width="20" height="20"></i></div>
-          <div class="stat-value">34</div>
-          <div class="stat-label">Lectures Completed</div>
-          <div class="stat-trend up">3 Courses in progress</div>
+      <!-- MY TEST SERIES SECTION (Live Enrollments & Attempts) -->
+      <section id="myTestSeriesSection" style="margin-top:28px; margin-bottom:34px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+          <div>
+            <h3 style="font-size:1.25rem; margin:0 0 4px;">My Test Series</h3>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin:0;">Enrolled test series packages, test completion progress, scores, solutions and reattempts from your account records.</p>
+          </div>
+          <a href="test-series.html" class="btn-outline" style="padding:8px 14px; font-size:0.84rem;">Browse Test Series Packages &rarr;</a>
         </div>
 
-        <div class="stat-card" style="--sc-grad: linear-gradient(90deg,#0EA5E9,#06B6D4);">
-          <div class="stat-icon" style="background:#0EA5E9;"><i data-lucide="book-open" width="20" height="20"></i></div>
-          <div class="stat-value">12</div>
-          <div class="stat-label">Books Accessed</div>
-          <div class="stat-trend up">4 Bookmarked chapters</div>
+        <div id="myTestSeriesSummaryBar" class="ts-detail-meta-grid" style="margin-bottom:18px;"></div>
+        <div id="myTestSeriesPackagesContainer" style="display:flex; flex-direction:column; gap:16px;"></div>
+
+        <h4 style="font-size:1.05rem; margin:24px 0 12px;">Previous Test Series Attempts</h4>
+        <div id="myTestSeriesAttemptsContainer" class="glass-card" style="padding:20px;"></div>
+      </section>
+
+      <!-- MY MOCK TESTS SECTION (Completely Separate Mock Test Enrollments & Performance) -->
+      <section id="myMockTestsSection" style="margin-top:28px; margin-bottom:34px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+          <div>
+            <h3 style="font-size:1.25rem; margin:0 0 4px;">My Mock Tests</h3>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin:0;">Full-length Mock Test Series packages, completion progress, average/best score, accuracy progression and solution review.</p>
+          </div>
+          <a href="mock-test.html" class="btn-outline" style="padding:8px 14px; font-size:0.84rem;">Browse Mock Test Packages &rarr;</a>
         </div>
 
-        <div class="stat-card" style="--sc-grad: linear-gradient(90deg,#0D9488,#10B981);">
-          <div class="stat-icon" style="background:#0D9488;"><i data-lucide="file-question" width="20" height="20"></i></div>
-          <div class="stat-value">1,420</div>
-          <div class="stat-label">Questions Solved</div>
-          <div class="stat-trend up">&uarr; 180 questions this month</div>
-        </div>
+        <div id="myMockTestsSummaryBar" class="ts-detail-meta-grid" style="margin-bottom:18px;"></div>
+        <div id="myMockTestsPackagesContainer" style="display:flex; flex-direction:column; gap:16px;"></div>
 
-        <div class="stat-card" style="--sc-grad: linear-gradient(90deg,#EF4444,#F97316);">
-          <div class="stat-icon" style="background:#EF4444;"><i data-lucide="flag" width="20" height="20"></i></div>
-          <div class="stat-value">85%</div>
-          <div class="stat-label">Daily Study Goal</div>
-          <div class="stat-trend up">Streak: 12 Days 🔥</div>
-        </div>
-      </div>
+        <div id="myMockTestsPerfGraphBox" style="margin-top:18px;"></div>
 
-      <!-- Two Column Layout: Subject Progress & Study Calendar -->
+        <h4 style="font-size:1.05rem; margin:24px 0 12px;">Previous Mock Test Attempts</h4>
+        <div id="myMockTestsAttemptsContainer" class="glass-card" style="padding:20px;"></div>
+      </section>
+
+      <!-- Two Column Layout: Subject Performance & Target Examinations -->
       <div class="dash-split-grid" style="margin-bottom:36px;">
-        <!-- Subject Wise Progress -->
+        <!-- Live Topic/Subject Performance -->
         <div class="glass-card" style="padding:28px;">
           <h3 style="font-size:1.15rem; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center;">
-            <span><i data-lucide="trending-up" width="12" height="12"></i> Progress</span>
-            <span style="font-size:0.8rem; color:var(--accent-cyan); font-weight:600;">Overall: 68% Completed</span>
+            <span><i data-lucide="trending-up" width="14" height="14"></i> Subject &amp; Topic Accuracy</span>
+            <span id="dashTopicOverallBadge" style="font-size:0.8rem; color:var(--accent-cyan); font-weight:600;">Live Record</span>
           </h3>
-
-          <div style="display:flex; flex-direction:column; gap:16px;">
-            <div>
-              <div class="pb-label">
-                <span>Quantum Mechanics</span>
-                <strong style="color:var(--accent-purple)">82% (41/50 Topics)</strong>
-              </div>
-              <div class="pb-track"><div class="pb-fill" style="width:82%; background:linear-gradient(90deg,#7C3AED,#EC4899);"></div></div>
-            </div>
-
-            <div>
-              <div class="pb-label">
-                <span>Classical Mechanics</span>
-                <strong style="color:var(--accent-orange)">75% (30/40 Topics)</strong>
-              </div>
-              <div class="pb-track"><div class="pb-fill" style="width:75%; background:linear-gradient(90deg,#F97316,#FBBF24);"></div></div>
-            </div>
-
-            <div>
-              <div class="pb-label">
-                <span>Electromagnetic Theory</span>
-                <strong style="color:var(--accent-blue)">68% (27/40 Topics)</strong>
-              </div>
-              <div class="pb-track"><div class="pb-fill" style="width:68%; background:linear-gradient(90deg,#2563EB,#06B6D4);"></div></div>
-            </div>
-
-            <div>
-              <div class="pb-label">
-                <span>Mathematical Methods</span>
-                <strong style="color:var(--accent-green)">88% (35/40 Topics)</strong>
-              </div>
-              <div class="pb-track"><div class="pb-fill" style="width:88%; background:linear-gradient(90deg,#10B981,#06B6D4);"></div></div>
-            </div>
-
-            <div>
-              <div class="pb-label">
-                <span>Thermodynamics & Statistical Physics</span>
-                <strong style="color:#EF4444">52% (18/35 Topics)</strong>
-              </div>
-              <div class="pb-track"><div class="pb-fill" style="width:52%; background:linear-gradient(90deg,#EF4444,#F97316);"></div></div>
-            </div>
-
-            <div>
-              <div class="pb-label">
-                <span>Solid State & Condensed Matter</span>
-                <strong style="color:var(--accent-yellow)">60% (18/30 Topics)</strong>
-              </div>
-              <div class="pb-track"><div class="pb-fill" style="width:60%; background:linear-gradient(90deg,#FBBF24,#10B981);"></div></div>
-            </div>
+          <div id="dashSubjectProgressBody" style="display:flex; flex-direction:column; gap:14px;">
+            <p style="color:var(--text-muted); font-size:0.88rem; margin:0;">Complete a Test Series test to generate topic-wise accuracy and progress bars from your actual performance.</p>
           </div>
         </div>
 
-        <!-- Upcoming Exam Milestones & Daily Goal Ring -->
+        <!-- Upcoming Exam Milestones -->
         <div class="glass-card" style="padding:28px; display:flex; flex-direction:column; gap:20px;">
-          <h3 style="font-size:1.15rem;">Upcoming Target Examinations</h3>
+          <h3 style="font-size:1.15rem;">Target Competitive Examinations</h3>
           
           <div class="calendar-event-item" style="border-left-color:#2563EB;">
             <div>
               <div style="font-weight:700; font-size:0.9rem;">CSIR NET Physical Sciences</div>
-              <div style="font-size:0.75rem; color:var(--text-muted);">2027 Session &middot; Preparation Schedule Active</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">December 2026 &amp; 2027 Session</div>
             </div>
             <a href="exam-csir.html" style="margin-left:auto; font-size:0.75rem; color:var(--accent-cyan); font-weight:700;">Details &rarr;</a>
           </div>
 
           <div class="calendar-event-item" style="border-left-color:#F97316;">
             <div>
-              <div style="font-weight:700; font-size:0.9rem;">GATE Physics 2027 (PH)</div>
-              <div style="font-size:0.75rem; color:var(--text-muted);">Target: Rank in Top 100 for PSU / IISc</div>
+              <div style="font-weight:700; font-size:0.9rem;">GATE 2027 Physics &amp; Aptitude</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">M.Tech / PhD / PSU Entrance</div>
             </div>
             <a href="exam-gate.html" style="margin-left:auto; font-size:0.75rem; color:var(--accent-cyan); font-weight:700;">Details &rarr;</a>
           </div>
 
-          <div class="calendar-event-item" style="border-left-color:#7C3AED;">
+          <div class="calendar-event-item" style="border-left-color:#1E3A8A;">
             <div>
-              <div style="font-weight:700; font-size:0.9rem;">JEST Physics 2027</div>
-              <div style="font-size:0.75rem; color:var(--text-muted);">PhD Screening Test &middot; Revision in Progress</div>
+              <div style="font-weight:700; font-size:0.9rem;">TIFR GS Physics 2027</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">Conceptual &amp; Research Entrance</div>
             </div>
-            <a href="exam-jest.html" style="margin-left:auto; font-size:0.75rem; color:var(--accent-cyan); font-weight:700;">Details &rarr;</a>
+            <a href="exam-tifr.html" style="margin-left:auto; font-size:0.75rem; color:var(--accent-cyan); font-weight:700;">Details &rarr;</a>
           </div>
 
-          <div style="margin-top:auto; padding:16px; background:rgba(37,99,235,0.08); border-radius:var(--radius-sm); border:1px solid rgba(37,99,235,0.2);">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-weight:700; font-size:0.85rem;">Daily Practice Goal</span>
-              <span style="font-size:0.75rem; color:var(--accent-green); font-weight:700;">34 / 40 Questions Solved</span>
+          <div class="calendar-event-item" style="border-left-color:#10B981;">
+            <div>
+              <div style="font-weight:700; font-size:0.9rem;">IIT JAM Physics 2027</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">MSc Physics &amp; Integrated PhD</div>
             </div>
-            <div class="pb-track" style="margin-top:8px;"><div class="pb-fill" style="width:85%; background:var(--gradient-cyan);"></div></div>
+            <a href="exam-iitjam.html" style="margin-left:auto; font-size:0.75rem; color:var(--accent-cyan); font-weight:700;">Details &rarr;</a>
           </div>
         </div>
       </div>
@@ -413,6 +374,11 @@
     </main>
   </div>
 
+  <script src="js/platform-config.js"></script>
+  <script src="js/test-series-manager.js"></script>
+  <script src="js/test-series-ui.js"></script>
+  <script src="js/mock-test-manager.js"></script>
+  <script src="js/mock-test-ui.js"></script>
   <script src="js/app.js"></script>
   <script>
     function activateTab(link) {
@@ -427,13 +393,310 @@
       }
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
       const user = JSON.parse(localStorage.getItem('pa-user') || '{}');
       if (user.name) {
         document.getElementById('dashUserName').textContent = user.name;
       }
+      if (window.TestSeriesManager) {
+        await TestSeriesManager.syncEnrollmentsFromServer();
+      }
+      if (window.MockTestManager) {
+        await MockTestManager.syncEnrollmentsFromServer();
+      }
+      renderDashboardFromRecords();
+      renderMyMockTestsSection();
       renderExamHistory();
     });
+
+    function renderDashboardFromRecords() {
+      const mgr = window.TestSeriesManager;
+      const mtMgr = window.MockTestManager;
+      if (!mgr) return;
+      const user = mgr.getCurrentUser();
+      const tsAttempts = user ? mgr.getUserAttempts(user.email) : [];
+      const mtAttempts = (user && mtMgr) ? mtMgr.getUserAttempts(user.email) : [];
+      let legacyHist = [];
+      try { legacyHist = JSON.parse(localStorage.getItem('physicsAcademy_examHistory') || '[]'); } catch (e) {}
+
+      // Compute top KPIs strictly from real attempt records (no fabricated scores)
+      const unifiedAttempts = [...tsAttempts, ...mtAttempts];
+      const combined = unifiedAttempts.length ? unifiedAttempts : legacyHist;
+      const totalAttempted = combined.length;
+      let sumPct = 0;
+      let bestPct = 0;
+      let totalCorrect = 0;
+      let totalQAttempted = 0;
+      let totalSeconds = 0;
+
+      combined.forEach((item) => {
+        const sc = parseFloat(item.score || 0);
+        const mx = parseFloat(item.maxMarks || 0);
+        const pct = mx > 0 ? (sc / mx) * 100 : 0;
+        sumPct += pct;
+        if (pct > bestPct) bestPct = pct;
+        totalCorrect += Number(item.correct || 0);
+        totalQAttempted += Number(item.attempted || 0);
+        totalSeconds += item.timeTakenSec ? Number(item.timeTakenSec) : (Number(item.timeTaken || 0) * 60);
+      });
+
+      const avgScorePct = totalAttempted > 0 ? (sumPct / totalAttempted).toFixed(1) : '0';
+      const avgAccPct = totalQAttempted > 0 ? ((totalCorrect / totalQAttempted) * 100).toFixed(1) : '0';
+
+      document.getElementById('dashValAttempted').textContent = String(totalAttempted);
+      document.getElementById('dashSubAttempted').textContent = totalAttempted > 0 ? 'Real recorded submissions' : 'No attempts recorded yet';
+      document.getElementById('dashValAvgScore').textContent = `${avgScorePct}%`;
+      document.getElementById('dashSubAvgScore').textContent = totalAttempted > 0 ? `Best Score: ${bestPct.toFixed(1)}%` : 'Best: —';
+      document.getElementById('dashValStudyTime').textContent = mgr.formatDurationMMSS(totalSeconds);
+      document.getElementById('dashSubStudyTime').textContent = totalAttempted > 0 ? `Across ${totalAttempted} test(s)` : 'Logged upon submission';
+      document.getElementById('dashValAccuracy').textContent = `${avgAccPct}%`;
+      document.getElementById('dashSubAccuracy').textContent = totalQAttempted > 0 ? `${totalCorrect}/${totalQAttempted} correct` : 'Correct / Attempted × 100';
+
+      // Render Topic/Subject Progress from real Test Series attempts
+      const subjEl = document.getElementById('dashSubjectProgressBody');
+      if (subjEl) {
+        const topicAgg = {};
+        tsAttempts.forEach((att) => {
+          (att.topicBreakdown || []).forEach((t) => {
+            if (!topicAgg[t.name]) topicAgg[t.name] = { name: t.name, correct: 0, attempted: 0, total: 0 };
+            topicAgg[t.name].correct += Number(t.correct || 0);
+            topicAgg[t.name].attempted += Number(t.attempted || 0);
+            topicAgg[t.name].total += Number(t.total || 0);
+          });
+        });
+        const topics = Object.values(topicAgg);
+        if (topics.length > 0) {
+          subjEl.innerHTML = topics.map((t) => {
+            const acc = t.attempted > 0 ? Math.round((t.correct / t.attempted) * 100) : 0;
+            const col = acc >= 70 ? '#10B981' : (acc >= 40 ? '#F59E0B' : '#EF4444');
+            return `<div>
+              <div class="pb-label">
+                <span>${mgr.escapeHtml(t.name)}</span>
+                <strong style="color:${col};">${acc}% (${t.correct}/${t.attempted} correct)</strong>
+              </div>
+              <div class="pb-track"><div class="pb-fill" style="width:${acc}%; background:${col};"></div></div>
+            </div>`;
+          }).join('');
+        }
+      }
+
+      // Render My Test Series packages & metrics
+      const pkgs = mgr.loadPackages();
+      const enrolledStats = pkgs.map((p) => mgr.getPackageDynamicStats(p.slug, user?.email)).filter((s) => s.enrolled);
+
+      let totAvailable = 0;
+      let totCompleted = 0;
+      let totRemaining = 0;
+      let totUpcoming = 0;
+      enrolledStats.forEach((s) => {
+        totAvailable += s.availableCount;
+        totCompleted += s.completedCount;
+        totRemaining += s.remainingCount;
+        totUpcoming += s.upcomingCount;
+      });
+      const overallPct = totAvailable > 0 ? Math.round((totCompleted / totAvailable) * 100) : 0;
+
+      const summaryBar = document.getElementById('myTestSeriesSummaryBar');
+      if (summaryBar) {
+        summaryBar.innerHTML = `
+          <div class="ts-kpi-box"><span>Purchased Test Series</span><strong>${enrolledStats.length}</strong></div>
+          <div class="ts-kpi-box"><span>Available / Completed</span><strong>${totAvailable} / ${totCompleted}</strong></div>
+          <div class="ts-kpi-box"><span>Remaining / Upcoming</span><strong>${totRemaining} / ${totUpcoming}</strong></div>
+          <div class="ts-kpi-box"><span>Overall Progress</span><strong>${overallPct}%</strong></div>
+        `;
+      }
+
+      const pkgCont = document.getElementById('myTestSeriesPackagesContainer');
+      if (pkgCont) {
+        if (enrolledStats.length === 0) {
+          pkgCont.innerHTML = `
+            <div class="glass-card" style="padding:24px; text-align:center;">
+              <p style="color:var(--text-secondary); margin:0 0 12px; font-size:0.92rem;">
+                You do not have any active enrolled Test Series packages yet. Complete ₹99 package enrollment to unlock tests here.
+              </p>
+              <a href="test-series.html" class="btn-primary" style="display:inline-flex;">Explore Test Series Packages (&ndash; &#8377;99) &rarr;</a>
+            </div>`;
+        } else {
+          pkgCont.innerHTML = enrolledStats.map((s) => {
+            const p = s.pkg;
+            const latestAttempt = s.attempts[0] || null;
+            const progPct = s.availableCount > 0 ? Math.round((s.completedCount / s.availableCount) * 100) : 0;
+            const nextPublished = s.slots.find((sl) => sl.status === 'published' && mgr.getSlotQuestionCount(sl.id) > 0 && !s.latestBySlot[sl.id]);
+            const launchSlot = nextPublished || s.slots.find((sl) => sl.status === 'published' && mgr.getSlotQuestionCount(sl.id) > 0);
+            return `
+              <div class="glass-card" style="padding:20px; border-left:4px solid ${p.accentColor};">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+                  <div>
+                    <span class="ts-enrolled-pill">Enrolled &middot; &#8377;${p.priceInr}</span>
+                    <h4 style="margin:6px 0 4px; font-size:1.05rem;">${mgr.escapeHtml(p.title)}</h4>
+                    <div style="font-size:0.8rem; color:var(--text-muted);">
+                      Available: <strong>${s.availableCount}</strong> &middot; Completed: <strong>${s.completedCount}</strong> &middot; Remaining: <strong>${s.remainingCount}</strong> &middot; Upcoming: <strong>${s.upcomingCount}</strong>
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <a href="test-series-detail.html?series=${encodeURIComponent(p.slug)}" class="btn-primary" style="padding:8px 14px; font-size:0.82rem; background:${p.gradient};">
+                      ${s.completedCount > 0 ? 'Continue Test Series' : 'Start Test Series'}
+                    </a>
+                    ${latestAttempt ? `
+                      <button type="button" class="btn-outline" style="padding:8px 12px; font-size:0.82rem;" onclick="TestSeriesUI.openAttemptReportModal('${mgr.escapeHtml(latestAttempt.id)}')">View Results</button>
+                      <button type="button" class="btn-outline" style="padding:8px 12px; font-size:0.82rem;" onclick="TestSeriesUI.openAttemptReportModal('${mgr.escapeHtml(latestAttempt.id)}'); setTimeout(() => { const btn = document.querySelectorAll('.ts-report-tabs .ts-filter-chip')[1]; if(btn) btn.click(); }, 40);">Review Solutions</button>
+                    ` : ''}
+                    ${launchSlot ? `<a href="online-exam.html?tsSlot=${encodeURIComponent(launchSlot.id)}" class="btn-outline" style="padding:8px 12px; font-size:0.82rem;">${s.latestBySlot[launchSlot.id] ? 'Reattempt Test' : 'Launch Next Test'}</a>` : ''}
+                  </div>
+                </div>
+                <div class="pb-track" style="margin-top:12px;"><div class="pb-fill" style="width:${progPct}%; background:${p.gradient};"></div></div>
+              </div>`;
+          }).join('');
+        }
+      }
+
+      const attCont = document.getElementById('myTestSeriesAttemptsContainer');
+      if (attCont) {
+        if (tsAttempts.length === 0) {
+          attCont.innerHTML = '<p style="color:var(--text-muted); font-size:0.88rem; margin:0;">No Test Series submissions recorded yet.</p>';
+        } else {
+          attCont.innerHTML = `<div style="display:flex; flex-direction:column; gap:10px;">
+            ${tsAttempts.slice(0, 15).map((a) => `
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:12px 14px; border:1px solid #E2E8F0; border-radius:10px;">
+                <div>
+                  <div style="font-weight:700; font-size:0.9rem;">${mgr.escapeHtml(a.testTitle)} (Attempt #${a.attemptNumber})</div>
+                  <div style="font-size:0.78rem; color:var(--text-muted);">${mgr.escapeHtml(a.dateLabel)} &middot; ${mgr.formatDurationMMSS(a.timeTakenSec)} &middot; ${a.attempted}/${a.totalQuestions} attempted</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <div style="text-align:right; margin-right:6px;">
+                    <div style="font-weight:800; color:#2563EB;">${a.score} / ${a.maxMarks}</div>
+                    <div style="font-size:0.74rem; color:var(--text-muted);">${a.accuracy}% accuracy</div>
+                  </div>
+                  <button type="button" class="btn-outline" style="padding:6px 10px; font-size:0.78rem;" onclick="TestSeriesUI.openAttemptReportModal('${mgr.escapeHtml(a.id)}')">View Results &amp; Solutions</button>
+                  <a href="online-exam.html?tsSlot=${encodeURIComponent(a.slotId)}" class="btn-outline" style="padding:6px 10px; font-size:0.78rem;">Reattempt Test</a>
+                </div>
+              </div>
+            `).join('')}
+          </div>`;
+        }
+      }
+    }
+
+    function renderMyMockTestsSection() {
+      const mgr = window.MockTestManager;
+      if (!mgr) return;
+      const user = mgr.getCurrentUser();
+      const pkgs = mgr.loadPackages();
+      const enrolledStats = pkgs.map((p) => mgr.getPackageDynamicStats(p.slug, user?.email)).filter((s) => s.enrolled);
+      const mtAttempts = user ? mgr.getUserAttempts(user.email) : [];
+
+      let totAvailable = 0, totCompleted = 0, totRemaining = 0, totUpcoming = 0;
+      enrolledStats.forEach((s) => {
+        totAvailable += s.availableCount;
+        totCompleted += s.completedCount;
+        totRemaining += s.remainingCount;
+        totUpcoming += s.upcomingCount;
+      });
+      const overallPct = totAvailable > 0 ? Math.round((totCompleted / totAvailable) * 100) : 0;
+      const avgScorePct = mtAttempts.length ? (mtAttempts.reduce((sum, a) => sum + Number(a.percentage || 0), 0) / mtAttempts.length).toFixed(1) : '0';
+      const bestScorePct = mtAttempts.length ? Math.max(...mtAttempts.map((a) => Number(a.percentage || 0))).toFixed(1) : '0';
+      const avgAccPct = mtAttempts.length ? (mtAttempts.reduce((sum, a) => sum + Number(a.accuracy || 0), 0) / mtAttempts.length).toFixed(1) : '0';
+
+      const sumEl = document.getElementById('myMockTestsSummaryBar');
+      if (sumEl) {
+        sumEl.innerHTML = `
+          <div class="ts-kpi-box"><span>Purchased Mock Packages</span><strong>${enrolledStats.length}</strong></div>
+          <div class="ts-kpi-box"><span>Available / Completed / Rem / Upc</span><strong>${totAvailable} / ${totCompleted} / ${totRemaining} / ${totUpcoming}</strong></div>
+          <div class="ts-kpi-box"><span>Avg / Best Score &middot; Accuracy</span><strong>${mtAttempts.length ? `${avgScorePct}% / ${bestScorePct}% &middot; ${avgAccPct}%` : '—'}</strong></div>
+          <div class="ts-kpi-box"><span>Overall Mock Progress</span><strong>${overallPct}%</strong></div>
+        `;
+      }
+
+      const pkgCont = document.getElementById('myMockTestsPackagesContainer');
+      if (pkgCont) {
+        if (!enrolledStats.length) {
+          pkgCont.innerHTML = `<div class="glass-card" style="padding:24px; text-align:center;">
+            <p style="color:var(--text-secondary); margin:0 0 12px; font-size:0.92rem;">You have not purchased any Full-Length Mock Test packages yet.</p>
+            <a href="mock-test.html" class="btn-primary" style="display:inline-flex;">Explore Mock Test Packages (&ndash; &#8377;99) &rarr;</a>
+          </div>`;
+        } else {
+          pkgCont.innerHTML = enrolledStats.map((s) => {
+            const p = s.pkg;
+            const latestAttempt = s.attempts[0] || null;
+            const progPct = s.availableCount > 0 ? Math.round((s.completedCount / s.availableCount) * 100) : 0;
+            const nextPublished = s.slots.find((sl) => sl.status === 'published' && mgr.getSlotQuestionCount(sl.id) > 0 && !s.latestBySlot[sl.id]);
+            const launchSlot = nextPublished || s.slots.find((sl) => sl.status === 'published' && mgr.getSlotQuestionCount(sl.id) > 0);
+            return `
+              <div class="glass-card" style="padding:20px; border-left:4px solid ${p.accentColor};">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+                  <div>
+                    <span class="ts-enrolled-pill">Mock Package Enrolled &middot; &#8377;${p.priceInr}</span>
+                    <h4 style="margin:6px 0 4px; font-size:1.05rem;">${mgr.escapeHtml(p.title)}</h4>
+                    <div style="font-size:0.8rem; color:var(--text-muted);">
+                      Available: <strong>${s.availableCount}</strong> &middot; Completed: <strong>${s.completedCount}</strong> &middot; Remaining: <strong>${s.remainingCount}</strong> &middot; Coming Soon: <strong>${s.upcomingCount}</strong>
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <a href="mock-test-detail.html?package=${encodeURIComponent(p.slug)}" class="btn-primary" style="padding:8px 14px; font-size:0.82rem; background:${p.posterGradient};">
+                      ${s.completedCount > 0 ? 'Continue Mock Test' : 'Start Mock Test'}
+                    </a>
+                    ${latestAttempt ? `
+                      <button type="button" class="btn-outline" style="padding:8px 12px; font-size:0.82rem;" onclick="MockTestUI.openAttemptReportModal('${mgr.escapeHtml(latestAttempt.id)}')">View Results</button>
+                      <button type="button" class="btn-outline" style="padding:8px 12px; font-size:0.82rem;" onclick="MockTestUI.openAttemptReportModal('${mgr.escapeHtml(latestAttempt.id)}'); setTimeout(() => { const b = document.querySelectorAll('.ts-report-tabs .ts-filter-chip')[1]; if(b) b.click(); }, 40);">Review Solutions</button>
+                    ` : ''}
+                    ${launchSlot ? `<a href="online-exam.html?mtSlot=${encodeURIComponent(launchSlot.id)}" class="btn-outline" style="padding:8px 12px; font-size:0.82rem;">${s.latestBySlot[launchSlot.id] ? 'Reattempt Mock Test' : 'Start Mock Test'}</a>` : ''}
+                  </div>
+                </div>
+                <div class="pb-track" style="margin-top:12px;"><div class="pb-fill" style="width:${progPct}%; background:${p.posterGradient};"></div></div>
+              </div>`;
+          }).join('');
+        }
+      }
+
+      const graphEl = document.getElementById('myMockTestsPerfGraphBox');
+      if (graphEl) {
+        if (mtAttempts.length > 0) {
+          const ordered = mtAttempts.slice(0, 10).reverse();
+          const w = 520, h = 120, padX = 28, padY = 18;
+          const pts = ordered.map((a, idx) => {
+            const x = ordered.length === 1 ? w / 2 : padX + (idx / (ordered.length - 1)) * (w - padX * 2);
+            const y = h - padY - (Math.max(0, Math.min(100, Number(a.percentage || 0))) / 100) * (h - padY * 2);
+            return { x, y, lbl: `#${idx + 1}`, val: a.percentage };
+          });
+          graphEl.innerHTML = `<div class="ts-chart-card">
+            <div class="ts-chart-title">Mock Test Performance Improvement Graph (Score %)</div>
+            <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:136px;">
+              <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="#CBD5E1" stroke-width="1"/>
+              ${pts.length > 1 ? `<polyline fill="none" stroke="#1D4ED8" stroke-width="2.5" points="${pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')}"/>` : ''}
+              ${pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2"/><text x="${p.x.toFixed(1)}" y="${Math.max(12, p.y - 8).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#0F172A">${p.val}%</text><text x="${p.x.toFixed(1)}" y="${h - 2}" text-anchor="middle" font-size="8.5" fill="#64748B">${p.lbl}</text>`).join('')}
+            </svg>
+          </div>`;
+        } else {
+          graphEl.innerHTML = '';
+        }
+      }
+
+      const attCont = document.getElementById('myMockTestsAttemptsContainer');
+      if (attCont) {
+        if (!mtAttempts.length) {
+          attCont.innerHTML = '<p style="color:var(--text-muted); font-size:0.88rem; margin:0;">No Full-Length Mock Test submissions recorded yet.</p>';
+        } else {
+          attCont.innerHTML = `<div style="display:flex; flex-direction:column; gap:10px;">
+            ${mtAttempts.slice(0, 15).map((a) => `
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding:12px 14px; border:1px solid #E2E8F0; border-radius:10px;">
+                <div>
+                  <div style="font-weight:700; font-size:0.9rem;">${mgr.escapeHtml(a.testTitle)} (Attempt #${a.attemptNumber})</div>
+                  <div style="font-size:0.78rem; color:var(--text-muted);">${mgr.escapeHtml(a.dateLabel)} &middot; ${mgr.formatDurationMMSS(a.timeTakenSec)} &middot; ${a.attempted}/${a.totalQuestions} attempted</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <div style="text-align:right; margin-right:6px;">
+                    <div style="font-weight:800; color:#1D4ED8;">${a.score} / ${a.maxMarks} (${a.percentage}%)</div>
+                    <div style="font-size:0.74rem; color:var(--text-muted);">${a.accuracy}% accuracy</div>
+                  </div>
+                  <button type="button" class="btn-outline" style="padding:6px 10px; font-size:0.78rem;" onclick="MockTestUI.openAttemptReportModal('${mgr.escapeHtml(a.id)}')">View Results</button>
+                  <button type="button" class="btn-outline" style="padding:6px 10px; font-size:0.78rem;" onclick="MockTestUI.openAttemptReportModal('${mgr.escapeHtml(a.id)}'); setTimeout(() => { const b = document.querySelectorAll('.ts-report-tabs .ts-filter-chip')[1]; if(b) b.click(); }, 40);">Review Solutions</button>
+                  <a href="online-exam.html?mtSlot=${encodeURIComponent(a.slotId)}" class="btn-outline" style="padding:6px 10px; font-size:0.78rem;">Reattempt Mock Test</a>
+                </div>
+              </div>`).join('')}
+          </div>`;
+        }
+      }
+    }
 
     function renderExamHistory() {
       const container = document.getElementById('examHistoryContainer');
@@ -456,22 +719,30 @@
           ${hist.slice(0, 10).map(h => {
             const pct = h.maxMarks > 0 ? Math.round((parseFloat(h.score) / h.maxMarks) * 100) : 0;
             const col = scoreColor(h.score, h.maxMarks);
-            const isBarc = (h.paperKey || '').includes('barc');
-            const grad = isBarc ? 'linear-gradient(135deg,#EF4444,#F97316)' : 'linear-gradient(135deg,#10B981,#2563EB)';
-            return `<div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:14px 18px; background:rgba(255,255,255,0.02); border:1px solid var(--border-glass); border-radius:var(--radius-sm); transition:border-color 0.2s;" onmouseover="this.style.borderColor='rgba(255,255,255,0.15)'" onmouseout="this.style.borderColor='var(--border-glass)'">
+            const pk = String(h.paperKey || '');
+            const isMt = pk.startsWith('mt__');
+            const isTs = pk.startsWith('ts__');
+            const tagLabel = isMt ? 'MOCK TEST' : (isTs ? 'TEST SERIES' : (pk.includes('barc') ? 'BARC' : (pk.includes('tifr') ? 'TIFR' : (pk.includes('jest') ? 'JEST' : (pk.includes('jam') ? 'IIT JAM' : (pk.includes('gate') ? 'GATE' : (pk.includes('cuet') ? 'CUET PG' : (pk.includes('set') ? 'SET' : 'CSIR NET'))))))));
+            const reattemptHref = isMt && h.slotId
+              ? `online-exam.html?mtSlot=${encodeURIComponent(h.slotId)}`
+              : (isTs && h.slotId
+                ? `online-exam.html?tsSlot=${encodeURIComponent(h.slotId)}`
+                : `online-exam.html?paper=${encodeURIComponent(pk)}`);
+            return `<div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:14px 18px; background:rgba(255,255,255,0.02); border:1px solid var(--border-glass); border-radius:var(--radius-sm);">
               <div style="display:flex; align-items:center; gap:14px; min-width:0;">
-                <span class="exam-tag" style="background:${grad}; white-space:nowrap; flex-shrink:0;">${isBarc ? 'BARC' : 'CSIR NET'}</span>
+                <span class="exam-tag" style="background:linear-gradient(135deg,#2563EB,#7C3AED); white-space:nowrap; flex-shrink:0;">${tagLabel}</span>
                 <div style="min-width:0;">
                   <div style="font-weight:600; font-size:0.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${h.examName}</div>
                   <div style="font-size:0.75rem; color:var(--text-muted);">${h.date} &middot; ${h.timeTaken} min &middot; ${h.attempted}/${h.total} attempted</div>
                 </div>
               </div>
-              <div style="display:flex; align-items:center; gap:20px; flex-shrink:0;">
+              <div style="display:flex; align-items:center; gap:12px; flex-shrink:0;">
                 <div style="text-align:right;">
                   <div style="font-size:1.1rem; font-weight:800; color:${col};">${h.score} / ${h.maxMarks}</div>
                   <div style="font-size:0.72rem; color:var(--text-muted);">${h.accuracy}% accuracy &middot; ${pct}%</div>
                 </div>
-                <a href="online-exam.html?paper=${h.paperKey || ''}" class="btn-outline" style="padding:5px 12px; font-size:0.78rem; white-space:nowrap;">
+                ${h.attemptId ? `<button type="button" class="btn-outline" style="padding:5px 10px; font-size:0.78rem;" onclick="${isMt ? 'MockTestUI' : 'TestSeriesUI'}.openAttemptReportModal('${h.attemptId}')">Results</button>` : ''}
+                <a href="${reattemptHref}" class="btn-outline" style="padding:5px 12px; font-size:0.78rem; white-space:nowrap;">
                   Reattempt
                 </a>
               </div>

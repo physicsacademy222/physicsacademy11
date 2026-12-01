@@ -1077,6 +1077,7 @@
           <div class="q-text" id="activeQText">
             The Hamiltonian of a one-dimensional quantum harmonic oscillator is given by $\hat{H} = \frac{\hat{p}^2}{2m} + \frac{1}{2}m\omega^2\hat{x}^2$. The ground state energy eigenvalue is:
           </div>
+          <div id="activeQDiagramBox" class="ts-diagram-box" style="display:none; margin-top:10px;"></div>
 
           <!-- MCQ / MSQ Options Container -->
           <div class="options-list" id="activeOptionsContainer">
@@ -1242,7 +1243,12 @@
         <div id="jestReviewList"></div>
       </div>
 
-            <div style="display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap;">
+      <!-- Test Series Full Interactive Analytics & Solution Review -->
+      <div id="tsAnalyticsPanel" style="display:none; margin-bottom:24px;"></div>
+      <div id="tsSolutionReviewPanel" style="display:none; margin-bottom:24px;"></div>
+
+      <div style="display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap;">
+        <a id="tsBackToScheduleBtn" href="test-series.html" class="btn-outline" style="display:none;">Back to Test Schedule</a>
         <button class="btn-outline" onclick="closeResultAndRestart()">Attempt Another Exam</button>
         <a href="dashboard.html" class="btn-primary">View in Dashboard</a>
       </div>
@@ -1314,6 +1320,11 @@
   <script src="js/cuet2027-manager.js"></script>
   <script src="js/set-physics-2027.js"></script>
   <script src="js/set2027-manager.js"></script>
+  <script src="js/platform-config.js"></script>
+  <script src="js/test-series-manager.js"></script>
+  <script src="js/test-series-ui.js"></script>
+  <script src="js/mock-test-manager.js"></script>
+  <script src="js/mock-test-ui.js"></script>
   <script src="js/calculator.js"></script>
   <script src="js/app.js"></script>
   <script>
@@ -1418,6 +1429,259 @@
     let studentStatus = {}; // 'answered', 'unanswered', 'marked', 'marked-answered', 'not-visited'
     let gateSectionOffsets = [];
     let examEndAtTimestamp = 0;
+    let activeTsContext = null;
+    let tsSectionOffsets = [];
+
+    function flushTsQuestionTime() {
+      if (!activeTsContext || !activeTsContext.qEnteredAtMs) return;
+      const prev = activeTsContext.lastQIdx;
+      const delta = Math.max(0, Math.round((Date.now() - activeTsContext.qEnteredAtMs) / 1000));
+      if (prev !== undefined && prev !== null) {
+        activeTsContext.questionTimesSec[prev] = (activeTsContext.questionTimesSec[prev] || 0) + delta;
+      }
+      activeTsContext.qEnteredAtMs = Date.now();
+    }
+
+    function persistLiveTsState() {
+      if (!activeTsContext || !activeTsContext.slot) return;
+      const cbt = document.getElementById('cbtInterface');
+      if (!cbt || cbt.style.display === 'none') return;
+      flushTsQuestionTime();
+      const slotId = activeTsContext.slot.id;
+      const isMt = activeTsContext.kind === 'mock-test';
+      const prefix = isMt ? 'pa_mt_live_' : 'pa_ts_live_';
+      const activeKey = isMt ? 'pa_active_mt_slot' : 'pa_active_ts_slot';
+      const fallbackEnd = Date.now() + Math.max(0, Number(typeof examTotalSeconds === 'number' ? examTotalSeconds : examDurationMin * 60)) * 1000;
+      try {
+        localStorage.setItem(prefix + slotId, JSON.stringify({
+          slotId,
+          kind: activeTsContext.kind,
+          currentQIndex,
+          studentResponses,
+          studentStatus,
+          questionTimesSec: activeTsContext.questionTimesSec,
+          startedAtMs: activeTsContext.startedAtMs || Date.now(),
+          endAtTimestamp: examEndAtTimestamp > 0 ? examEndAtTimestamp : fallbackEnd,
+          savedAt: Date.now()
+        }));
+        localStorage.setItem(activeKey, slotId);
+      } catch (e) {}
+    }
+
+    function clearLiveTsState(slotId, kind) {
+      const isMt = kind === 'mock-test' || (activeTsContext && activeTsContext.kind === 'mock-test');
+      const prefix = isMt ? 'pa_mt_live_' : 'pa_ts_live_';
+      const activeKey = isMt ? 'pa_active_mt_slot' : 'pa_active_ts_slot';
+      try {
+        if (slotId) localStorage.removeItem(prefix + slotId);
+        localStorage.removeItem(activeKey);
+      } catch (e) {}
+    }
+
+    function getSectionAttemptProgress(qIdx) {
+      if (!activeTsContext || !activeTsContext.slot) return null;
+      const qData = activeQuestionsList[qIdx];
+      if (!qData) return null;
+      const secName = qData.section || qData.part || 'Physics';
+      const secCfg = (activeTsContext.slot.sections || []).find((s) => s.name === secName);
+      const cap = secCfg && Number(secCfg.maxAttemptableQuestions) > 0 ? Number(secCfg.maxAttemptableQuestions) : 0;
+      if (!cap) return { secName, cap: 0, count: 0 };
+      let count = 0;
+      activeQuestionsList.forEach((q, i) => {
+        if ((q.section || q.part || 'Physics') === secName && hasValidResponse(studentResponses[i])) {
+          count++;
+        }
+      });
+      return { secName, cap, count };
+    }
+
+    function canRespondToActiveQuestion(qIdx) {
+      const info = getSectionAttemptProgress(qIdx);
+      if (!info || !info.cap) return true;
+      if (hasValidResponse(studentResponses[qIdx])) return true;
+      if (info.count >= info.cap) {
+        showToast(`Section attempt limit reached (${info.count}/${info.cap} in ${info.secName}). Clear another answer in ${info.secName} first.`, 'error');
+        return false;
+      }
+      return true;
+    }
+
+    function startTestSeriesAttempt(slotId, isResume, slotKind = 'test-series') {
+      const isMt = slotKind === 'mock-test';
+      const mgr = isMt ? window.MockTestManager : window.TestSeriesManager;
+      if (!mgr) return false;
+      const slot = mgr.getSlotById(slotId);
+      const pkg = slot ? mgr.getPackageBySlug(slot.packageSlug) : null;
+      if (!slot || !pkg) {
+        showToast(isMt ? 'Requested mock test slot was not found.' : 'Requested test series slot was not found.', 'error');
+        return false;
+      }
+
+      const instEmptyEl = document.getElementById('instEmptyAlert');
+      const btnProceedEl = document.getElementById('btnProceedExam');
+      if (instEmptyEl) { instEmptyEl.style.display = 'none'; instEmptyEl.innerHTML = ''; }
+      if (btnProceedEl) { btnProceedEl.disabled = false; btnProceedEl.style.opacity = '1'; }
+
+      const user = mgr.getCurrentUser();
+      const enrolled = user ? mgr.isUserEnrolled(pkg.slug, user.email) : false;
+      const questions = isMt ? mgr.getStudentMockQuestions(slotId) : mgr.getStudentTestQuestions(slotId);
+      const userAttempts = user ? mgr.getSlotAttempts(slotId, user.email) : [];
+      const limitReached = Number(slot.attemptLimit) > 0 && userAttempts.length >= Number(slot.attemptLimit);
+      const isPublished = slot.status === 'published' && questions.length > 0;
+
+      activeTsContext = {
+        kind: isMt ? 'mock-test' : 'test-series',
+        manager: mgr,
+        ui: isMt ? window.MockTestUI : window.TestSeriesUI,
+        pkg,
+        slot,
+        startedAtMs: Date.now(),
+        questionTimesSec: {},
+        lastQIdx: 0,
+        qEnteredAtMs: 0
+      };
+      currentPaperKey = (isMt ? 'mt__' : 'ts__') + slotId;
+      selectedExamName = `${pkg.title} — ${slot.title}`;
+      examDurationMin = Number(slot.durationMinutes || pkg.defaultDurationMin || 90);
+      totalQuestionsCount = questions.length;
+      maxExamMarks = mgr.getSlotComputedMaxMarks(slot);
+      activeQuestionsList = questions;
+
+      const detailHref = isMt
+        ? `mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}`
+        : `test-series-detail.html?series=${encodeURIComponent(pkg.slug)}`;
+
+      document.getElementById('instExamBadge').textContent = `${pkg.examination} · ${isMt ? 'Full-Length Mock Test' : 'Test Series'}`;
+      document.getElementById('instExamTitle').textContent = selectedExamName;
+      document.getElementById('instDuration').textContent = examDurationMin + ' Minutes';
+      document.getElementById('instMarks').textContent = maxExamMarks > 0 ? (maxExamMarks + ' Marks') : 'Pending Questions';
+
+      const instSchemeEl = document.getElementById('instMarkingScheme');
+      if (instSchemeEl) {
+        instSchemeEl.style.display = 'block';
+        const secListHtml = (slot.sections || []).map((sec) => {
+          const capNote = Number(sec.maxAttemptableQuestions) > 0 ? ` &middot; Max Attemptable: ${sec.maxAttemptableQuestions}` : '';
+          return `<li><strong>${mgr.escapeHtml(sec.name)}:</strong> +${sec.positiveMarks} mark(s) correct &middot; &minus;${sec.negativeMarks} wrong &middot; 0 unanswered${capNote}</li>`;
+        }).join('');
+        instSchemeEl.innerHTML = `
+          <div style="font-weight:700; color:#1D4ED8; margin-bottom:8px;">${isMt ? 'Mock Test' : 'Test Series'} Configuration (${totalQuestionsCount} Questions &middot; ${maxExamMarks} Marks):</div>
+          <ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:4px; font-size:0.88rem; color:var(--text-primary);">
+            ${secListHtml || `<li><strong>Marking Rule:</strong> +${slot.positiveMarks} correct, &minus;${slot.negativeMarks} incorrect, 0 unanswered.</li>`}
+            <li><strong>Question Formats Supported:</strong> MCQ (single-correct radio), MSQ (exact set match, checkbox), NAT (numerical with unit display).</li>
+            <li><strong>Attempt Limit:</strong> ${Number(slot.attemptLimit) > 0 ? `${userAttempts.length} of ${slot.attemptLimit} attempts used` : 'Unlimited'} &middot; <strong>Validity:</strong> ${mgr.escapeHtml(pkg.validity)}</li>
+            <li><strong>Answer Confidentiality:</strong> Correct answers and stepwise mathematical solutions remain hidden until submission.</li>
+          </ul>
+          ${slot.instructions ? `<div style="margin-top:10px; padding:10px 12px; border-radius:8px; background:rgba(37,99,235,0.06); font-size:0.86rem;">${mgr.formatMathHtml(slot.instructions)}</div>` : ''}`;
+        mgr.renderMathInContainer(instSchemeEl);
+      }
+
+      const tabsEl = document.getElementById('examNavTabs');
+      tsSectionOffsets = [];
+      if (tabsEl) {
+        const offsets = [];
+        questions.forEach((q, idx) => {
+          const s = q.section || q.part || 'Physics';
+          if (!offsets.some((x) => x.sec === s)) offsets.push({ sec: s, startIdx: idx });
+        });
+        tsSectionOffsets = offsets;
+        tabsEl.innerHTML = offsets.length
+          ? offsets.map((o, si) => {
+              const cnt = questions.filter((q) => (q.section || q.part || 'Physics') === o.sec).length;
+              return `<button class="exam-tab-btn ${si === 0 ? 'active' : ''}" onclick="switchSection('${o.sec.replace(/'/g, "\\'")}', ${o.startIdx})">${mgr.escapeHtml(o.sec)} (${cnt} Qs)</button>`;
+            }).join('')
+          : `<button class="exam-tab-btn active">${mgr.escapeHtml(slot.title)} (Pending)</button>`;
+      }
+
+      if (!isPublished) {
+        if (instEmptyEl) {
+          instEmptyEl.style.display = 'block';
+          instEmptyEl.innerHTML = `<strong>${slot.status === 'scheduled' ? 'Scheduled' : 'Coming Soon'}:</strong> No questions have been published for <strong>${mgr.escapeHtml(slot.title)}</strong> yet. <a href="${detailHref}" style="font-weight:700; text-decoration:underline; color:#92400E;">Return to Package Schedule</a>.`;
+        }
+        if (btnProceedEl) { btnProceedEl.disabled = true; btnProceedEl.style.opacity = '0.5'; }
+      } else if (!user) {
+        const authTarget = `online-exam.html?${isMt ? 'mtSlot' : 'tsSlot'}=${encodeURIComponent(slotId)}`;
+        if (instEmptyEl) {
+          instEmptyEl.style.display = 'block';
+          instEmptyEl.innerHTML = `<strong>Authentication Required:</strong> Please log in and verify enrollment in <strong>${mgr.escapeHtml(pkg.title)}</strong> before attempting. <a href="${mgr.buildAuthRedirectUrl(authTarget)}" style="font-weight:700; text-decoration:underline; color:#92400E;">Sign In &rarr;</a>`;
+        }
+        if (btnProceedEl) { btnProceedEl.disabled = true; btnProceedEl.style.opacity = '0.5'; }
+      } else if (!enrolled) {
+        if (instEmptyEl) {
+          instEmptyEl.style.display = 'block';
+          instEmptyEl.innerHTML = `<strong>Enrollment Required (₹${pkg.priceInr}):</strong> Only verified enrolled students can unlock <strong>${mgr.escapeHtml(pkg.title)}</strong>. <a href="${detailHref}&enroll=1" style="font-weight:700; text-decoration:underline; color:#92400E;">Enroll in Package (&ndash; &#8377;${pkg.priceInr}) &rarr;</a>`;
+        }
+        if (btnProceedEl) { btnProceedEl.disabled = true; btnProceedEl.style.opacity = '0.5'; }
+      } else if (limitReached) {
+        if (instEmptyEl) {
+          instEmptyEl.style.display = 'block';
+          instEmptyEl.innerHTML = `<strong>Attempt Limit Reached:</strong> You have completed ${userAttempts.length} of ${slot.attemptLimit} allowed attempts for ${mgr.escapeHtml(slot.title)}. <a href="dashboard.html" style="font-weight:700; text-decoration:underline; color:#92400E;">View Past Analytics in Dashboard &rarr;</a>`;
+        }
+        if (btnProceedEl) { btnProceedEl.disabled = true; btnProceedEl.style.opacity = '0.5'; }
+      }
+
+      const timerEl = document.getElementById('examTimer');
+      if (timerEl) {
+        const h = Math.floor(examDurationMin / 60).toString().padStart(2, '0');
+        const m = (examDurationMin % 60).toString().padStart(2, '0');
+        timerEl.textContent = `${h}:${m}:00`;
+      }
+      const palTotal = document.getElementById('mobilePalTotal');
+      if (palTotal) palTotal.textContent = totalQuestionsCount;
+
+      if (!isResume) {
+        document.getElementById('selectionView').style.display = 'none';
+        document.getElementById('instructionView').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      return isPublished && user && enrolled && !limitReached;
+    }
+
+    function restoreLiveTsSession(slotId, slotKind = 'test-series') {
+      const isMt = slotKind === 'mock-test';
+      const prefix = isMt ? 'pa_mt_live_' : 'pa_ts_live_';
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(prefix + slotId) || 'null'); } catch (e) {}
+      if (!saved || saved.slotId !== slotId) return false;
+      const canRun = startTestSeriesAttempt(slotId, true, slotKind);
+      if (!canRun) {
+        clearLiveTsState(slotId, slotKind);
+        return false;
+      }
+
+      document.getElementById('instructionView').style.display = 'none';
+      document.getElementById('selectionView').style.display = 'none';
+      document.getElementById('mainFooter').style.display = 'none';
+      document.getElementById('cbtInterface').style.display = 'block';
+      document.getElementById('cbtExamTitle').textContent = selectedExamName;
+
+      window.__examAutoSubmitted = false;
+      studentResponses = (saved.studentResponses && typeof saved.studentResponses === 'object') ? { ...saved.studentResponses } : {};
+      studentStatus = (saved.studentStatus && typeof saved.studentStatus === 'object') ? { ...saved.studentStatus } : {};
+      activeTsContext.startedAtMs = Number(saved.startedAtMs || Date.now());
+      activeTsContext.questionTimesSec = (saved.questionTimesSec && typeof saved.questionTimesSec === 'object') ? { ...saved.questionTimesSec } : {};
+
+      initPaletteGrid(true);
+      for (let i = 0; i < totalQuestionsCount; i++) {
+        if (!studentStatus[i]) studentStatus[i] = hasValidResponse(studentResponses[i]) ? 'answered' : 'not-visited';
+        refreshPaletteBtn(i);
+      }
+
+      const restoreIdx = Math.max(0, Math.min(totalQuestionsCount - 1, Number(saved.currentQIndex || 0)));
+      activeTsContext.lastQIdx = restoreIdx;
+      activeTsContext.qEnteredAtMs = Date.now();
+      loadQuestionDetails(restoreIdx);
+      updateCounts();
+
+      examEndAtTimestamp = Number(saved.endAtTimestamp || 0);
+      const remainingSec = examEndAtTimestamp > 0 ? Math.floor((examEndAtTimestamp - Date.now()) / 1000) : (examDurationMin * 60);
+      if (remainingSec <= 0) {
+        if (typeof autoSubmitExam === 'function') autoSubmitExam(true);
+        else finishAndShowResult();
+        return true;
+      }
+      startExamTimer(examDurationMin, remainingSec);
+      return true;
+    }
 
     function isGatePaperActive(pk = currentPaperKey, nm = selectedExamName) {
       return pk === 'gate-physics-2027-paper1' || pk === 'gate-physics-2027-custom' || String(nm || '').includes('GATE');
@@ -1438,6 +1702,10 @@
     }
 
     function persistLiveExamState() {
+      if (activeTsContext) {
+        persistLiveTsState();
+        return;
+      }
       const mgr = getLiveAttemptManager();
       if (!mgr) return;
       const cbt = document.getElementById('cbtInterface');
@@ -1854,6 +2122,12 @@
       studentResponses = {};
       studentStatus = {};
       examEndAtTimestamp = Date.now() + examDurationMin * 60 * 1000;
+      if (activeTsContext) {
+        activeTsContext.startedAtMs = Date.now();
+        activeTsContext.questionTimesSec = {};
+        activeTsContext.lastQIdx = 0;
+        activeTsContext.qEnteredAtMs = Date.now();
+      }
 
       initPaletteGrid(false);
       startExamTimer(examDurationMin);
@@ -1982,21 +2256,35 @@
     }
 
     function loadQuestionDetails(idx) {
+      if (activeTsContext && activeTsContext.qEnteredAtMs) {
+        const prev = activeTsContext.lastQIdx;
+        const delta = Math.max(0, Math.round((Date.now() - activeTsContext.qEnteredAtMs) / 1000));
+        if (prev !== undefined && prev !== null) {
+          activeTsContext.questionTimesSec[prev] = (activeTsContext.questionTimesSec[prev] || 0) + delta;
+        }
+        activeTsContext.lastQIdx = idx;
+        activeTsContext.qEnteredAtMs = Date.now();
+      }
       currentQIndex = idx;
       const qData = getActiveQuestionData(idx);
       const isGate = isGatePaperActive();
       const isCuet = isCuetPaperActive();
       const isSet = isSetPaperActive();
-      const qNum = ((isGate || isCuet || isSet) && qData.number) ? qData.number : (idx + 1);
+      const qNum = ((isGate || isCuet || isSet || activeTsContext) && qData.number) ? qData.number : (idx + 1);
 
       const qNoBadge = document.getElementById('activeQNo');
       if (qNoBadge) {
         qNoBadge.style.display = (isGate || isCuet || isSet) ? 'none' : 'inline-flex';
         qNoBadge.textContent = 'Q. ' + qNum;
       }
-      document.getElementById('activeQSubj').textContent = isSet
-        ? (qNum <= 50 ? 'Part A' : 'Part B')
-        : (qData.subj || qData.part || 'Physics');
+      const qSubjEl = document.getElementById('activeQSubj');
+      if (qSubjEl) {
+        const capInfo = activeTsContext ? getSectionAttemptProgress(idx) : null;
+        const capTxt = (capInfo && capInfo.cap > 0) ? ` · Cap ${capInfo.count}/${capInfo.cap}` : '';
+        qSubjEl.textContent = isSet
+          ? (qNum <= 50 ? 'Part A' : 'Part B')
+          : ((qData.topic ? `${qData.section || qData.subj || 'Physics'} · ${qData.topic}` : (qData.subj || qData.part || 'Physics')) + capTxt);
+      }
       document.getElementById('activeQType').textContent = qData.type === 'NAT'
         ? 'Numerical Answer Type (NAT)'
         : (qData.type === 'MSQ' ? 'Multiple Select (MSQ)' : 'Single Choice (MCQ)');
@@ -2006,7 +2294,9 @@
       qTextEl.classList.toggle('q-text-gate', isGate);
       qTextEl.classList.toggle('q-text-cuet', isCuet);
       qTextEl.classList.toggle('q-text-set', isSet);
-      if (isSet && window.Set2027Manager) {
+      if (activeTsContext && window.TestSeriesManager) {
+        qTextEl.innerHTML = TestSeriesManager.formatMathHtml(qData.question || qData.q || '');
+      } else if (isSet && window.Set2027Manager) {
         qTextEl.innerHTML = Set2027Manager.formatSetQuestionHtml(qData.question || qData.q || '', qNum);
       } else if (isCuet && window.Cuet2027Manager) {
         qTextEl.innerHTML = Cuet2027Manager.formatCuetQuestionHtml(qData.question || qData.q || '', qNum);
@@ -2014,6 +2304,20 @@
         qTextEl.innerHTML = Gate2027Manager.formatGateQuestionHtml(qData.question || qData.q || '', qNum);
       } else {
         qTextEl.innerHTML = formatQuestionHtml(qData.question || qData.q || '');
+      }
+
+      const diagBox = document.getElementById('activeQDiagramBox');
+      if (diagBox) {
+        const imgUrl = (window.TestSeriesManager && qData.questionDiagramUrl)
+          ? TestSeriesManager.sanitizeAssetUrl(qData.questionDiagramUrl)
+          : '';
+        if (imgUrl) {
+          diagBox.style.display = 'block';
+          diagBox.innerHTML = `<img src="${TestSeriesManager.escapeHtml(imgUrl)}" alt="Question ${qNum} diagram"/>`;
+        } else {
+          diagBox.style.display = 'none';
+          diagBox.innerHTML = '';
+        }
       }
 
       // Show marking rules at the start of each part/subsection for JEST 2027, IIT JAM 2027 & SET Physics 2027
@@ -2069,6 +2373,10 @@
         } else if (isSet) {
           const activeSecIdx = qNum <= 50 ? 0 : 1;
           sectionBtns.forEach((b, i) => b.classList.toggle('active', i === activeSecIdx));
+        } else if (activeTsContext && tsSectionOffsets.length > 1) {
+          const curSec = qData.section || qData.part || 'Physics';
+          const activeSecIdx = Math.max(0, tsSectionOffsets.findIndex(x => x.sec === curSec));
+          sectionBtns.forEach((b, i) => b.classList.toggle('active', i === activeSecIdx));
         } else if (isGate && gateSectionOffsets.length > 1) {
           const curSec = qData.section || qData.part || 'Physics';
           const activeSecIdx = Math.max(0, gateSectionOffsets.findIndex(x => x.sec === curSec));
@@ -2110,7 +2418,8 @@
 
         const isMsq = qData.type === 'MSQ';
         const isJam = (currentPaperKey === 'iit-jam-2027-paper1' || selectedExamName.includes('IIT JAM'));
-        const showCtrl = isMsq || isJam || isGate || isCuet || isSet;
+        const isTs = Boolean(activeTsContext);
+        const showCtrl = isMsq || isJam || isGate || isCuet || isSet || isTs;
         const optButtons = optContainer.querySelectorAll('.option-btn');
         const optsArray = qData.options || qData.opts || [];
         const msqSelected = isMsq && Array.isArray(studentResponses[idx]) ? studentResponses[idx] : [];
@@ -2119,12 +2428,12 @@
         optButtons.forEach((btn, i) => {
           const isSelected = isMsq ? msqSelected.includes(i) : (studentResponses[idx] === i);
           btn.classList.toggle('selected', isSelected);
-          btn.classList.toggle('opt-gate-mode', isGate || isCuet || isSet);
+          btn.classList.toggle('opt-gate-mode', isGate || isCuet || isSet || isTs);
           btn.classList.toggle('opt-set-mode', isSet);
           const lblEl = btn.querySelector('.opt-num');
           if (lblEl) {
-            lblEl.classList.toggle('opt-gate-lbl', isGate || isCuet || isSet);
-            lblEl.textContent = (isGate || isCuet || isSet) ? `(${letters[i]})` : letters[i];
+            lblEl.classList.toggle('opt-gate-lbl', isGate || isCuet || isSet || isTs);
+            lblEl.textContent = (isGate || isCuet || isSet || isTs) ? `(${letters[i]})` : letters[i];
           }
           const ctrl = btn.querySelector('.opt-ctrl');
           if (ctrl) {
@@ -2134,13 +2443,15 @@
           }
           const content = btn.querySelector('.opt-content');
           if (content && optsArray[i] !== undefined) {
-            content.innerHTML = (isSet && window.Set2027Manager)
-              ? Set2027Manager.formatInlineHtml(optsArray[i])
-              : ((isCuet && window.Cuet2027Manager)
-                ? Cuet2027Manager.formatInlineHtml(optsArray[i])
-                : ((isGate && window.Gate2027Manager)
-                  ? Gate2027Manager.formatGateInlineHtml(optsArray[i])
-                  : normalizeMath(String(optsArray[i]))));
+            content.innerHTML = (activeTsContext && window.TestSeriesManager)
+              ? TestSeriesManager.formatMathHtml(optsArray[i])
+              : ((isSet && window.Set2027Manager)
+                ? Set2027Manager.formatInlineHtml(optsArray[i])
+                : ((isCuet && window.Cuet2027Manager)
+                  ? Cuet2027Manager.formatInlineHtml(optsArray[i])
+                  : ((isGate && window.Gate2027Manager)
+                    ? Gate2027Manager.formatGateInlineHtml(optsArray[i])
+                    : normalizeMath(String(optsArray[i])))));
           }
         });
       }
@@ -2163,6 +2474,17 @@
 
     function selectExamOption(optIndex) {
       const qData = getActiveQuestionData(currentQIndex);
+      if (!canRespondToActiveQuestion(currentQIndex)) {
+        document.querySelectorAll('#activeOptionsContainer .option-btn').forEach((btn, i) => {
+          const isSel = qData && qData.type === 'MSQ'
+            ? (Array.isArray(studentResponses[currentQIndex]) && studentResponses[currentQIndex].includes(i))
+            : (studentResponses[currentQIndex] === i);
+          btn.classList.toggle('selected', isSel);
+          const ctrl = btn.querySelector('.opt-ctrl');
+          if (ctrl) ctrl.checked = isSel;
+        });
+        return;
+      }
       const isMsq = qData && qData.type === 'MSQ';
       let currentSet = [];
 
@@ -2204,6 +2526,11 @@
         delete studentResponses[currentQIndex];
         studentStatus[currentQIndex] = 'unanswered';
       } else {
+        if (!canRespondToActiveQuestion(currentQIndex)) {
+          const inp = document.getElementById('natInput');
+          if (inp) inp.value = studentResponses[currentQIndex] !== undefined ? studentResponses[currentQIndex] : '';
+          return;
+        }
         studentResponses[currentQIndex] = val;
         studentStatus[currentQIndex] = 'answered';
       }
@@ -2320,8 +2647,7 @@
       else if (st === 'unanswered') btn.classList.add('punans');
       else if (st === 'marked') btn.classList.add('prev-btn');
       else if (st === 'marked-answered') {
-        btn.classList.add('pans');
-        btn.style.boxShadow = 'inset 0 0 0 2px #FBBF24';
+        btn.classList.add('pans-rev');
       } else {
         btn.classList.add('pnv');
       }
@@ -2343,6 +2669,15 @@
       document.getElementById('cntMarked').textContent = mrk;
       const mobPal = document.getElementById('mobilePalCount');
       if (mobPal) mobPal.textContent = ans;
+      if (activeTsContext) {
+        const capInfo = getSectionAttemptProgress(currentQIndex);
+        const qData = getActiveQuestionData(currentQIndex);
+        const qSubjEl = document.getElementById('activeQSubj');
+        if (qSubjEl && qData) {
+          const capTxt = (capInfo && capInfo.cap > 0) ? ` · Cap ${capInfo.count}/${capInfo.cap}` : '';
+          qSubjEl.textContent = (qData.topic ? `${qData.section || qData.subj || 'Physics'} · ${qData.topic}` : (qData.subj || qData.part || 'Physics')) + capTxt;
+        }
+      }
     }
 
     function switchSection(secName, startIndex) {
@@ -2355,9 +2690,44 @@
     }
 
     function confirmSubmitExam() {
-      if (confirm('Are you sure you want to submit your examination? Once submitted, answers cannot be modified.')) {
-        finishAndShowResult();
+      const ans = Object.keys(studentResponses).filter(k => hasValidResponse(studentResponses[k])).length;
+      let marked = 0;
+      let nv = 0;
+      for (let i = 0; i < totalQuestionsCount; i++) {
+        if (studentStatus[i] === 'marked' || studentStatus[i] === 'marked-answered') marked++;
+        else if (!studentStatus[i] || studentStatus[i] === 'not-visited') nv++;
       }
+      const unans = Math.max(0, totalQuestionsCount - ans);
+
+      const existingDlg = document.getElementById('paSubmitConfirmDialog');
+      if (existingDlg) existingDlg.remove();
+      const dlg = document.createElement('div');
+      dlg.id = 'paSubmitConfirmDialog';
+      dlg.className = 'ts-modal-backdrop';
+      dlg.innerHTML = `
+        <div class="ts-modal-card" style="max-width:480px;">
+          <div class="ts-modal-header" style="background:linear-gradient(135deg,#2563EB,#7C3AED);">
+            <div>
+              <div class="ts-modal-sub">Final Submission Check</div>
+              <h3 class="ts-modal-title">Submit Examination?</h3>
+            </div>
+            <button type="button" class="ts-modal-close" onclick="document.getElementById('paSubmitConfirmDialog')?.remove()">&times;</button>
+          </div>
+          <div class="ts-modal-body">
+            <p style="font-size:0.88rem; color:#334155; margin:0 0 14px;">Once submitted, you cannot modify your answers. Review your current status below:</p>
+            <div class="ts-modal-meta-strip">
+              <div><span>Answered</span><strong style="color:#059669;">${ans}</strong></div>
+              <div><span>Unanswered</span><strong style="color:#DC2626;">${unans}</strong></div>
+              <div><span>Not Visited</span><strong>${nv}</strong></div>
+              <div><span>Marked</span><strong style="color:#D97706;">${marked}</strong></div>
+            </div>
+            <div class="ts-modal-footer-actions">
+              <button type="button" class="btn-outline" onclick="document.getElementById('paSubmitConfirmDialog')?.remove()">Return to Test</button>
+              <button type="button" id="paConfirmFinalSubmitBtn" class="btn-primary" onclick="document.getElementById('paSubmitConfirmDialog')?.remove(); finishAndShowResult();">Confirm &amp; Submit</button>
+            </div>
+          </div>
+        </div>`;
+      document.body.appendChild(dlg);
     }
 
     function escapeHtmlText(str) {
@@ -2397,6 +2767,79 @@
 
     function finishAndShowResult() {
       clearInterval(examInterval);
+      if (activeTsContext) {
+        const isMt = activeTsContext.kind === 'mock-test';
+        const mgr = isMt ? window.MockTestManager : window.TestSeriesManager;
+        const ui = isMt ? window.MockTestUI : window.TestSeriesUI;
+        if (!mgr || !ui) return;
+        flushTsQuestionTime();
+        const { pkg, slot, questionTimesSec, startedAtMs } = activeTsContext;
+        clearLiveTsState(slot.id, activeTsContext.kind);
+        const totalTimeSec = Math.max(1, Math.round((Date.now() - (startedAtMs || Date.now())) / 1000));
+        const keysMap = isMt ? mgr.resolveMockKeysAfterSubmit(slot.id) : mgr.resolveTestKeysAfterSubmit(slot.id);
+        const attempt = isMt
+          ? mgr.evaluateAndSaveMockAttempt({
+              pkg, slot, questions: activeQuestionsList, keysMap, responses: studentResponses,
+              questionTimesSec, totalTimeSec, user: mgr.getCurrentUser()
+            })
+          : mgr.evaluateAndSaveAttempt({
+              pkg, slot, questions: activeQuestionsList, keysMap, responses: studentResponses,
+              questionTimesSec, totalTimeSec, user: mgr.getCurrentUser()
+            });
+
+        document.getElementById('cbtInterface').style.display = 'none';
+        document.getElementById('resultModal').style.display = 'flex';
+        const resTitleEl = document.getElementById('resExamTitle');
+        if (resTitleEl) resTitleEl.textContent = `${pkg.title} — ${slot.title} (Attempt #${attempt.attemptNumber})`;
+        document.getElementById('resScore').textContent = `${attempt.score} / ${attempt.maxMarks}`;
+        document.getElementById('resAccuracy').textContent = `${attempt.accuracy}%`;
+        document.getElementById('resAttempted').textContent = `${attempt.attempted} / ${attempt.totalQuestions}`;
+        document.getElementById('resTimeTaken').textContent = mgr.formatDurationMMSS(attempt.timeTakenSec);
+
+        const jestDualEl = document.getElementById('jestDualScoreBox');
+        if (jestDualEl) jestDualEl.style.display = 'none';
+        const ansSec = document.getElementById('ansKeySection');
+        if (ansSec) ansSec.style.display = 'none';
+        const jestRevSec = document.getElementById('jestReviewSection');
+        if (jestRevSec) jestRevSec.style.display = 'none';
+
+        const fillGrad = pkg.posterGradient || pkg.gradient || 'linear-gradient(135deg,#2563EB,#7C3AED)';
+        const bkEl = document.getElementById('resBreakdownContainer');
+        if (bkEl) {
+          bkEl.innerHTML = (attempt.sectionBreakdown || []).map((s) => {
+            const pct = s.maxMarks > 0 ? Math.max(0, Math.min(100, (s.marksObtained / s.maxMarks) * 100)) : 0;
+            return `<div>
+              <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:4px;">
+                <span>${mgr.escapeHtml(s.name)} (${s.correct}/${s.total}${s.cap > 0 ? ' · Cap ' + s.cap : ''})</span>
+                <strong style="color:var(--accent-blue);">${s.marksObtained.toFixed(2)} / ${s.maxMarks.toFixed(2)} Marks</strong>
+              </div>
+              <div class="pb-track"><div class="pb-fill" style="width:${pct.toFixed(1)}%; background:${fillGrad};"></div></div>
+            </div>`;
+          }).join('');
+        }
+
+        const tsAnalytics = document.getElementById('tsAnalyticsPanel');
+        const tsSolPanel = document.getElementById('tsSolutionReviewPanel');
+        const backBtn = document.getElementById('tsBackToScheduleBtn');
+        if (tsAnalytics) {
+          tsAnalytics.style.display = 'block';
+          tsAnalytics.innerHTML = `<h4 style="font-size:1.05rem; margin:16px 0 12px;">${isMt ? 'Mock Test Performance Report &amp; Charts' : 'Performance Analysis &amp; Interactive Charts'}</h4>` +
+            (isMt ? ui.renderMockAnalyticsHtml(attempt, mgr.getUserAttempts()) : ui.renderAnalyticsDashboardHtml(attempt, mgr.getUserAttempts()));
+        }
+        if (tsSolPanel) {
+          tsSolPanel.style.display = 'block';
+          tsSolPanel.innerHTML = '<h4 style="font-size:1.05rem; margin:16px 0 12px;">Detailed Solution Review (Answers Unlocked Post-Submission)</h4>' +
+            (isMt ? ui.renderMockSolutionReviewHtml(attempt, 'mtPostSubmitSolReview') : ui.renderSolutionReviewHtml(attempt, 'tsPostSubmitSolReview'));
+          mgr.renderMathInContainer(tsSolPanel);
+        }
+        if (backBtn) {
+          backBtn.style.display = 'inline-flex';
+          backBtn.textContent = isMt ? 'Back to Mock Tests' : 'Back to Test Schedule';
+          backBtn.href = isMt ? `mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}` : `test-series-detail.html?series=${encodeURIComponent(pkg.slug)}`;
+        }
+        return attempt;
+      }
+
       const liveMgr = getLiveAttemptManager();
       if (liveMgr) {
         const pk = currentPaperKey || (isSetPaperActive() ? 'set-physics-2027' : 'cuet-pg-2027-mock1');
@@ -2966,6 +3409,13 @@
     function closeResultAndRestart() {
       window.__examAutoSubmitted = false;
       examEndAtTimestamp = 0;
+      activeTsContext = null;
+      const tsA = document.getElementById('tsAnalyticsPanel');
+      const tsS = document.getElementById('tsSolutionReviewPanel');
+      const tsB = document.getElementById('tsBackToScheduleBtn');
+      if (tsA) { tsA.style.display = 'none'; tsA.innerHTML = ''; }
+      if (tsS) { tsS.style.display = 'none'; tsS.innerHTML = ''; }
+      if (tsB) { tsB.style.display = 'none'; }
       document.getElementById('resultModal').style.display = 'none';
       document.getElementById('mainFooter').style.display = 'block';
       document.getElementById('selectionView').style.display = 'block';
@@ -2973,12 +3423,37 @@
       refreshSetCardUI();
     }
 
-    // Auto-initialize if opened with paper query parameter or active CUET / SET attempt
+    // Auto-initialize if opened with tsSlot, paper query parameter, or active attempt
     document.addEventListener('DOMContentLoaded', () => {
       refreshGateCardUI();
       refreshSetCardUI();
       const urlParams = new URLSearchParams(window.location.search);
+      const mtSlot = urlParams.get('mtSlot');
+      const tsSlot = urlParams.get('tsSlot');
       const paper = urlParams.get('paper') || urlParams.get('mock') || urlParams.get('exam');
+
+      if (mtSlot) {
+        let hasLiveMt = false;
+        try { hasLiveMt = Boolean(localStorage.getItem('pa_mt_live_' + mtSlot)); } catch (e) {}
+        if (hasLiveMt && restoreLiveTsSession(mtSlot, 'mock-test')) return;
+        startTestSeriesAttempt(mtSlot, false, 'mock-test');
+        return;
+      }
+      if (tsSlot) {
+        let hasLive = false;
+        try { hasLive = Boolean(localStorage.getItem('pa_ts_live_' + tsSlot)); } catch (e) {}
+        if (hasLive && restoreLiveTsSession(tsSlot, 'test-series')) return;
+        startTestSeriesAttempt(tsSlot, false, 'test-series');
+        return;
+      }
+      if (!paper) {
+        try {
+          const activeMt = localStorage.getItem('pa_active_mt_slot');
+          if (activeMt && restoreLiveTsSession(activeMt, 'mock-test')) return;
+          const activeTs = localStorage.getItem('pa_active_ts_slot');
+          if (activeTs && restoreLiveTsSession(activeTs, 'test-series')) return;
+        } catch (e) {}
+      }
 
       let resumeKey = null;
       if (paper === 'cuet-pg-2027-mock1-draft' || paper === 'cuet-2027-draft' || paper === 'cuet-draft') {

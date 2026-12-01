@@ -1,0 +1,1146 @@
+/**
+ * Physics Academy — Full-Length Mock Test Series 2026-2027 Shared Platform Module
+ * Completely isolated from Test Series (pa_ts_*) and Online Exam papers.
+ * Manages 5 official ₹99 INR Mock Test packages (5 × 10 = 50 Full-Length Mock Tests),
+ * section-specific attempt caps, server-verified enrollments, MCQ/MSQ/NAT evaluation,
+ * and dynamic student metrics computed strictly from real submitted attempts.
+ */
+(function (global) {
+  'use strict';
+
+  const STORAGE_KEYS = {
+    packages: 'pa_mt_packages_v1',
+    slots: 'pa_mt_slots_v1',
+    questions: 'pa_mt_questions_v1',
+    keys: 'pa_mt_keys_v1',
+    enrollments: 'pa_mt_enrollments_v1',
+    payments: 'pa_mt_payments_v1',
+    attempts: 'pa_mt_attempts_v1',
+    liveAttemptPrefix: 'pa_mt_live_'
+  };
+
+  const COMMON_MOCK_FEATURES = [
+    'Full-Length Examination Simulation',
+    'Real CBT-Based Examination Experience',
+    'High-Quality Original Questions',
+    'Previous-Year Examination Pattern-Based Questions',
+    'Comprehensive Syllabus Practice',
+    'Detailed Mathematical Solutions',
+    'Conceptual Explanations',
+    'Examination-Oriented Difficulty',
+    'Actual Examination-Style Question Navigation',
+    'Section-Wise Examination Rules',
+    'Real-Time Countdown Timer',
+    'Positive and Negative Marking',
+    'Instant Results',
+    'Detailed Answer Review',
+    'Overall Performance Analysis',
+    'Subject-Wise Performance Analysis',
+    'Topic-Wise Performance Analysis',
+    'Accuracy Analysis',
+    'Speed Analysis',
+    'Time Management Analysis',
+    'Strong and Weak Topic Identification',
+    'Examination Strategy Improvement',
+    'Previous Attempt History',
+    'Reattempt Facility',
+    'Progress Tracking (Mobile, Tablet & Desktop)'
+  ];
+
+  const DEFAULT_MOCK_PACKAGES = [
+    {
+      slug: 'csir-net-physics-mock-dec-2026',
+      title: 'CSIR NET Physics December 2026',
+      subtitle: 'Physical Sciences – Full-Length Mock Test Series',
+      examination: 'CSIR-UGC NET',
+      examFilter: 'CSIR NET Physics',
+      subject: 'Physical Sciences',
+      session: 'December 2026',
+      totalTests: 10,
+      priceInr: 99,
+      mode: 'Online CBT',
+      sectionsLabel: 'Part A, Part B and Part C',
+      coverage: 'Complete Physical Sciences syllabus',
+      difficulty: 'Actual examination-oriented',
+      questionPattern: 'CSIR NET examination pattern',
+      questionTypes: 'MCQ (Part A, Part B & Part C)',
+      validity: 'Until the December 2026 examination, subject to administrator configuration',
+      isAptitudePackage: false,
+      combinedTestSeriesSlug: null,
+      themeKey: 'navy-royal-gold',
+      posterGradient: 'linear-gradient(135deg, #0F172A 0%, #1D4ED8 60%, #B45309 100%)',
+      accentColor: '#1D4ED8',
+      goldColor: '#F59E0B',
+      badgeBg: 'rgba(245, 158, 11, 0.2)',
+      equationPreview: '$\\hat{H}\\psi=E\\psi$',
+      defaultDurationMin: 180,
+      defaultPositiveMarks: 3.5,
+      defaultNegativeMarks: 0.875,
+      defaultSections: [
+        { name: 'Part A', maxAttemptableQuestions: 15, positiveMarks: 2, negativeMarks: 0.5 },
+        { name: 'Part B', maxAttemptableQuestions: 20, positiveMarks: 3.5, negativeMarks: 0.875 },
+        { name: 'Part C', maxAttemptableQuestions: 20, positiveMarks: 5, negativeMarks: 1.25 }
+      ],
+      features: [
+        '10 Full-Length Mock Tests',
+        'Comprehensive Physical Sciences Practice',
+        'Real CBT-Based Examination Simulation',
+        'Detailed Solutions with Conceptual Explanations',
+        'Complete Syllabus Coverage',
+        'Section-Wise Performance Analysis',
+        'Mathematical Problem-Solving Practice',
+        'Examination Time Management',
+        'JRF and Assistant Professor Examination Preparation'
+      ],
+      syllabus: [
+        { unit: 'Part A – General Aptitude', details: 'Numerical ability, quantitative reasoning, probability, combinatorics, geometry, graphical analysis and scientific reasoning (configurable attempt limit e.g. 15 of 20).' },
+        { unit: 'Part B & C – Mathematical Physics & Classical Mechanics', details: 'Matrices $\\det(A-\\lambda I)=0$, Fourier/Laplace transforms, complex residues, Euler-Lagrange $\\frac{d}{dt}\\left(\\frac{\\partial L}{\\partial\\dot{q}_i}\\right)-\\frac{\\partial L}{\\partial q_i}=0$, Hamiltonians, canonical transformations & special relativity.' },
+        { unit: 'Part B & C – Quantum Mechanics & Electromagnetism', details: 'Schrödinger equation $\\hat{H}\\psi=E\\psi$, particle in a box $E_n=\\frac{n^2\\pi^2\\hbar^2}{2mL^2}$, $[\\hat{x},\\hat{p}_x]=i\\hbar$, $\\langle\\psi|\\hat{A}|\\psi\\rangle$, Maxwell equations $\\nabla\\cdot\\mathbf{E}=\\frac{\\rho}{\\varepsilon_0}$, radiation & boundary value problems.' },
+        { unit: 'Part B & C – Statistical, Solid State, Nuclear, Atomic & Electronics', details: 'Partition function $Z=\\sum_i e^{-\\beta E_i}$, Bose/Fermi gases, crystal diffraction, semiconductors, op-amps, LS coupling & shell model.' }
+      ]
+    },
+    {
+      slug: 'csir-net-ga-mock-dec-2026',
+      title: 'CSIR NET General Aptitude December 2026',
+      subtitle: 'Part A – Full-Length General Aptitude Mock Tests',
+      examination: 'CSIR-UGC NET',
+      examFilter: 'CSIR NET General Aptitude',
+      subject: 'General Aptitude (Part A)',
+      session: 'December 2026',
+      totalTests: 10,
+      priceInr: 99,
+      mode: 'Online CBT',
+      sectionsLabel: 'Part A – General Aptitude',
+      coverage: 'Complete General Aptitude Part A syllabus',
+      difficulty: 'Actual examination-oriented',
+      questionPattern: 'CSIR NET Part A examination simulation',
+      questionTypes: 'MCQ (Configurable Question Count)',
+      validity: 'Until the December 2026 examination, subject to administrator configuration',
+      isAptitudePackage: true,
+      combinedTestSeriesSlug: null,
+      themeKey: 'cyan-teal-white',
+      posterGradient: 'linear-gradient(135deg, #0E7490 0%, #0D9488 68%, #14B8A6 100%)',
+      accentColor: '#0891B2',
+      goldColor: '#FFFFFF',
+      badgeBg: 'rgba(255, 255, 255, 0.22)',
+      equationPreview: '$P(A|B)=\\frac{P(A\\cap B)}{P(B)}$',
+      defaultDurationMin: 30,
+      defaultPositiveMarks: 2,
+      defaultNegativeMarks: 0.5,
+      defaultSections: [
+        { name: 'Part A – General Aptitude', maxAttemptableQuestions: 15, positiveMarks: 2, negativeMarks: 0.5 }
+      ],
+      features: [
+        '10 Complete Part A Mock Tests',
+        'Numerical Ability',
+        'Quantitative Aptitude',
+        'Logical and Analytical Reasoning',
+        'Data Interpretation',
+        'Graphical Analysis',
+        'Scientific Reasoning',
+        'Detailed Stepwise Solutions',
+        'Speed and Accuracy Improvement',
+        'Real-Time Performance Analysis'
+      ],
+      syllabus: [
+        { unit: 'Numerical Ability & Quantitative Aptitude', details: 'Number systems, percentages, averages, ratios, logarithms, progressions $\\sum_{k=1}^n k^p$, speed-distance-time and work-rate models.' },
+        { unit: 'Logical, Analytical & Scientific Reasoning', details: 'Series completion, deductive arrangements, experimental graph interpretation, scaling laws and order-of-magnitude estimation.' },
+        { unit: 'Probability, Combinatorics & Mensuration', details: 'Permutations $n!/(n-r)!$, combinations $\\binom{n}{r}$, probability distributions, areas, volumes and geometric similarity.' }
+      ]
+    },
+    {
+      slug: 'tifr-physics-mock-2027',
+      title: 'TIFR Physics 2027',
+      subtitle: 'Graduate School Entrance Examination – Full-Length Mock Test Series',
+      examination: 'TIFR GS Physics',
+      examFilter: 'TIFR Physics',
+      subject: 'Physics',
+      session: '2027',
+      totalTests: 10,
+      priceInr: 99,
+      mode: 'Online CBT Simulation',
+      sectionsLabel: 'Section A & Section B (Configurable)',
+      coverage: 'Complete relevant TIFR Physics syllabus',
+      difficulty: 'Conceptual and Advanced',
+      questionPattern: 'TIFR GS conceptual & analytical pattern',
+      questionTypes: 'MCQ & NAT (Configurable)',
+      validity: 'Until the TIFR GS 2027 examination, subject to administrator configuration',
+      isAptitudePackage: false,
+      combinedTestSeriesSlug: null,
+      themeKey: 'indigo-violet-deep',
+      posterGradient: 'linear-gradient(135deg, #1E1B4B 0%, #3730A3 52%, #7C3AED 100%)',
+      accentColor: '#4338CA',
+      goldColor: '#C4B5FD',
+      badgeBg: 'rgba(196, 181, 253, 0.22)',
+      equationPreview: '$[\\hat{x},\\hat{p}_x]=i\\hbar$',
+      defaultDurationMin: 180,
+      defaultPositiveMarks: 3,
+      defaultNegativeMarks: 1,
+      defaultSections: [
+        { name: 'Section A', maxAttemptableQuestions: 0, positiveMarks: 3, negativeMarks: 1 },
+        { name: 'Section B', maxAttemptableQuestions: 0, positiveMarks: 5, negativeMarks: 1 }
+      ],
+      features: [
+        '10 Full-Length Mock Tests',
+        'Advanced Conceptual Physics Questions',
+        'Mathematical Problem-Solving',
+        'Previous-Year Pattern-Based Original Questions',
+        'Comprehensive Physics Practice',
+        'Real Examination Simulation',
+        'Detailed Mathematical Solutions',
+        'Conceptual Explanations',
+        'Accuracy and Time Management Analysis'
+      ],
+      syllabus: [
+        { unit: 'Classical, Continuum & General Physics', details: 'Lagrangian/Hamiltonian dynamics, small oscillations, non-inertial frames, fluid mechanics, dimensional analysis & physical limits.' },
+        { unit: 'Quantum & Mathematical Physics', details: 'Bra-ket formalism $\\langle\\psi|\\hat{A}|\\psi\\rangle$, commutators $[\\hat{x},\\hat{p}_x]=i\\hbar$, stationary states $E_n=\\frac{n^2\\pi^2\\hbar^2}{2mL^2}$, perturbation, contour integration & asymptotic behavior.' },
+        { unit: 'Electromagnetism, Statistical & Experimental Physics', details: 'Boundary value electrostatics, $\\nabla\\cdot\\mathbf{E}=\\frac{\\rho}{\\varepsilon_0}$, EM wave propagation, partition functions $Z=\\sum_i e^{-\\beta E_i}$, optics, instrumentation & error analysis.' }
+      ]
+    },
+    {
+      slug: 'gate-ga-mock-2027',
+      title: 'GATE General Aptitude 2027',
+      subtitle: 'Full-Length General Aptitude Mock Test Series',
+      examination: 'GATE',
+      examFilter: 'GATE General Aptitude',
+      subject: 'General Aptitude',
+      session: '2027',
+      totalTests: 10,
+      priceInr: 99,
+      mode: 'Online CBT',
+      sectionsLabel: '1-Mark & 2-Mark General Aptitude Sections',
+      coverage: 'Complete GATE General Aptitude syllabus',
+      difficulty: 'Actual examination-oriented',
+      questionPattern: 'GATE 1-mark & 2-mark pattern',
+      questionTypes: 'MCQ (1-Mark & 2-Mark)',
+      validity: 'Until the GATE 2027 examination, subject to administrator configuration',
+      isAptitudePackage: true,
+      combinedTestSeriesSlug: null,
+      themeKey: 'amber-orange-navy',
+      posterGradient: 'linear-gradient(135deg, #0F172A 0%, #C2410C 55%, #F59E0B 100%)',
+      accentColor: '#EA580C',
+      goldColor: '#FDE68A',
+      badgeBg: 'rgba(251, 191, 36, 0.22)',
+      equationPreview: '$\\sigma=\\sqrt{\\frac{1}{N}\\sum(x_i-\\bar{x})^2}$',
+      defaultDurationMin: 25,
+      defaultPositiveMarks: 1,
+      defaultNegativeMarks: 0.3333,
+      defaultSections: [
+        { name: 'GA Section 1 (1-Mark)', maxAttemptableQuestions: 0, positiveMarks: 1, negativeMarks: 0.3333 },
+        { name: 'GA Section 2 (2-Mark)', maxAttemptableQuestions: 0, positiveMarks: 2, negativeMarks: 0.6667 }
+      ],
+      features: [
+        '10 Complete General Aptitude Mock Tests',
+        'Verbal Aptitude',
+        'Quantitative Aptitude',
+        'Analytical Aptitude',
+        'Spatial Aptitude',
+        'Logical Reasoning',
+        'Data Interpretation',
+        'Detailed Mathematical Solutions',
+        'Examination-Oriented Questions',
+        'Speed and Accuracy Analysis'
+      ],
+      syllabus: [
+        { unit: 'Verbal & Analytical Aptitude', details: 'English grammar, contextual vocabulary, comprehension, deductive/inductive reasoning and numerical analogies.' },
+        { unit: 'Quantitative Aptitude & Data Interpretation', details: 'Percentages, exponents, series, geometry, probability, statistics and tabular/graphical plot interpretation.' },
+        { unit: 'Spatial Aptitude', details: 'Paper folding, paper cutting, mirroring, rotations and 2D/3D shape transformation reasoning.' }
+      ]
+    },
+    {
+      slug: 'iit-jam-physics-mock-2027',
+      title: 'IIT JAM Physics 2027',
+      subtitle: 'Full-Length Physics Mock Test Series',
+      examination: 'IIT JAM',
+      examFilter: 'IIT JAM Physics',
+      subject: 'Physics',
+      session: '2027',
+      totalTests: 10,
+      priceInr: 99,
+      mode: 'Online CBT',
+      sectionsLabel: 'Section A (MCQ), Section B (MSQ) & Section C (NAT)',
+      coverage: 'Complete relevant IIT JAM Physics syllabus',
+      difficulty: 'Actual examination-oriented',
+      questionPattern: 'IIT JAM 3-section MCQ / MSQ / NAT pattern',
+      questionTypes: 'MCQ, MSQ and NAT',
+      validity: 'Until the IIT JAM 2027 examination, subject to administrator configuration',
+      isAptitudePackage: false,
+      combinedTestSeriesSlug: null,
+      themeKey: 'emerald-teal-blue',
+      posterGradient: 'linear-gradient(135deg, #065F46 0%, #0D9488 50%, #1D4ED8 100%)',
+      accentColor: '#059669',
+      goldColor: '#A7F3D0',
+      badgeBg: 'rgba(167, 243, 208, 0.22)',
+      equationPreview: '$\\nabla\\cdot\\mathbf{E}=\\frac{\\rho}{\\varepsilon_0}$',
+      defaultDurationMin: 180,
+      defaultPositiveMarks: 1,
+      defaultNegativeMarks: 0.3333,
+      defaultSections: [
+        { name: 'Section A – MCQ', maxAttemptableQuestions: 0, positiveMarks: 2, negativeMarks: 0.6667 },
+        { name: 'Section B – MSQ', maxAttemptableQuestions: 0, positiveMarks: 2, negativeMarks: 0 },
+        { name: 'Section C – NAT', maxAttemptableQuestions: 0, positiveMarks: 2, negativeMarks: 0 }
+      ],
+      features: [
+        '10 Full-Length Mock Tests',
+        'Complete Physics Syllabus Coverage',
+        'MCQ, MSQ and NAT Questions',
+        'Real CBT Examination Simulation',
+        'Detailed Mathematical Solutions',
+        'Concept-Based Explanations',
+        'Previous-Year Pattern-Based Original Questions',
+        'Section-Wise Performance Analysis',
+        'Examination Strategy Improvement'
+      ],
+      syllabus: [
+        { unit: 'Mathematical Methods & Mechanics', details: 'Vector calculus, Jacobians, differential equations, matrices, central force orbits, rigid body rotation, elasticity & fluids.' },
+        { unit: 'Oscillations, Waves, Optics & Electricity', details: 'SHM, resonance, interference, diffraction, polarization, electrostatics $\\nabla\\cdot\\mathbf{E}=\\frac{\\rho}{\\varepsilon_0}$, magnetostatics & AC circuits.' },
+        { unit: 'Thermodynamics, Modern Physics & Electronics', details: 'Carnot engine, Maxwell relations, quantum mechanics $E_n=\\frac{n^2\\pi^2\\hbar^2}{2mL^2}$, crystal structure, diodes, BJT, op-amps & logic gates.' }
+      ]
+    }
+  ];
+
+  // Reuse safe helpers from TestSeriesManager with graceful standalone fallback
+  function base() {
+    return global.TestSeriesManager || {};
+  }
+
+  function escapeHtml(str) {
+    return base().escapeHtml ? base().escapeHtml(str) : String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function sanitizeAssetUrl(url) {
+    return base().sanitizeAssetUrl ? base().sanitizeAssetUrl(url) : '';
+  }
+
+  function formatMathHtml(text) {
+    return base().formatMathHtml ? base().formatMathHtml(text) : escapeHtml(text);
+  }
+
+  function renderMathInContainer(el) {
+    if (base().renderMathInContainer) base().renderMathInContainer(el);
+    else if (typeof global.renderMath === 'function') global.renderMath(el || document.body);
+  }
+
+  function readJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed !== null && parsed !== undefined ? parsed : fallback;
+    } catch (e) { return fallback; }
+  }
+
+  function writeJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; }
+  }
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  function slotTitleFor(pkg, slotNum) {
+    const pad = String(slotNum).padStart(2, '0');
+    return pkg.isAptitudePackage ? `General Aptitude Mock Test ${pad}` : `Full-Length Mock Test ${pad}`;
+  }
+
+  function createDefaultMockSlots(pkg) {
+    const out = [];
+    const total = Number(pkg.totalTests || 10);
+    for (let i = 1; i <= total; i++) {
+      const pad = String(i).padStart(2, '0');
+      out.push({
+        id: `${pkg.slug}__mock-${pad}`,
+        packageSlug: pkg.slug,
+        slotNumber: i,
+        title: slotTitleFor(pkg, i),
+        sections: clone(pkg.defaultSections || [{ name: 'Physics', maxAttemptableQuestions: 0, positiveMarks: 4, negativeMarks: 1 }]),
+        durationMinutes: pkg.defaultDurationMin || 180,
+        maxMarks: 0,
+        positiveMarks: pkg.defaultPositiveMarks !== undefined ? pkg.defaultPositiveMarks : 3.5,
+        negativeMarks: pkg.defaultNegativeMarks !== undefined ? pkg.defaultNegativeMarks : 0.875,
+        difficulty: pkg.difficulty || 'Actual examination-oriented',
+        attemptLimit: 3,
+        status: 'coming_soon', // 'coming_soon' | 'scheduled' | 'draft' | 'published'
+        scheduledAt: '',
+        publishedAt: '',
+        instructions: '',
+        updatedAt: null
+      });
+    }
+    return out;
+  }
+
+  function loadPackages() {
+    const stored = readJson(STORAGE_KEYS.packages, null);
+    if (!Array.isArray(stored) || stored.length === 0) {
+      const seeded = clone(DEFAULT_MOCK_PACKAGES);
+      writeJson(STORAGE_KEYS.packages, seeded);
+      return seeded;
+    }
+    const map = {};
+    DEFAULT_MOCK_PACKAGES.forEach((p) => { map[p.slug] = clone(p); });
+    stored.forEach((p) => {
+      if (p && p.slug) map[p.slug] = Object.assign({}, map[p.slug] || {}, p);
+    });
+    return Object.values(map);
+  }
+
+  function savePackage(pkgUpdate) {
+    if (!pkgUpdate || !pkgUpdate.slug) return null;
+    const list = loadPackages();
+    const idx = list.findIndex((p) => p.slug === pkgUpdate.slug);
+    const merged = idx >= 0
+      ? Object.assign({}, list[idx], pkgUpdate)
+      : Object.assign({
+          subtitle: 'Full-Length Mock Test Series',
+          totalTests: 10,
+          priceInr: 99,
+          mode: 'Online CBT',
+          isAptitudePackage: false,
+          combinedTestSeriesSlug: null,
+          themeKey: 'navy-royal-gold',
+          posterGradient: 'linear-gradient(135deg, #0F172A, #1D4ED8, #B45309)',
+          accentColor: '#1D4ED8',
+          goldColor: '#F59E0B',
+          badgeBg: 'rgba(245,158,11,0.2)',
+          equationPreview: '$\\hat{H}\\psi=E\\psi$',
+          features: [],
+          syllabus: []
+        }, pkgUpdate);
+    if (idx >= 0) list[idx] = merged;
+    else list.push(merged);
+    writeJson(STORAGE_KEYS.packages, list);
+    getSlotsForPackage(merged.slug);
+    return merged;
+  }
+
+  function getPackageBySlug(slug) {
+    return loadPackages().find((p) => p.slug === slug) || null;
+  }
+
+  function loadAllSlots() {
+    const pkgs = loadPackages();
+    const stored = readJson(STORAGE_KEYS.slots, {});
+    let dirty = false;
+    pkgs.forEach((pkg) => {
+      if (!Array.isArray(stored[pkg.slug]) || stored[pkg.slug].length === 0) {
+        stored[pkg.slug] = createDefaultMockSlots(pkg);
+        dirty = true;
+      } else {
+        const existingMap = {};
+        stored[pkg.slug].forEach((s) => { existingMap[Number(s.slotNumber)] = s; });
+        const normalized = [];
+        for (let i = 1; i <= Number(pkg.totalTests || 10); i++) {
+          const pad = String(i).padStart(2, '0');
+          normalized.push(existingMap[i] || {
+            id: `${pkg.slug}__mock-${pad}`,
+            packageSlug: pkg.slug,
+            slotNumber: i,
+            title: slotTitleFor(pkg, i),
+            sections: clone(pkg.defaultSections || []),
+            durationMinutes: pkg.defaultDurationMin || 180,
+            maxMarks: 0,
+            positiveMarks: pkg.defaultPositiveMarks !== undefined ? pkg.defaultPositiveMarks : 3.5,
+            negativeMarks: pkg.defaultNegativeMarks !== undefined ? pkg.defaultNegativeMarks : 0.875,
+            difficulty: pkg.difficulty || 'Actual examination-oriented',
+            attemptLimit: 3,
+            status: 'coming_soon',
+            scheduledAt: '',
+            publishedAt: '',
+            instructions: ''
+          });
+        }
+        if (normalized.length !== stored[pkg.slug].length) dirty = true;
+        stored[pkg.slug] = normalized;
+      }
+    });
+    if (dirty) writeJson(STORAGE_KEYS.slots, stored);
+    return stored;
+  }
+
+  function getSlotsForPackage(slug) {
+    return clone(loadAllSlots()[slug] || []);
+  }
+
+  function getSlotById(slotId) {
+    if (!slotId) return null;
+    const all = loadAllSlots();
+    for (const slug of Object.keys(all)) {
+      const hit = (all[slug] || []).find((s) => s.id === slotId);
+      if (hit) return clone(hit);
+    }
+    return null;
+  }
+
+  function saveSlotConfig(slotId, patch) {
+    const all = loadAllSlots();
+    for (const slug of Object.keys(all)) {
+      const idx = all[slug].findIndex((s) => s.id === slotId);
+      if (idx >= 0) {
+        const prev = all[slug][idx];
+        const nextStatus = patch.status || prev.status;
+        const pubAt = nextStatus === 'published'
+          ? (patch.publishedAt || prev.publishedAt || new Date().toLocaleDateString('en-IN'))
+          : (patch.publishedAt !== undefined ? patch.publishedAt : prev.publishedAt);
+        all[slug][idx] = Object.assign({}, prev, patch, {
+          publishedAt: pubAt,
+          updatedAt: new Date().toISOString()
+        });
+        writeJson(STORAGE_KEYS.slots, all);
+        return all[slug][idx];
+      }
+    }
+    return null;
+  }
+
+  function getSlotQuestionCount(slotId) {
+    const qMap = readJson(STORAGE_KEYS.questions, {});
+    return Array.isArray(qMap[slotId]) ? qMap[slotId].length : 0;
+  }
+
+  // Computes authoritative maxMarks respects section attempt caps!
+  function getSlotComputedMaxMarks(slot) {
+    if (!slot) return 0;
+    if (Number(slot.maxMarks) > 0) return Number(slot.maxMarks);
+    const qMap = readJson(STORAGE_KEYS.questions, {});
+    const qs = Array.isArray(qMap[slot.id]) ? qMap[slot.id] : [];
+    if (!qs.length) return 0;
+
+    // Group questions by section to honor maxAttemptableQuestions caps if present
+    const bySec = {};
+    qs.forEach((q) => {
+      const sName = q.section || q.part || 'Physics';
+      if (!bySec[sName]) bySec[sName] = [];
+      bySec[sName].push(Number(q.marks !== undefined ? q.marks : (slot.positiveMarks || 0)));
+    });
+    let sum = 0;
+    Object.keys(bySec).forEach((sName) => {
+      const secCfg = (slot.sections || []).find((x) => x.name === sName);
+      const cap = secCfg && Number(secCfg.maxAttemptableQuestions) > 0 ? Number(secCfg.maxAttemptableQuestions) : bySec[sName].length;
+      const topMarks = bySec[sName].slice().sort((a, b) => b - a).slice(0, cap);
+      sum += topMarks.reduce((a, b) => a + b, 0);
+    });
+    return Number(sum.toFixed(2));
+  }
+
+  function stripKeyFields(q) {
+    const copy = clone(q);
+    delete copy.ans;
+    delete copy.correctIndex;
+    delete copy.correctIndices;
+    delete copy.correctAnswer;
+    delete copy.tolerance;
+    delete copy.rangeMin;
+    delete copy.rangeMax;
+    delete copy.conceptualExplanation;
+    delete copy.relevantFormulas;
+    delete copy.stepwiseSolution;
+    delete copy.solutionDiagramUrl;
+    return copy;
+  }
+
+  function getStudentMockQuestions(slotId) {
+    const allQ = readJson(STORAGE_KEYS.questions, {});
+    return (Array.isArray(allQ[slotId]) ? allQ[slotId] : []).map(stripKeyFields);
+  }
+
+  function getAdminSlotQuestionsWithKeys(slotId) {
+    const allQ = readJson(STORAGE_KEYS.questions, {});
+    const allK = readJson(STORAGE_KEYS.keys, {});
+    const list = Array.isArray(allQ[slotId]) ? allQ[slotId] : [];
+    const kMap = allK[slotId] || {};
+    return list.map((q) => Object.assign({}, q, kMap[q.id] || {}));
+  }
+
+  function addOrUpdateMockQuestion(slotId, item) {
+    if (!slotId || !item) return null;
+    const allQ = readJson(STORAGE_KEYS.questions, {});
+    const allK = readJson(STORAGE_KEYS.keys, {});
+    const qArr = Array.isArray(allQ[slotId]) ? allQ[slotId] : [];
+    const kObj = allK[slotId] || {};
+
+    const num = Number(item.number || (qArr.length + 1));
+    const qId = item.id || `${slotId}__q${num}`;
+    const qType = ['MCQ', 'MSQ', 'NAT'].includes(String(item.type || 'MCQ').toUpperCase())
+      ? String(item.type || 'MCQ').toUpperCase() : 'MCQ';
+
+    const cleanQ = {
+      id: qId,
+      number: num,
+      section: item.section || 'Physics',
+      part: item.section || 'Physics',
+      subj: item.subject || item.subj || 'Physics',
+      topic: item.topic || item.subject || 'General Physics',
+      type: qType,
+      difficulty: item.difficulty || 'Moderate',
+      marks: Number(item.marks !== undefined ? item.marks : 3.5),
+      negMarks: Number(item.negMarks !== undefined ? item.negMarks : (qType === 'MCQ' ? 0.875 : 0)),
+      question: String(item.question || '').trim(),
+      options: qType === 'NAT' ? [] : (Array.isArray(item.options) ? item.options.slice(0, 4).map((o) => String(o || '').trim()) : ['', '', '', '']),
+      inputUnitLabel: String(item.inputUnitLabel || item.unit || '').trim(),
+      questionDiagramUrl: sanitizeAssetUrl(item.questionDiagramUrl || '')
+    };
+    cleanQ.marksDisplay = `+${cleanQ.marks.toFixed(2)} / -${cleanQ.negMarks.toFixed(3)}`;
+
+    const cleanK = {
+      correctIndex: qType === 'MCQ' ? Number(item.correctIndex !== undefined ? item.correctIndex : 0) : undefined,
+      correctIndices: qType === 'MSQ' && Array.isArray(item.correctIndices) ? item.correctIndices.map(Number) : undefined,
+      correctAnswer: qType === 'NAT' ? String(item.correctAnswer !== undefined ? item.correctAnswer : '').trim() : undefined,
+      tolerance: qType === 'NAT' ? Number(item.tolerance !== undefined ? item.tolerance : 0.01) : undefined,
+      rangeMin: qType === 'NAT' && item.rangeMin !== '' && item.rangeMin !== undefined ? Number(item.rangeMin) : undefined,
+      rangeMax: qType === 'NAT' && item.rangeMax !== '' && item.rangeMax !== undefined ? Number(item.rangeMax) : undefined,
+      conceptualExplanation: String(item.conceptualExplanation || '').trim(),
+      relevantFormulas: String(item.relevantFormulas || '').trim(),
+      stepwiseSolution: String(item.stepwiseSolution || '').trim(),
+      solutionDiagramUrl: sanitizeAssetUrl(item.solutionDiagramUrl || '')
+    };
+
+    const existingIdx = qArr.findIndex((q) => q.id === qId || Number(q.number) === num);
+    if (existingIdx >= 0) qArr[existingIdx] = cleanQ;
+    else qArr.push(cleanQ);
+    qArr.sort((a, b) => Number(a.number) - Number(b.number));
+
+    kObj[qId] = cleanK;
+    allQ[slotId] = qArr;
+    allK[slotId] = kObj;
+    writeJson(STORAGE_KEYS.questions, allQ);
+    writeJson(STORAGE_KEYS.keys, allK);
+    return { question: cleanQ, key: cleanK };
+  }
+
+  function deleteMockQuestion(slotId, qId) {
+    const allQ = readJson(STORAGE_KEYS.questions, {});
+    const allK = readJson(STORAGE_KEYS.keys, {});
+    if (Array.isArray(allQ[slotId])) {
+      allQ[slotId] = allQ[slotId].filter((q) => q.id !== qId);
+      allQ[slotId].forEach((q, idx) => { q.number = idx + 1; });
+    }
+    if (allK[slotId]) delete allK[slotId][qId];
+    writeJson(STORAGE_KEYS.questions, allQ);
+    writeJson(STORAGE_KEYS.keys, allK);
+  }
+
+  function resolveMockKeysAfterSubmit(slotId) {
+    const allK = readJson(STORAGE_KEYS.keys, {});
+    return clone(allK[slotId] || {});
+  }
+
+  // ══════════════════════════════════════════
+  // ISOLATED MOCK TEST ENROLLMENTS & PAYMENTS
+  // ══════════════════════════════════════════
+  function getCurrentUser() {
+    try {
+      const u = JSON.parse(localStorage.getItem('pa-user') || 'null');
+      return u && u.email ? u : null;
+    } catch (e) { return null; }
+  }
+
+  function loadEnrollments() {
+    return readJson(STORAGE_KEYS.enrollments, []);
+  }
+
+  function loadPayments() {
+    return readJson(STORAGE_KEYS.payments, []);
+  }
+
+  function getUserEnrollment(packageSlug, userEmail) {
+    const email = (userEmail || (getCurrentUser() || {}).email || '').toLowerCase();
+    if (!email || !packageSlug) return null;
+    const list = loadEnrollments();
+    const rec = list.find(
+      (e) => e.packageSlug === packageSlug && String(e.userEmail || '').toLowerCase() === email && e.status === 'active'
+    );
+    if (rec) {
+      if (rec.expiresAt && new Date(rec.expiresAt).getTime() < Date.now()) return null;
+      return rec;
+    }
+    // Check explicit admin-configured combined Test Series bundle ONLY if combinedTestSeriesSlug is explicitly set on this Mock Package
+    const pkg = getPackageBySlug(packageSlug);
+    if (pkg && pkg.combinedTestSeriesSlug && global.TestSeriesManager) {
+      const tsEnr = global.TestSeriesManager.getUserEnrollment(pkg.combinedTestSeriesSlug, email);
+      if (tsEnr) return Object.assign({}, tsEnr, { combinedBundle: true });
+    }
+    return null;
+  }
+
+  function isUserEnrolled(packageSlug, userEmail) {
+    return Boolean(getUserEnrollment(packageSlug, userEmail));
+  }
+
+  function recordVerifiedEnrollment(payload) {
+    if (!payload || !payload.packageSlug || !payload.userEmail || !payload.verifiedByServerOrAdmin) {
+      throw new Error('Mock Test enrollment requires server-side payment verification or explicit administrator authorization.');
+    }
+    const list = loadEnrollments();
+    const email = String(payload.userEmail).toLowerCase();
+    const existing = list.find(
+      (e) => e.packageSlug === payload.packageSlug && String(e.userEmail || '').toLowerCase() === email && e.status === 'active'
+    );
+    if (existing) return existing;
+
+    const pkg = getPackageBySlug(payload.packageSlug);
+    const amount = Number(payload.amountPaidInr !== undefined ? payload.amountPaidInr : (pkg ? pkg.priceInr : 99));
+    const rec = {
+      id: payload.id || ('mtenr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
+      packageSlug: payload.packageSlug,
+      packageTitle: pkg ? pkg.title : payload.packageSlug,
+      userEmail: email,
+      userName: payload.userName || 'Student',
+      amountPaidInr: amount,
+      paymentOrderId: payload.paymentOrderId || '',
+      paymentId: payload.paymentId || '',
+      verificationSource: payload.verificationSource || 'server',
+      status: 'active',
+      enrolledAt: payload.enrolledAt || new Date().toISOString(),
+      expiresAt: payload.expiresAt || null
+    };
+    list.unshift(rec);
+    writeJson(STORAGE_KEYS.enrollments, list);
+
+    const pays = loadPayments();
+    pays.unshift({
+      id: 'mtpay_' + Date.now(),
+      enrollmentId: rec.id,
+      packageSlug: rec.packageSlug,
+      packageTitle: rec.packageTitle,
+      userEmail: email,
+      userName: rec.userName,
+      amountInr: amount,
+      orderId: rec.paymentOrderId || 'ADMIN_GRANT',
+      paymentId: rec.paymentId || 'VERIFIED',
+      source: rec.verificationSource,
+      status: 'verified',
+      timestamp: rec.enrolledAt
+    });
+    writeJson(STORAGE_KEYS.payments, pays);
+    return rec;
+  }
+
+  function updateEnrollmentStatus(id, status, expiresAt) {
+    const list = loadEnrollments();
+    const idx = list.findIndex((e) => e.id === id);
+    if (idx < 0) return null;
+    list[idx].status = status;
+    if (expiresAt !== undefined) list[idx].expiresAt = expiresAt;
+    writeJson(STORAGE_KEYS.enrollments, list);
+    return list[idx];
+  }
+
+  async function syncEnrollmentsFromServer() {
+    const cfg = global.PA_PLATFORM_CONFIG || {};
+    const diag = typeof global.getGatewayDiagnostics === 'function' ? global.getGatewayDiagnostics() : { isPaymentConfigured: false };
+    const user = getCurrentUser();
+    if (!diag.isPaymentConfigured || !user || !cfg.paymentApiBaseUrl) return loadEnrollments();
+    try {
+      const res = await fetch(`${cfg.paymentApiBaseUrl}${cfg.endpoints.enrollments}?productType=mock-test`, {
+        headers: user.accessToken ? { Authorization: `Bearer ${user.accessToken}` } : {}
+      });
+      if (!res.ok) return loadEnrollments();
+      const rows = await res.json();
+      if (Array.isArray(rows)) {
+        rows.forEach((r) => {
+          if (r && r.packageSlug && r.status === 'active') {
+            recordVerifiedEnrollment({
+              id: r.id,
+              packageSlug: r.packageSlug,
+              userEmail: user.email,
+              userName: user.name,
+              amountPaidInr: r.amountPaidInr || 99,
+              paymentOrderId: r.paymentOrderId || '',
+              paymentId: r.paymentId || '',
+              verificationSource: 'server',
+              enrolledAt: r.enrolledAt,
+              expiresAt: r.expiresAt || null,
+              verifiedByServerOrAdmin: true
+            });
+          }
+        });
+      }
+    } catch (e) {}
+    return loadEnrollments();
+  }
+
+  // ══════════════════════════════════════════
+  // EVALUATION & ATTEMPTS (HONORING SECTION CAPS)
+  // ══════════════════════════════════════════
+  function loadAttempts() {
+    return readJson(STORAGE_KEYS.attempts, []);
+  }
+
+  function getUserAttempts(userEmail) {
+    const email = (userEmail || (getCurrentUser() || {}).email || '').toLowerCase();
+    if (!email) return [];
+    return loadAttempts().filter((a) => String(a.userEmail || '').toLowerCase() === email);
+  }
+
+  function getSlotAttempts(slotId, userEmail) {
+    return getUserAttempts(userEmail).filter((a) => a.slotId === slotId);
+  }
+
+  function getAttemptById(id) {
+    return loadAttempts().find((a) => a.id === id) || null;
+  }
+
+  function gradeQuestion(q, keyObj, resp) {
+    const mgr = base();
+    const k = keyObj || {};
+    const hasResp = resp !== undefined && resp !== null && (Array.isArray(resp) ? resp.length > 0 : String(resp).trim() !== '');
+    if (!hasResp) return { attempted: false, isCorrect: false };
+    const type = String(q.type || 'MCQ').toUpperCase();
+    if (type === 'NAT') {
+      const cleaned = String(resp).trim().replace(/,/g, '');
+      const u = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(cleaned) ? Number(cleaned) : NaN;
+      if (!Number.isFinite(u)) return { attempted: true, isCorrect: false };
+      if (Number.isFinite(Number(k.rangeMin)) && Number.isFinite(Number(k.rangeMax))) {
+        return { attempted: true, isCorrect: u >= Number(k.rangeMin) && u <= Number(k.rangeMax) };
+      }
+      const exp = Number(String(k.correctAnswer || '').trim());
+      const tol = Number.isFinite(Number(k.tolerance)) ? Number(k.tolerance) : 0.01;
+      return { attempted: true, isCorrect: Number.isFinite(exp) && Math.abs(u - exp) <= tol };
+    }
+    if (type === 'MSQ') {
+      const sel = Array.isArray(resp) ? Array.from(new Set(resp.map(Number))).sort((a, b) => a - b) : [];
+      const ans = Array.isArray(k.correctIndices) ? Array.from(new Set(k.correctIndices.map(Number))).sort((a, b) => a - b) : [];
+      const exact = ans.length > 0 && sel.length === ans.length && sel.every((v, idx) => v === ans[idx]);
+      return { attempted: sel.length > 0, isCorrect: exact };
+    }
+    return { attempted: true, isCorrect: Number(resp) === Number(k.correctIndex) };
+  }
+
+  function evaluateAndSaveMockAttempt({ pkg, slot, questions, keysMap, responses, questionTimesSec, totalTimeSec, user }) {
+    const letters = ['A', 'B', 'C', 'D'];
+    const totalQuestions = questions.length;
+    let attempted = 0;
+    let correct = 0;
+    let incorrect = 0;
+    let unattempted = 0;
+    let positiveMarks = 0;
+    let negativeMarks = 0;
+
+    const sectionAttemptCount = {};
+    const sectionMap = {};
+    const topicMap = {};
+    const diffMap = {};
+    const perQuestion = [];
+
+    questions.forEach((q, idx) => {
+      const qKey = keysMap[q.id] || {};
+      const resp = responses ? responses[idx] : undefined;
+      const posM = Number(q.marks !== undefined ? q.marks : (slot.positiveMarks || 3.5));
+      const negM = Number(q.negMarks !== undefined ? q.negMarks : (slot.negativeMarks || 0));
+      const sec = q.section || q.part || 'Physics';
+      const secCfg = (slot.sections || []).find((x) => x.name === sec);
+      const secCap = secCfg && Number(secCfg.maxAttemptableQuestions) > 0 ? Number(secCfg.maxAttemptableQuestions) : 0;
+
+      const topic = q.topic || q.subj || 'General Physics';
+      const subj = q.subj || q.subject || topic;
+      const diff = q.difficulty || slot.difficulty || 'Moderate';
+      const timeSec = Number((questionTimesSec && questionTimesSec[idx]) || 0);
+
+      if (!sectionMap[sec]) sectionMap[sec] = { name: sec, correct: 0, incorrect: 0, unattempted: 0, total: 0, cap: secCap, marksObtained: 0, maxMarks: 0 };
+      if (!topicMap[topic]) topicMap[topic] = { name: topic, subject: subj, correct: 0, incorrect: 0, attempted: 0, total: 0, marksObtained: 0, maxMarks: 0, timeSec: 0 };
+      if (!diffMap[diff]) diffMap[diff] = { name: diff, correct: 0, incorrect: 0, attempted: 0, total: 0, marksObtained: 0, maxMarks: 0 };
+
+      sectionMap[sec].total++;
+      topicMap[topic].total++;
+      topicMap[topic].maxMarks += posM;
+      topicMap[topic].timeSec += timeSec;
+      diffMap[diff].total++;
+      diffMap[diff].maxMarks += posM;
+
+      const g = gradeQuestion(q, qKey, resp);
+      let status = 'unattempted';
+      let delta = 0;
+
+      // Enforce section-specific attempt limit on scoring cleanly (first N attempted per section)
+      const countSoFar = sectionAttemptCount[sec] || 0;
+      const overCap = g.attempted && secCap > 0 && countSoFar >= secCap;
+      if (g.attempted && !overCap) {
+        sectionAttemptCount[sec] = countSoFar + 1;
+        attempted++;
+        topicMap[topic].attempted++;
+        diffMap[diff].attempted++;
+        if (g.isCorrect) {
+          correct++;
+          positiveMarks += posM;
+          delta = posM;
+          status = 'correct';
+          sectionMap[sec].correct++;
+          topicMap[topic].correct++;
+          diffMap[diff].correct++;
+        } else {
+          incorrect++;
+          negativeMarks += negM;
+          delta = -negM;
+          status = 'incorrect';
+          sectionMap[sec].incorrect++;
+          topicMap[topic].incorrect++;
+          diffMap[diff].incorrect++;
+        }
+      } else {
+        unattempted++;
+        sectionMap[sec].unattempted++;
+      }
+
+      sectionMap[sec].marksObtained += delta;
+      topicMap[topic].marksObtained += delta;
+      diffMap[diff].marksObtained += delta;
+
+      let selectedDisplay = 'Not Answered';
+      let correctDisplay = '—';
+      if (q.type === 'NAT') {
+        selectedDisplay = g.attempted ? String(resp).trim() : 'Not Answered';
+        correctDisplay = Number.isFinite(Number(qKey.rangeMin)) && Number.isFinite(Number(qKey.rangeMax))
+          ? `${qKey.rangeMin} to ${qKey.rangeMax}` : String(qKey.correctAnswer !== undefined ? qKey.correctAnswer : '—');
+      } else if (q.type === 'MSQ') {
+        const sArr = Array.isArray(resp) ? [...resp].sort((a, b) => a - b) : [];
+        const cArr = Array.isArray(qKey.correctIndices) ? [...qKey.correctIndices].sort((a, b) => a - b) : [];
+        selectedDisplay = sArr.length ? sArr.map((i) => `(${letters[i]})`).join(', ') : 'Not Answered';
+        correctDisplay = cArr.length ? cArr.map((i) => `(${letters[i]})`).join(', ') : '—';
+      } else {
+        selectedDisplay = g.attempted ? `(${letters[Number(resp)]})` : 'Not Answered';
+        correctDisplay = Number.isInteger(Number(qKey.correctIndex)) ? `(${letters[Number(qKey.correctIndex)]})` : '—';
+      }
+
+      perQuestion.push({
+        number: q.number || (idx + 1),
+        id: q.id,
+        type: q.type || 'MCQ',
+        section: sec,
+        subject: subj,
+        topic,
+        difficulty: diff,
+        status,
+        marksObtained: Number(delta.toFixed(2)),
+        maxMarks: Number(posM.toFixed(2)),
+        timeSpentSec: timeSec,
+        question: q.question,
+        options: q.options || [],
+        questionDiagramUrl: q.questionDiagramUrl || '',
+        selectedResponse: resp,
+        selectedDisplay,
+        correctIndex: qKey.correctIndex,
+        correctIndices: qKey.correctIndices,
+        correctDisplay,
+        conceptualExplanation: qKey.conceptualExplanation || '',
+        relevantFormulas: qKey.relevantFormulas || '',
+        stepwiseSolution: qKey.stepwiseSolution || '',
+        solutionDiagramUrl: qKey.solutionDiagramUrl || ''
+      });
+    });
+
+    // Compute per-section authoritative maxMarks respecting caps
+    Object.values(sectionMap).forEach((secRow) => {
+      const secMarks = questions.filter((q) => (q.section || q.part || 'Physics') === secRow.name)
+        .map((q) => Number(q.marks !== undefined ? q.marks : (slot.positiveMarks || 3.5)))
+        .sort((a, b) => b - a);
+      const cap = secRow.cap > 0 ? secRow.cap : secMarks.length;
+      secRow.maxMarks = Number(secMarks.slice(0, cap).reduce((a, b) => a + b, 0).toFixed(2));
+      secRow.marksObtained = Number(secRow.marksObtained.toFixed(2));
+    });
+
+    const maxMarks = getSlotComputedMaxMarks(slot) || Number(Object.values(sectionMap).reduce((s, r) => s + r.maxMarks, 0).toFixed(2));
+    const netScore = Number((positiveMarks - negativeMarks).toFixed(2));
+    positiveMarks = Number(positiveMarks.toFixed(2));
+    negativeMarks = Number(negativeMarks.toFixed(2));
+    const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(2)) : 0;
+    const avgTimePerQuestionSec = totalQuestions > 0 ? Number((Number(totalTimeSec || 0) / totalQuestions).toFixed(1)) : 0;
+
+    const topicBreakdown = Object.values(topicMap).map((t) => ({
+      name: t.name,
+      subject: t.subject,
+      correct: t.correct,
+      incorrect: t.incorrect,
+      attempted: t.attempted,
+      total: t.total,
+      accuracy: t.attempted > 0 ? Number(((t.correct / t.attempted) * 100).toFixed(1)) : 0,
+      marksObtained: Number(t.marksObtained.toFixed(2)),
+      maxMarks: Number(t.maxMarks.toFixed(2)),
+      timeSec: t.timeSec
+    }));
+
+    const strongTopics = topicBreakdown.filter((t) => t.attempted > 0 && t.accuracy >= 70).map((t) => t.name);
+    const weakTopics = topicBreakdown.filter((t) => t.attempted > 0 && t.accuracy < 50).map((t) => t.name);
+
+    const activeUser = user || getCurrentUser() || { email: 'guest', name: 'Guest Student' };
+    const existingForSlot = getSlotAttempts(slot.id, activeUser.email);
+
+    const attemptRecord = {
+      id: 'mtatt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      kind: 'mock-test',
+      packageSlug: pkg.slug,
+      packageTitle: pkg.title,
+      examination: pkg.examination,
+      slotId: slot.id,
+      slotNumber: slot.slotNumber,
+      testTitle: `${pkg.title} – ${slot.title}`,
+      userEmail: String(activeUser.email || '').toLowerCase(),
+      userName: activeUser.name || 'Student',
+      attemptNumber: existingForSlot.length + 1,
+      submittedAt: new Date().toISOString(),
+      dateLabel: new Date().toLocaleDateString('en-IN'),
+      totalQuestions,
+      attempted,
+      correct,
+      incorrect,
+      unattempted,
+      positiveMarks,
+      negativeMarks,
+      score: netScore,
+      maxMarks,
+      percentage: maxMarks > 0 ? Number(((netScore / maxMarks) * 100).toFixed(2)) : 0,
+      accuracy,
+      timeTakenSec: Math.max(0, Math.round(Number(totalTimeSec || 0))),
+      avgTimePerQuestionSec,
+      sectionBreakdown: Object.values(sectionMap),
+      topicBreakdown,
+      difficultyBreakdown: Object.values(diffMap).map((d) => ({
+        name: d.name,
+        correct: d.correct,
+        incorrect: d.incorrect,
+        attempted: d.attempted,
+        total: d.total,
+        accuracy: d.attempted > 0 ? Number(((d.correct / d.attempted) * 100).toFixed(1)) : 0,
+        marksObtained: Number(d.marksObtained.toFixed(2)),
+        maxMarks: Number(d.maxMarks.toFixed(2))
+      })),
+      strongTopics,
+      weakTopics,
+      perQuestion
+    };
+
+    const allAttempts = loadAttempts();
+    allAttempts.unshift(attemptRecord);
+    writeJson(STORAGE_KEYS.attempts, allAttempts.slice(0, 200));
+
+    // Mirror to unified examHistory with mt__ prefix so dashboard & reattempt know it is a Mock Test
+    try {
+      const histKey = 'physicsAcademy_examHistory';
+      const hist = JSON.parse(localStorage.getItem(histKey) || '[]');
+      hist.unshift({
+        id: attemptRecord.id,
+        examName: attemptRecord.testTitle,
+        paperKey: `mt__${slot.id}`,
+        packageSlug: pkg.slug,
+        slotId: slot.id,
+        attemptId: attemptRecord.id,
+        date: attemptRecord.dateLabel,
+        score: netScore.toFixed(2),
+        maxMarks: maxMarks.toFixed(2),
+        accuracy: accuracy.toFixed(1),
+        attempted,
+        total: totalQuestions,
+        timeTaken: Math.max(1, Math.round(attemptRecord.timeTakenSec / 60)),
+        correct,
+        incorrect,
+        unattempted
+      });
+      localStorage.setItem(histKey, JSON.stringify(hist.slice(0, 60)));
+    } catch (e) {}
+
+    return attemptRecord;
+  }
+
+  function getOverviewStatistics() {
+    const pkgs = loadPackages();
+    const slotsMap = loadAllSlots();
+    let totalMocks = 0;
+    let publishedMocks = 0;
+    let upcomingMocks = 0;
+    pkgs.forEach((p) => {
+      totalMocks += Number(p.totalTests || 10);
+      (slotsMap[p.slug] || []).forEach((s) => {
+        if (s.status === 'published' && getSlotQuestionCount(s.id) > 0) publishedMocks++;
+        else upcomingMocks++;
+      });
+    });
+    return {
+      totalPackages: pkgs.length,
+      totalMocks,
+      publishedMocks,
+      upcomingMocks,
+      priceInr: 99
+    };
+  }
+
+  function getPackageDynamicStats(slug, userEmail) {
+    const pkg = getPackageBySlug(slug);
+    const slots = getSlotsForPackage(slug);
+    const attempts = getUserAttempts(userEmail).filter((a) => a.packageSlug === slug);
+    const completedSet = new Set(attempts.map((a) => a.slotId));
+
+    let availableCount = 0;
+    let upcomingCount = 0;
+    let completedCount = 0;
+    slots.forEach((s) => {
+      const ready = s.status === 'published' && getSlotQuestionCount(s.id) > 0;
+      if (ready) {
+        availableCount++;
+        if (completedSet.has(s.id)) completedCount++;
+      } else {
+        upcomingCount++;
+      }
+    });
+
+    const latestBySlot = {};
+    attempts.forEach((a) => {
+      if (!latestBySlot[a.slotId]) latestBySlot[a.slotId] = a;
+    });
+
+    return {
+      pkg,
+      slots,
+      totalTests: pkg ? pkg.totalTests : slots.length,
+      availableCount,
+      upcomingCount,
+      completedCount,
+      remainingCount: Math.max(0, availableCount - completedCount),
+      enrolled: isUserEnrolled(slug, userEmail),
+      enrollmentRecord: getUserEnrollment(slug, userEmail),
+      attempts,
+      latestBySlot
+    };
+  }
+
+  global.MockTestManager = {
+    STORAGE_KEYS,
+    COMMON_MOCK_FEATURES,
+    DEFAULT_MOCK_PACKAGES,
+    escapeHtml,
+    sanitizeAssetUrl,
+    formatMathHtml,
+    renderMathInContainer,
+    formatDurationMMSS: (s) => (base().formatDurationMMSS ? base().formatDurationMMSS(s) : `${Math.round(s || 0)}s`),
+    parseBulkQuestionsInput: (raw) => (base().parseBulkQuestionsInput ? base().parseBulkQuestionsInput(raw) : { items: [], errors: ['Parser unavailable'] }),
+    loadPackages,
+    savePackage,
+    getPackageBySlug,
+    loadAllSlots,
+    getSlotsForPackage,
+    getSlotById,
+    saveSlotConfig,
+    getSlotQuestionCount,
+    getSlotComputedMaxMarks,
+    getStudentMockQuestions,
+    getAdminSlotQuestionsWithKeys,
+    addOrUpdateMockQuestion,
+    deleteMockQuestion,
+    resolveMockKeysAfterSubmit,
+    getCurrentUser,
+    loadEnrollments,
+    loadPayments,
+    getUserEnrollment,
+    isUserEnrolled,
+    recordVerifiedEnrollment,
+    updateEnrollmentStatus,
+    syncEnrollmentsFromServer,
+    loadAttempts,
+    getUserAttempts,
+    getSlotAttempts,
+    getAttemptById,
+    evaluateAndSaveMockAttempt,
+    getOverviewStatistics,
+    getPackageDynamicStats,
+    buildAuthRedirectUrl: (url) => `login.html?redirect=${encodeURIComponent(url || window.location.href)}`
+  };
+})(window);

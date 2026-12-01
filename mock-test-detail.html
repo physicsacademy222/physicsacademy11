@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mock Test Package Details &ndash; Physics Academy</title>
+  <meta name="description" content="View mock test slots (01–10), examination pattern, complete syllabus, availability, and student performance for Physics Academy Full-Length Mock Test Series 2026–2027." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 48 48" fill="none" width="42" height="42">
+            <circle cx="24" cy="24" r="6" fill="url(#atomGrad)" opacity="0.9"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad1)" stroke-width="1.5" fill="none"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad2)" stroke-width="1.5" fill="none" transform="rotate(60 24 24)"/>
+            <ellipse cx="24" cy="24" rx="20" ry="8" stroke="url(#orbitGrad3)" stroke-width="1.5" fill="none" transform="rotate(120 24 24)"/>
+            <circle cx="24" cy="16" r="2.5" fill="#06B6D4"/>
+            <circle cx="34" cy="29" r="2" fill="#EC4899"/>
+            <circle cx="14" cy="29" r="2" fill="#FBBF24"/>
+            <defs>
+              <radialGradient id="atomGrad" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#2563EB"/></radialGradient>
+              <linearGradient id="orbitGrad1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+              <linearGradient id="orbitGrad2"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#EC4899"/></linearGradient>
+              <linearGradient id="orbitGrad3"><stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text"><span class="logo-name">PHYSICS</span><span class="logo-sub">ACADEMY</span></div>
+      </a>
+
+      <div class="nav-menu" id="navMenu">
+        <div class="nav-item-wrap"><a href="index.html" class="nav-link"><i data-lucide="home" class="nav-ico" style="color:#2563EB"></i>Home</a></div>
+        <div class="nav-item-wrap"><a href="online-exam.html" class="nav-link"><i data-lucide="monitor" class="nav-ico" style="color:#2563EB"></i>Online Exam</a></div>
+        <div class="nav-item-wrap"><a href="pdf-books.html" class="nav-link"><i data-lucide="book-open" class="nav-ico" style="color:#EC4899"></i>PDF Books</a></div>
+        <div class="nav-item-wrap"><a href="test-series.html" class="nav-link"><i data-lucide="check-square" class="nav-ico" style="color:#10B981"></i>Test Series</a></div>
+        <div class="nav-item-wrap"><a href="mock-test.html" class="nav-link active"><i data-lucide="clock" class="nav-ico" style="color:#F97316"></i>Mock Test</a></div>
+        <div class="nav-item-wrap"><a href="lectures.html" class="nav-link"><i data-lucide="video" class="nav-ico" style="color:#7C3AED"></i>Lecture Series</a></div>
+        <div class="nav-item-wrap"><a href="about.html" class="nav-link">About Us</a></div>
+        <div class="nav-item-wrap"><a href="contact.html" class="nav-link">Contact</a></div>
+      </div>
+
+      <div class="nav-actions">
+        <a href="dashboard.html" class="btn-nav-login">My Dashboard</a>
+        <a href="login.html" class="btn-nav-register">Login</a>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="section-padding" style="padding-top:104px; padding-bottom:60px;">
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+        <a href="mock-test.html" class="btn-outline" style="padding:7px 14px; font-size:0.84rem;">&larr; All Mock Test Packages</a>
+        <div class="ts-chip-row" id="mtPackageSwitcher"></div>
+      </div>
+      <div id="mtDetailRoot"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <svg viewBox="0 0 48 48" fill="none" width="36" height="36"><circle cx="24" cy="24" r="6" fill="#7C3AED"/><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#2563EB" stroke-width="1.5" fill="none"/><ellipse cx="24" cy="24" rx="20" ry="8" stroke="#7C3AED" stroke-width="1.5" fill="none" transform="rotate(60 24 24)"/></svg>
+            <div><span class="footer-logo-name">PHYSICS ACADEMY</span><span class="footer-logo-tag">Master Physics. Achieve Excellence.</span></div>
+          </div>
+          <p class="footer-desc">India's leading platform for Physics competitive examination preparation.</p>
+        </div>
+        <div class="footer-col"><h4>Resources</h4><ul><li><a href="online-exam.html">Online Exam</a></li><li><a href="mock-test.html">Mock Tests</a></li><li><a href="dashboard.html">Student Dashboard</a></li></ul></div>
+        <div class="footer-col"><h4>Examinations</h4><ul><li><a href="exam-csir.html">CSIR NET</a></li><li><a href="exam-tifr.html">TIFR GS</a></li><li><a href="exam-gate.html">GATE PH</a></li><li><a href="exam-iitjam.html">IIT JAM</a></li></ul></div>
+        <div class="footer-col"><h4>Legal</h4><ul><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul></div>
+      </div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>&copy; 2027 Physics Academy. All Rights Reserved.</p></div></div>
+  </footer>
+
+  <script src="js/platform-config.js"></script>
+  <script src="js/test-series-manager.js"></script>
+  <script src="js/test-series-ui.js"></script>
+  <script src="js/mock-test-manager.js"></script>
+  <script src="js/mock-test-ui.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let activeMtSlug = 'csir-net-physics-mock-dec-2026';
+    let activeMtTab = 'mocks';
+    let mtSlotFilter = 'all';
+
+    function switchMtDetailTab(tab) {
+      activeMtTab = tab;
+      renderMtDetailPage();
+    }
+
+    function filterMtSlots(mode) {
+      mtSlotFilter = mode;
+      renderMtDetailPage();
+    }
+
+    function renderMtDetailPage() {
+      const mgr = window.MockTestManager;
+      const allPkgs = mgr.loadPackages();
+      const sw = document.getElementById('mtPackageSwitcher');
+      if (sw) {
+        sw.innerHTML = allPkgs.map((p) => `
+          <a href="mock-test-detail.html?package=${encodeURIComponent(p.slug)}"
+             class="ts-filter-chip ${p.slug === activeMtSlug ? 'active' : ''}" style="text-decoration:none;">
+            ${mgr.escapeHtml(p.title)}
+          </a>
+        `).join('');
+      }
+
+      const stats = mgr.getPackageDynamicStats(activeMtSlug);
+      const pkg = stats.pkg;
+      const root = document.getElementById('mtDetailRoot');
+      if (!pkg || !root) return;
+
+      document.title = `${pkg.title} – Full-Length Mock Tests | Physics Academy`;
+      const enrolled = stats.enrolled;
+      const progressPct = stats.availableCount > 0 ? Math.round((stats.completedCount / stats.availableCount) * 100) : 0;
+
+      const slots = stats.slots.filter((s) => {
+        const ready = s.status === 'published' && mgr.getSlotQuestionCount(s.id) > 0;
+        const done = Boolean(stats.latestBySlot[s.id]);
+        if (mtSlotFilter === 'available') return ready;
+        if (mtSlotFilter === 'upcoming') return !ready;
+        if (mtSlotFilter === 'completed') return done;
+        return true;
+      });
+
+      const slotsHtml = slots.map((s) => {
+        const qCount = mgr.getSlotQuestionCount(s.id);
+        const maxMarks = mgr.getSlotComputedMaxMarks(s);
+        const isPublished = s.status === 'published' && qCount > 0;
+        const isScheduled = s.status === 'scheduled' && !isPublished;
+        const attempt = stats.latestBySlot[s.id];
+
+        let badge = '<span class="ts-slot-status ts-st-coming">Coming Soon</span>';
+        if (isPublished) badge = '<span class="ts-slot-status ts-st-published">Available (Published)</span>';
+        else if (isScheduled) badge = `<span class="ts-slot-status ts-st-scheduled">Scheduled${s.scheduledAt ? ' &middot; ' + mgr.escapeHtml(s.scheduledAt) : ''}</span>`;
+
+        let btns = '';
+        if (!isPublished) {
+          btns = `<button type="button" class="ts-btn-sec" disabled style="opacity:0.72; cursor:not-allowed;">${isScheduled ? 'Scheduled &ndash; Opening Soon' : 'Coming Soon'}</button>`;
+        } else if (!enrolled) {
+          btns = `<button type="button" class="ts-btn-primary" style="background:${pkg.posterGradient};" onclick="MockTestUI.handleEnrollClick('${mgr.escapeHtml(pkg.slug)}')">Enroll Now &ndash; &#8377;${pkg.priceInr} to Unlock</button>`;
+        } else {
+          btns = `<div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="online-exam.html?mtSlot=${encodeURIComponent(s.id)}" class="ts-btn-primary" style="background:${pkg.posterGradient}; flex:1;">
+              ${attempt ? 'Reattempt Mock Test' : 'Start Mock Test'}
+            </a>
+            ${attempt ? `
+              <button type="button" class="ts-btn-sec" onclick="MockTestUI.openAttemptReportModal('${mgr.escapeHtml(attempt.id)}')">View Results</button>
+              <button type="button" class="ts-btn-sec" onclick="MockTestUI.openAttemptReportModal('${mgr.escapeHtml(attempt.id)}'); setTimeout(() => { const b = document.querySelectorAll('.ts-report-tabs .ts-filter-chip')[1]; if(b) b.click(); }, 40);">View Solutions</button>
+            ` : ''}
+          </div>`;
+        }
+
+        const secCapsNote = (s.sections || []).map((sec) =>
+          `${mgr.escapeHtml(sec.name)}${sec.maxAttemptableQuestions > 0 ? ' (Max ' + sec.maxAttemptableQuestions + ')' : ''}`
+        ).join(' &middot; ');
+
+        return `
+          <div class="ts-slot-card">
+            <div class="ts-slot-head">
+              <div>
+                <div style="font-size:0.72rem; font-weight:700; color:${pkg.accentColor}; text-transform:uppercase;">${mgr.escapeHtml(pkg.examination)} &middot; Slot ${String(s.slotNumber).padStart(2, '0')}</div>
+                <h3 style="font-size:1rem; font-weight:800; color:#0F172A; margin:2px 0;">${mgr.escapeHtml(s.title)}</h3>
+              </div>
+              ${badge}
+            </div>
+
+            <div class="ts-slot-meta">
+              <div><span>Questions</span><strong>${qCount > 0 ? qCount : 'Coming Soon'}</strong></div>
+              <div><span>Max Marks</span><strong>${maxMarks > 0 ? maxMarks : '&mdash;'}</strong></div>
+              <div><span>Duration</span><strong>${isPublished ? (s.durationMinutes + ' min') : '&mdash;'}</strong></div>
+              <div><span>Marking</span><strong>+${s.positiveMarks} / &minus;${s.negativeMarks}</strong></div>
+            </div>
+
+            <div style="font-size:0.76rem; color:#475569; line-height:1.5;">
+              Difficulty: <strong>${mgr.escapeHtml(s.difficulty || pkg.difficulty)}</strong> &middot;
+              Publication Date: <strong>${s.publishedAt ? mgr.escapeHtml(s.publishedAt) : (s.scheduledAt ? mgr.escapeHtml(s.scheduledAt) : 'Not Published Yet')}</strong> &middot;
+              Attempt Status: <strong>${attempt ? `Completed (#${attempt.attemptNumber}, Score ${attempt.score}/${attempt.maxMarks})` : 'Not Attempted'}</strong>
+              ${secCapsNote ? `<br/>Sections: ${secCapsNote}` : ''}
+            </div>
+
+            ${btns}
+          </div>`;
+      }).join('');
+
+      const syllabusUnitsHtml = (pkg.syllabus || []).map((u, idx) => `
+        <div class="ts-syllabus-unit">
+          <div class="ts-syllabus-unit-head">
+            <span class="ts-unit-num" style="background:rgba(37,99,235,0.1); color:${pkg.accentColor};">${String(idx + 1).padStart(2, '0')}</span>
+            <strong>${mgr.escapeHtml(u.unit)}</strong>
+          </div>
+          <div class="ts-syllabus-unit-body">${mgr.formatMathHtml(u.details)}</div>
+        </div>`).join('');
+
+      root.innerHTML = `
+        <div class="ts-detail-hero" style="background:${pkg.posterGradient};">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; position:relative; z-index:2;">
+            <div style="max-width:680px;">
+              <div class="ts-pkg-badges" style="justify-content:flex-start; margin-bottom:10px;">
+                <span class="ts-brand-pill">${mgr.escapeHtml(pkg.examination)}</span>
+                <span class="ts-cbt-pill">${mgr.escapeHtml(pkg.session)}</span>
+                <span class="ts-cbt-pill">${enrolled ? 'Enrolled (Active)' : 'Not Enrolled'}</span>
+              </div>
+              <h1 style="font-size:clamp(1.6rem,3vw,2.25rem); font-weight:900; color:#FFFFFF; margin:0 0 6px;">${mgr.escapeHtml(pkg.title)}</h1>
+              <div style="font-size:0.95rem; font-weight:700; color:rgba(255,255,255,0.92); margin-bottom:14px;">${mgr.escapeHtml(pkg.subtitle)}</div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                ${enrolled
+                  ? `<a href="#mtSlotsContainer" class="ts-promo-cta">${stats.completedCount > 0 ? 'Continue Mock Tests' : 'Start Mock Tests'} &rarr;</a>`
+                  : `<button type="button" class="ts-promo-cta" style="border:none; cursor:pointer;" onclick="MockTestUI.handleEnrollClick('${mgr.escapeHtml(pkg.slug)}')">Enroll Now &ndash; &#8377;${pkg.priceInr}</button>`}
+                <button type="button" class="ts-btn-sec" style="background:rgba(255,255,255,0.16); color:#FFFFFF; border-color:rgba(255,255,255,0.4);" onclick="MockTestUI.openPatternSyllabusModal('${mgr.escapeHtml(pkg.slug)}')">Exam Pattern &amp; Syllabus</button>
+              </div>
+            </div>
+            ${window.MockTestUI.buildPosterIllustrationSvg(pkg)}
+          </div>
+        </div>
+
+        <div class="ts-detail-meta-grid">
+          <div class="ts-kpi-box"><span>Complete Package Price</span><strong>&#8377;${pkg.priceInr} INR (10 Mock Tests)</strong></div>
+          <div class="ts-kpi-box"><span>Test Availability</span><strong>${stats.availableCount} Published &middot; ${stats.upcomingCount} Coming Soon</strong></div>
+          <div class="ts-kpi-box"><span>Student Progress</span><strong>${stats.completedCount} / ${stats.availableCount} Completed (${progressPct}%)</strong></div>
+          <div class="ts-kpi-box"><span>Enrollment &amp; Validity</span><strong>${enrolled ? 'Enrolled' : 'Locked'} &middot; ${mgr.escapeHtml(pkg.session)}</strong></div>
+        </div>
+
+        <div class="glass-card" style="padding:18px 20px; margin-bottom:20px;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; font-size:0.84rem;">
+            <div><strong style="color:#64748B;">Examination Pattern:</strong><br/>${mgr.escapeHtml(pkg.questionPattern)} (${mgr.escapeHtml(pkg.sectionsLabel)})</div>
+            <div><strong style="color:#64748B;">Question Types:</strong><br/>${mgr.escapeHtml(pkg.questionTypes)}</div>
+            <div><strong style="color:#64748B;">Coverage:</strong><br/>${mgr.escapeHtml(pkg.coverage)}</div>
+            <div><strong style="color:#64748B;">Package Validity:</strong><br/>${mgr.escapeHtml(pkg.validity)}</div>
+          </div>
+        </div>
+
+        <div class="ts-report-tabs">
+          <button type="button" class="ts-filter-chip ${activeMtTab === 'mocks' ? 'active' : ''}" onclick="switchMtDetailTab('mocks')">10 Mock Test Slots</button>
+          <button type="button" class="ts-filter-chip ${activeMtTab === 'syllabus' ? 'active' : ''}" onclick="switchMtDetailTab('syllabus')">Syllabus &amp; Exam Pattern</button>
+          <button type="button" class="ts-filter-chip ${activeMtTab === 'features' ? 'active' : ''}" onclick="switchMtDetailTab('features')">Package Features</button>
+        </div>
+
+        ${activeMtTab === 'mocks' ? `
+          <div id="mtSlotsContainer">
+            <div class="ts-chip-row" style="margin-bottom:14px;">
+              <button type="button" class="ts-filter-chip ${mtSlotFilter === 'all' ? 'active' : ''}" onclick="filterMtSlots('all')">All 10 Slots</button>
+              <button type="button" class="ts-filter-chip ${mtSlotFilter === 'available' ? 'active' : ''}" onclick="filterMtSlots('available')">Available (${stats.availableCount})</button>
+              <button type="button" class="ts-filter-chip ${mtSlotFilter === 'upcoming' ? 'active' : ''}" onclick="filterMtSlots('upcoming')">Coming Soon / Scheduled (${stats.upcomingCount})</button>
+              <button type="button" class="ts-filter-chip ${mtSlotFilter === 'completed' ? 'active' : ''}" onclick="filterMtSlots('completed')">Completed (${stats.completedCount})</button>
+            </div>
+            <div class="ts-slot-grid">${slotsHtml || '<p class="ts-muted">No mock tests match this filter.</p>'}</div>
+          </div>
+        ` : (activeMtTab === 'syllabus' ? `
+          <div class="ts-syllabus-list">${syllabusUnitsHtml}</div>
+        ` : `
+          <div class="ts-features-grid">${mgr.COMMON_MOCK_FEATURES.map((f) => `<div class="ts-feature-item"><span class="ts-feature-ico">&#10003;</span><span>${mgr.escapeHtml(f)}</span></div>`).join('')}</div>
+        `)}
+      `;
+
+      mgr.renderMathInContainer(root);
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('package');
+      if (slug && window.MockTestManager.getPackageBySlug(slug)) {
+        activeMtSlug = slug;
+      }
+      await window.MockTestManager.syncEnrollmentsFromServer();
+      renderMtDetailPage();
+      if (params.get('enroll') === '1') {
+        window.MockTestUI.handleEnrollClick(activeMtSlug);
+      }
+    });
+  </script>
+</body>
+</html>
