@@ -889,6 +889,916 @@
           'One L-piece is not a rectangle. Rotating a second copy by $180^\\circ$ and interlocking them forms a $2\\times3$ rectangle (both side lengths $> 1$). Thus, **2** copies suffice. Correct option: **(B)**.'
         )
       ]
+    },
+
+    // =========================================================================
+    // MOCK TEST 11
+    // =========================================================================
+    'gate-ga-mock-2027__mock-11': {
+      testNo: 11,
+      title: 'GATE GA Mock Test 11',
+      durationMin: 25,
+      questions: [
+        qItem(1, 'Verbal Aptitude', 'Vocabulary', M1, N1,
+          '“The committee accepted the estimate *provisionally*, pending a site inspection.” Which word best replaces *provisionally*?',
+          ['Unanimously', 'Tentatively', 'Reluctantly', 'Permanently'], 1,
+          '',
+          '“Provisionally” means subject to further confirmation or conditions (i.e., temporarily or tentatively).',
+          'Since the acceptance is pending a site inspection, it is temporary/conditional, which matches **Tentatively**. Correct option: **(B)**.'
+        ),
+        qItem(2, 'Verbal Aptitude', 'Sentence Clarity', M1, N1,
+          'Which sentence makes clear that the deadline applies to submitting the form?',
+          [
+            'On Friday, the clerk said the form was available.',
+            'The clerk who received the form arrived on Friday.',
+            'The form that arrived was printed on Friday.',
+            'The clerk said the form must be submitted by Friday.'
+          ], 3,
+          '',
+          'A deadline for submission requires an explicit modal/verb phrase linking the submission action to the due date.',
+          'Only **(D)** states “the form must be submitted by Friday,” clearly making Friday the submission deadline. Correct option: **(D)**.'
+        ),
+        qItem(3, 'Quantitative Aptitude', 'Number Counting', M1, N1,
+          'A notebook has pages numbered consecutively from 1 to 25. How many times does the digit 2 appear in the page numbers?',
+          ['9', '8', '7', '10'], 0,
+          '$$\\text{Units digit } 2:\\{2,12,22\\}\\ (3)\\quad \\text{Tens digit } 2:\\{20,21,22,23,24,25\\}\\ (6)$$',
+          'Count occurrences of the digit 2 in the units place and tens place separately, noting that 22 has two 2s.',
+          'Units place: $2, 12, 22$ ($3$ times). Tens place: $20, 21, 22, 23, 24, 25$ ($6$ times). Total $= 3 + 6 = 9$ times. Correct option: **(A)**.'
+        ),
+        qItem(4, 'Quantitative Aptitude', 'Ratios & Proportions', M1, N1,
+          'Two positive quantities are in the ratio $4:7$. Their difference is $18$. What is the smaller quantity?',
+          ['18', '21', '24', '28'], 2,
+          '$$7k - 4k = 18 \\implies 3k = 18 \\implies k = 6$$',
+          'Express the quantities as $4k$ and $7k$, use their difference to find $k$, and compute $4k$.',
+          '$7k - 4k = 3k = 18 \\implies k = 6$. Smaller quantity $= 4k = 4 \\times 6 = 24$. Correct option: **(C)**.'
+        ),
+        qItem(5, 'Spatial Aptitude', 'Directions & Turns', M1, N1,
+          'A person faces west, turns left through $90^\\circ$, and then turns right through $180^\\circ$. Which direction is the person facing?',
+          ['South', 'North', 'East', 'West'], 1,
+          '$$\\text{West} \\xrightarrow{90^\\circ\\text{ left}} \\text{South} \\xrightarrow{180^\\circ\\text{ right}} \\text{North}$$',
+          'Turning left from West faces South; turning $180^\\circ$ from South reverses direction to North.',
+          'Starting West: $90^\\circ$ left $\\to$ South. Then $180^\\circ$ right (opposite of South) $\\to$ **North**. Correct option: **(B)**.'
+        ),
+        qItem(6, 'Quantitative Aptitude', 'Linear Equations', M2, N2,
+          'A theatre sold all $120$ tickets for a show. Each adult ticket cost ₹150 and each child ticket cost ₹90. Total ticket revenue was ₹15,600. How many child tickets were sold?',
+          ['30', '50', '60', '40'], 3,
+          '$$a + c = 120,\\quad 150a + 90c = 15600$$',
+          'Set up a system of two linear equations in the number of adult ($a$) and child ($c$) tickets.',
+          'Substitute $a = 120 - c$: $150(120 - c) + 90c = 15600 \\implies 18000 - 60c = 15600 \\implies 60c = 2400 \\implies c = 40$. Correct option: **(D)**.'
+        ),
+        qItem(7, 'Analytical Aptitude', 'Conditional Logic', M2, N2,
+          'A notice says, “Applicants who submit a portfolio may omit the written sample.” Which applicant definitely acted within the permission granted by this sentence?',
+          [
+            'An applicant who omitted both items',
+            'An applicant who submitted a portfolio and omitted the written sample',
+            'An applicant who submitted neither item but promised a portfolio later',
+            'An applicant who submitted a written sample and claimed exemption from every other requirement'
+          ], 1,
+          '',
+          'The permission “may omit the written sample” is granted specifically to those who submit a portfolio.',
+          'Only **(B)** satisfies the condition (submitted a portfolio) and exercises the granted permission (omitted the written sample). Correct option: **(B)**.'
+        ),
+        qItem(8, 'Quantitative Aptitude', 'LCM & Time', M2, N2,
+          'A school bell rings every $18$ minutes and a workshop bell rings every $24$ minutes. They ring together at 9:12 a.m. At what time will they next ring together?',
+          ['9:54 a.m.', '10:12 a.m.', '10:24 a.m.', '10:36 a.m.'], 2,
+          '$$\\operatorname{LCM}(18, 24) = 72\\text{ minutes} = 1\\text{ hour } 12\\text{ minutes}$$',
+          'Two periodic events coincide again after the Least Common Multiple (LCM) of their periods.',
+          '$\\operatorname{LCM}(18, 24) = 72$ min $= 1$ h $12$ min. Adding $1$ h $12$ min to 9:12 a.m. gives **10:24 a.m.** Correct option: **(C)**.'
+        ),
+        qItem(9, 'Spatial Aptitude', 'Symmetry & Folding', M2, N2,
+          'A narrow strip of paper is marked at $0, 2, 5, 8$ and $10\\ \\mathrm{cm}$ from its left end. It is folded once so that the $2\\ \\mathrm{cm}$ mark falls exactly on the $8\\ \\mathrm{cm}$ mark. Which mark lies on the fold?',
+          ['5 cm', '2 cm', '8 cm', '10 cm'], 0,
+          '$$\\text{Fold position} = \\frac{2 + 8}{2} = 5\\ \\mathrm{cm}$$',
+          'A fold that maps point $a$ onto point $b$ lies at their midpoint $\\frac{a+b}{2}$.',
+          'The midpoint of $2\\ \\mathrm{cm}$ and $8\\ \\mathrm{cm}$ is $\\frac{2+8}{2} = 5\\ \\mathrm{cm}$, which is one of the marks. Correct option: **(A)**.'
+        ),
+        qItem(10, 'Analytical Aptitude', 'Ordering & Inequalities', M2, N2,
+          'Four sealed envelopes contain four different amounts of money. P contains more than Q. R contains less than S. Q contains more than S. Which envelope contains the **second-smallest** amount?',
+          ['P', 'Q', 'R', 'S'], 3,
+          '$$P > Q > S > R$$',
+          'Chain the inequalities together to establish the complete strict ordering.',
+          'From $P > Q$, $Q > S$, and $S > R$, the order from largest to smallest is $P > Q > S > R$. The second-smallest is **S**. Correct option: **(D)**.'
+        )
+      ]
+    },
+
+    // =========================================================================
+    // MOCK TEST 12
+    // =========================================================================
+    'gate-ga-mock-2027__mock-12': {
+      testNo: 12,
+      title: 'GATE GA Mock Test 12',
+      durationMin: 25,
+      questions: [
+        qItem(1, 'Verbal Aptitude', 'Vocabulary', M1, N1,
+          '“The witness gave a *minute* description of the carving.” In this sentence, *minute* means ______.',
+          ['lasting sixty seconds', 'unusually small in size', 'carefully detailed', 'spoken quietly'], 2,
+          '',
+          'As an adjective before “description,” *minute* (pronounced my-NYOOT) means extremely detailed or thorough.',
+          'Here *minute* modifies “description,” meaning **carefully detailed**. Correct option: **(C)**.'
+        ),
+        qItem(2, 'Verbal Aptitude', 'Grammar & Usage', M1, N1,
+          'Select the correct pair. “There are ______ chairs in this room, but there is also ______ space between them.”',
+          ['fewer, less', 'less, fewer', 'fewer, fewer', 'less, less'], 0,
+          '',
+          'Use *fewer* with countable plural nouns (chairs) and *less* with uncountable nouns (space).',
+          '“Chairs” is countable ($\\to$ *fewer*) and “space” is uncountable ($\\to$ *less*). Correct option: **(A)**.'
+        ),
+        qItem(3, 'Quantitative Aptitude', 'Exponents', M1, N1,
+          'A positive number $x$ satisfies $10^{-2}x = 10^3$. What is $x$?',
+          ['$10^{-5}$', '$10^{-1}$', '$10^1$', '$10^5$'], 3,
+          '$$x = \\frac{10^3}{10^{-2}} = 10^{3 - (-2)} = 10^5$$',
+          'Divide both sides by $10^{-2}$ using the exponent law $a^m / a^n = a^{m-n}$.',
+          '$x = 10^3 \\times 10^2 = 10^5$. Correct option: **(D)**.'
+        ),
+        qItem(4, 'Analytical Aptitude', 'Letter Rearrangement', M1, N1,
+          'In the word **PLANET**, the first and last letters are exchanged. The second and fifth letters are then exchanged. Which letter is now third from the left?',
+          ['N', 'A', 'E', 'L'], 1,
+          '$$\\text{PLANET} \\to \\text{TLANEP} \\to \\text{TEANLP}$$',
+          'Track the positions of letters step by step; the third letter is unaffected by swapping $(1,6)$ and $(2,5)$.',
+          'After swapping 1st & 6th: T L A N E P. After swapping 2nd & 5th: T E A N L P. The 3rd letter from the left is **A**. Correct option: **(B)**.'
+        ),
+        qItem(5, 'Analytical Aptitude', 'Logical Negation', M1, N1,
+          'Which single observation disproves the claim “Whenever the east gate opens, the west gate is closed”?',
+          [
+            'Both gates are closed.',
+            'The west gate opens while the east gate is closed.',
+            'The east gate opens while the west gate is already open.',
+            'The east gate opens while the west gate is closed.'
+          ], 2,
+          '',
+          'An implication $P \\implies Q$ is disproved only when $P$ is true and $Q$ is false.',
+          'Here $P =$ “east gate opens” and $Q =$ “west gate is closed.” The counterexample is $P$ true and $Q$ false: **The east gate opens while the west gate is already open.** Correct option: **(C)**.'
+        ),
+        qItem(6, 'Quantitative Aptitude', 'Probability', M2, N2,
+          'A message passes through two independent channels in sequence. The first transmits it correctly with probability $0.9$, and the second with probability $0.8$. It is counted as successful only if both transmissions are correct. What is the probability of an unsuccessful message?',
+          ['$0.02$', '$0.28$', '$0.30$', '$0.72$'], 1,
+          '$$P(\\text{unsuccessful}) = 1 - P(\\text{both correct}) = 1 - (0.9 \\times 0.8) = 1 - 0.72 = 0.28$$',
+          'For independent events in series, multiply their success probabilities and subtract from $1$ for failure.',
+          '$P(\\text{success}) = 0.9 \\times 0.8 = 0.72$. Therefore, $P(\\text{unsuccessful}) = 1 - 0.72 = 0.28$. Correct option: **(B)**.'
+        ),
+        qItem(7, 'Quantitative Aptitude', 'Ratios & Mass', M2, N2,
+          'An empty vessel weighs $300\\ \\mathrm{g}$. Filled completely with oil, it weighs $1100\\ \\mathrm{g}$. Filled completely with water, it weighs $1300\\ \\mathrm{g}$. What is the ratio of the mass of the oil to that of the water for equal volumes?',
+          ['$11:13$', '$3:4$', '$5:4$', '$4:5$'], 3,
+          '$$m_{\\text{oil}} = 1100 - 300 = 800\\ \\mathrm{g},\\quad m_{\\text{water}} = 1300 - 300 = 1000\\ \\mathrm{g}$$',
+          'Subtract the empty vessel’s mass from each total mass before taking the ratio.',
+          'Ratio $= 800 : 1000 = 4 : 5$. Correct option: **(D)**.'
+        ),
+        qItem(8, 'Analytical Aptitude', 'Coding & Error Analysis', M2, N2,
+          'A printer knows that exactly one character in the four-character code **M7R4** was entered incorrectly. The error was either a letter replaced by another letter or a digit replaced by another digit. Which could be the intended code?',
+          ['M7R9', 'M7B9', 'MTR4', 'M7R4'], 0,
+          '',
+          'The intended code must differ from M7R4 in **exactly one** position, and that position must preserve its type (letter $\\leftrightarrow$ letter, digit $\\leftrightarrow$ digit).',
+          'Check options against **M7R4**: (A) **M7R9** differs only at position 4 (digit $4 \\to 9$), valid. (B) differs at two positions. (C) replaces digit 7 with letter T. (D) has 0 differences. Correct option: **(A)**.'
+        ),
+        qItem(9, 'Spatial Aptitude', 'Path & Orientation', M2, N2,
+          'A square room has a door at the midpoint of its south wall. A person enters facing north, walks straight to the centre, turns right and reaches a wall. Keeping the room on the left, the person then follows the boundary to the first corner. Which corner is reached?',
+          ['South-east', 'North-west', 'North-east', 'South-west'], 2,
+          '',
+          'Trace the path in $(x,y)$ coordinates or compass directions: North to centre, right $\\to$ East wall, then move with room on left $\\to$ North.',
+          'Facing North at the centre, turning right faces East, so the person reaches the midpoint of the **east wall**. Keeping the room on the left means walking **North** along the east wall, reaching the **North-east** corner. Correct option: **(C)**.'
+        ),
+        qItem(10, 'Quantitative Aptitude', 'Set Theory (Venn Diagrams)', M2, N2,
+          'An editor received $45$ articles. Of these, $27$ needed language corrections, $21$ needed reference corrections, and $9$ needed neither. How many needed **exactly one** of the two kinds of correction?',
+          ['12', '24', '30', '36'], 1,
+          '$$|L \\cup R| = 45 - 9 = 36,\\quad |L \\cap R| = 27 + 21 - 36 = 12$$',
+          'Find the number needing at least one correction, then use inclusion-exclusion to find those needing both.',
+          '$|L \\cup R| = 45 - 9 = 36$. Both $= 27 + 21 - 36 = 12$. Exactly one $= 36 - 12 = 24$. Correct option: **(B)**.'
+        )
+      ]
+    },
+
+    // =========================================================================
+    // MOCK TEST 13
+    // =========================================================================
+    'gate-ga-mock-2027__mock-13': {
+      testNo: 13,
+      title: 'GATE GA Mock Test 13',
+      durationMin: 25,
+      questions: [
+        qItem(1, 'Verbal Aptitude', 'Prepositions & Meaning', M1, N1,
+          '“The permit is valid *through* 30 June.” Under the ordinary inclusive meaning of *through*, what is the last date on which the permit is valid?',
+          ['29 June', '1 July', '2 July', '30 June'], 3,
+          '',
+          '“Valid through [date]” inclusively covers up to and including that date.',
+          'Under the inclusive meaning of *through*, 30 June is the final valid date. Correct option: **(D)**.'
+        ),
+        qItem(2, 'Verbal Aptitude', 'Word Analogy', M1, N1,
+          'A *rehearsal* prepares a performer for a *performance*. Which pair has the closest relationship?',
+          ['Audience and ticket', 'Practice run and race', 'Finish line and medal', 'Applause and curtain'], 1,
+          '',
+          'Identify the pair where the first item is a preparatory trial for the second.',
+          'Just as a rehearsal prepares for a performance, a **practice run** prepares for a **race**. Correct option: **(B)**.'
+        ),
+        qItem(3, 'Quantitative Aptitude', 'Modular Arithmetic', M1, N1,
+          'A positive integer leaves remainder $4$ when divided by $7$. What remainder does twice that integer leave when divided by $7$?',
+          ['1', '2', '4', '6'], 0,
+          '$$n \\equiv 4 \\pmod{7} \\implies 2n \\equiv 8 \\equiv 1 \\pmod{7}$$',
+          'Write $n = 7k + 4$, double it, and divide by $7$.',
+          '$2n = 14k + 8 = 7(2k + 1) + 1$, so the remainder is **1**. Correct option: **(A)**.'
+        ),
+        qItem(4, 'Quantitative Aptitude', 'Approximation', M1, N1,
+          'A parcel weighs $1.98\\ \\mathrm{kg}$. Which estimate is closest to the combined weight of $49$ such parcels?',
+          ['$80\\ \\mathrm{kg}$', '$90\\ \\mathrm{kg}$', '$100\\ \\mathrm{kg}$', '$110\\ \\mathrm{kg}$'], 2,
+          '$$1.98 \\times 49 \\approx 2 \\times 50 = 100\\ \\mathrm{kg}$$',
+          'Round $1.98$ to $2$ and $49$ to $50$ for a quick, accurate estimate.',
+          '$1.98 \\times 49 = 97.02\\ \\mathrm{kg}$, which is closest to **$100\\ \\mathrm{kg}$**. Correct option: **(C)**.'
+        ),
+        qItem(5, 'Spatial Aptitude', '2D Transformations', M1, N1,
+          'A triangular card has its corners marked P, Q and R in clockwise order. Which operation reverses the clockwise order when the card is viewed again from above?',
+          [
+            'Sliding it to the right',
+            'Turning it over and viewing the labels through the transparent card',
+            'Rotating it $90^\\circ$ in its own plane',
+            'Rotating it $180^\\circ$ in its own plane'
+          ], 1,
+          '',
+          'Translations and in-plane rotations preserve orientation; only a reflection (flipping the card over) reverses clockwise order.',
+          'Turning the card over reverses its orientation from clockwise to anticlockwise. Correct option: **(B)**.'
+        ),
+        qItem(6, 'Quantitative Aptitude', 'Averages', M2, N2,
+          'A student averages $64$ marks on four equally weighted tests. The lowest score, $46$, is replaced by a retest score. The new average becomes $70$. What is the retest score?',
+          ['64', '68', '76', '70'], 3,
+          '$$\\text{New sum} = 4 \\times 70 = 280,\\quad \\text{Old sum} = 4 \\times 64 = 256$$',
+          'Compute the increase in total marks and add it to the replaced score.',
+          'Increase in total $= 280 - 256 = 24$. Retest score $= 46 + 24 = 70$. Correct option: **(D)**.'
+        ),
+        qItem(7, 'Analytical Aptitude', 'Counting & Restrictions', M2, N2,
+          'A commuter can take one of three buses from home to a junction and one of four buses from the junction to work. One particular first bus arrives too late to connect with two of the four onward buses. All other connections work. How many different usable bus pairs are there?',
+          ['10', '8', '9', '12'], 0,
+          '$$\\text{Usable pairs} = (3 \\times 4) - 2 = 12 - 2 = 10$$',
+          'Subtract the unusable combinations from the total number of pairs.',
+          'Total pairs $= 3 \\times 4 = 12$. Two pairs fail, leaving $12 - 2 = 10$ usable pairs. Correct option: **(A)**.'
+        ),
+        qItem(8, 'Analytical Aptitude', 'Syllogisms', M2, N2,
+          'A report says, “Every manuscript in the blue folder has been reviewed. Some reviewed manuscripts have been rejected.” Which conclusion follows with certainty?',
+          [
+            'Some manuscripts in the blue folder have been rejected.',
+            'All rejected manuscripts are in the blue folder.',
+            'Every unreviewed manuscript is outside the blue folder.',
+            'At least one manuscript in the blue folder has been accepted.'
+          ], 2,
+          '',
+          'The contrapositive of “All $A$ are $B$” is “All non-$B$ are non-$A$.”',
+          'From “Every manuscript in the blue folder has been reviewed,” its contrapositive is: **Every unreviewed manuscript is outside the blue folder.** Correct option: **(C)**.'
+        ),
+        qItem(9, 'Quantitative Aptitude', 'HCF & Geometry', M2, N2,
+          'A rectangular sheet measuring $24\\ \\mathrm{cm}\\times18\\ \\mathrm{cm}$ is cut completely into identical squares of the largest possible side length, with no waste. How many squares result?',
+          ['6', '12', '18', '24'], 1,
+          '$$\\operatorname{HCF}(24, 18) = 6\\ \\mathrm{cm} \\implies \\text{Squares} = \\frac{24}{6} \\times \\frac{18}{6} = 4 \\times 3 = 12$$',
+          'The largest square side length is $\\operatorname{HCF}(24, 18)$.',
+          'Side $= \\operatorname{HCF}(24,18) = 6\\ \\mathrm{cm}$. Number of squares $= (24/6)\\times(18/6) = 4\\times3 = 12$. Correct option: **(B)**.'
+        ),
+        qItem(10, 'Analytical Aptitude', 'Linear Ordering', M2, N2,
+          'A queue contains $18$ people. Asha is seventh from the front. Ravi stands behind Asha, with exactly four people between them. What is Ravi’s position from the back?',
+          ['Fifth', 'Sixth', 'Eighth', 'Seventh'], 3,
+          '$$\\text{Ravi from front} = 7 + 4 + 1 = 12,\\quad \\text{From back} = 18 - 12 + 1 = 7$$',
+          'Find Ravi’s position from the front first, then convert to position from the back using $N - p + 1$.',
+          'Ravi is $7 + 4 + 1 = 12$th from the front. From the back: $18 - 12 + 1 = 7$th (**Seventh**). Correct option: **(D)**.'
+        )
+      ]
+    },
+
+    // =========================================================================
+    // MOCK TEST 14
+    // =========================================================================
+    'gate-ga-mock-2027__mock-14': {
+      testNo: 14,
+      title: 'GATE GA Mock Test 14',
+      durationMin: 25,
+      questions: [
+        qItem(1, 'Verbal Aptitude', 'Vocabulary in Context', M1, N1,
+          '“The speaker qualified her claim by adding the words *under ideal conditions*.” What did the speaker do?',
+          [
+            'Limited the circumstances in which the claim applies',
+            'Proved that the claim always holds',
+            'Withdrew the claim completely',
+            'Identified the person who first made the claim'
+          ], 0,
+          '',
+          'To *qualify* a claim means to restrict or add conditions to it.',
+          'Adding “under ideal conditions” restricts the scope of the claim, i.e., **limited the circumstances in which the claim applies**. Correct option: **(A)**.'
+        ),
+        qItem(2, 'Verbal Aptitude', 'Parts of Speech', M1, N1,
+          'Choose the correct word. “The revised bus service will ______ residents who travel before sunrise.”',
+          ['beneficial', 'beneficiary', 'benefit', 'beneficially'], 2,
+          '',
+          'After the modal auxiliary “will,” a base-form transitive verb is required.',
+          'Only **benefit** is a verb that fits “will ______ residents.” Correct option: **(C)**.'
+        ),
+        qItem(3, 'Quantitative Aptitude', 'Algebraic Word Problem', M1, N1,
+          'The sum of two numbers is $54$. One is twice the other. What is their difference?',
+          ['27', '18', '12', '9'], 1,
+          '$$x + 2x = 54 \\implies 3x = 54 \\implies x = 18,\\quad 2x - x = x = 18$$',
+          'Let the numbers be $x$ and $2x$; their difference is $2x - x = x$.',
+          '$3x = 54 \\implies x = 18$. Difference $= 36 - 18 = 18$. Correct option: **(B)**.'
+        ),
+        qItem(4, 'Quantitative Aptitude', 'Divisibility', M1, N1,
+          'How many positive integers strictly between $20$ and $50$ are divisible by both $3$ and $4$?',
+          ['1', '2', '4', '3'], 3,
+          '$$\\operatorname{LCM}(3, 4) = 12 \\implies \\text{Multiples in }(20, 50):\\ 24, 36, 48$$',
+          'Numbers divisible by both $3$ and $4$ are multiples of $\\operatorname{LCM}(3,4)=12$.',
+          'Multiples of $12$ strictly between $20$ and $50$ are $24, 36, 48$ — that is **3** integers. Correct option: **(D)**.'
+        ),
+        qItem(5, 'Spatial Aptitude', 'Rotational Symmetry', M1, N1,
+          'An unmarked square is rotated in its own plane about its centre through $450^\\circ$ clockwise. Which single turn produces the same final position for **each original corner**?',
+          ['$90^\\circ$ clockwise', '$180^\\circ$ clockwise', '$90^\\circ$ anticlockwise', '$360^\\circ$ clockwise'], 0,
+          '$$450^\\circ = 360^\\circ + 90^\\circ \\equiv 90^\\circ\\text{ clockwise}$$',
+          'Reduce the rotation angle modulo $360^\\circ$ to preserve the exact position of every corner.',
+          '$450^\\circ - 360^\\circ = 90^\\circ$ clockwise. Correct option: **(A)**.'
+        ),
+        qItem(6, 'Quantitative Aptitude', 'Work & Time', M2, N2,
+          'Two typists together complete a document in $6$ hours at constant rates. The faster typist alone could complete it in $10$ hours. How long would the slower typist take alone?',
+          ['12 hours', '14 hours', '15 hours', '16 hours'], 2,
+          '$$\\frac{1}{t} = \\frac{1}{6} - \\frac{1}{10} = \\frac{5 - 3}{30} = \\frac{2}{30} = \\frac{1}{15}$$',
+          'Subtract the faster typist’s rate from the combined rate.',
+          'Slower typist’s rate $= \\frac{1}{6} - \\frac{1}{10} = \\frac{1}{15}$ per hour, so it takes **15 hours**. Correct option: **(C)**.'
+        ),
+        qItem(7, 'Verbal Aptitude', 'Para-jumbles', M2, N2,
+          'Four sentences describe the repair of a musical instrument.\n\nP. That test revealed that one string still slipped.\nQ. The player then tested all four strings.\nR. After the loose peg was tightened, the string held its pitch.\nS. A new set of strings was fitted to the instrument.\n\nWhich order gives the clearest account?',
+          ['Q, P, S, R', 'S, Q, P, R', 'S, P, R, Q', 'P, S, Q, R'], 1,
+          '',
+          'Follow the chronological sequence: fitting strings (S) $\\to$ testing (Q) $\\to$ test result (P) $\\to$ fix (R).',
+          'S introduces the new strings, Q (“then tested”) follows S, P (“That test”) refers to Q, and R resolves P. Order: **S, Q, P, R**. Correct option: **(B)**.'
+        ),
+        qItem(8, 'Quantitative Aptitude', 'Probability & Linear Equations', M2, N2,
+          'A bag contains ₹2 coins and ₹5 coins. There are $16$ coins worth ₹53 altogether. If one coin is chosen at random, what is the probability of choosing a ₹5 coin?',
+          ['$\\dfrac{9}{16}$', '$\\dfrac{5}{16}$', '$\\dfrac{1}{2}$', '$\\dfrac{7}{16}$'], 3,
+          '$$x + y = 16,\\quad 2x + 5y = 53 \\implies 2(16-y)+5y = 53 \\implies 3y = 21 \\implies y = 7$$',
+          'Solve for the number of ₹5 coins ($y$) and divide by $16$.',
+          '$3y = 53 - 32 = 21 \\implies y = 7$. Probability $= \\dfrac{7}{16}$. Correct option: **(D)**.'
+        ),
+        qItem(9, 'Spatial Aptitude', '3D Packing', M2, N2,
+          'A solid rectangular brick measures $2\\ \\mathrm{cm}\\times3\\ \\mathrm{cm}\\times6\\ \\mathrm{cm}$. Identical bricks are packed without gaps into a cube of side $6\\ \\mathrm{cm}$. How many bricks fill the cube?',
+          ['6', '8', '12', '18'], 0,
+          '$$\\text{Bricks} = \\frac{6^3}{2 \\times 3 \\times 6} = \\frac{216}{36} = 6$$',
+          'Since $2$, $3$, and $6$ all divide $6$, bricks pack cleanly with no gaps.',
+          'Volume of cube $= 216\\ \\mathrm{cm^3}$; volume of one brick $= 36\\ \\mathrm{cm^3}$. Number of bricks $= 216/36 = 6$. Correct option: **(A)**.'
+        ),
+        qItem(10, 'Quantitative Aptitude', 'Quadratic Equations', M2, N2,
+          'A number machine subtracts $2$ from its input and then squares the result. Two different real inputs give the output $49$. What is the sum of those inputs?',
+          ['0', '2', '4', '14'], 2,
+          '$$(x - 2)^2 = 49 \\implies x - 2 = \\pm 7 \\implies x = 9 \\text{ or } x = -5$$',
+          'Solve $(x - 2)^2 = 49$ for both roots and add them.',
+          'The two inputs are $2 + 7 = 9$ and $2 - 7 = -5$. Their sum is $9 + (-5) = 4$. Correct option: **(C)**.'
+        )
+      ]
+    },
+
+    // =========================================================================
+    // MOCK TEST 15
+    // =========================================================================
+    'gate-ga-mock-2027__mock-15': {
+      testNo: 15,
+      title: 'GATE GA Mock Test 15',
+      durationMin: 25,
+      questions: [
+        qItem(1, 'Verbal Aptitude', 'Vocabulary', M1, N1,
+          '“The path was *barely* visible in the mist.” Which description best fits the sentence?',
+          [
+            'The path was easy to see.',
+            'The path could just be seen.',
+            'The path was entirely invisible.',
+            'The path had no surface covering.'
+          ], 1,
+          '',
+          '*Barely* means only just, almost not.',
+          '“Barely visible” means **the path could just be seen**. Correct option: **(B)**.'
+        ),
+        qItem(2, 'Verbal Aptitude', 'Grammar & Connectors', M1, N1,
+          'Choose the expression that completes the sentence. “The panel objected to the proposal on the grounds ______ it would increase the waiting time.”',
+          ['which', 'what', 'whose', 'that'], 3,
+          '',
+          '“On the grounds that …” introduces an appositive clause explaining the reason.',
+          'The standard idiom is “on the grounds **that** …”. Correct option: **(D)**.'
+        ),
+        qItem(3, 'Quantitative Aptitude', 'Profit & Loss', M1, N1,
+          'A shop buys an item for ₹480 and sells it for ₹540. What is the profit as a percentage of the **purchase price**?',
+          ['$12.5\\%$', '$11.1\\%$', '$15\\%$', '$20\\%$'], 0,
+          '$$\\text{Profit\\%} = \\frac{540 - 480}{480} \\times 100\\% = \\frac{60}{480} \\times 100\\% = 12.5\\%$$',
+          'Divide the profit by the cost (purchase) price and multiply by $100\\%$.',
+          'Profit $= 540 - 480 = 60$. Percentage $= \\frac{60}{480} \\times 100\\% = \\frac{1}{8} \\times 100\\% = 12.5\\%$. Correct option: **(A)**.'
+        ),
+        qItem(4, 'Quantitative Aptitude', 'Geometric Series', M1, N1,
+          'The first term of a series is $18$. Each subsequent term is one-third of the preceding term. What is the sum of the first three terms?',
+          ['24', '25', '26', '27'], 2,
+          '$$18 + 6 + 2 = 26$$',
+          'Compute the first three terms by dividing by $3$ twice, then sum.',
+          'Terms are $18$, $18/3 = 6$, and $6/3 = 2$. Sum $= 18 + 6 + 2 = 26$. Correct option: **(C)**.'
+        ),
+        qItem(5, 'Spatial Aptitude', 'Displacement', M1, N1,
+          'A walker travels $6$ blocks east, $2$ blocks north, $6$ blocks west and $5$ blocks south. Where does the walker finish relative to the starting point?',
+          ['7 blocks south', '3 blocks south', '3 blocks north', '1 block west'], 1,
+          '$$\\Delta x = 6 - 6 = 0,\\quad \\Delta y = 2 - 5 = -3$$',
+          'Sum the east-west and north-south displacements separately.',
+          'East-west: $6 - 6 = 0$. North-south: $2 - 5 = -3$, i.e., **3 blocks south**. Correct option: **(B)**.'
+        ),
+        qItem(6, 'Quantitative Aptitude', 'Integer Partitions', M2, N2,
+          'A carton contains $12$ cups. A seller wants to pack all the cups into smaller boxes, using only boxes that hold exactly $2$ cups or exactly $3$ cups. Each box used must be full, and at least one box of each size must be used. How many boxes will the seller use?',
+          ['4', '6', '7', '5'], 3,
+          '$$2x + 3y = 12,\\quad x \\ge 1,\\ y \\ge 1 \\implies x = 3,\\ y = 2 \\implies x + y = 5$$',
+          'Solve $2x + 3y = 12$ in positive integers.',
+          'Since $3y$ must be even and $3y < 12$, the only positive integer solution is $y = 2$, giving $2x = 6 \\implies x = 3$. Total boxes $= 3 + 2 = 5$. Correct option: **(D)**.'
+        ),
+        qItem(7, 'Quantitative Aptitude', 'Mensuration (Circles)', M2, N2,
+          'A circular badge has an outer radius of $5\\ \\mathrm{cm}$. A border of uniform width $1\\ \\mathrm{cm}$ runs around its inside edge. What fraction of the badge’s area is occupied by the border?',
+          ['$\\dfrac{9}{25}$', '$\\dfrac{1}{5}$', '$\\dfrac{4}{25}$', '$\\dfrac{16}{25}$'], 0,
+          '$$\\frac{\\pi(5^2 - 4^2)}{\\pi(5^2)} = \\frac{25 - 16}{25} = \\frac{9}{25}$$',
+          'The inner unbordered circle has radius $5 - 1 = 4\\ \\mathrm{cm}$.',
+          'Fraction $= \\frac{5^2 - 4^2}{5^2} = \\frac{9}{25}$. Correct option: **(A)**.'
+        ),
+        qItem(8, 'Analytical Aptitude', 'Deductive Logic', M2, N2,
+          'An announcement says, “The morning train will stop at Hill Road on weekdays except when track repairs are in progress.” Assume that today is a weekday and the stated exception is the only one. The train passed Hill Road without stopping. What follows?',
+          [
+            'The train was running late.',
+            'No passengers were waiting.',
+            'Track repairs were in progress.',
+            'Hill Road had been removed permanently from the route.'
+          ], 2,
+          '',
+          'Since it is a weekday and the only exception to stopping is track repairs, not stopping implies track repairs were in progress.',
+          'By elimination of any other exception, **Track repairs were in progress.** Correct option: **(C)**.'
+        ),
+        qItem(9, 'Quantitative Aptitude', 'Mean & Median', M2, N2,
+          'A researcher lists six observations in increasing order. The two middle observations are $14$ and $20$. A correction increases the largest observation by $12$ and leaves the rankings unchanged. By how much do the mean and median increase?',
+          [
+            'Mean by 12, median by 0',
+            'Mean by 2, median by 0',
+            'Mean by 2, median by 6',
+            'Mean by 0, median by 2'
+          ], 1,
+          '$$\\Delta\\text{Mean} = \\frac{12}{6} = 2,\\quad \\Delta\\text{Median} = 0$$',
+          'Increasing the sum of $6$ values by $12$ increases the mean by $12/6$; since the middle two values are unchanged, the median is unchanged.',
+          'Mean increases by $12/6 = 2$; median remains $(14+20)/2 = 17$ (increase $= 0$). Correct option: **(B)**.'
+        ),
+        qItem(10, 'Analytical Aptitude', 'State Transitions', M2, N2,
+          'Three switches P, Q and R are initially off. Operation X reverses the states of P and Q. Operation Y reverses the states of Q and R. After X, Y and X are performed in that order, which switches are on?',
+          ['P only', 'P and R only', 'All three', 'Q and R only'], 3,
+          '$$(0,0,0) \\xrightarrow{X} (1,1,0) \\xrightarrow{Y} (1,0,1) \\xrightarrow{X} (0,1,1)$$',
+          'Toggle each switch modulo 2: P is toggled twice (off), Q is toggled three times (on), R is toggled once (on).',
+          'Initial: $(\\text{off}, \\text{off}, \\text{off})$. After X: $(\\text{on}, \\text{on}, \\text{off})$. After Y: $(\\text{on}, \\text{off}, \\text{on})$. After X: $(\\text{off}, \\text{on}, \\text{on})$. Thus **Q and R only** are on. Correct option: **(D)**.'
+        )
+      ]
+    },
+
+    // =========================================================================
+    // MOCK TEST 16
+    // =========================================================================
+    'gate-ga-mock-2027__mock-16': {
+      testNo: 16,
+      title: 'GATE GA Mock Test 16',
+      durationMin: 25,
+      questions: [
+        qItem(1, 'Verbal Aptitude', 'Vocabulary', M1, N1,
+          '“The extra bus made the old shuttle service *redundant*.” Which meaning fits the sentence?',
+          ['More frequent', 'More expensive', 'No longer needed', 'Temporarily delayed'], 2,
+          '',
+          '*Redundant* means superfluous or no longer needed because something else performs the function.',
+          'The extra bus replaced the need for the old shuttle, making it **no longer needed**. Correct option: **(C)**.'
+        ),
+        qItem(2, 'Verbal Aptitude', 'Subject-Verb Agreement', M1, N1,
+          'Choose the grammatically correct sentence.',
+          [
+            'Each of the two doors has a separate key.',
+            'Each of the two doors have a separate key.',
+            'Each of the two door has a separate key.',
+            'Each of the two doors having a separate key.'
+          ], 0,
+          '',
+          '“Each of + plural noun” takes a singular verb (*has*).',
+          '“Each of the two doors **has** a separate key” has both the plural noun “doors” and singular verb “has.” Correct option: **(A)**.'
+        ),
+        qItem(3, 'Quantitative Aptitude', 'Fractions & Decimals', M1, N1,
+          'The decimal expansion of $\\dfrac{3}{8}$ is multiplied by $100$. What is the result?',
+          ['$3.75$', '$0.375$', '$375$', '$37.5$'], 3,
+          '$$\\frac{3}{8} \\times 100 = 0.375 \\times 100 = 37.5$$',
+          'Convert $\\frac{3}{8}$ to $0.375$ and multiply by $100$.',
+          '$\\frac{3}{8} = 0.375$, and $0.375 \\times 100 = 37.5$. Correct option: **(D)**.'
+        ),
+        qItem(4, 'Quantitative Aptitude', 'Perimeter & Polygons', M1, N1,
+          'A wire of length $36\\ \\mathrm{cm}$ is bent into an equilateral triangle. It is then straightened and bent into a square. How much shorter is one side of the square than one side of the triangle?',
+          ['$2\\ \\mathrm{cm}$', '$3\\ \\mathrm{cm}$', '$4\\ \\mathrm{cm}$', '$6\\ \\mathrm{cm}$'], 1,
+          '$$s_{\\triangle} = \\frac{36}{3} = 12\\ \\mathrm{cm},\\quad s_{\\square} = \\frac{36}{4} = 9\\ \\mathrm{cm}$$',
+          'Divide the perimeter $36\\ \\mathrm{cm}$ by $3$ for the triangle and by $4$ for the square.',
+          'Difference $= 12 - 9 = 3\\ \\mathrm{cm}$. Correct option: **(B)**.'
+        ),
+        qItem(5, 'Analytical Aptitude', 'Calendar / Days', M1, N1,
+          'If yesterday was two days before Friday, what day is tomorrow?',
+          ['Wednesday', 'Thursday', 'Friday', 'Saturday'], 2,
+          '',
+          'Two days before Friday is Wednesday; if yesterday was Wednesday, today is Thursday, so tomorrow is Friday.',
+          'Yesterday = Wednesday $\\implies$ Today = Thursday $\\implies$ Tomorrow = **Friday**. Correct option: **(C)**.'
+        ),
+        qItem(6, 'Quantitative Aptitude', 'Speed, Time & Distance', M2, N2,
+          'A train $150\\ \\mathrm{m}$ long passes a stationary observer in $10$ seconds. At the same constant speed, it takes $22$ seconds to pass a platform completely. What is the platform’s length?',
+          ['$180\\ \\mathrm{m}$', '$150\\ \\mathrm{m}$', '$220\\ \\mathrm{m}$', '$330\\ \\mathrm{m}$'], 0,
+          '$$v = \\frac{150}{10} = 15\\ \\mathrm{m/s},\\quad 150 + L = 15 \\times 22 = 330 \\implies L = 180\\ \\mathrm{m}$$',
+          'Find the train’s speed from passing the observer, then use total distance $= L_{\\text{train}} + L_{\\text{platform}}$.',
+          'Speed $= 150/10 = 15\\ \\mathrm{m/s}$. In $22$ s, train covers $15 \\times 22 = 330\\ \\mathrm{m}$. Platform length $= 330 - 150 = 180\\ \\mathrm{m}$. Correct option: **(A)**.'
+        ),
+        qItem(7, 'Quantitative Aptitude', 'Age Problems', M2, N2,
+          'The sum of the ages of a parent and child is $50$ years. Five years ago, the parent was four times as old as the child. What is the child’s present age?',
+          ['10 years', '11 years', '12 years', '13 years'], 3,
+          '$$P + C = 50,\\quad P - 5 = 4(C - 5)$$',
+          'Five years ago, the sum of their ages was $50 - 10 = 40$, split in the ratio $4:1$.',
+          'Five years ago: $4(C-5) + (C-5) = 40 \\implies 5(C-5) = 40 \\implies C - 5 = 8 \\implies C = 13$ years. Correct option: **(D)**.'
+        ),
+        qItem(8, 'Quantitative Aptitude', 'Probability', M2, N2,
+          'A coin is tossed three times. All eight ordered outcomes are equally likely. What is the probability that the **first and last** tosses give the same result?',
+          ['$\\dfrac{1}{4}$', '$\\dfrac{1}{2}$', '$\\dfrac{3}{8}$', '$\\dfrac{3}{4}$'], 1,
+          '$$P(\\text{1st} = \\text{3rd}) = \\frac{4}{8} = \\frac{1}{2}$$',
+          'The first and third tosses match in HHH, HTH, TTT, THT ($4$ out of $8$ outcomes).',
+          '$4$ favourable outcomes out of $8$ gives $\\dfrac{4}{8} = \\dfrac{1}{2}$. Correct option: **(B)**.'
+        ),
+        qItem(9, 'Analytical Aptitude', 'Sufficiency & Logic', M2, N2,
+          'A theatre has two entrances. Everyone who entered through the east entrance received a green slip. Green slips were also available at the information desk after entry. A visitor is holding a green slip. Which additional fact is sufficient to conclude that the visitor used the east entrance? Assume these were the only two sources of green slips and nobody transferred a slip.',
+          [
+            'The information desk was open.',
+            'The visitor entered before noon.',
+            'The visitor did not collect a slip from the information desk.',
+            'Some visitors used the west entrance.'
+          ], 2,
+          '',
+          'With only two possible sources of green slips, ruling out one source forces the other.',
+          'If the visitor holds a green slip and **did not collect a slip from the information desk**, the only remaining source is the east entrance. Correct option: **(C)**.'
+        ),
+        qItem(10, 'Spatial Aptitude', '3D Surface Area', M2, N2,
+          'Two solid cubes of side $3\\ \\mathrm{cm}$ are joined along one complete face. How many square centimetres of the **combined original surface area** become hidden inside the new solid?',
+          ['$18\\ \\mathrm{cm^2}$', '$9\\ \\mathrm{cm^2}$', '$27\\ \\mathrm{cm^2}$', '$36\\ \\mathrm{cm^2}$'], 0,
+          '$$\\text{Hidden area} = 2 \\times (3 \\times 3) = 18\\ \\mathrm{cm^2}$$',
+          'Joining two cubes along one face hides one face of each cube (two faces total).',
+          'Area of one face $= 3^2 = 9\\ \\mathrm{cm^2}$. Two faces are hidden, so $2 \\times 9 = 18\\ \\mathrm{cm^2}$. Correct option: **(A)**.'
+        )
+      ]
+    },
+
+    // =========================================================================
+    // MOCK TEST 17
+    // =========================================================================
+    'gate-ga-mock-2027__mock-17': {
+      testNo: 17,
+      title: 'GATE GA Mock Test 17',
+      durationMin: 25,
+      questions: [
+        qItem(1, 'Verbal Aptitude', 'Phrasal Verbs', M1, N1,
+          '“The second experiment *bore out* the team’s prediction.” What did the second experiment do?',
+          [
+            'Delayed the prediction',
+            'Supplied evidence supporting the prediction',
+            'Replaced the prediction with a new one',
+            'Made the prediction harder to understand'
+          ], 1,
+          '',
+          'To *bear out* a claim or prediction means to confirm or support it with evidence.',
+          '*Bore out* means **supplied evidence supporting the prediction**. Correct option: **(B)**.'
+        ),
+        qItem(2, 'Verbal Aptitude', 'Confusable Words', M1, N1,
+          'Choose the correct pair. “The committee will ______ the proposal. Its decision may ______ the opening date.”',
+          ['except, effect', 'accept, effect', 'except, affect', 'accept, affect'], 3,
+          '',
+          '*Accept* means to approve/receive; *affect* is the verb meaning to influence.',
+          '“will **accept** the proposal” and “may **affect** the opening date.” Correct option: **(D)**.'
+        ),
+        qItem(3, 'Quantitative Aptitude', 'Logarithms', M1, N1,
+          'If $\\log_2 x = 5$, what is $\\log_2(x/4)$?',
+          ['3', '1', '5', '7'], 0,
+          '$$\\log_2\\!\\left(\\frac{x}{4}\\right) = \\log_2 x - \\log_2 4 = 5 - 2 = 3$$',
+          'Use the quotient rule $\\log_b(a/c) = \\log_b a - \\log_b c$.',
+          '$\\log_2(x/4) = \\log_2 x - \\log_2 4 = 5 - 2 = 3$. Correct option: **(A)**.'
+        ),
+        qItem(4, 'Quantitative Aptitude', 'Linear Equations', M1, N1,
+          'A $40\\ \\mathrm{cm}$ ribbon is cut once. The longer piece is $8\\ \\mathrm{cm}$ longer than the shorter piece. What is the length of the shorter piece?',
+          ['$12\\ \\mathrm{cm}$', '$14\\ \\mathrm{cm}$', '$16\\ \\mathrm{cm}$', '$18\\ \\mathrm{cm}$'], 2,
+          '$$s + (s + 8) = 40 \\implies 2s = 32 \\implies s = 16\\ \\mathrm{cm}$$',
+          'Let the shorter piece be $s$; then the longer piece is $s + 8$.',
+          '$2s + 8 = 40 \\implies 2s = 32 \\implies s = 16\\ \\mathrm{cm}$. Correct option: **(C)**.'
+        ),
+        qItem(5, 'Spatial Aptitude', 'Mirror Reversal', M1, N1,
+          'A stamp makes an impression that reverses left and right. To print the word **INK**, what must the order of the three letters be from left to right on the stamping surface, viewed directly? Consider only letter order.',
+          ['IKN', 'KNI', 'NKI', 'KIN'], 1,
+          '',
+          'Left-right reversal reverses the sequence of letters from INK to KNI.',
+          'Reversing the letter order of **INK** gives **KNI**. Correct option: **(B)**.'
+        ),
+        qItem(6, 'Quantitative Aptitude', 'Mixtures & Alligation', M2, N2,
+          'A farmer mixes grain costing ₹32 per kilogram with grain costing ₹44 per kilogram. How many kilograms of the costlier grain must be included in a $30\\ \\mathrm{kg}$ mixture costing ₹40 per kilogram?',
+          ['10', '15', '18', '20'], 3,
+          '$$32(30 - x) + 44x = 40 \\times 30 \\implies 12x = 240 \\implies x = 20\\ \\mathrm{kg}$$',
+          'Set up the weighted-average cost equation for $x\\ \\mathrm{kg}$ of the ₹44/kg grain.',
+          '$960 - 32x + 44x = 1200 \\implies 12x = 240 \\implies x = 20$. Correct option: **(D)**.'
+        ),
+        qItem(7, 'Quantitative Aptitude', '1D Coordinate Geometry', M2, N2,
+          'On a straight road, villages A, B and C occur in that order. A milestone at B gives the distances to A and C as $14\\ \\mathrm{km}$ and $22\\ \\mathrm{km}$. Starting at B, how far and in which direction must a cyclist travel to be equally distant from A and C?',
+          ['4 km towards C', '4 km towards A', '8 km towards C', '8 km towards A'], 0,
+          '$$\\text{Total } AC = 14 + 22 = 36\\ \\mathrm{km},\\quad \\text{Midpoint from A} = 18\\ \\mathrm{km}$$',
+          'Place A at $0$, B at $14$, C at $36$; the midpoint of AC is at $18$.',
+          'The midpoint is at $18\\ \\mathrm{km}$ from A, which is $18 - 14 = 4\\ \\mathrm{km}$ from B towards C. Correct option: **(A)**.'
+        ),
+        qItem(8, 'Analytical Aptitude', 'Data Interpretation & Logic', M2, N2,
+          'A study compares the reading times of the same ten students before and after a change in page layout. The group’s **total** reading time falls. Which statement must be true?',
+          [
+            'Every student read faster after the change.',
+            'Exactly five students read faster.',
+            'At least one student took less time after the change.',
+            'The slowest student before the change became the fastest.'
+          ], 2,
+          '',
+          'If no student took less time, the total reading time could not decrease.',
+          'For the sum of $10$ times to decrease, **at least one student took less time after the change**. Correct option: **(C)**.'
+        ),
+        qItem(9, 'Quantitative Aptitude', 'Permutations', M2, N2,
+          'Three distinct letters are chosen from A, B, C and D and arranged in a row. How many arrangements contain A but do not begin with A?',
+          ['6', '12', '18', '24'], 1,
+          '$$\\text{Positions for A: } 2 \\times \\text{remaining 2 slots: } 3 \\times 2 = 12$$',
+          'Place A in either the 2nd or 3rd position ($2$ choices), then fill the remaining two positions from $\\{B,C,D\\}$.',
+          '$2 \\times (3 \\times 2) = 12$ arrangements. Correct option: **(B)**.'
+        ),
+        qItem(10, 'Quantitative Aptitude', 'Euclidean Algorithm', M2, N2,
+          'A machine shows a pair of positive integers. At each move, the larger integer is replaced by its difference from the smaller integer. The smaller integer is retained. Starting from $(18, 12)$, what is the first pair with equal entries?',
+          ['$(2,2)$', '$(3,3)$', '$(12,12)$', '$(6,6)$'], 3,
+          '$$(18, 12) \\to (6, 12) \\to (6, 6)$$',
+          'Apply the subtraction step until both numbers are equal (which equals $\\gcd(18,12)$).',
+          'Step 1: $18 - 12 = 6$, pair becomes $(6, 12)$. Step 2: $12 - 6 = 6$, pair becomes **$(6, 6)$**. Correct option: **(D)**.'
+        )
+      ]
+    },
+
+    // =========================================================================
+    // MOCK TEST 18
+    // =========================================================================
+    'gate-ga-mock-2027__mock-18': {
+      testNo: 18,
+      title: 'GATE GA Mock Test 18',
+      durationMin: 25,
+      questions: [
+        qItem(1, 'Verbal Aptitude', 'Vocabulary', M1, N1,
+          '“The author’s reply was *measured*, even though the criticism was harsh.” Here, *measured* most nearly means ______.',
+          [
+            'calm and carefully considered',
+            'expressed using numerical units',
+            'unusually lengthy',
+            'difficult to hear'
+          ], 0,
+          '',
+          'In describing a reply or tone, *measured* means restrained, calm, and deliberate.',
+          'The contrast with “harsh” confirms **calm and carefully considered**. Correct option: **(A)**.'
+        ),
+        qItem(2, 'Verbal Aptitude', 'Grammar & Usage', M1, N1,
+          'Choose the sentence in which *since* clearly gives a **reason**.',
+          [
+            'The station has stood here since 1980.',
+            'We have waited here since dawn.',
+            'Since the bridge is closed, we must take the ferry.',
+            'Three days have passed since the bridge reopened.'
+          ], 2,
+          '',
+          '*Since* can indicate time (“from then until now”) or cause (“because”).',
+          'In **(C)**, “Since the bridge is closed” means “Because the bridge is closed.” Correct option: **(C)**.'
+        ),
+        qItem(3, 'Quantitative Aptitude', 'Arithmetic Progression', M1, N1,
+          'A light flashes at times $0, 4, 8, 12, \\ldots$ seconds. How many flashes occur from $t = 0$ through $t = 60\\ \\mathrm{s}$, including both endpoints?',
+          ['14', '16', '15', '17'], 1,
+          '$$n = \\frac{60 - 0}{4} + 1 = 15 + 1 = 16$$',
+          'Count multiples of $4$ from $0$ to $60$ inclusive: $4k$ for $k = 0, 1, \\ldots, 15$.',
+          '$\\frac{60}{4} + 1 = 16$ flashes. Correct option: **(B)**.'
+        ),
+        qItem(4, 'Quantitative Aptitude', 'Linear Equations', M1, N1,
+          'A number is increased by $6$ and the result is divided by $3$. The final result is $9$. What was the original number?',
+          ['9', '15', '18', '21'], 3,
+          '$$\\frac{x + 6}{3} = 9 \\implies x + 6 = 27 \\implies x = 21$$',
+          'Reverse the operations: multiply $9$ by $3$, then subtract $6$.',
+          '$9 \\times 3 - 6 = 27 - 6 = 21$. Correct option: **(D)**.'
+        ),
+        qItem(5, 'Spatial Aptitude', '2D Rotation', M1, N1,
+          'A rectangular card has four different words printed along its four edges. Initially, **RAIN** is on the top edge and **WIND** is on the right edge. The card is rotated in its plane until **WIND** is on the top edge. Where is **RAIN** now?',
+          ['Left edge', 'Right edge', 'Bottom edge', 'Top edge'], 0,
+          '',
+          'Moving the right edge to the top edge is a $90^\\circ$ anticlockwise rotation.',
+          'Rotating $90^\\circ$ anticlockwise moves Top (**RAIN**) to the **Left edge**. Correct option: **(A)**.'
+        ),
+        qItem(6, 'Quantitative Aptitude', 'Weighted Averages', M2, N2,
+          'A ticket counter sells adult tickets for ₹80 and student tickets for ₹50. On Monday, it sold equal numbers of the two tickets. On Tuesday, it sold the same total number of tickets, but students bought three-quarters of them. By how much did the **average revenue per ticket** fall?',
+          ['₹5.00', '₹10.00', '₹7.50', '₹15.00'], 2,
+          '$$\\text{Mon avg} = \\frac{80+50}{2} = 65,\\quad \\text{Tue avg} = \\frac{1}{4}(80) + \\frac{3}{4}(50) = 20 + 37.50 = 57.50$$',
+          'Compute the weighted average price per ticket for each day and take the difference.',
+          'Fall $= 65.00 - 57.50 = \\text{₹}7.50$. Correct option: **(C)**.'
+        ),
+        qItem(7, 'Quantitative Aptitude', 'Probability', M2, N2,
+          'Three reviewers independently vote *yes* or *no* on an entry. The entry passes if it receives at least two *yes* votes. Reviewer P has already voted *yes*. For each of Q and R, either vote is equally likely. What is the probability that the entry passes?',
+          ['$\\dfrac{1}{2}$', '$\\dfrac{3}{4}$', '$\\dfrac{2}{3}$', '$\\dfrac{7}{8}$'], 1,
+          '$$P(\\text{at least one yes from Q, R}) = 1 - P(\\text{both no}) = 1 - \\frac{1}{4} = \\frac{3}{4}$$',
+          'Since P already voted *yes*, the entry passes unless both Q and R vote *no*.',
+          '$P(Q=\\text{no}, R=\\text{no}) = \\frac{1}{2}\\times\\frac{1}{2} = \\frac{1}{4}$, so $P(\\text{pass}) = 1 - \\frac{1}{4} = \\dfrac{3}{4}$. Correct option: **(B)**.'
+        ),
+        qItem(8, 'Quantitative Aptitude', 'Geometry & Algebra', M2, N2,
+          'A rectangle has a perimeter of $34\\ \\mathrm{cm}$ and a diagonal of $13\\ \\mathrm{cm}$. What is its area?',
+          ['$48\\ \\mathrm{cm^2}$', '$52\\ \\mathrm{cm^2}$', '$65\\ \\mathrm{cm^2}$', '$60\\ \\mathrm{cm^2}$'], 3,
+          '$$l + w = 17,\\quad l^2 + w^2 = 169 \\implies lw = \\frac{(l+w)^2 - (l^2+w^2)}{2} = \\frac{289 - 169}{2} = 60$$',
+          'Use $(l+w)^2 = l^2 + w^2 + 2lw$ to find the area $lw$.',
+          '$lw = \\frac{17^2 - 13^2}{2} = \\frac{289 - 169}{2} = 60\\ \\mathrm{cm^2}$. Correct option: **(D)**.'
+        ),
+        qItem(9, 'Quantitative Aptitude', 'Divisibility', M2, N2,
+          'An archive numbers its drawers consecutively from $1$. A visitor says, “The drawer I used has a number divisible by $3$ and by $5$, but not by $2$.” Which is the **smallest** drawer number greater than $20$ that fits the description?',
+          ['45', '30', '60', '75'], 0,
+          '$$\\text{Odd multiples of } 15:\\ 15, 45, 75, \\ldots$$',
+          'A number divisible by $3$ and $5$ is a multiple of $15$; not divisible by $2$ means it is odd.',
+          'Multiples of $15$ greater than $20$ are $30$ (even), **$45$** (odd), $60$ (even), $75$ (odd). Smallest is **45**. Correct option: **(A)**.'
+        ),
+        qItem(10, 'Spatial Aptitude', 'Paper Folding & Punching', M2, N2,
+          'A sheet is folded once so that its left half lies exactly over its right half. Two small holes are punched through both layers at different heights, away from the fold and edges. After unfolding, how many distinct straight lines **parallel to the fold** can pass through at least two hole centres if both punches were made at the same perpendicular distance from the fold?',
+          ['0', '1', '2', '4'], 2,
+          '',
+          'Unfolding creates two pairs of holes: one pair on the left half and one pair on the right half, each at the same distance from the fold.',
+          'The two holes on the right half share one vertical line parallel to the fold, and their two mirror images on the left half share a second vertical line parallel to the fold. Thus there are **2** such lines. Correct option: **(C)**.'
+        )
+      ]
+    },
+
+    // =========================================================================
+    // MOCK TEST 19
+    // =========================================================================
+    'gate-ga-mock-2027__mock-19': {
+      testNo: 19,
+      title: 'GATE GA Mock Test 19',
+      durationMin: 25,
+      questions: [
+        qItem(1, 'Verbal Aptitude', 'Vocabulary', M1, N1,
+          '“The proposal was rejected *outright*.” Which meaning best fits the sentence?',
+          [
+            'It was rejected by a narrow majority.',
+            'It was rejected completely.',
+            'It was rejected after an appeal.',
+            'It was rejected by an external reviewer.'
+          ], 1,
+          '',
+          '*Outright* as an adverb means completely, immediately, and without reservation.',
+          '“Rejected outright” means **it was rejected completely**. Correct option: **(B)**.'
+        ),
+        qItem(2, 'Verbal Aptitude', 'Conditionals (Subjunctive)', M1, N1,
+          'Choose the correct form. “If the instrument ______ more sensitive, it could detect the weaker signal.”',
+          ['has been', 'will be', 'is being', 'were'], 3,
+          '',
+          'A second-conditional counterfactual (“could detect”) uses the past subjunctive *were*.',
+          '“If the instrument **were** more sensitive, it could detect…” Correct option: **(D)**.'
+        ),
+        qItem(3, 'Quantitative Aptitude', 'Averages', M1, N1,
+          'Four positive numbers have a mean of $15$. A fifth number is added and the mean remains $15$. What is the fifth number?',
+          ['15', '12', '18', '20'], 0,
+          '$$\\text{New sum} - \\text{Old sum} = 5(15) - 4(15) = 15$$',
+          'Adding a value equal to the existing mean leaves the mean unchanged.',
+          'The fifth number must equal the mean, **$15$**. Correct option: **(A)**.'
+        ),
+        qItem(4, 'Quantitative Aptitude', 'Circular Counting', M1, N1,
+          'A half-turn on a circular dial moves a pointer from mark $3$ to mark $11$. The marks are equally spaced and numbered consecutively around the dial. How many marks are on the dial?',
+          ['8', '14', '16', '22'], 2,
+          '$$\\text{Half-turn} = 11 - 3 = 8\\text{ intervals} \\implies \\text{Total} = 2 \\times 8 = 16$$',
+          'A half-turn spans half the total number of intervals around the dial.',
+          'Half the dial is $11 - 3 = 8$ marks, so the full dial has $2 \\times 8 = 16$ marks. Correct option: **(C)**.'
+        ),
+        qItem(5, 'Analytical Aptitude', 'Letter Ordering', M1, N1,
+          'The letters in **SALT** are placed in alphabetical order. How many letters occupy the same position as in the original word?',
+          ['Zero', 'One', 'Two', 'Three'], 1,
+          '$$\\text{Original: S A L T}\\quad \\text{Alphabetical: A L S T}$$',
+          'Sort S, A, L, T alphabetically and compare position by position.',
+          'Comparing **S A L T** with **A L S T**, only **T** (4th position) stays in the same place. So **One** letter. Correct option: **(B)**.'
+        ),
+        qItem(6, 'Quantitative Aptitude', 'Arithmetic Series', M2, N2,
+          'A hall has $12$ rows. The first row has $14$ seats, and each successive row has $2$ more seats than the preceding row. How many seats are there altogether?',
+          ['276', '288', '312', '300'], 3,
+          '$$S_{12} = \\frac{12}{2}\\left[2(14) + (12-1)(2)\\right] = 6(28 + 22) = 6 \\times 50 = 300$$',
+          'Use the arithmetic series sum formula $S_n = \\frac{n}{2}[2a + (n-1)d]$.',
+          'With $a = 14, d = 2, n = 12$: $S_{12} = 6(28 + 22) = 300$. Correct option: **(D)**.'
+        ),
+        qItem(7, 'Quantitative Aptitude', 'Relative Speed', M2, N2,
+          'Two villages are $24\\ \\mathrm{km}$ apart. One cyclist leaves the first village at 8:00 a.m. at $6\\ \\mathrm{km/h}$. Another leaves the second village at 9:00 a.m. at $12\\ \\mathrm{km/h}$. They ride towards each other along the same road. At what time do they meet?',
+          ['10:00 a.m.', '9:30 a.m.', '10:20 a.m.', '10:30 a.m.'], 0,
+          '$$\\text{Remaining at 9:00 a.m.} = 24 - 6(1) = 18\\ \\mathrm{km},\\quad t = \\frac{18}{6 + 12} = 1\\ \\mathrm{h}$$',
+          'Account for the first cyclist’s $1$-hour head start, then divide the remaining distance by their combined speed.',
+          'By 9:00 a.m., the first cyclist covers $6\\ \\mathrm{km}$, leaving $18\\ \\mathrm{km}$. Combined speed $= 6 + 12 = 18\\ \\mathrm{km/h}$, so they meet $1$ hour later at **10:00 a.m.** Correct option: **(A)**.'
+        ),
+        qItem(8, 'Quantitative Aptitude', 'Permutations', M2, N2,
+          'A collector has five distinct stamps. She places one stamp on each of two envelopes addressed to two different people. One particular stamp must remain unused. How many different assignments are possible?',
+          ['6', '8', '12', '20'], 2,
+          '$$P(4, 2) = 4 \\times 3 = 12$$',
+          'Exclude the unused stamp, leaving $4$ distinct stamps to assign to $2$ distinct envelopes.',
+          '$4$ choices for the first envelope and $3$ for the second: $4 \\times 3 = 12$. Correct option: **(C)**.'
+        ),
+        qItem(9, 'Analytical Aptitude', 'Logical Deduction', M2, N2,
+          'A passage states, “The first edition contained a map. The map was removed from every copy of the second edition. Some copies of the first edition have since lost their maps.” A copy from one of these two editions has no map. Which conclusion follows?',
+          [
+            'It must belong to the second edition.',
+            'Either edition is possible.',
+            'It must belong to the first edition.',
+            'Its map must have been removed after purchase.'
+          ], 1,
+          '',
+          'Both editions have copies without maps (all second-edition copies, and some first-edition copies).',
+          'Because a mapless copy can come from either edition, **Either edition is possible.** Correct option: **(B)**.'
+        ),
+        qItem(10, 'Spatial Aptitude', '3D Geometry (Cubes)', M2, N2,
+          'A $12\\ \\mathrm{cm}$ cube is cut all the way through by three planes. The planes are mutually perpendicular, and each passes through the cube’s centre parallel to one pair of opposite faces. What is the **sum of the lengths of all 12 edges of one resulting piece**?',
+          ['$24\\ \\mathrm{cm}$', '$36\\ \\mathrm{cm}$', '$48\\ \\mathrm{cm}$', '$72\\ \\mathrm{cm}$'], 3,
+          '$$\\text{Each small cube has side } \\frac{12}{2} = 6\\ \\mathrm{cm} \\implies 12 \\times 6 = 72\\ \\mathrm{cm}$$',
+          'Three mutually perpendicular planes through the centre divide the $12\\ \\mathrm{cm}$ cube into $8$ cubes of side $6\\ \\mathrm{cm}$.',
+          'One resulting piece is a $6\\ \\mathrm{cm}$ cube, which has $12$ edges of length $6\\ \\mathrm{cm}$: $12 \\times 6 = 72\\ \\mathrm{cm}$. Correct option: **(D)**.'
+        )
+      ]
+    },
+
+    // =========================================================================
+    // MOCK TEST 20
+    // =========================================================================
+    'gate-ga-mock-2027__mock-20': {
+      testNo: 20,
+      title: 'GATE GA Mock Test 20',
+      durationMin: 25,
+      questions: [
+        qItem(1, 'Verbal Aptitude', 'Vocabulary & Logic', M1, N1,
+          'A reviewer writes, “The evidence is *consistent with* the claim.” Which interpretation is most accurate?',
+          [
+            'The evidence can fit the claim.',
+            'The evidence proves that no other claim can fit.',
+            'The evidence contradicts the claim.',
+            'The reviewer has withdrawn the claim.'
+          ], 0,
+          '',
+          '*Consistent with* means compatible with or not contradicting—it does not prove uniqueness.',
+          'The evidence does not contradict the claim, so **the evidence can fit the claim**. Correct option: **(A)**.'
+        ),
+        qItem(2, 'Verbal Aptitude', 'Parallel Comparisons', M1, N1,
+          'Select the sentence with the correct comparison.',
+          [
+            'The altitude of town P is higher than town Q.',
+            'The altitude of town P is higher than the people of town Q.',
+            'The altitude of town P is higher than that of town Q.',
+            'The altitude of town P is higher than those who live in town Q.'
+          ], 2,
+          '',
+          'Compare like with like: *altitude* of town P must be compared with *that* (the altitude) of town Q.',
+          'Only **(C)** properly compares “altitude of town P” with “**that** of town Q.” Correct option: **(C)**.'
+        ),
+        qItem(3, 'Quantitative Aptitude', 'Powers of 2', M1, N1,
+          'A positive integer $n$ satisfies $2^n < 40 < 2^{n+1}$. What is $n$?',
+          ['4', '5', '6', '7'], 1,
+          '$$2^5 = 32 < 40 < 64 = 2^6 \\implies n = 5$$',
+          'Find the consecutive powers of $2$ that bracket $40$.',
+          '$2^5 = 32 < 40 < 2^6 = 64$, so $n = 5$. Correct option: **(B)**.'
+        ),
+        qItem(4, 'Quantitative Aptitude', 'Intervals & Spacing', M1, N1,
+          'A measuring tape is marked every $2.5\\ \\mathrm{cm}$, starting at zero. What is the distance between the **third** and **ninth** marks, counting zero as the first mark?',
+          ['$12.5\\ \\mathrm{cm}$', '$17.5\\ \\mathrm{cm}$', '$20\\ \\mathrm{cm}$', '$15\\ \\mathrm{cm}$'], 3,
+          '$$(9 - 3) \\times 2.5 = 6 \\times 2.5 = 15\\ \\mathrm{cm}$$',
+          'Between the 3rd and 9th marks there are $9 - 3 = 6$ intervals of $2.5\\ \\mathrm{cm}$ each.',
+          '$6 \\times 2.5 = 15\\ \\mathrm{cm}$. Correct option: **(D)**.'
+        ),
+        qItem(5, 'Analytical Aptitude', 'Pigeonhole Principle', M1, N1,
+          'A box contains only white and black buttons. What is the smallest number of buttons that must be drawn without looking to guarantee that at least two have the same colour? Assume the box contains many buttons of each colour.',
+          ['3', '2', '4', '5'], 0,
+          '$$\\text{Colors} = 2 \\implies \\text{Draws needed} = 2 + 1 = 3$$',
+          'By the Pigeonhole Principle, with $2$ colours, drawing $3$ buttons guarantees at least two share a colour.',
+          'With $2$ buttons you could get one white and one black; the **3rd** button must match one of them. Correct option: **(A)**.'
+        ),
+        qItem(6, 'Quantitative Aptitude', 'Percentages & Discounts', M2, N2,
+          'A bookseller increases a book’s marked price by $20\\%$ and then gives a discount on the increased price. The final selling price is $90\\%$ of the original marked price. What discount was given on the increased price?',
+          ['10%', '20%', '25%', '30%'], 2,
+          '$$1.20(1 - d) = 0.90 \\implies 1 - d = \\frac{0.90}{1.20} = 0.75 \\implies d = 25\\%$$',
+          'Let the original price be $100$; increased price is $120$, final price is $90$.',
+          'Discount $= \\frac{120 - 90}{120} \\times 100\\% = \\frac{30}{120} \\times 100\\% = 25\\%$. Correct option: **(C)**.'
+        ),
+        qItem(7, 'Quantitative Aptitude', 'Mixtures & Concentration', M2, N2,
+          'A tank contains $24$ litres of a salt solution in which $25\\%$ of the volume is salt. Assuming volumes add, how much pure water must be added to reduce the salt concentration to $15\\%$?',
+          ['12 litres', '16 litres', '18 litres', '20 litres'], 1,
+          '$$\\text{Salt} = 0.25 \\times 24 = 6\\ \\mathrm{L},\\quad \\frac{6}{24 + w} = 0.15 \\implies 24 + w = 40 \\implies w = 16\\ \\mathrm{L}$$',
+          'The volume of salt remains constant at $6$ litres while pure water $w$ is added.',
+          '$0.15(24 + w) = 6 \\implies 24 + w = 40 \\implies w = 16$ litres. Correct option: **(B)**.'
+        ),
+        qItem(8, 'Quantitative Aptitude', 'Inclusion-Exclusion', M2, N2,
+          'A corridor has doors numbered $1$ through $40$. A caretaker marks every door whose number is a multiple of $4$ and every door whose number is a multiple of $6$. How many **different** doors receive a mark?',
+          ['10', '12', '16', '13'], 3,
+          '$$\\left\\lfloor\\frac{40}{4}\\right\\rfloor + \\left\\lfloor\\frac{40}{6}\\right\\rfloor - \\left\\lfloor\\frac{40}{12}\\right\\rfloor = 10 + 6 - 3 = 13$$',
+          'Use inclusion-exclusion with $\\operatorname{LCM}(4,6) = 12$.',
+          'Multiples of $4$: $10$. Multiples of $6$: $6$. Multiples of $12$: $3$. Total $= 10 + 6 - 3 = 13$. Correct option: **(D)**.'
+        ),
+        qItem(9, 'Quantitative Aptitude', 'Pythagorean Theorem', M2, N2,
+          'A square courtyard has side $10\\ \\mathrm{m}$. A person starts at one corner and walks $10\\ \\mathrm{m}$ along one side, then $5\\ \\mathrm{m}$ along the next side. What is the straight-line distance from the starting corner to the final position?',
+          ['$5\\sqrt{5}\\ \\mathrm{m}$', '$5\\sqrt{3}\\ \\mathrm{m}$', '$10\\sqrt{2}\\ \\mathrm{m}$', '$15\\ \\mathrm{m}$'], 0,
+          '$$d = \\sqrt{10^2 + 5^2} = \\sqrt{125} = 5\\sqrt{5}\\ \\mathrm{m}$$',
+          'The two legs of the walk are perpendicular ($10\\ \\mathrm{m}$ and $5\\ \\mathrm{m}$).',
+          '$d = \\sqrt{10^2 + 5^2} = \\sqrt{100 + 25} = \\sqrt{125} = 5\\sqrt{5}\\ \\mathrm{m}$. Correct option: **(A)**.'
+        ),
+        qItem(10, 'Analytical Aptitude', 'Propositional Logic', M2, N2,
+          'Three lights P, Q and R can each be on or off. A valid setting obeys all three conditions. If P is on, Q must be on. If Q is on, R must be off. At least two lights must be on. Which is the only valid setting?',
+          [
+            'P and R on, Q off',
+            'Q and R on, P off',
+            'P and Q on, R off',
+            'P, Q and R all on'
+          ], 2,
+          '',
+          'Check each condition: if Q is on, R must be off; with at least two lights on, P and Q must be on and R off.',
+          '(A) violates $P \\implies Q$. (B) and (D) violate $Q \\implies \\neg R$. Only **(C) P and Q on, R off** satisfies all three conditions. Correct option: **(C)**.'
+        )
+      ]
     }
   };
 })(window);
