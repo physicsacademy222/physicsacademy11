@@ -230,7 +230,7 @@
         { name: 'GA Section 2 (2-Mark)', maxAttemptableQuestions: 0, positiveMarks: 2, negativeMarks: 0.6667 }
       ],
       features: [
-        '20 GATE General Aptitude Mock Tests (01–05 Live, 06–20 Coming Soon)',
+        '20 GATE General Aptitude Mock Tests (01–10 Live, 11–20 Coming Soon)',
         'Verbal Aptitude',
         'Quantitative Aptitude',
         'Analytical Aptitude',
