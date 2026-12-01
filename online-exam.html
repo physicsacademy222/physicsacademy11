@@ -282,13 +282,36 @@
       line-height: 1.65;
       text-align: left;
     }
+
+    /* ── SET Physics 2027 Typography & Responsive Math Layout ── */
+    .q-text-set, #activeQText.q-text-set, .sol-q-text.q-text-set {
+      text-align: justify !important;
+      line-height: 1.82;
+    }
+    @media (max-width: 768px) {
+      .q-text-set, #activeQText.q-text-set, .sol-q-text.q-text-set {
+        text-align: left !important;
+      }
+    }
+    .q-text-set .q-inline-num { font-weight: 800; color: #0F172A; margin-right: 4px; }
+    .set-disp-wrap { overflow-x: auto; overflow-y: hidden; padding: 8px 2px; margin: 10px 0; text-align: center !important; max-width: 100%; }
+    .option-btn.opt-set-mode { align-items: flex-start !important; }
+    .option-btn.opt-set-mode .opt-ctrl { margin-top: 5px; flex-shrink: 0; }
+    .option-btn.opt-set-mode .opt-num { line-height: 1.65; flex-shrink: 0; }
+    .option-btn.opt-set-mode .opt-content { flex: 1; min-width: 0; line-height: 1.65; overflow-x: auto; overflow-y: hidden; }
+    .set-res-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    @media (max-width: 600px) {
+      .set-res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .option-btn.opt-set-mode { align-items: flex-start !important; }
+    }
     .katex { font-size: 1em; }
     .katex-display { font-size: 1.05em; }
     @media (max-width: 600px) {
       .katex { font-size: 0.92em; }
       #activeQText .katex-display, .q-text .katex-display { font-size: 0.88em; }
       .opt-content { font-size: 0.9rem; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
-      .option-btn { align-items: center !important; padding: 10px 12px !important; }
+      .option-btn:not(.opt-set-mode) { align-items: center !important; padding: 10px 12px !important; }
+      .option-btn.opt-set-mode { align-items: flex-start !important; padding: 10px 12px !important; }
     }
 
     /* ── CBT Question Palette Indicators ───────────────────────────────── */
@@ -859,17 +882,20 @@
 
         <!-- SET Card -->
         <div class="exam-card glass-card" style="--accent1:#4F46E5;--accent2:#7C3AED">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#4F46E5,#7C3AED)">SET &middot; 3 Hours</div>
-          <h3 class="exam-name">SET State Eligibility Test</h3>
-          <p class="exam-desc">State-level examination for lectureship and assistant professor qualification in physics.</p>
+          <div class="exam-tag" style="background:linear-gradient(135deg,#4F46E5,#7C3AED)">SET Physics &middot; 400 Marks</div>
+          <h3 class="exam-name">SET Physics 2027</h3>
+          <p class="exam-desc">Full 100-question State Eligibility Test examination divided into Part A (Questions 1&ndash;50) and Part B (Questions 51&ndash;100).</p>
           <ul class="exam-features">
-            <li><i data-lucide="check" width="14" height="14"></i> Paper I General + Paper II Physics</li>
-            <li><i data-lucide="check" width="14" height="14"></i> Zero Negative Marking Pattern</li>
-            <li><i data-lucide="check" width="14" height="14"></i> State Syllabi Aligned</li>
+            <li><i data-lucide="check" width="14" height="14"></i> 100 MCQs (a)&ndash;(d) &middot; Part A (200) + Part B (200)</li>
+            <li><i data-lucide="check" width="14" height="14"></i> Correct +4 | Wrong &minus;1 | Unanswered 0</li>
+            <li><i data-lucide="check" width="14" height="14"></i> Answer Review &amp; Part-wise Score Breakdown</li>
           </ul>
-          <button class="btn-exam" onclick="startExamSelection('SET Physics', 180, 100, 200, 0)" style="background:linear-gradient(135deg,#4F46E5,#7C3AED)">
-            Take SET Exam <i data-lucide="arrow-right" width="16" height="16"></i>
-          </button>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn-exam" onclick="startExamSelection('SET Physics 2027', 120, 100, 400, 0.25, 'set-physics-2027')" style="background:linear-gradient(135deg,#4F46E5,#7C3AED)">
+              SET Physics 2027 <i data-lucide="arrow-right" width="16" height="16"></i>
+            </button>
+            <div id="setCustomCardSlot" style="display:flex; flex-direction:column; gap:6px; font-size:0.82rem;"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -1151,7 +1177,8 @@
     <div class="result-content">
       <div style="text-align:center; margin-bottom:20px;">
         <span class="exam-tag" style="background:linear-gradient(135deg,#10B981,#06B6D4);">EXAMINATION SUBMITTED</span>
-        <h2 style="font-size:1.8rem; margin-top:12px;">Performance Scorecard</h2>
+        <div id="resExamTitle" style="font-family:'Poppins',sans-serif; font-weight:700; font-size:1.15rem; color:var(--accent-blue); margin-top:10px;"></div>
+        <h2 style="font-size:1.8rem; margin-top:6px;">Performance Scorecard</h2>
         <p style="color:var(--text-secondary); font-size:0.9rem;">Server-side validated scorecard for demonstration examination.</p>
       </div>
 
@@ -1285,6 +1312,8 @@
   <script src="js/gate2027-manager.js"></script>
   <script src="js/cuet-pg-2027-mock1.js"></script>
   <script src="js/cuet2027-manager.js"></script>
+  <script src="js/set-physics-2027.js"></script>
+  <script src="js/set2027-manager.js"></script>
   <script src="js/calculator.js"></script>
   <script src="js/app.js"></script>
   <script>
@@ -1302,7 +1331,8 @@
       window.jestPhysics2027Paper1,
       window.iitJam2027Paper1,
       window.gatePhysics2027Paper1,
-      window.cuetPg2027Mock1
+      window.cuetPg2027Mock1,
+      window.setPhysics2027
     ].forEach(p => { if (p) upsertExamPaper(p); });
     // ════════════════════════════════════════════════════════
     // ONLINE EXAM ENGINE SPECIFIC SCRIPT
@@ -1397,12 +1427,23 @@
       return pk === 'cuet-pg-2027-mock1' || pk === 'cuet-pg-2027-mock1-draft' || String(nm || '').includes('CUET PG Physics 2027');
     }
 
+    function isSetPaperActive(pk = currentPaperKey, nm = selectedExamName) {
+      return pk === 'set-physics-2027' || pk === 'set-physics-2027-draft' || String(nm || '').includes('SET Physics 2027');
+    }
+
+    function getLiveAttemptManager(pk = currentPaperKey, nm = selectedExamName) {
+      if (isSetPaperActive(pk, nm) && window.Set2027Manager) return Set2027Manager;
+      if (isCuetPaperActive(pk, nm) && window.Cuet2027Manager) return Cuet2027Manager;
+      return null;
+    }
+
     function persistLiveExamState() {
-      if (!isCuetPaperActive() || !window.Cuet2027Manager) return;
+      const mgr = getLiveAttemptManager();
+      if (!mgr) return;
       const cbt = document.getElementById('cbtInterface');
       if (!cbt || cbt.style.display === 'none') return;
       const fallbackEnd = Date.now() + Math.max(0, Number(typeof examTotalSeconds === 'number' ? examTotalSeconds : examDurationMin * 60)) * 1000;
-      Cuet2027Manager.saveLiveAttempt(currentPaperKey, {
+      mgr.saveLiveAttempt(currentPaperKey, {
         paperKey: currentPaperKey,
         examName: selectedExamName,
         durationMinutes: examDurationMin,
@@ -1417,14 +1458,16 @@
       try { localStorage.setItem('pa_active_paper_key', currentPaperKey); } catch (e) {}
     }
 
-    function restoreCuetLiveAttempt(saved) {
-      if (!saved || !window.Cuet2027Manager) return false;
+    function restoreLiveAttemptSession(saved) {
+      if (!saved) return false;
       const pk = saved.paperKey || currentPaperKey;
+      const isSet = isSetPaperActive(pk, saved.examName);
+      if (!getLiveAttemptManager(pk, saved.examName)) return false;
       startExamSelection(
-        saved.examName || 'CUET PG Physics 2027 — Mock Test 1',
-        saved.durationMinutes || 90,
-        saved.totalQuestions || 75,
-        saved.maxMarks || 300,
+        saved.examName || (isSet ? 'SET Physics 2027' : 'CUET PG Physics 2027 — Mock Test 1'),
+        saved.durationMinutes || (isSet ? 120 : 90),
+        saved.totalQuestions || (isSet ? 100 : 75),
+        saved.maxMarks || (isSet ? 400 : 300),
         0.25,
         pk
       );
@@ -1488,14 +1531,30 @@
       }
     }
 
+    function refreshSetCardUI() {
+      const slot = document.getElementById('setCustomCardSlot');
+      if (!slot || !window.Set2027Manager) return;
+      const qs = Set2027Manager.loadDraftQuestions();
+      const settings = Set2027Manager.loadSettings();
+      if (settings.isPublished && qs.length === 100) {
+        slot.innerHTML = `
+          <button type="button" class="btn-outline" style="width:100%; justify-content:center; padding:8px 12px; font-size:0.84rem; border-color:#4F46E5; color:#4338CA;" onclick="startExamSelection('SET Physics 2027', ${settings.durationMinutes || 120}, ${qs.length}, ${qs.length * 4}, 0.25, 'set-physics-2027-draft')">
+            Launch Custom SET Physics 2027 (${qs.length} Qs)
+          </button>
+          <a href="admin.html?sec=set2027" style="color:#4F46E5; font-weight:600; text-decoration:underline; text-align:center;">Manage SET Physics 2027 (${qs.length} of 100) &rarr;</a>`;
+      } else {
+        slot.innerHTML = `<a href="admin.html?sec=set2027" style="color:#4F46E5; font-weight:600; text-decoration:underline; text-align:center;">Manage SET Physics 2027 Draft (${qs.length} of 100) &rarr;</a>`;
+      }
+    }
+
     function startExamSelection(name, min, qCount, marks, neg, paperKey) {
       selectedExamName = name;
       examDurationMin = min;
       totalQuestionsCount = qCount;
       maxExamMarks = marks;
       negMarkRatio = neg;
-      currentPaperKey = paperKey || (name.includes('CSIR NET') ? 'csir-net-2027-mock1' : (name.includes('BARC') ? 'barc-physics-2027' : (name.includes('TIFR') ? 'tifr-physics-2027-paper1' : (name.includes('JEST Physics 2027') ? 'jest-physics-2027-paper1' : (name.includes('IIT JAM') ? 'iit-jam-2027-paper1' : (name.includes('GATE') ? 'gate-physics-2027-paper1' : (name.includes('CUET PG Physics 2027') ? 'cuet-pg-2027-mock1' : '')))))));
-      if (!isCuetPaperActive()) {
+      currentPaperKey = paperKey || (name.includes('CSIR NET') ? 'csir-net-2027-mock1' : (name.includes('BARC') ? 'barc-physics-2027' : (name.includes('TIFR') ? 'tifr-physics-2027-paper1' : (name.includes('JEST Physics 2027') ? 'jest-physics-2027-paper1' : (name.includes('IIT JAM') ? 'iit-jam-2027-paper1' : (name.includes('GATE') ? 'gate-physics-2027-paper1' : (name.includes('CUET PG Physics 2027') ? 'cuet-pg-2027-mock1' : (name.includes('SET Physics 2027') ? 'set-physics-2027' : ''))))))));
+      if (!isCuetPaperActive() && !isSetPaperActive()) {
         try { localStorage.removeItem('pa_active_paper_key'); } catch (e) {}
       }
 
@@ -1585,6 +1644,36 @@
         totalQuestionsCount = ds.totalQuestions || activeQuestionsList.length;
         maxExamMarks = ds.maxMarks || (totalQuestionsCount * 4);
         examDurationMin = ds.durationMinutes || 90;
+      } else if (currentPaperKey === 'set-physics-2027-draft' && window.Set2027Manager) {
+        const draftSettings = Set2027Manager.loadSettings();
+        const draftQs = Set2027Manager.loadDraftQuestions().map(Set2027Manager.stripKeyAndJustificationFields);
+        selectedExamName = 'SET Physics 2027';
+        examDurationMin = draftSettings.durationMinutes || 120;
+        activeQuestionsList = draftQs;
+        totalQuestionsCount = draftQs.length;
+        maxExamMarks = draftQs.length * 4;
+        if (draftQs.length === 0) {
+          if (instEmptyEl) {
+            instEmptyEl.style.display = 'block';
+            instEmptyEl.innerHTML = 'No questions in SET Physics 2027 draft yet (0 of 100). <a href="admin.html?sec=set2027" style="font-weight:700; text-decoration:underline; color:#92400E;">Open SET Physics 2027 Manager</a> to add Question 1.';
+          }
+          if (btnProceedEl) { btnProceedEl.disabled = true; btnProceedEl.style.opacity = '0.5'; }
+        } else if (!draftSettings.isPublished) {
+          if (instEmptyEl) {
+            instEmptyEl.style.display = 'block';
+            instEmptyEl.innerHTML = `SET Physics 2027 Draft Workspace: ${draftQs.length} of 100 questions loaded.`;
+          }
+        }
+      } else if ((currentPaperKey === 'set-physics-2027' || isSetPaperActive()) && (regPaper || window.setPhysics2027)?.questions) {
+        const ds = regPaper || window.setPhysics2027;
+        const cfgDur = window.Set2027Manager ? Set2027Manager.loadSettings().durationMinutes : 0;
+        activeQuestionsList = window.Set2027Manager
+          ? ds.questions.map(Set2027Manager.stripKeyAndJustificationFields)
+          : ds.questions;
+        selectedExamName = 'SET Physics 2027';
+        totalQuestionsCount = ds.totalQuestions || activeQuestionsList.length;
+        maxExamMarks = totalQuestionsCount * 4;
+        examDurationMin = cfgDur || ds.durationMinutes || 120;
       } else {
         activeQuestionsList = examQuestionsBank;
       }
@@ -1593,7 +1682,10 @@
       const isJamPaper = (currentPaperKey === 'iit-jam-2027-paper1' || name.includes('IIT JAM'));
       const isGatePaper = isGatePaperActive();
       const isCuetPaper = isCuetPaperActive();
-      document.getElementById('instExamBadge').textContent = isCuetPaper ? 'CUET PG · SCQP24' : (name.split(' ')[0] + ' ' + (name.split(' ')[1] || ''));
+      const isSetPaper = isSetPaperActive();
+      document.getElementById('instExamBadge').textContent = isCuetPaper
+        ? 'CUET PG · SCQP24'
+        : (isSetPaper ? 'SET Physics' : (name.split(' ')[0] + ' ' + (name.split(' ')[1] || '')));
       document.getElementById('instExamTitle').textContent = selectedExamName;
       document.getElementById('instDuration').textContent = examDurationMin + ' Minutes';
       document.getElementById('instMarks').textContent = isJestPaper ? '120 Raw Marks (100 Final Score)' : (maxExamMarks + ' Marks');
@@ -1641,6 +1733,19 @@
               <li><strong>Score Formula:</strong> <em>Score = 4 &times; Correct &minus; Incorrect</em> (maximum ${maxExamMarks} marks; signed score displayed without truncation).</li>
               <li><strong>Answer Confidentiality &amp; Auto-Save:</strong> Correct options and justifications remain excluded during the live test and appear after submission. Progress auto-saves across refreshes.</li>
             </ul>`;
+        } else if (isSetPaper) {
+          const partAQ = Math.min(50, totalQuestionsCount);
+          const partBQ = Math.max(0, totalQuestionsCount - 50);
+          instSchemeEl.style.display = 'block';
+          instSchemeEl.innerHTML = `
+            <div style="font-weight:700; color:#4338CA; margin-bottom:8px;">SET Physics 2027 &ndash; Examination Structure (${totalQuestionsCount} Questions &middot; ${maxExamMarks} Marks &middot; ${examDurationMin} Minutes):</div>
+            <div style="font-weight:700; font-size:0.95rem; color:#0F172A; background:rgba(79,70,229,0.08); border:1px solid rgba(79,70,229,0.22); padding:8px 12px; border-radius:6px; margin-bottom:8px;">Correct +4 | Wrong &minus;1 | Unanswered 0</div>
+            <ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:4px; font-size:0.88rem; color:var(--text-primary);">
+              <li><strong>Part A (Questions 1&ndash;50):</strong> ${partAQ} MCQs labelled <strong>(a)</strong>, <strong>(b)</strong>, <strong>(c)</strong>, and <strong>(d)</strong> &mdash; <strong>${partAQ * 4} Marks</strong>.</li>
+              <li><strong>Part B (Questions 51&ndash;100):</strong> ${partBQ} MCQs labelled <strong>(a)</strong>, <strong>(b)</strong>, <strong>(c)</strong>, and <strong>(d)</strong> &mdash; <strong>${partBQ * 4} Marks</strong> (continuous numbering 1&ndash;${totalQuestionsCount}).</li>
+              <li><strong>Final Score Calculation:</strong> <em>(4 &times; number of correct answers) &minus; number of wrong answers</em> out of ${maxExamMarks} marks; negative scores are preserved.</li>
+              <li><strong>Answer Key Confidentiality:</strong> Answer keys remain hidden during the examination and appear only after final submission.</li>
+            </ul>`;
         } else {
           instSchemeEl.style.display = 'none';
           instSchemeEl.innerHTML = '';
@@ -1684,6 +1789,14 @@
           }
         } else if (isCuetPaper) {
           tabsEl.innerHTML = `<button class="exam-tab-btn active" onclick="switchSection('Physics', 0)">Physics (Q.1&ndash;${totalQuestionsCount} &middot; +4/&minus;1)</button>`;
+        } else if (isSetPaper) {
+          if (totalQuestionsCount > 50) {
+            tabsEl.innerHTML = `
+              <button class="exam-tab-btn active" onclick="switchSection('Part A', 0)">Part A (Q.1&ndash;50 &middot; 200 Marks)</button>
+              <button class="exam-tab-btn" onclick="switchSection('Part B', 50)">Part B (Q.51&ndash;${totalQuestionsCount} &middot; 200 Marks)</button>`;
+          } else {
+            tabsEl.innerHTML = `<button class="exam-tab-btn active" onclick="switchSection('Part A', 0)">Part A (Q.1&ndash;${totalQuestionsCount})</button>`;
+          }
         } else if (currentPaperKey === 'csir-net-2027-mock1' || name.includes('CSIR NET')) {
           tabsEl.innerHTML = `
             <button class="exam-tab-btn active" onclick="switchSection('Part A: General Aptitude', 0)">Part A: General Aptitude (Q.1–20)</button>
@@ -1713,13 +1826,16 @@
       document.getElementById('instructionView').style.display = 'none';
       document.getElementById('selectionView').style.display = 'block';
       refreshGateCardUI();
+      refreshSetCardUI();
     }
 
     function proceedToExam() {
-      if ((isGatePaperActive() || isCuetPaperActive()) && totalQuestionsCount === 0) {
-        showToast(isCuetPaperActive()
-          ? 'No questions in CUET PG 2027 draft yet. Add questions in Admin -> CUET PG 2027 Manager.'
-          : 'No published questions available yet. Add questions in Admin -> GATE 2027 Manager.', 'error');
+      if ((isGatePaperActive() || isCuetPaperActive() || isSetPaperActive()) && totalQuestionsCount === 0) {
+        showToast(isSetPaperActive()
+          ? 'No questions in SET Physics 2027 draft yet. Add questions in Admin -> SET Physics 2027.'
+          : (isCuetPaperActive()
+            ? 'No questions in CUET PG 2027 draft yet. Add questions in Admin -> CUET PG 2027 Manager.'
+            : 'No published questions available yet. Add questions in Admin -> GATE 2027 Manager.'), 'error');
         return;
       }
       const checked = document.getElementById('instDeclaration').checked;
@@ -1752,13 +1868,14 @@
       const qList = (activeQuestionsList && activeQuestionsList.length > 0) ? activeQuestionsList : examQuestionsBank;
       const isGate = isGatePaperActive();
       const isCuet = isCuetPaperActive();
+      const isSet = isSetPaperActive();
       for (let i = 0; i < totalQuestionsCount; i++) {
         if (!preserveStatus || !studentStatus[i]) {
           studentStatus[i] = i === 0 ? 'unanswered' : 'not-visited';
         }
         const btn = document.createElement('button');
         btn.className = 'palette-btn ' + (i === 0 ? 'punans pcurrent' : 'pnv');
-        btn.textContent = ((isGate || isCuet) && qList[i]?.number) ? qList[i].number : (i + 1);
+        btn.textContent = ((isGate || isCuet || isSet) && qList[i]?.number) ? qList[i].number : (i + 1);
         btn.id = 'pBtn_' + i;
         btn.onclick = () => jumpToQuestion(i);
         grid.appendChild(btn);
@@ -1869,14 +1986,17 @@
       const qData = getActiveQuestionData(idx);
       const isGate = isGatePaperActive();
       const isCuet = isCuetPaperActive();
-      const qNum = ((isGate || isCuet) && qData.number) ? qData.number : (idx + 1);
+      const isSet = isSetPaperActive();
+      const qNum = ((isGate || isCuet || isSet) && qData.number) ? qData.number : (idx + 1);
 
       const qNoBadge = document.getElementById('activeQNo');
       if (qNoBadge) {
-        qNoBadge.style.display = (isGate || isCuet) ? 'none' : 'inline-flex';
+        qNoBadge.style.display = (isGate || isCuet || isSet) ? 'none' : 'inline-flex';
         qNoBadge.textContent = 'Q. ' + qNum;
       }
-      document.getElementById('activeQSubj').textContent = qData.subj || qData.part || 'Physics';
+      document.getElementById('activeQSubj').textContent = isSet
+        ? (qNum <= 50 ? 'Part A' : 'Part B')
+        : (qData.subj || qData.part || 'Physics');
       document.getElementById('activeQType').textContent = qData.type === 'NAT'
         ? 'Numerical Answer Type (NAT)'
         : (qData.type === 'MSQ' ? 'Multiple Select (MSQ)' : 'Single Choice (MCQ)');
@@ -1885,7 +2005,10 @@
       const qTextEl = document.getElementById('activeQText');
       qTextEl.classList.toggle('q-text-gate', isGate);
       qTextEl.classList.toggle('q-text-cuet', isCuet);
-      if (isCuet && window.Cuet2027Manager) {
+      qTextEl.classList.toggle('q-text-set', isSet);
+      if (isSet && window.Set2027Manager) {
+        qTextEl.innerHTML = Set2027Manager.formatSetQuestionHtml(qData.question || qData.q || '', qNum);
+      } else if (isCuet && window.Cuet2027Manager) {
         qTextEl.innerHTML = Cuet2027Manager.formatCuetQuestionHtml(qData.question || qData.q || '', qNum);
       } else if (isGate && window.Gate2027Manager) {
         qTextEl.innerHTML = Gate2027Manager.formatGateQuestionHtml(qData.question || qData.q || '', qNum);
@@ -1893,7 +2016,7 @@
         qTextEl.innerHTML = formatQuestionHtml(qData.question || qData.q || '');
       }
 
-      // Show marking rules at the start of each part/subsection for JEST 2027 & IIT JAM 2027
+      // Show marking rules at the start of each part/subsection for JEST 2027, IIT JAM 2027 & SET Physics 2027
       const partBanner = document.getElementById('partMarkingBanner');
       if (partBanner) {
         const isJest = (currentPaperKey === 'jest-physics-2027-paper1' || selectedExamName.includes('JEST Physics 2027'));
@@ -1920,6 +2043,11 @@
           } else {
             partBanner.innerHTML = '<strong>Section C (NAT) &mdash; Q51 to Q60</strong> &middot; Marking Rule: <strong>+2</strong> for a correct numerical answer, <strong>0</strong> otherwise (no negative marking).';
           }
+        } else if (isSet && (idx === 0 || idx === 49 || idx === 50)) {
+          partBanner.style.display = 'block';
+          partBanner.innerHTML = (qNum <= 50)
+            ? '<strong>Part A &mdash; Questions 1 to 50 (200 Marks)</strong> &middot; Correct +4 | Wrong &minus;1 | Unanswered 0.'
+            : '<strong>Part B &mdash; Questions 51 to 100 (200 Marks)</strong> &middot; Correct +4 | Wrong &minus;1 | Unanswered 0.';
         } else {
           partBanner.style.display = 'none';
           partBanner.innerHTML = '';
@@ -1937,6 +2065,9 @@
           sectionBtns.forEach((b, i) => b.classList.toggle('active', i === activeSecIdx));
         } else if (currentPaperKey === 'iit-jam-2027-paper1' || selectedExamName.includes('IIT JAM')) {
           const activeSecIdx = idx < 30 ? 0 : (idx < 40 ? 1 : 2);
+          sectionBtns.forEach((b, i) => b.classList.toggle('active', i === activeSecIdx));
+        } else if (isSet) {
+          const activeSecIdx = qNum <= 50 ? 0 : 1;
           sectionBtns.forEach((b, i) => b.classList.toggle('active', i === activeSecIdx));
         } else if (isGate && gateSectionOffsets.length > 1) {
           const curSec = qData.section || qData.part || 'Physics';
@@ -1979,20 +2110,21 @@
 
         const isMsq = qData.type === 'MSQ';
         const isJam = (currentPaperKey === 'iit-jam-2027-paper1' || selectedExamName.includes('IIT JAM'));
-        const showCtrl = isMsq || isJam || isGate || isCuet;
+        const showCtrl = isMsq || isJam || isGate || isCuet || isSet;
         const optButtons = optContainer.querySelectorAll('.option-btn');
         const optsArray = qData.options || qData.opts || [];
         const msqSelected = isMsq && Array.isArray(studentResponses[idx]) ? studentResponses[idx] : [];
-        const letters = isCuet ? ['a','b','c','d'] : ['A','B','C','D'];
+        const letters = (isCuet || isSet) ? ['a','b','c','d'] : ['A','B','C','D'];
 
         optButtons.forEach((btn, i) => {
           const isSelected = isMsq ? msqSelected.includes(i) : (studentResponses[idx] === i);
           btn.classList.toggle('selected', isSelected);
-          btn.classList.toggle('opt-gate-mode', isGate || isCuet);
+          btn.classList.toggle('opt-gate-mode', isGate || isCuet || isSet);
+          btn.classList.toggle('opt-set-mode', isSet);
           const lblEl = btn.querySelector('.opt-num');
           if (lblEl) {
-            lblEl.classList.toggle('opt-gate-lbl', isGate || isCuet);
-            lblEl.textContent = (isGate || isCuet) ? `(${letters[i]})` : letters[i];
+            lblEl.classList.toggle('opt-gate-lbl', isGate || isCuet || isSet);
+            lblEl.textContent = (isGate || isCuet || isSet) ? `(${letters[i]})` : letters[i];
           }
           const ctrl = btn.querySelector('.opt-ctrl');
           if (ctrl) {
@@ -2002,11 +2134,13 @@
           }
           const content = btn.querySelector('.opt-content');
           if (content && optsArray[i] !== undefined) {
-            content.innerHTML = (isCuet && window.Cuet2027Manager)
-              ? Cuet2027Manager.formatInlineHtml(optsArray[i])
-              : ((isGate && window.Gate2027Manager)
-                ? Gate2027Manager.formatGateInlineHtml(optsArray[i])
-                : normalizeMath(String(optsArray[i])));
+            content.innerHTML = (isSet && window.Set2027Manager)
+              ? Set2027Manager.formatInlineHtml(optsArray[i])
+              : ((isCuet && window.Cuet2027Manager)
+                ? Cuet2027Manager.formatInlineHtml(optsArray[i])
+                : ((isGate && window.Gate2027Manager)
+                  ? Gate2027Manager.formatGateInlineHtml(optsArray[i])
+                  : normalizeMath(String(optsArray[i]))));
           }
         });
       }
@@ -2263,11 +2397,12 @@
 
     function finishAndShowResult() {
       clearInterval(examInterval);
-      if (isCuetPaperActive() && window.Cuet2027Manager) {
-        const pk = currentPaperKey || 'cuet-pg-2027-mock1';
-        Cuet2027Manager.clearLiveAttempt(pk);
+      const liveMgr = getLiveAttemptManager();
+      if (liveMgr) {
+        const pk = currentPaperKey || (isSetPaperActive() ? 'set-physics-2027' : 'cuet-pg-2027-mock1');
+        liveMgr.clearLiveAttempt(pk);
         try { localStorage.removeItem('pa_active_paper_key'); } catch (e) {}
-        return Cuet2027Manager.resolvePaperKeys(pk)
+        return liveMgr.resolvePaperKeys(pk)
           .then(keysMap => _renderExamResultModal(keysMap || {}))
           .catch(err => {
             showToast('Could not load answer keys: ' + err.message, 'error');
@@ -2289,6 +2424,8 @@
     function _renderExamResultModal(resolvedKeysMap) {
       document.getElementById('cbtInterface').style.display = 'none';
       document.getElementById('resultModal').style.display = 'flex';
+      const resTitleEl = document.getElementById('resExamTitle');
+      if (resTitleEl) resTitleEl.textContent = selectedExamName || '';
 
       const qList = (activeQuestionsList && activeQuestionsList.length > 0) ? activeQuestionsList : examQuestionsBank;
       const isBarc = (currentPaperKey === 'barc-physics-2027' || selectedExamName.includes('BARC'));
@@ -2297,6 +2434,7 @@
       const isJam = (currentPaperKey === 'iit-jam-2027-paper1' || selectedExamName.includes('IIT JAM'));
       const isGate = isGatePaperActive();
       const isCuet = isCuetPaperActive();
+      const isSet = isSetPaperActive();
 
       let correct = 0;
       let incorrect = 0;
@@ -2353,6 +2491,13 @@
         sectionBreakdown = {
           'Physics': { title: 'Physics (SCQP24)', correct: 0, total: totalQuestionsCount, marksObtained: 0, thirds: 0, maxMarks: totalQuestionsCount * 4 }
         };
+      } else if (isSet) {
+        const partACnt = qList.filter((q, idx) => (Number(q.number || (idx + 1)) <= 50)).length;
+        const partBCnt = Math.max(0, totalQuestionsCount - partACnt);
+        sectionBreakdown = {
+          'Part A': { title: 'Part A (Questions 1–50)', correct: 0, total: partACnt, marksObtained: 0, thirds: 0, maxMarks: partACnt * 4 },
+          'Part B': { title: 'Part B (Questions 51–100)', correct: 0, total: partBCnt, marksObtained: 0, thirds: 0, maxMarks: partBCnt * 4 }
+        };
       } else {
         sectionBreakdown = {
           'Part A': { title: 'Part A: General Aptitude', correct: 0, total: 20, marksObtained: 0, thirds: 0, maxMarks: 40 },
@@ -2365,25 +2510,27 @@
 
       for (let i = 0; i < totalQuestionsCount; i++) {
         const q = qList[i % qList.length];
-        const qNum = ((isGate || isCuet) && q.number) ? q.number : (i + 1);
+        const qNum = ((isGate || isCuet || isSet) && q.number) ? q.number : (i + 1);
         const gateKey = isGate ? ((resolvedKeysMap && resolvedKeysMap[String(qNum)]) || {}) : null;
-        const cuetKey = isCuet ? ((resolvedKeysMap && (resolvedKeysMap[q.questionId] || resolvedKeysMap[q.id] || resolvedKeysMap[String(qNum)])) || {}) : null;
+        const cuetKey = (isCuet || isSet) ? ((resolvedKeysMap && (resolvedKeysMap[q.questionId] || resolvedKeysMap[q.id] || resolvedKeysMap[String(qNum)])) || {}) : null;
         const resp = studentResponses[i];
-        const defaultMark = isBarc ? 3 : (isTifr ? (i < 25 ? 3 : 5) : (isJest ? (i < 10 ? 1 : (i < 30 ? 3 : 5)) : (isJam ? (i < 10 ? 1 : (i < 40 ? 2 : (i < 50 ? 1 : 2))) : (isCuet ? 4 : 2.0))));
-        const defaultNeg  = (isBarc || isTifr || isCuet) ? 1 : (isJest ? (i < 10 ? 0.25 : (i < 30 ? 0.75 : 1.25)) : (isJam ? (i < 10 ? (1 / 3) : (i < 30 ? (2 / 3) : 0)) : (defaultMark * negMarkRatio)));
+        const defaultMark = isBarc ? 3 : (isTifr ? (i < 25 ? 3 : 5) : (isJest ? (i < 10 ? 1 : (i < 30 ? 3 : 5)) : (isJam ? (i < 10 ? 1 : (i < 40 ? 2 : (i < 50 ? 1 : 2))) : ((isCuet || isSet) ? 4 : 2.0))));
+        const defaultNeg  = (isBarc || isTifr || isCuet || isSet) ? 1 : (isJest ? (i < 10 ? 0.25 : (i < 30 ? 0.75 : 1.25)) : (isJam ? (i < 10 ? (1 / 3) : (i < 30 ? (2 / 3) : 0)) : (defaultMark * negMarkRatio)));
         const qMarksThirds = q.marksThirds !== undefined ? Number(q.marksThirds) : Math.round(Number(q.marks !== undefined ? q.marks : defaultMark) * 3);
         const qNegThirds   = q.negThirds !== undefined ? Number(q.negThirds) : Math.round(Number(q.negMarks !== undefined ? q.negMarks : defaultNeg) * 3);
         const qMark = (isJam || isGate) ? (qMarksThirds / 3) : Number(q.marks !== undefined ? q.marks : defaultMark);
         const qNeg  = (isJam || isGate) ? (qNegThirds / 3) : Number(q.negMarks !== undefined ? q.negMarks : defaultNeg);
         let correctIdx = isGate
           ? gateKey.correctIndex
-          : (isCuet
+          : ((isCuet || isSet)
             ? (cuetKey.correctIndex !== undefined
               ? cuetKey.correctIndex
               : (cuetKey.correctOptionId && Array.isArray(q.optionIds) ? q.optionIds.indexOf(cuetKey.correctOptionId) : (q.correctIndex !== undefined ? q.correctIndex : q.ans)))
             : (q.correctIndex !== undefined ? q.correctIndex : q.ans));
-        const optLabels = isCuet ? ['a','b','c','d'] : ['A','B','C','D'];
-        const part = isCuet ? (q.section || q.part || 'Physics') : (q.section || q.part || (isTifr ? (i < 25 ? 'Part A' : 'Part B') : (isJest ? (i < 10 ? 'Part A' : (i < 30 ? 'Part B' : 'Part C')) : (isJam ? (i < 30 ? 'Section A' : (i < 40 ? 'Section B' : 'Section C')) : (i < 20 ? 'Part A' : (i < 45 ? 'Part B' : 'Part C'))))));
+        const optLabels = (isCuet || isSet) ? ['a','b','c','d'] : ['A','B','C','D'];
+        const part = isSet
+          ? (qNum <= 50 ? 'Part A' : 'Part B')
+          : (isCuet ? (q.section || q.part || 'Physics') : (q.section || q.part || (isTifr ? (i < 25 ? 'Part A' : 'Part B') : (isJest ? (i < 10 ? 'Part A' : (i < 30 ? 'Part B' : 'Part C')) : (isJam ? (i < 30 ? 'Section A' : (i < 40 ? 'Section B' : 'Section C')) : (i < 20 ? 'Part A' : (i < 45 ? 'Part B' : 'Part C')))))));
 
         let status = 'unattempted';
         let isCorrect = false;
@@ -2392,7 +2539,7 @@
 
         if (hasValidResponse(resp)) {
           totalAttempted++;
-          if (isCuet) {
+          if (isCuet || isSet) {
             const selectedOptId = Array.isArray(q.optionIds) ? q.optionIds[resp] : null;
             isCorrect = (cuetKey && cuetKey.correctOptionId && selectedOptId)
               ? (selectedOptId === cuetKey.correctOptionId)
@@ -2504,8 +2651,8 @@
           : (d.qDelta < 0 ? ('\u2212' + fmtTrim(Math.abs(d.qDelta)) + ' Marks') : '0 Marks');
       };
 
-      // BARC, TIFR, JEST, IIT JAM, GATE, and CUET PG 2027 use exact signed arithmetic; CSIR NET floors at 0
-      const rawScoreExact = (isBarc || isTifr || isJest || isJam || isGate || isCuet)
+      // BARC, TIFR, JEST, IIT JAM, GATE, CUET PG 2027, and SET Physics 2027 use exact signed arithmetic
+      const rawScoreExact = (isBarc || isTifr || isJest || isJam || isGate || isCuet || isSet)
         ? ((isJam || isGate) ? (totalThirdsObtained / 3) : totalMarksObtained)
         : Math.max(0, totalMarksObtained);
       const jestFinalExact = (100 * rawScoreExact) / 120;
@@ -2516,7 +2663,7 @@
         ? jestFinalDisplay
         : ((isJam || isGate)
           ? formatJamMarks(totalThirdsObtained)
-          : ((isTifr || isCuet) ? (Number.isInteger(rawScoreExact) ? String(rawScoreExact) : rawScoreExact.toFixed(2)) : rawScoreExact.toFixed(2)));
+          : ((isTifr || isCuet || isSet) ? (Number.isInteger(rawScoreExact) ? String(rawScoreExact) : rawScoreExact.toFixed(2)) : rawScoreExact.toFixed(2)));
       const acc = totalAttempted > 0 ? Math.round((correct / totalAttempted) * 100) : 0;
       const timeTakenMin = Math.max(1, Math.round((examDurationMin * 60 - examTotalSeconds) / 60));
 
@@ -2527,10 +2674,11 @@
       document.getElementById('resAttempted').textContent = totalAttempted + ' / ' + totalQuestionsCount;
       document.getElementById('resTimeTaken').textContent = timeTakenMin + ' min';
 
-      // ── Dual Raw + Final Score banner (JEST)
+      // ── Dual Raw + Final Score banner (JEST) OR Correct/Wrong/Unanswered + Part A/B (SET Physics 2027)
       const dualBox = document.getElementById('jestDualScoreBox');
       if (dualBox) {
         if (isJest) {
+          dualBox.className = 'jest-dual-score-box';
           dualBox.style.display = 'grid';
           dualBox.innerHTML = `
             <div class="jest-dual-card">
@@ -2543,7 +2691,38 @@
               <div style="font-size:0.74rem; color:#64748B; margin-top:2px;">\\(S_{100} = \\frac{100\\,S_{\\mathrm{raw}}}{120}\\)</div>
             </div>`;
           renderMathIn(dualBox);
+        } else if (isSet) {
+          const pA = sectionBreakdown['Part A'] || { marksObtained: 0, maxMarks: 200 };
+          const pB = sectionBreakdown['Part B'] || { marksObtained: 0, maxMarks: 200 };
+          dualBox.className = 'jest-dual-score-box set-res-grid';
+          dualBox.style.display = 'grid';
+          dualBox.innerHTML = `
+            <div class="jest-dual-card">
+              <div style="font-size:0.72rem; color:#64748B; text-transform:uppercase; font-weight:700;">Correct</div>
+              <div style="font-size:1.2rem; font-weight:800; color:#059669; margin-top:4px;">${correct}</div>
+            </div>
+            <div class="jest-dual-card">
+              <div style="font-size:0.72rem; color:#64748B; text-transform:uppercase; font-weight:700;">Wrong</div>
+              <div style="font-size:1.2rem; font-weight:800; color:#DC2626; margin-top:4px;">${incorrect}</div>
+            </div>
+            <div class="jest-dual-card">
+              <div style="font-size:0.72rem; color:#64748B; text-transform:uppercase; font-weight:700;">Unanswered</div>
+              <div style="font-size:1.2rem; font-weight:800; color:#475569; margin-top:4px;">${unattempted}</div>
+            </div>
+            <div class="jest-dual-card">
+              <div style="font-size:0.72rem; color:#64748B; text-transform:uppercase; font-weight:700;">Part A Score</div>
+              <div style="font-size:1.15rem; font-weight:800; color:#4F46E5; margin-top:4px;">${fmtTrim(pA.marksObtained)} / ${pA.maxMarks}</div>
+            </div>
+            <div class="jest-dual-card">
+              <div style="font-size:0.72rem; color:#64748B; text-transform:uppercase; font-weight:700;">Part B Score</div>
+              <div style="font-size:1.15rem; font-weight:800; color:#7C3AED; margin-top:4px;">${fmtTrim(pB.marksObtained)} / ${pB.maxMarks}</div>
+            </div>
+            <div class="jest-dual-card">
+              <div style="font-size:0.72rem; color:#64748B; text-transform:uppercase; font-weight:700;">Total Score</div>
+              <div style="font-size:1.15rem; font-weight:800; color:#1E293B; margin-top:4px;">${scoreDisplay} / ${maxExamMarks}</div>
+            </div>`;
         } else {
+          dualBox.className = 'jest-dual-score-box';
           dualBox.style.display = 'none';
           dualBox.innerHTML = '';
         }
@@ -2557,10 +2736,10 @@
         sortedKeys.forEach(key => {
           const sec = sectionBreakdown[key];
           const pct = sec.total > 0 ? Math.max(0, Math.round((sec.correct / sec.total) * 100)) : 0;
-          const rawSecMarks = (isBarc || isTifr || isJest || isJam || isGate || isCuet) ? sec.marksObtained : Math.max(0, sec.marksObtained);
+          const rawSecMarks = (isBarc || isTifr || isJest || isJam || isGate || isCuet || isSet) ? sec.marksObtained : Math.max(0, sec.marksObtained);
           const secMarks = (isJam || isGate)
             ? formatJamMarks(sec.thirds)
-            : ((isTifr || isJest || isCuet) ? fmtTrim(rawSecMarks) : rawSecMarks.toFixed(2));
+            : ((isTifr || isJest || isCuet || isSet) ? fmtTrim(rawSecMarks) : rawSecMarks.toFixed(2));
           const maxSecStr = Number.isInteger(sec.maxMarks) ? sec.maxMarks : (sec.maxMarks.toFixed ? sec.maxMarks.toFixed(1) : sec.maxMarks);
           const gradColor = pct >= 70 ? '#10B981' : (pct >= 40 ? '#FBBF24' : '#EF4444');
           bHtml += `
@@ -2596,62 +2775,68 @@
         }
       }
 
-      // ── Post-Submission Answer Review (JEST, IIT JAM, GATE 2027 & CUET PG 2027)
+      // ── Post-Submission Answer Review (JEST, IIT JAM, GATE 2027, CUET PG 2027 & SET Physics 2027)
       const jestRevSec = document.getElementById('jestReviewSection');
       const jestRevTitle = document.getElementById('jestReviewTitle');
       const jestRevFilters = document.getElementById('jestReviewFilters');
       const jestRevList = document.getElementById('jestReviewList');
       if (jestRevSec && jestRevFilters && jestRevList) {
-        if (isJest || isJam || isGate || isCuet) {
+        if (isJest || isJam || isGate || isCuet || isSet) {
           jestRevSec.style.display = 'block';
           if (jestRevTitle) {
-            jestRevTitle.textContent = isCuet
-              ? `Answer Key & Justifications (${totalQuestionsCount} Questions)`
-              : (isGate
-                ? `Detailed Answer Review (${totalQuestionsCount} Questions)`
-                : (isJam ? 'Detailed Answer Review (Q1–Q60)' : 'Detailed Answer Review'));
+            jestRevTitle.textContent = isSet
+              ? `${selectedExamName} — Answer Review (${totalQuestionsCount} Questions)`
+              : (isCuet
+                ? `Answer Key & Justifications (${totalQuestionsCount} Questions)`
+                : (isGate
+                  ? `Detailed Answer Review (${totalQuestionsCount} Questions)`
+                  : (isJam ? 'Detailed Answer Review (Q1–Q60)' : 'Detailed Answer Review')));
           }
+          const wrongLabel = isSet ? 'Wrong' : 'Incorrect';
           jestRevFilters.innerHTML = `
             <button type="button" class="barc-pill active" onclick="filterJestReview('all', this)">All (${totalQuestionsCount})</button>
             <button type="button" class="barc-pill" onclick="filterJestReview('correct', this)">Correct (${correct})</button>
-            <button type="button" class="barc-pill" onclick="filterJestReview('incorrect', this)">Incorrect (${incorrect})</button>
+            <button type="button" class="barc-pill" onclick="filterJestReview('incorrect', this)">${wrongLabel} (${incorrect})</button>
             <button type="button" class="barc-pill" onclick="filterJestReview('unattempted', this)">Unattempted (${unattempted})</button>
           `;
-          const optLabels = isCuet ? ['a','b','c','d'] : ['A','B','C','D'];
+          const optLabels = (isCuet || isSet) ? ['a','b','c','d'] : ['A','B','C','D'];
+          const sharedMgr = isSet ? window.Set2027Manager : (isCuet ? window.Cuet2027Manager : null);
           jestRevList.innerHTML = matrixData.map(d => {
             const q = d.q;
             const deltaText = fmtDeltaText(d);
             const statusBg = d.status === 'correct' ? 'rgba(16,185,129,0.14)' : (d.status === 'incorrect' ? 'rgba(239,68,68,0.14)' : 'rgba(100,116,139,0.12)');
             const statusCol = d.status === 'correct' ? '#047857' : (d.status === 'incorrect' ? '#B91C1C' : '#475569');
-            const statusLbl = d.status === 'correct' ? 'Correct' : (d.status === 'incorrect' ? 'Incorrect' : 'Unattempted');
+            const statusLbl = d.status === 'correct' ? 'Correct' : (d.status === 'incorrect' ? wrongLabel : 'Unattempted');
 
             let ansBodyHtml = '';
             let gateAnsFooter = '';
-            if (isCuet && window.Cuet2027Manager) {
+            if ((isCuet || isSet) && sharedMgr) {
+              const rowBaseCls = isSet ? 'sol-opt-row sol-opt-gate opt-set-mode' : 'sol-opt-row sol-opt-gate';
               ansBodyHtml = (q.options || []).map((opt, oi) => {
                 const isCorOpt = (oi === d.correctIdx);
                 const isUserSel = (d.respIdx === oi);
                 const rowCls = isCorOpt
-                  ? 'sol-opt-row sol-opt-gate is-correct'
-                  : ((isUserSel && !isCorOpt) ? 'sol-opt-row sol-opt-gate is-user-wrong' : 'sol-opt-row sol-opt-gate');
+                  ? `${rowBaseCls} is-correct`
+                  : ((isUserSel && !isCorOpt) ? `${rowBaseCls} is-user-wrong` : rowBaseCls);
                 const tag = isUserSel
                   ? (isCorOpt
-                    ? '<span style="font-size:0.72rem; font-weight:700; margin-left:auto; flex-shrink:0;">Your Answer &check;</span>'
-                    : '<span style="font-size:0.72rem; font-weight:700; margin-left:auto; flex-shrink:0;">Your Answer &times;</span>')
+                    ? '<span style="font-size:0.72rem; font-weight:700; margin-left:auto; flex-shrink:0;">Selected Option &check;</span>'
+                    : '<span style="font-size:0.72rem; font-weight:700; margin-left:auto; flex-shrink:0;">Selected Option &times;</span>')
                   : (isCorOpt ? '<span style="font-size:0.72rem; font-weight:700; margin-left:auto; flex-shrink:0;">Correct Option</span>' : '');
                 return `<div class="${rowCls}">
                   <span class="sol-opt-lbl">(${optLabels[oi]})</span>
-                  <span class="sol-opt-val">${Cuet2027Manager.formatInlineHtml(String(opt))}</span>
+                  <span class="sol-opt-val">${sharedMgr.formatInlineHtml(String(opt))}</span>
                   ${tag}
                 </div>`;
               }).join('');
               const keyLbl = (d.cuetKey && d.cuetKey.correctLabel)
                 ? d.cuetKey.correctLabel
                 : (optLabels[d.correctIdx] ? `(${optLabels[d.correctIdx]})` : String(d.correctAns));
-              const justHtml = (d.cuetKey && d.cuetKey.justification)
-                ? `<div class="cuet-just-box"><strong>Justification:</strong> ${Cuet2027Manager.formatInlineHtml(d.cuetKey.justification)}</div>`
+              const justHtml = (d.cuetKey && d.cuetKey.justification && String(d.cuetKey.justification).trim())
+                ? `<div class="cuet-just-box"><strong>Justification:</strong> ${sharedMgr.formatInlineHtml(d.cuetKey.justification)}</div>`
                 : '';
-              gateAnsFooter = `<div class="gate-ans-line"><strong>Correct option:</strong> ${Cuet2027Manager.escapeHtml(keyLbl)}</div>${justHtml}`;
+              const selDisplay = hasValidResponse(d.respIdx) && optLabels[d.respIdx] ? `(${optLabels[d.respIdx]})` : 'Unanswered';
+              gateAnsFooter = `<div class="gate-ans-line"><strong>Selected option:</strong> ${sharedMgr.escapeHtml(selDisplay)} &nbsp;|&nbsp; <strong>Correct option:</strong> ${sharedMgr.escapeHtml(keyLbl)}</div>${justHtml}`;
             } else if (isGate && window.Gate2027Manager) {
               if (q.type === 'NAT') {
                 const userCol = d.status === 'correct' ? '#047857' : (d.status === 'incorrect' ? '#B91C1C' : '#475569');
@@ -2714,16 +2899,18 @@
               ? `<span style="font-size:0.72rem; font-weight:600; padding:3px 8px; border-radius:100px; background:rgba(37,99,235,0.1); color:#1D4ED8;">${q.type}</span>`
               : '';
 
-            const qStemHtml = isCuet && window.Cuet2027Manager
-              ? `<div class="sol-q-text q-text-cuet">${Cuet2027Manager.formatCuetQuestionHtml(q.question || '', d.no)}</div>`
-              : (isGate && window.Gate2027Manager
-                ? `<div class="sol-q-text q-text-gate">${Gate2027Manager.formatGateQuestionHtml(q.question || '', d.no)}</div>`
-                : `<div class="sol-q-text">${formatQuestionHtml(q.question || '')}</div>`);
+            const qStemHtml = isSet && window.Set2027Manager
+              ? `<div class="sol-q-text q-text-set">${Set2027Manager.formatSetQuestionHtml(q.question || '', d.no)}</div>`
+              : (isCuet && window.Cuet2027Manager
+                ? `<div class="sol-q-text q-text-cuet">${Cuet2027Manager.formatCuetQuestionHtml(q.question || '', d.no)}</div>`
+                : (isGate && window.Gate2027Manager
+                  ? `<div class="sol-q-text q-text-gate">${Gate2027Manager.formatGateQuestionHtml(q.question || '', d.no)}</div>`
+                  : `<div class="sol-q-text">${formatQuestionHtml(q.question || '')}</div>`));
 
             return `<div class="sol-card" data-status="${d.status}">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                  ${(isGate || isCuet) ? '' : `<span style="font-weight:700; color:#1E293B; font-size:0.95rem;">Q${d.no}.</span>`}
+                  ${(isGate || isCuet || isSet) ? '' : `<span style="font-weight:700; color:#1E293B; font-size:0.95rem;">Q${d.no}.</span>`}
                   <span style="font-size:0.75rem; font-weight:600; padding:3px 9px; border-radius:100px; background:rgba(124,58,237,0.1); color:#6D28D9;">${d.part}</span>
                   ${typePill}
                   <span style="font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:100px; background:${statusBg}; color:${statusCol};">${statusLbl}</span>
@@ -2783,33 +2970,38 @@
       document.getElementById('mainFooter').style.display = 'block';
       document.getElementById('selectionView').style.display = 'block';
       refreshGateCardUI();
+      refreshSetCardUI();
     }
 
-    // Auto-initialize if opened with paper query parameter or active CUET attempt
+    // Auto-initialize if opened with paper query parameter or active CUET / SET attempt
     document.addEventListener('DOMContentLoaded', () => {
       refreshGateCardUI();
+      refreshSetCardUI();
       const urlParams = new URLSearchParams(window.location.search);
       const paper = urlParams.get('paper') || urlParams.get('mock') || urlParams.get('exam');
 
-      if (window.Cuet2027Manager) {
-        let resumeKey = null;
-        if (paper === 'cuet-pg-2027-mock1-draft' || paper === 'cuet-2027-draft' || paper === 'cuet-draft') {
-          resumeKey = 'cuet-pg-2027-mock1-draft';
-        } else if (paper === 'cuet-pg-2027-mock1' || paper === 'cuet-2027-mock1' || paper === 'cuet-2027' || paper === 'cuet' || paper === 'scqp24') {
-          resumeKey = 'cuet-pg-2027-mock1';
-        } else if (!paper) {
-          try {
-            const activeK = localStorage.getItem('pa_active_paper_key');
-            if (activeK === 'cuet-pg-2027-mock1' || activeK === 'cuet-pg-2027-mock1-draft') {
-              resumeKey = activeK;
-            }
-          } catch (e) {}
-        }
-        if (resumeKey) {
-          const savedAttempt = Cuet2027Manager.loadLiveAttempt(resumeKey);
-          if (savedAttempt && restoreCuetLiveAttempt(savedAttempt)) {
-            return;
+      let resumeKey = null;
+      if (paper === 'cuet-pg-2027-mock1-draft' || paper === 'cuet-2027-draft' || paper === 'cuet-draft') {
+        resumeKey = 'cuet-pg-2027-mock1-draft';
+      } else if (paper === 'cuet-pg-2027-mock1' || paper === 'cuet-2027-mock1' || paper === 'cuet-2027' || paper === 'cuet' || paper === 'scqp24') {
+        resumeKey = 'cuet-pg-2027-mock1';
+      } else if (paper === 'set-physics-2027-draft' || paper === 'set-2027-draft' || paper === 'set-draft') {
+        resumeKey = 'set-physics-2027-draft';
+      } else if (paper === 'set-physics-2027' || paper === 'set-2027' || paper === 'set') {
+        resumeKey = 'set-physics-2027';
+      } else if (!paper) {
+        try {
+          const activeK = localStorage.getItem('pa_active_paper_key');
+          if (activeK === 'cuet-pg-2027-mock1' || activeK === 'cuet-pg-2027-mock1-draft' || activeK === 'set-physics-2027' || activeK === 'set-physics-2027-draft') {
+            resumeKey = activeK;
           }
+        } catch (e) {}
+      }
+      if (resumeKey) {
+        const resumeMgr = getLiveAttemptManager(resumeKey, resumeKey);
+        const savedAttempt = resumeMgr ? resumeMgr.loadLiveAttempt(resumeKey) : null;
+        if (savedAttempt && restoreLiveAttemptSession(savedAttempt)) {
+          return;
         }
       }
 
@@ -2831,6 +3023,10 @@
         startExamSelection('CUET PG Physics 2027 — Mock Test 1', 90, 75, 300, 0.25, 'cuet-pg-2027-mock1');
       } else if (paper === 'cuet-pg-2027-mock1-draft' || paper === 'cuet-2027-draft' || paper === 'cuet-draft') {
         startExamSelection('CUET PG Physics 2027 — Mock Test 1 (Draft)', 90, 0, 0, 0.25, 'cuet-pg-2027-mock1-draft');
+      } else if (paper === 'set-physics-2027' || paper === 'set-2027' || paper === 'set') {
+        startExamSelection('SET Physics 2027', 120, 100, 400, 0.25, 'set-physics-2027');
+      } else if (paper === 'set-physics-2027-draft' || paper === 'set-2027-draft' || paper === 'set-draft') {
+        startExamSelection('SET Physics 2027', 120, 0, 0, 0.25, 'set-physics-2027-draft');
       }
     });
 

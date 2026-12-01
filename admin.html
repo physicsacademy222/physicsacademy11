@@ -146,7 +146,12 @@
     .cuet-match-table { width: 100%; min-width: 340px; border-collapse: collapse; font-size: 0.88rem; background: #FFFFFF; }
     .cuet-match-table th, .cuet-match-table td { padding: 8px 12px; border: 1px solid #CBD5E1; text-align: left; vertical-align: top; }
     .cuet-match-table th { background: rgba(13,148,136,0.12); color: #0F766E; font-weight: 700; }
-    .cuet-disp-wrap { overflow-x: auto; overflow-y: hidden; text-align: center; margin: 10px 0; max-width: 100%; }
+    .cuet-disp-wrap, .set-disp-wrap { overflow-x: auto; overflow-y: hidden; text-align: center; margin: 10px 0; max-width: 100%; }
+    .q-text-set { text-align: justify; line-height: 1.8; }
+    .q-text-set .q-inline-num { font-weight: 800; color: #0F172A; margin-right: 4px; }
+    @media (max-width: 768px) {
+      .q-text-set { text-align: left; }
+    }
     .cuet-para-gap { display: block; height: 8px; }
     .cuet-just-box {
       margin-top: 8px;
@@ -201,6 +206,7 @@
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secBarcAdmin', this)"><i data-lucide="zap" width="18" height="18" style="color:#EF4444;"></i><span class="sl-label">BARC 2027 Manager</span></a>
         <a href="javascript:void(0)" class="sidebar-link" id="navGateAdminLink" onclick="showAdminSection('secGateAdmin', this)"><i data-lucide="graduation-cap" width="18" height="18" style="color:#F97316;"></i><span class="sl-label">GATE 2027 Manager</span></a>
         <a href="javascript:void(0)" class="sidebar-link" id="navCuetAdminLink" onclick="showAdminSection('secCuetAdmin', this)"><i data-lucide="book-open" width="18" height="18" style="color:#0D9488;"></i><span class="sl-label">CUET PG 2027 Manager</span></a>
+        <a href="javascript:void(0)" class="sidebar-link" id="navSetAdminLink" onclick="showAdminSection('secSetAdmin', this)"><i data-lucide="target" width="18" height="18" style="color:#4F46E5;"></i><span class="sl-label">SET Physics 2027</span></a>
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secBulk', this)"><i data-lucide="upload" width="18" height="18"></i><span class="sl-label">Bulk Import (JSON/CSV)</span></a>
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secNotifs', this)"><i data-lucide="bell" width="18" height="18"></i><span class="sl-label">Official Notifications</span></a>
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secSettings', this)"><i data-lucide="settings" width="18" height="18"></i><span class="sl-label">Site Configuration</span></a>
@@ -994,6 +1000,144 @@
         </div>
       </section>
 
+      <!-- 4D. SET PHYSICS 2027 MANAGER -->
+      <section id="secSetAdmin" class="admin-tab-content">
+        <h2 style="font-size:1.5rem; margin-bottom:16px;">SET Physics 2027 &mdash; Question &amp; Configuration Manager</h2>
+
+        <!-- Summary & Status Banner -->
+        <div class="glass-card" style="padding:24px; margin-bottom:24px; background:linear-gradient(135deg,rgba(79,70,229,0.1),rgba(124,58,237,0.06));">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+            <div>
+              <span class="exam-tag" style="background:linear-gradient(135deg,#4F46E5,#7C3AED);">SET Physics</span>
+              <h3 style="font-size:1.2rem; margin-top:10px;" id="setBannerTitle">SET Physics 2027</h3>
+              <p style="color:var(--text-secondary); font-size:0.86rem; margin-top:4px;">
+                Part A (Questions 1&ndash;50 &middot; 200 Marks) &middot; Part B (Questions 51&ndash;100 &middot; 200 Marks) &middot; Correct +4 | Wrong &minus;1 | Unanswered 0 &middot; Total 400 Marks
+              </p>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+              <div style="text-align:center; padding:10px 16px; background:rgba(79,70,229,0.12); border:1px solid rgba(79,70,229,0.3); border-radius:8px;">
+                <div style="font-size:1.25rem; font-weight:800; color:#4F46E5;" id="setProgressText">0 of 100</div>
+                <div style="font-size:0.74rem; color:var(--text-muted);" id="setDraftStatusPill">0 of 100 questions added</div>
+              </div>
+              <a href="online-exam.html?paper=set-physics-2027" class="btn-primary" style="background:linear-gradient(135deg,#4F46E5,#7C3AED);" target="_blank">
+                <i data-lucide="play" width="14" height="14"></i> Open SET Physics 2027 (100 Qs)
+              </a>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:flex-end; margin-top:16px; padding-top:14px; border-top:1px solid var(--border-glass);">
+            <div style="min-width:190px;">
+              <label class="form-label" for="setDurationInput" style="font-size:0.8rem;">Examination Duration (Minutes)</label>
+              <input type="number" id="setDurationInput" class="form-input" value="120" min="30" max="360" />
+            </div>
+            <div style="min-width:210px;">
+              <label class="form-label" style="font-size:0.8rem;">Marking Scheme</label>
+              <div style="padding:10px 12px; border:1px solid var(--border-glass); border-radius:8px; font-size:0.86rem; background:#FFFFFF; color:#0F172A;">Correct +4 | Wrong &minus;1 | Unanswered 0</div>
+            </div>
+            <button type="button" class="btn-outline" onclick="saveSetSettingsUI()">Save Settings</button>
+          </div>
+        </div>
+
+        <!-- Single Question Entry + Live KaTeX Author Preview -->
+        <div class="glass-card" style="padding:24px; margin-bottom:24px;">
+          <h3 style="font-size:1.1rem; margin-bottom:14px;" id="setFormHeading">Add / Edit Single SET Physics 2027 Question</h3>
+          <div class="admin-grid-2-1" style="gap:20px; align-items:start;">
+            <div>
+              <div class="admin-grid-3" style="margin-bottom:12px;">
+                <div>
+                  <label class="form-label" for="setQNum">Question Number (1&ndash;100)</label>
+                  <input type="number" id="setQNum" class="form-input" min="1" max="100" value="1" oninput="updateSetLivePreview()" />
+                </div>
+                <div>
+                  <label class="form-label" for="setQPart">Part (Auto by Number)</label>
+                  <input type="text" id="setQPart" class="form-input" value="Part A (Q1–Q50)" readonly style="background:#F8FAFC;" />
+                </div>
+                <div>
+                  <label class="form-label" for="setMcqAns">Correct Option</label>
+                  <select id="setMcqAns" class="form-select" onchange="updateSetLivePreview()">
+                    <option value="">-- Select Option --</option>
+                    <option value="0">(a)</option>
+                    <option value="1">(b)</option>
+                    <option value="2">(c)</option>
+                    <option value="3">(d)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="setQText">Question Statement (supports <code>\(...\)</code> inline &amp; <code>\[...\]</code> display LaTeX)</label>
+                <textarea id="setQText" class="form-input" rows="4" oninput="updateSetLivePreview()" placeholder="Enter question statement..."></textarea>
+              </div>
+
+              <div class="grid-2col" style="gap:10px; margin-bottom:12px;">
+                <div><label class="form-label" for="setOptA">Option (a)</label><input type="text" id="setOptA" class="form-input" oninput="updateSetLivePreview()" /></div>
+                <div><label class="form-label" for="setOptB">Option (b)</label><input type="text" id="setOptB" class="form-input" oninput="updateSetLivePreview()" /></div>
+                <div><label class="form-label" for="setOptC">Option (c)</label><input type="text" id="setOptC" class="form-input" oninput="updateSetLivePreview()" /></div>
+                <div><label class="form-label" for="setOptD">Option (d)</label><input type="text" id="setOptD" class="form-input" oninput="updateSetLivePreview()" /></div>
+              </div>
+
+              <div class="grid-2col" style="gap:10px; margin-bottom:12px;">
+                <div>
+                  <label class="form-label" for="setAnsTextInput">Answer Text Cross-Check (optional)</label>
+                  <input type="text" id="setAnsTextInput" class="form-input" oninput="updateSetLivePreview()" placeholder="e.g. \(L/2\) to verify agreement" />
+                </div>
+                <div>
+                  <label class="form-label" for="setJustificationInput">Justification (optional — shown in review only if supplied)</label>
+                  <input type="text" id="setJustificationInput" class="form-input" oninput="updateSetLivePreview()" placeholder="Optional solution / justification..." />
+                </div>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn-primary" onclick="saveSetSingleQuestion(false)" style="background:linear-gradient(135deg,#4F46E5,#7C3AED);">Save Question to Draft</button>
+                <button type="button" class="btn-outline" onclick="saveSetSingleQuestion(true)">Save &amp; Overwrite If Exists</button>
+                <button type="button" class="btn-outline" onclick="clearSetForm()">Clear Form</button>
+              </div>
+              <div id="setNotationFlags" class="gate-warn-list" style="display:none; margin-top:12px;"></div>
+            </div>
+
+            <div>
+              <h4 style="font-size:0.95rem; margin-bottom:8px;">Shared KaTeX Student &amp; Author Preview</h4>
+              <div id="setLivePreviewBox" class="gate-preview-card" style="min-height:220px;">
+                <p style="font-size:0.86rem; color:var(--text-muted);">Type question stem and options on the left to preview rendered math, justified desktop layout, centered display blocks, and answer key alignment.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Batch Importer & Publish Workspace -->
+        <div class="glass-card" style="padding:24px; margin-bottom:24px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+            <h3 style="font-size:1.1rem; margin:0;">Batch Import Workspace (Individual or Multi-Question Batches)</h3>
+            <span style="font-size:0.8rem; font-weight:700; color:#4F46E5;" id="setPublishStateBadge">Draft &mdash; 0 of 100 added</span>
+          </div>
+          <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:10px;">
+            Accepts <code>## Part A</code> / <code>## Part B</code> headings, <code>**1.**</code> or <code>**Q1.**</code>, options <code>(a)</code>&ndash;<code>(d)</code>, answer lines like <code>**Correct option (c)** &middot; \(L/2\)</code> (validated against option text), and optional <code>Justification:</code> blocks. Pasting the same batch twice preserves existing items and flags duplicates.
+          </p>
+          <textarea class="form-input" rows="7" id="setBatchInput" placeholder="**1.** Question stem...&#10;(a) Option 1&#10;(b) Option 2&#10;(c) Option 3&#10;(d) Option 4&#10;**Correct option (c)** · Option 3"></textarea>
+          <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+            <button type="button" class="btn-primary" onclick="runSetBatchImport(false)" style="background:linear-gradient(135deg,#4F46E5,#7C3AED);">
+              <i data-lucide="upload-cloud" width="14" height="14"></i> Import Batch (Keep Existing)
+            </button>
+            <button type="button" class="btn-outline" onclick="runSetBatchImport(true)">Import &amp; Overwrite Duplicates</button>
+            <button type="button" class="btn-outline" onclick="loadOfficialIntoSetDraft()">Load 100-Q SET Paper into Draft Preview</button>
+            <button type="button" class="btn-outline" onclick="toggleSetPublishDraft()">Toggle Publish Draft</button>
+            <button type="button" class="btn-outline" style="border-color:#EF4444; color:#EF4444;" onclick="confirmClearSetDraft()">Clear Draft Workspace</button>
+          </div>
+          <div id="setImportReport" class="gate-warn-list" style="display:none;"></div>
+        </div>
+
+        <!-- Draft Table & Author Preview -->
+        <div class="glass-card" style="padding:24px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <h3 style="font-size:1.1rem; margin:0;">Draft Author Preview &amp; Validation</h3>
+            <a href="online-exam.html?paper=set-physics-2027-draft" class="btn-outline" style="font-size:0.8rem; padding:6px 12px;" target="_blank">Preview Custom Draft in CBT</a>
+          </div>
+          <div id="setAuthorPreviewList">
+            <p style="font-size:0.86rem; color:var(--text-muted);">Draft question bank is empty (0 of 100 added). Add Question 1 above or import a batch.</p>
+          </div>
+        </div>
+      </section>
+
       <!-- 5. BULK IMPORT -->
       <section id="secBulk" class="admin-tab-content">
         <h2 style="font-size:1.5rem; margin-bottom:16px;">Bulk Import Questions (JSON / CSV)</h2>
@@ -1072,6 +1216,8 @@
   <script src="js/gate2027-manager.js"></script>
   <script src="js/cuet-pg-2027-mock1.js"></script>
   <script src="js/cuet2027-manager.js"></script>
+  <script src="js/set-physics-2027.js"></script>
+  <script src="js/set2027-manager.js"></script>
   <script src="js/app.js"></script>
   <script>
     function showAdminSection(secId, tabLink) {
@@ -1138,12 +1284,15 @@
       initBarcAdmin();
       initGateAdmin();
       initCuetAdmin();
+      initSetAdmin();
       const params = new URLSearchParams(window.location.search);
       const secParam = params.get('sec') || params.get('tab');
       if (secParam === 'gate2027' || secParam === 'gate') {
         showAdminSection('secGateAdmin', document.getElementById('navGateAdminLink'));
       } else if (secParam === 'cuet2027' || secParam === 'cuet') {
         showAdminSection('secCuetAdmin', document.getElementById('navCuetAdminLink'));
+      } else if (secParam === 'set2027' || secParam === 'set') {
+        showAdminSection('secSetAdmin', document.getElementById('navSetAdminLink'));
       }
     });
 
@@ -1806,6 +1955,298 @@
         </div>`;
       }).join('');
       Cuet2027Manager.renderMathIn(prevEl);
+    }
+
+    // ── SET Physics 2027 Admin Controller ────────────────────────────────────
+    function initSetAdmin() {
+      if (!window.Set2027Manager) return;
+      const settings = Set2027Manager.loadSettings();
+      const durEl = document.getElementById('setDurationInput');
+      if (durEl) durEl.value = settings.durationMinutes || 120;
+      refreshSetDraftUI();
+      updateSetLivePreview();
+    }
+
+    function saveSetSettingsUI() {
+      const dur = parseInt(document.getElementById('setDurationInput').value, 10) || 120;
+      Set2027Manager.saveSettings({ durationMinutes: dur });
+      showToast('SET Physics 2027 settings saved.', 'success');
+    }
+
+    function clearSetForm() {
+      document.getElementById('setQNum').value = '';
+      document.getElementById('setQPart').value = 'Part A (Q1–Q50)';
+      document.getElementById('setMcqAns').value = '';
+      document.getElementById('setQText').value = '';
+      ['A','B','C','D'].forEach(l => { document.getElementById('setOpt' + l).value = ''; });
+      document.getElementById('setAnsTextInput').value = '';
+      document.getElementById('setJustificationInput').value = '';
+      document.getElementById('setNotationFlags').style.display = 'none';
+      document.getElementById('setNotationFlags').innerHTML = '';
+      updateSetLivePreview();
+    }
+
+    function collectSetSingleRaw() {
+      const num = parseInt(document.getElementById('setQNum').value, 10) || 0;
+      const part = num >= 51 ? 'Part B' : 'Part A';
+      const ansVal = document.getElementById('setMcqAns').value;
+      const cIdx = ansVal === '' ? -1 : parseInt(ansVal, 10);
+      const { qId, optionIds } = Set2027Manager.buildStableIds('set-physics-2027', num || 0);
+      const qObj = {
+        id: qId,
+        questionId: qId,
+        number: num,
+        part,
+        section: part,
+        subj: part,
+        type: 'MCQ',
+        marks: 4,
+        negMarks: 1,
+        marksDisplay: '+4 / -1',
+        question: document.getElementById('setQText').value,
+        options: [
+          document.getElementById('setOptA').value,
+          document.getElementById('setOptB').value,
+          document.getElementById('setOptC').value,
+          document.getElementById('setOptD').value
+        ],
+        optionIds
+      };
+      const kObj = {
+        questionId: qId,
+        number: num,
+        part,
+        correctIndex: cIdx,
+        correctOptionId: (cIdx >= 0 && cIdx <= 3) ? optionIds[cIdx] : '',
+        correctLabel: (cIdx >= 0 && cIdx <= 3) ? `(${Set2027Manager.OPT_LETTERS[cIdx]})` : '',
+        answerText: document.getElementById('setAnsTextInput').value.trim(),
+        justification: document.getElementById('setJustificationInput').value.trim()
+      };
+      return { qObj, kObj };
+    }
+
+    function updateSetLivePreview() {
+      if (!window.Set2027Manager) return;
+      const numVal = parseInt(document.getElementById('setQNum').value, 10);
+      const partInput = document.getElementById('setQPart');
+      if (partInput) {
+        partInput.value = (numVal >= 51 && numVal <= 100) ? 'Part B (Q51–Q100)' : 'Part A (Q1–Q50)';
+      }
+
+      const { qObj, kObj } = collectSetSingleRaw();
+      const flags = Set2027Manager.inspectQuestionItem(qObj, kObj, null);
+      const flagEl = document.getElementById('setNotationFlags');
+      if (flagEl) {
+        if (qObj.question.trim() && flags.length > 0) {
+          flagEl.style.display = 'block';
+          flagEl.innerHTML = `<strong>Validation &amp; Notation Flags (${flags.length}):</strong><ul style="margin:4px 0 0; padding-left:18px;">${flags.map(f => `<li>${Set2027Manager.escapeHtml(f)}</li>`).join('')}</ul>`;
+        } else {
+          flagEl.style.display = 'none';
+          flagEl.innerHTML = '';
+        }
+      }
+
+      const prevBox = document.getElementById('setLivePreviewBox');
+      if (!prevBox) return;
+      if (!qObj.question.trim() && qObj.options.every(o => !o.trim())) {
+        prevBox.innerHTML = '<p style="font-size:0.86rem; color:var(--text-muted);">Type question stem and options on the left to preview rendered math, justified desktop layout, centered display blocks, and answer key alignment.</p>';
+        return;
+      }
+
+      const optsHtml = qObj.options.map((opt, oi) => `
+        <div class="gate-opt-row">
+          <span class="gate-opt-lbl">(${Set2027Manager.OPT_LETTERS[oi]})</span>
+          <span class="gate-opt-val">${opt.trim() ? Set2027Manager.formatInlineHtml(opt) : '<em style="color:#94A3B8;">Empty option</em>'}</span>
+        </div>`).join('');
+      const ansHtml = kObj.correctLabel
+        ? `<div class="gate-ans-line"><strong>Correct option:</strong> ${Set2027Manager.escapeHtml(kObj.correctLabel)}${kObj.answerText ? ' &middot; ' + Set2027Manager.formatInlineHtml(kObj.answerText) : ''}</div>`
+        : `<div class="gate-ans-line"><span class="gate-draft-flag">Missing answer key</span></div>`;
+      const justHtml = kObj.justification
+        ? `<div class="cuet-just-box"><strong>Justification:</strong> ${Set2027Manager.formatInlineHtml(kObj.justification)}</div>`
+        : '';
+
+      prevBox.innerHTML = `
+        <div style="font-size:0.76rem; font-weight:700; color:#4F46E5; margin-bottom:6px;">${Set2027Manager.escapeHtml(qObj.part)} &middot; +4 / &minus;1</div>
+        <div class="q-text q-text-set">${Set2027Manager.formatSetQuestionHtml(qObj.question || '', qObj.number || '?')}</div>
+        <div class="gate-preview-opts">${optsHtml}</div>
+        ${ansHtml}
+        ${justHtml}`;
+      Set2027Manager.renderMathIn(prevBox);
+    }
+
+    function saveSetSingleQuestion(allowOverwrite) {
+      const { qObj, kObj } = collectSetSingleRaw();
+      if (!qObj.number || qObj.number < 1 || qObj.number > 100) {
+        showToast('Enter a valid question number between 1 and 100.', 'error');
+        return;
+      }
+      const keyMap = {};
+      keyMap[qObj.questionId] = kObj;
+      const res = Set2027Manager.upsertDraftBatch([qObj], keyMap, Boolean(allowOverwrite));
+      if (res.skippedDuplicates.length > 0) {
+        showToast(`Question ${qObj.number} already exists and was preserved. Use "Save & Overwrite" to replace.`, 'info');
+        return;
+      }
+      refreshSetDraftUI();
+      showToast(`Question ${qObj.number} saved (${res.total} of 100).`, 'success');
+    }
+
+    function editSetDraftQuestion(num) {
+      const qs = Set2027Manager.loadDraftQuestions();
+      const keys = Set2027Manager.loadDraftKeys();
+      const q = qs.find(x => Number(x.number) === Number(num));
+      if (!q) return;
+      const k = keys[q.questionId] || {};
+      document.getElementById('setQNum').value = q.number;
+      document.getElementById('setQText').value = q.question || '';
+      ['A','B','C','D'].forEach((l, i) => {
+        document.getElementById('setOpt' + l).value = (q.options && q.options[i]) ? q.options[i] : '';
+      });
+      document.getElementById('setMcqAns').value = (k.correctIndex >= 0 && k.correctIndex <= 3) ? String(k.correctIndex) : '';
+      document.getElementById('setAnsTextInput').value = k.answerText || '';
+      document.getElementById('setJustificationInput').value = k.justification || '';
+      updateSetLivePreview();
+      document.getElementById('setFormHeading')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function deleteSetDraftQuestion(num) {
+      const rem = Set2027Manager.deleteDraftQuestion(num);
+      refreshSetDraftUI();
+      showToast(`Deleted Q${num} (${rem} of 100 remaining).`, 'info');
+    }
+
+    function runSetBatchImport(allowOverwrite) {
+      const raw = document.getElementById('setBatchInput').value;
+      const parsed = Set2027Manager.parseSetMarkdownBatch(raw);
+      const reportEl = document.getElementById('setImportReport');
+      if (parsed.items.length === 0) {
+        reportEl.style.display = 'block';
+        reportEl.textContent = parsed.errors.join(' ');
+        showToast(parsed.errors[0], 'error');
+        return;
+      }
+
+      const res = Set2027Manager.upsertDraftBatch(parsed.items, parsed.keys, Boolean(allowOverwrite));
+      const allQs = Set2027Manager.loadDraftQuestions();
+      const allKeys = Set2027Manager.loadDraftKeys();
+      const flagged = [];
+      allQs.forEach(q => {
+        const f = Set2027Manager.inspectQuestionItem(q, allKeys[q.questionId], allQs);
+        if (f.length > 0) flagged.push(`Q${q.number}: ${f.join(' | ')}`);
+      });
+
+      refreshSetDraftUI();
+      reportEl.style.display = 'block';
+      let summary = `<strong>${res.total} of 100 questions added</strong> (Added: ${res.added}, Updated: ${res.updated}).`;
+      if (parsed.batchDuplicates.length > 0) {
+        summary += `<br><strong>Duplicate question numbers in pasted batch:</strong> Q${parsed.batchDuplicates.join(', Q')}.`;
+      }
+      if (res.skippedDuplicates.length > 0) {
+        summary += `<br><strong>Duplicate protection:</strong> Preserved ${res.skippedDuplicates.length} existing question(s) (Q${res.skippedDuplicates.slice(0, 10).join(', Q')}${res.skippedDuplicates.length > 10 ? '...' : ''}).`;
+      }
+      if (flagged.length > 0) {
+        summary += `<br><strong>Items needing review (${flagged.length}):</strong><ul style="margin:4px 0 0; padding-left:18px;">${flagged.map(x => `<li>${Set2027Manager.escapeHtml(x)}</li>`).join('')}</ul>`;
+      } else if (res.skippedDuplicates.length === 0) {
+        summary += '<br><span style="color:#047857;font-weight:700;">All saved items pass structural, answer-text, and KaTeX checks.</span>';
+      }
+      reportEl.innerHTML = summary;
+      showToast(`${res.total} of 100 SET questions in draft.`, 'success');
+    }
+
+    function loadOfficialIntoSetDraft() {
+      if (!window.setPhysics2027?.questions) return;
+      Set2027Manager.resolvePaperKeys('set-physics-2027').then(keysMap => {
+        const res = Set2027Manager.upsertDraftBatch(window.setPhysics2027.questions, keysMap || {}, true);
+        refreshSetDraftUI();
+        const reportEl = document.getElementById('setImportReport');
+        reportEl.style.display = 'block';
+        reportEl.innerHTML = `<strong>Loaded ${res.total} of 100 questions</strong> into SET Physics 2027 draft workspace.`;
+        showToast('100 SET Physics 2027 questions loaded into author preview.', 'success');
+      });
+    }
+
+    function toggleSetPublishDraft() {
+      const qs = Set2027Manager.loadDraftQuestions();
+      const keys = Set2027Manager.loadDraftKeys();
+      const settings = Set2027Manager.loadSettings();
+      if (!settings.isPublished) {
+        if (qs.length !== 100) {
+          showToast(`Cannot publish draft: ${qs.length} of 100 questions present.`, 'error');
+          return;
+        }
+        const invalid = [];
+        qs.forEach(q => {
+          const f = Set2027Manager.inspectQuestionItem(q, keys[q.questionId], qs);
+          if (f.length > 0) invalid.push('Q' + q.number);
+        });
+        if (invalid.length > 0) {
+          showToast(`Cannot publish: fix flags on ${invalid.slice(0, 6).join(', ')}`, 'error');
+          return;
+        }
+      }
+      const next = Set2027Manager.saveSettings({ isPublished: !settings.isPublished });
+      refreshSetDraftUI();
+      showToast(next.isPublished ? 'SET Physics 2027 draft published.' : 'SET Physics 2027 reverted to Draft.', 'info');
+    }
+
+    function confirmClearSetDraft() {
+      Set2027Manager.clearDraftBank();
+      document.getElementById('setImportReport').style.display = 'none';
+      refreshSetDraftUI();
+      showToast('SET Physics 2027 draft workspace cleared (0 of 100).', 'info');
+    }
+
+    function refreshSetDraftUI() {
+      if (!window.Set2027Manager) return;
+      const qs = Set2027Manager.loadDraftQuestions();
+      const keys = Set2027Manager.loadDraftKeys();
+      const settings = Set2027Manager.loadSettings();
+
+      document.getElementById('setProgressText').textContent = `${qs.length} of 100`;
+      document.getElementById('setDraftStatusPill').textContent = `${qs.length} of 100 questions added`;
+      document.getElementById('setPublishStateBadge').textContent = settings.isPublished
+        ? `Published (${qs.length}/100)`
+        : `Draft — ${qs.length} of 100 added`;
+
+      const prevEl = document.getElementById('setAuthorPreviewList');
+      if (qs.length === 0) {
+        prevEl.innerHTML = '<p style="font-size:0.86rem; color:var(--text-muted);">Draft question bank is empty (0 of 100 added). Add Question 1 above or import a batch.</p>';
+        return;
+      }
+
+      prevEl.innerHTML = qs.map(q => {
+        const k = keys[q.questionId] || {};
+        const flags = Set2027Manager.inspectQuestionItem(q, k, qs);
+        const optsHtml = (q.options || []).map((opt, oi) => `
+          <div class="gate-opt-row">
+            <span class="gate-opt-lbl">(${Set2027Manager.OPT_LETTERS[oi]})</span>
+            <span class="gate-opt-val">${opt ? Set2027Manager.formatInlineHtml(opt) : '<em style="color:#94A3B8;">Missing option</em>'}</span>
+          </div>`).join('');
+        const ansHtml = k.correctLabel
+          ? `<div class="gate-ans-line"><strong>Correct option:</strong> ${Set2027Manager.escapeHtml(k.correctLabel)}${k.answerText ? ' &middot; ' + Set2027Manager.formatInlineHtml(k.answerText) : ''}</div>`
+          : `<div class="gate-ans-line"><span class="gate-draft-flag">Missing or invalid answer key</span></div>`;
+        const justHtml = k.justification
+          ? `<div class="cuet-just-box"><strong>Justification:</strong> ${Set2027Manager.formatInlineHtml(k.justification)}</div>`
+          : '';
+        const flagHtml = flags.length > 0
+          ? `<div class="gate-warn-list"><strong>Flags:</strong> ${Set2027Manager.escapeHtml(flags.join(' | '))}</div>`
+          : '';
+        return `<div class="gate-preview-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <span style="font-size:0.75rem; font-weight:700; padding:3px 8px; border-radius:100px; background:rgba(79,70,229,0.1); color:#4F46E5;">${Set2027Manager.escapeHtml(q.part)} &middot; Q${q.number}</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="action-btn btn-edit" onclick="editSetDraftQuestion(${q.number})">Edit</button>
+              <button type="button" class="action-btn btn-del" onclick="deleteSetDraftQuestion(${q.number})">Delete</button>
+            </div>
+          </div>
+          <div class="q-text q-text-set">${Set2027Manager.formatSetQuestionHtml(q.question, q.number)}</div>
+          <div class="gate-preview-opts">${optsHtml}</div>
+          ${ansHtml}
+          ${justHtml}
+          ${flagHtml}
+        </div>`;
+      }).join('');
+      Set2027Manager.renderMathIn(prevEl);
     }
   </script>
 </body>
