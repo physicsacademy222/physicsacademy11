@@ -205,7 +205,7 @@
       examFilter: 'GATE General Aptitude',
       subject: 'General Aptitude',
       session: '2027',
-      totalTests: 10,
+      totalTests: 20,
       priceInr: 99,
       mode: 'Online CBT',
       sectionsLabel: '1-Mark & 2-Mark General Aptitude Sections',
@@ -230,7 +230,7 @@
         { name: 'GA Section 2 (2-Mark)', maxAttemptableQuestions: 0, positiveMarks: 2, negativeMarks: 0.6667 }
       ],
       features: [
-        '10 Complete General Aptitude Mock Tests',
+        '20 GATE General Aptitude Mock Tests (01–05 Live, 06–20 Coming Soon)',
         'Verbal Aptitude',
         'Quantitative Aptitude',
         'Analytical Aptitude',
@@ -340,6 +340,7 @@
 
   function slotTitleFor(pkg, slotNum) {
     const pad = String(slotNum).padStart(2, '0');
+    if (pkg.slug === 'gate-ga-mock-2027') return `GATE GA Mock Test ${pad}`;
     return pkg.isAptitudePackage ? `General Aptitude Mock Test ${pad}` : `Full-Length Mock Test ${pad}`;
   }
 
@@ -455,7 +456,78 @@
       }
     });
     if (dirty) writeJson(STORAGE_KEYS.slots, stored);
+    seedPreloadedMockTests(stored);
     return stored;
+  }
+
+  function seedPreloadedMockTests(slotsMap) {
+    const pre = global.GATE_GA_MOCK_TESTS_DATA;
+    if (!pre || typeof pre !== 'object') return;
+    const allQ = readJson(STORAGE_KEYS.questions, {});
+    const allK = readJson(STORAGE_KEYS.keys, {});
+    let changedSlots = false;
+    let changedQ = false;
+
+    Object.keys(pre).forEach((slotId) => {
+      const def = pre[slotId];
+      if (!def || !Array.isArray(def.questions)) return;
+      const existingQ = Array.isArray(allQ[slotId]) ? allQ[slotId] : [];
+      if (existingQ.length === 0) {
+        const slotList = slotsMap['gate-ga-mock-2027'] || [];
+        const sIdx = slotList.findIndex((s) => s.id === slotId);
+        if (sIdx >= 0) {
+          slotList[sIdx] = Object.assign({}, slotList[sIdx], {
+            title: def.title || slotList[sIdx].title,
+            durationMinutes: def.durationMinutes || 25,
+            maxMarks: def.maxMarks || 15,
+            positiveMarks: def.positiveMarks !== undefined ? def.positiveMarks : 1,
+            negativeMarks: def.negativeMarks !== undefined ? def.negativeMarks : 0.3333,
+            sections: def.sections || slotList[sIdx].sections,
+            status: def.status || 'published',
+            publishedAt: def.publishedAt || '2026-12-01'
+          });
+          changedSlots = true;
+        }
+        const qArr = [];
+        const kObj = {};
+        def.questions.forEach((item) => {
+          const qId = `${slotId}__q${item.number}`;
+          qArr.push({
+            id: qId,
+            number: item.number,
+            section: item.section,
+            part: item.section,
+            subj: item.subject,
+            topic: item.topic,
+            type: item.type || 'MCQ',
+            difficulty: item.difficulty || 'Moderate',
+            marks: item.marks,
+            negMarks: item.negMarks,
+            marksDisplay: `+${Number(item.marks).toFixed(2)} / -${Number(item.negMarks).toFixed(3)}`,
+            question: item.question,
+            options: item.options,
+            inputUnitLabel: '',
+            questionDiagramUrl: ''
+          });
+          kObj[qId] = {
+            correctIndex: item.correctIndex,
+            conceptualExplanation: item.conceptualExplanation || '',
+            relevantFormulas: item.relevantFormulas || '',
+            stepwiseSolution: item.stepwiseSolution || '',
+            solutionDiagramUrl: ''
+          };
+        });
+        allQ[slotId] = qArr;
+        allK[slotId] = kObj;
+        changedQ = true;
+      }
+    });
+
+    if (changedSlots) writeJson(STORAGE_KEYS.slots, slotsMap);
+    if (changedQ) {
+      writeJson(STORAGE_KEYS.questions, allQ);
+      writeJson(STORAGE_KEYS.keys, allK);
+    }
   }
 
   function getSlotsForPackage(slug) {

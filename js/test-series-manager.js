@@ -1375,7 +1375,21 @@
     masked = escapeHtml(masked)
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.+?)\*/g, '<em>$1</em>')
-      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>');
+
+    // Convert Markdown tables into clean responsive HTML tables
+    masked = masked.replace(/(?:^|\n)(\|.+\|\n\|[-:\s|]+\|\n(?:\|.+\|\n?)+)/g, (_, tbl) => {
+      const rows = tbl.trim().split(/\r?\n/).filter(Boolean);
+      if (rows.length < 2) return tbl;
+      const parseRow = (r) => r.replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+      const headers = parseRow(rows[0]);
+      const bodyRows = rows.slice(2).map(parseRow);
+      const thead = `<thead><tr>${headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead>`;
+      const tbody = `<tbody>${bodyRows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+      return `\n<div class="cuet-table-wrap"><table class="cuet-match-table">${thead}${tbody}</table></div>\n`;
+    });
+
+    masked = masked
       .replace(/\r?\n\r?\n/g, '</p><p>')
       .replace(/\r?\n/g, '<br/>');
 
