@@ -44,6 +44,102 @@
     }
     .btn-edit { background: rgba(37,99,235,0.2); color: var(--accent-blue); }
     .btn-del { background: rgba(239,68,68,0.2); color: #EF4444; }
+
+    /* ── GATE 2027 Author Preview & Typography ── */
+    .q-text-gate {
+      line-height: 1.75;
+      color: var(--text-primary);
+      text-align: justify;
+      text-justify: inter-word;
+      word-break: break-word;
+      overflow: visible;
+    }
+    @media (max-width: 768px) {
+      .q-text-gate { text-align: left !important; }
+    }
+    .q-text-gate .q-inline-num { font-weight: 800; color: #0F172A; margin-right: 4px; }
+    .q-text-gate .gate-disp-wrap, .q-text-gate .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 8px 2px;
+      margin: 10px 0;
+      text-align: center !important;
+      text-align-last: center !important;
+      max-width: 100%;
+    }
+    .gate-para-gap { display: block; height: 10px; }
+    .gate-preview-opts { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .gate-opt-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #E2E8F0;
+      background: #FFFFFF;
+      color: #1E293B;
+      text-align: left;
+    }
+    .gate-opt-lbl { font-weight: 700; min-width: 28px; flex-shrink: 0; line-height: 1.6; color: #334155; }
+    .gate-opt-val { flex: 1; min-width: 0; text-align: left; line-height: 1.6; overflow-x: auto; word-break: break-word; }
+    .gate-ans-line {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      background: rgba(16,185,129,0.1);
+      border: 1px solid rgba(16,185,129,0.3);
+      color: #065F46;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      text-align: left;
+    }
+    .gate-draft-flag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 100px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(245,158,11,0.18);
+      color: #B45309;
+    }
+    .gate-pub-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 100px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(16,185,129,0.15);
+      color: #047857;
+    }
+    .gate-warn-list {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: rgba(245,158,11,0.12);
+      border: 1px solid rgba(245,158,11,0.35);
+      color: #92400E;
+      font-size: 0.84rem;
+      line-height: 1.6;
+    }
+    .gate-preview-card {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .nat-preview-chip {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 1px dashed #94A3B8;
+      border-radius: 6px;
+      background: #FFFFFF;
+      font-size: 0.86rem;
+      color: #475569;
+    }
   </style>
 </head>
 <body>
@@ -85,6 +181,7 @@
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secBooks', this)"><i data-lucide="book-open" width="18" height="18"></i><span class="sl-label">Manage PDF Books</span></a>
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secExams', this)"><i data-lucide="award" width="18" height="18"></i><span class="sl-label">Manage Examinations</span></a>
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secBarcAdmin', this)"><i data-lucide="zap" width="18" height="18" style="color:#EF4444;"></i><span class="sl-label">BARC 2027 Manager</span></a>
+        <a href="javascript:void(0)" class="sidebar-link" id="navGateAdminLink" onclick="showAdminSection('secGateAdmin', this)"><i data-lucide="graduation-cap" width="18" height="18" style="color:#F97316;"></i><span class="sl-label">GATE 2027 Manager</span></a>
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secBulk', this)"><i data-lucide="upload" width="18" height="18"></i><span class="sl-label">Bulk Import (JSON/CSV)</span></a>
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secNotifs', this)"><i data-lucide="bell" width="18" height="18"></i><span class="sl-label">Official Notifications</span></a>
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secSettings', this)"><i data-lucide="settings" width="18" height="18"></i><span class="sl-label">Site Configuration</span></a>
@@ -559,6 +656,266 @@
         </div>
       </section>
 
+      <!-- 4B. GATE 2027 PHYSICS EXAMINATION MANAGER -->
+      <section id="secGateAdmin" class="admin-tab-content">
+        <h2 style="font-size:1.5rem; margin-bottom:16px;">GATE 2027 Physics Examination &ndash; Question Editor</h2>
+
+        <!-- Summary & Dynamic Counts Banner -->
+        <div class="glass-card" style="padding:24px; margin-bottom:24px; background:linear-gradient(135deg,rgba(249,115,22,0.09),rgba(251,191,36,0.06));">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+            <div>
+              <span class="exam-tag" style="background:linear-gradient(135deg,#F97316,#FBBF24);">GATE Physics 2027</span>
+              <h3 id="gateBannerTitle" style="font-size:1.15rem; margin-top:10px;">GATE 2027 Physics Examination (Custom Set)</h3>
+              <p style="color:var(--text-secondary); font-size:0.86rem; margin-top:4px;">
+                Supports MCQ (radio), MSQ (checkboxes) &amp; NAT (zero, negatives, decimals, scientific notation &amp; range/unit). Keys are stored separately from student live exam data.
+              </p>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+              <div style="text-align:center; padding:10px 18px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); border-radius:8px;">
+                <div style="font-size:1.45rem; font-weight:800; color:#10B981;" id="gateQCountBadge">0</div>
+                <div style="font-size:0.74rem; color:var(--text-muted);" id="gateQCountSub">0 Published &middot; 0 Drafts</div>
+              </div>
+              <div style="text-align:center; padding:10px 18px; background:rgba(37,99,235,0.1); border:1px solid rgba(37,99,235,0.3); border-radius:8px;">
+                <div style="font-size:1.45rem; font-weight:800; color:#2563EB;" id="gateTotalMarksBadge">0</div>
+                <div style="font-size:0.74rem; color:var(--text-muted);">Derived Total Marks</div>
+              </div>
+              <a href="online-exam.html?paper=gate-physics-2027-custom" class="btn-primary" style="background:linear-gradient(135deg,#F97316,#FBBF24);" target="_blank">
+                <i data-lucide="play" width="14" height="14"></i> Launch Custom Set
+              </a>
+              <a href="online-exam.html?paper=gate-physics-2027-paper1" class="btn-outline" target="_blank">
+                <i data-lucide="external-link" width="14" height="14"></i> Original Practice Paper (65 Qs)
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exam Configuration -->
+        <div class="glass-card" style="padding:20px 24px; margin-bottom:24px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+            <h3 style="font-size:1.05rem; margin:0;">Custom Examination Settings</h3>
+            <span style="font-size:0.8rem; color:var(--text-muted);">Question count and total marks update automatically from published items.</span>
+          </div>
+          <div class="admin-grid-3" style="gap:14px;">
+            <div style="grid-column:span 2;">
+              <label class="form-label">Examination Title</label>
+              <input class="form-input" type="text" id="gateSetTitle" value="GATE 2027 Physics Examination (Custom Set)" />
+            </div>
+            <div>
+              <label class="form-label">Duration (Minutes)</label>
+              <input class="form-input" type="number" id="gateSetDuration" value="180" min="10" max="360" />
+            </div>
+          </div>
+          <button type="button" class="btn-primary" style="margin-top:12px;" onclick="saveGateSettingsUI()">
+            <i data-lucide="save" width="14" height="14"></i> Save Settings
+          </button>
+        </div>
+
+        <!-- Single Question Editor -->
+        <div class="glass-card" style="padding:24px; margin-bottom:24px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+            <h3 id="gateFormHeading" style="font-size:1.1rem; margin:0;">Add / Edit Single Question</h3>
+            <span id="gateEditModePill" class="gate-draft-flag" style="display:none;">Editing Q#</span>
+          </div>
+
+          <!-- Duplicate Number Warning -->
+          <div id="gateDupBanner" class="gate-warn-list" style="display:none; margin-bottom:14px;">
+            <div id="gateDupMsg" style="font-weight:700;"></div>
+            <div style="display:flex; gap:10px; margin-top:8px; flex-wrap:wrap;">
+              <button type="button" class="action-btn btn-edit" onclick="confirmGateOverwrite()">Overwrite Existing Q#</button>
+              <button type="button" class="action-btn" style="background:#FFFFFF;" onclick="useNextAvailableGateNum()">Use Next Available Number</button>
+              <button type="button" class="action-btn btn-del" onclick="document.getElementById('gateDupBanner').style.display='none'">Cancel</button>
+            </div>
+          </div>
+
+          <form id="gateQuestionForm" onsubmit="handleGateSaveQuestion(event)" novalidate>
+            <div class="admin-grid-3" style="gap:14px; margin-bottom:14px;">
+              <div>
+                <label class="form-label" for="gateQNum">Question Number</label>
+                <input class="form-input" type="number" id="gateQNum" min="1" placeholder="e.g. 1" oninput="updateGateLivePreview()" />
+              </div>
+              <div>
+                <label class="form-label" for="gateQSection">Section</label>
+                <select class="form-select" id="gateQSection" onchange="updateGateLivePreview()">
+                  <option value="General Aptitude">General Aptitude</option>
+                  <option value="Physics" selected>Physics</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="gateQType">Question Type</label>
+                <select class="form-select" id="gateQType" onchange="onGateTypeChange()">
+                  <option value="MCQ">MCQ (4 options, radio)</option>
+                  <option value="MSQ">MSQ (4 options, checkboxes)</option>
+                  <option value="NAT">NAT (Numerical answer)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2col" style="gap:14px; margin-bottom:14px;">
+              <div>
+                <label class="form-label" for="gateQMarks">Marks (blank = save as Draft)</label>
+                <input class="form-input" type="number" step="any" min="0" id="gateQMarks" value="1" placeholder="e.g. 1 or 2" oninput="updateGateLivePreview()" />
+              </div>
+              <div>
+                <label class="form-label" for="gateQNeg">Negative Marks Override (blank = GATE rule)</label>
+                <input class="form-input" type="number" step="any" min="0" id="gateQNeg" placeholder="Auto: 1/3 or 2/3 for MCQ, 0 MSQ/NAT" oninput="updateGateLivePreview()" />
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:14px;">
+              <label class="form-label" for="gateQText">Question Text (LaTeX preserved verbatim: <code>\( ... \)</code> inline, <code>\[ ... \]</code> display)</label>
+              <textarea class="form-input" id="gateQText" rows="4" placeholder="Enter complete question stem..." oninput="updateGateLivePreview()"></textarea>
+            </div>
+
+            <!-- Options A-D (MCQ & MSQ) -->
+            <div id="gateOptionsFields">
+              <div class="grid-2col" style="gap:12px; margin-bottom:14px;">
+                <div>
+                  <label class="form-label" for="gateOptA">Option (A)</label>
+                  <input class="form-input" type="text" id="gateOptA" placeholder="Option (A) text or LaTeX" oninput="updateGateLivePreview()" />
+                </div>
+                <div>
+                  <label class="form-label" for="gateOptB">Option (B)</label>
+                  <input class="form-input" type="text" id="gateOptB" placeholder="Option (B) text or LaTeX" oninput="updateGateLivePreview()" />
+                </div>
+                <div>
+                  <label class="form-label" for="gateOptC">Option (C)</label>
+                  <input class="form-input" type="text" id="gateOptC" placeholder="Option (C) text or LaTeX" oninput="updateGateLivePreview()" />
+                </div>
+                <div>
+                  <label class="form-label" for="gateOptD">Option (D)</label>
+                  <input class="form-input" type="text" id="gateOptD" placeholder="Option (D) text or LaTeX" oninput="updateGateLivePreview()" />
+                </div>
+              </div>
+
+              <!-- MCQ Single Answer -->
+              <div id="gateAnsMcqGroup" style="margin-bottom:14px;">
+                <label class="form-label" for="gateMcqAns">Correct Option (MCQ Answer Key)</label>
+                <select class="form-select" id="gateMcqAns" onchange="updateGateLivePreview()">
+                  <option value="">-- Unset (Save as Draft) --</option>
+                  <option value="0">Option (A)</option>
+                  <option value="1">Option (B)</option>
+                  <option value="2">Option (C)</option>
+                  <option value="3">Option (D)</option>
+                </select>
+              </div>
+
+              <!-- MSQ Multi Answer -->
+              <div id="gateAnsMsqGroup" style="display:none; margin-bottom:14px;">
+                <label class="form-label">Correct Options (MSQ Answer Key &mdash; select all that apply)</label>
+                <div style="display:flex; gap:18px; flex-wrap:wrap; padding:10px 12px; background:rgba(255,255,255,0.6); border:1px solid var(--border-glass); border-radius:6px;">
+                  <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="gateMsqA" value="0" onchange="updateGateLivePreview()" /> Option (A)</label>
+                  <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="gateMsqB" value="1" onchange="updateGateLivePreview()" /> Option (B)</label>
+                  <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="gateMsqC" value="2" onchange="updateGateLivePreview()" /> Option (C)</label>
+                  <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="gateMsqD" value="3" onchange="updateGateLivePreview()" /> Option (D)</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- NAT Answer Fields -->
+            <div id="gateNatFields" style="display:none; margin-bottom:14px;">
+              <div class="admin-grid-3" style="gap:12px;">
+                <div>
+                  <label class="form-label" for="gateNatAns">Exact Numerical Answer (e.g. 0, -4.5, 3.27, 3.00e8)</label>
+                  <input class="form-input" type="text" id="gateNatAns" placeholder="Blank = Draft; 0 is valid" oninput="updateGateLivePreview()" />
+                </div>
+                <div>
+                  <label class="form-label" for="gateNatMin">Accepted Range Min (Optional)</label>
+                  <input class="form-input" type="text" id="gateNatMin" placeholder="e.g. 3.25" oninput="updateGateLivePreview()" />
+                </div>
+                <div>
+                  <label class="form-label" for="gateNatMax">Accepted Range Max (Optional)</label>
+                  <input class="form-input" type="text" id="gateNatMax" placeholder="e.g. 3.29" oninput="updateGateLivePreview()" />
+                </div>
+              </div>
+              <div style="margin-top:10px;">
+                <label class="form-label" for="gateNatUnit">Unit Displayed Beside Input &amp; Review (Optional, e.g. <code>\(\mathrm{mm}\)</code> or <code>meV</code>)</label>
+                <input class="form-input" type="text" id="gateNatUnit" placeholder="e.g. mm, \(\mu\mathrm{s}\), \(\mathrm{meV}\)" oninput="updateGateLivePreview()" />
+              </div>
+            </div>
+
+            <!-- Live Author Preview + Notation Checker -->
+            <div style="background:#FFFFFF; border:1px solid var(--border-glass); border-radius:var(--radius-sm); padding:16px; margin-bottom:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+                <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Live Author Preview (Matches Student Render)</span>
+                <span id="gatePreviewStatusPill" class="gate-draft-flag">Ready</span>
+              </div>
+              <div id="gateLivePreviewBox" class="gate-preview-card" style="margin-bottom:0;">&mdash;</div>
+              <div id="gateNotationFlags" class="gate-warn-list" style="display:none;"></div>
+            </div>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button type="submit" class="btn-primary"><i data-lucide="check" width="14" height="14"></i> Save Question</button>
+              <button type="button" class="btn-outline" onclick="clearGateForm()">Clear / New Question</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Batch Importer -->
+        <div class="glass-card" style="padding:24px; margin-bottom:24px;">
+          <h3 style="font-size:1.1rem; margin-bottom:12px;">Batch Import (Retains Existing Questions &amp; Flags Duplicates)</h3>
+          <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+            <button type="button" class="exam-tab-btn active" onclick="setGateBatchTab(this,'md')">Markdown Batch Paste</button>
+            <button type="button" class="exam-tab-btn" onclick="setGateBatchTab(this,'json')">JSON Import</button>
+          </div>
+
+          <div id="gateBatchMd">
+            <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:8px;">
+              Paste batches formatted with <code>## Section &middot; Type &middot; 1 mark each</code>, <code>**Q1.** ...</code>, <code>(A)</code>–<code>(D)</code>, and <code>**Correct option(s)/answer:**</code>. Existing saved questions are retained; duplicates are flagged before overwriting.
+            </p>
+            <textarea class="form-input" rows="7" id="gateBatchMdInput" placeholder="## Physics · MCQ · 2 marks each&#10;**Q1.** Question text..."></textarea>
+            <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
+              <button type="button" class="btn-primary" onclick="runGateMarkdownBatch(false)"><i data-lucide="upload-cloud" width="14" height="14"></i> Import Batch (Keep Existing)</button>
+              <button type="button" class="btn-outline" onclick="runGateMarkdownBatch(true)">Import &amp; Allow Overwrite of Duplicates</button>
+            </div>
+          </div>
+
+          <div id="gateBatchJson" style="display:none;">
+            <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:8px;">
+              Paste a JSON array with objects: <code>{number, section, type, marks, question, options, correctAnswer/correctIndex/correctIndices, rangeMin, rangeMax, unit}</code>.
+            </p>
+            <textarea class="form-input" rows="7" id="gateBatchJsonInput" placeholder='[{"number":1,"section":"Physics","type":"MCQ","marks":1,"question":"...","options":["A","B","C","D"],"correctIndex":1}]'></textarea>
+            <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
+              <button type="button" class="btn-primary" onclick="runGateJsonBatch(false)"><i data-lucide="upload-cloud" width="14" height="14"></i> Import JSON Batch</button>
+              <button type="button" class="btn-outline" onclick="runGateJsonBatch(true)">Import JSON (Overwrite Duplicates)</button>
+            </div>
+          </div>
+          <div id="gateBatchReport" class="gate-warn-list" style="display:none;"></div>
+        </div>
+
+        <!-- Saved Questions & Full Paper Author Preview -->
+        <div class="glass-card" style="padding:24px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+            <h3 style="font-size:1.1rem; margin:0;">Saved Custom Questions &amp; Author Preview</h3>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-outline" style="font-size:0.8rem; padding:6px 12px;" onclick="exportGateCustomJson()">Export Custom JSON</button>
+              <button type="button" class="btn-outline" style="font-size:0.8rem; padding:6px 12px; border-color:#EF4444; color:#EF4444;" onclick="confirmClearGateCustomBank()">Remove All Custom Items</button>
+            </div>
+          </div>
+          <div class="table-responsive" style="margin-bottom:20px;">
+            <table class="admin-data-table">
+              <thead>
+                <tr>
+                  <th>Q#</th>
+                  <th>Section</th>
+                  <th>Type</th>
+                  <th>Marks</th>
+                  <th>Status / Draft Check</th>
+                  <th>Notation</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="gateSavedTableBody">
+                <tr><td colspan="7" style="text-align:center; color:var(--text-muted);">No custom GATE 2027 questions added yet. Add a question above or import a batch.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 style="font-size:0.98rem; margin-bottom:10px;">Author Preview (With Answer Keys Directly Below Each Question)</h4>
+          <div id="gateAuthorPreviewList">
+            <p style="font-size:0.86rem; color:var(--text-muted);">No items to preview.</p>
+          </div>
+        </div>
+      </section>
+
       <!-- 5. BULK IMPORT -->
       <section id="secBulk" class="admin-tab-content">
         <h2 style="font-size:1.5rem; margin-bottom:16px;">Bulk Import Questions (JSON / CSV)</h2>
@@ -630,6 +987,7 @@
   </div>
 
   <script src="js/barc-physics-2027.js"></script>
+  <script src="js/gate2027-manager.js"></script>
   <script src="js/app.js"></script>
   <script>
     function showAdminSection(secId, tabLink) {
@@ -694,6 +1052,12 @@
     document.addEventListener('DOMContentLoaded', () => {
       syncAdminLiveUI();
       initBarcAdmin();
+      initGateAdmin();
+      const params = new URLSearchParams(window.location.search);
+      const secParam = params.get('sec') || params.get('tab');
+      if (secParam === 'gate2027' || secParam === 'gate') {
+        showAdminSection('secGateAdmin', document.getElementById('navGateAdminLink'));
+      }
     });
 
     // ── BARC Admin Functions ──────────────────────────────────────────────────
@@ -842,6 +1206,399 @@
       });
       localStorage.setItem('barc_custom_questions', JSON.stringify(saved));
       showToast(`${count} answer keys updated successfully.`, 'success');
+    }
+
+    // ── GATE 2027 Admin Question Editor ──────────────────────────────────────
+    let gateEditingNumber = null;
+
+    function initGateAdmin() {
+      if (!window.Gate2027Manager) return;
+      const settings = Gate2027Manager.loadCustomSettings();
+      const titleEl = document.getElementById('gateSetTitle');
+      const durEl = document.getElementById('gateSetDuration');
+      if (titleEl) titleEl.value = settings.examTitle;
+      if (durEl) durEl.value = settings.durationMinutes;
+      onGateTypeChange();
+      refreshGateSavedUI();
+      clearGateForm();
+    }
+
+    function saveGateSettingsUI() {
+      const title = document.getElementById('gateSetTitle').value.trim() || 'GATE 2027 Physics Examination (Custom Set)';
+      const durationMinutes = parseInt(document.getElementById('gateSetDuration').value, 10) || 180;
+      const saved = Gate2027Manager.saveCustomSettings({ examTitle: title, durationMinutes });
+      document.getElementById('gateBannerTitle').textContent = saved.examTitle;
+      showToast('GATE 2027 examination settings saved.', 'success');
+    }
+
+    function onGateTypeChange() {
+      const t = document.getElementById('gateQType').value;
+      document.getElementById('gateOptionsFields').style.display = t === 'NAT' ? 'none' : 'block';
+      document.getElementById('gateNatFields').style.display = t === 'NAT' ? 'block' : 'none';
+      document.getElementById('gateAnsMcqGroup').style.display = t === 'MCQ' ? 'block' : 'none';
+      document.getElementById('gateAnsMsqGroup').style.display = t === 'MSQ' ? 'block' : 'none';
+      updateGateLivePreview();
+    }
+
+    function collectGateFormRaw() {
+      const type = document.getElementById('gateQType').value;
+      const numVal = document.getElementById('gateQNum').value;
+      const msqChecked = ['A','B','C','D']
+        .map((l, idx) => document.getElementById('gateMsq' + l)?.checked ? idx : -1)
+        .filter(i => i >= 0);
+
+      return {
+        number: numVal ? parseInt(numVal, 10) : '',
+        section: document.getElementById('gateQSection').value,
+        type,
+        marks: document.getElementById('gateQMarks').value,
+        negMarks: document.getElementById('gateQNeg').value,
+        question: document.getElementById('gateQText').value,
+        options: [
+          document.getElementById('gateOptA').value,
+          document.getElementById('gateOptB').value,
+          document.getElementById('gateOptC').value,
+          document.getElementById('gateOptD').value
+        ],
+        correctIndex: document.getElementById('gateMcqAns').value,
+        correctIndices: msqChecked,
+        correctAnswer: document.getElementById('gateNatAns').value,
+        rangeMin: document.getElementById('gateNatMin').value,
+        rangeMax: document.getElementById('gateNatMax').value,
+        unit: document.getElementById('gateNatUnit').value
+      };
+    }
+
+    function renderGateCardHtml(q, keyObj, includeActions) {
+      const optsHtml = (q.type === 'NAT')
+        ? `<div class="nat-preview-chip"><span>Numerical Answer Input</span>${q.unit ? `<strong class="gate-nat-unit-prev">(${Gate2027Manager.formatGateInlineHtml(q.unit)})</strong>` : ''}</div>`
+        : `<div class="gate-preview-opts">${(q.options || []).map((opt, oi) => `
+            <div class="gate-opt-row">
+              <span class="gate-opt-lbl">(${Gate2027Manager.OPT_LETTERS[oi]})</span>
+              <span class="gate-opt-val">${opt ? Gate2027Manager.formatGateInlineHtml(opt) : '<em style="color:#94A3B8;">Empty option</em>'}</span>
+            </div>`).join('')}
+          </div>`;
+
+      const statusPill = q.status === 'draft'
+        ? `<span class="gate-draft-flag">Draft &mdash; Missing: ${Gate2027Manager.escapeHtml((q.missingFields || []).join(', '))}</span>`
+        : `<span class="gate-pub-badge">Published &middot; ${q.marks} ${Number(q.marks) === 1 ? 'mark' : 'marks'}</span>`;
+
+      const warnHtml = (q.notationWarnings && q.notationWarnings.length > 0)
+        ? `<div class="gate-warn-list"><strong>Notation Check:</strong><ul style="margin:4px 0 0; padding-left:18px;">${q.notationWarnings.map(w => `<li>${Gate2027Manager.escapeHtml(w)}</li>`).join('')}</ul></div>`
+        : '';
+
+      const ansHtml = `<div class="gate-ans-line">${Gate2027Manager.formatAnswerKeyHtml(q, keyObj)}</div>`;
+
+      const actionBar = includeActions
+        ? `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <span style="font-size:0.75rem; font-weight:700; padding:3px 8px; border-radius:100px; background:rgba(37,99,235,0.1); color:#1D4ED8;">${Gate2027Manager.escapeHtml(q.section)} &middot; ${q.type}</span>
+              ${statusPill}
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="action-btn btn-edit" onclick="editGateQuestion(${q.number})">Edit</button>
+              <button type="button" class="action-btn btn-del" onclick="deleteGateQuestionUI(${q.number})">Delete</button>
+            </div>
+          </div>`
+        : '';
+
+      return `<div class="gate-preview-card">
+        ${actionBar}
+        <div class="q-text-gate">${Gate2027Manager.formatGateQuestionHtml(q.question || 'Enter question text to preview...', q.number || '?')}</div>
+        ${optsHtml}
+        ${ansHtml}
+        ${warnHtml}
+      </div>`;
+    }
+
+    function updateGateLivePreview() {
+      if (!window.Gate2027Manager) return;
+      const raw = collectGateFormRaw();
+      const numDisplay = raw.number || getNextAvailableGateNum();
+      const res = Gate2027Manager.normalizeAndValidateItem(Object.assign({}, raw, { number: numDisplay }));
+      const box = document.getElementById('gateLivePreviewBox');
+      const statusPill = document.getElementById('gatePreviewStatusPill');
+      const warnBox = document.getElementById('gateNotationFlags');
+
+      if (!raw.question && raw.type !== 'NAT' && !(raw.options || []).some(Boolean)) {
+        box.innerHTML = '&mdash;';
+        statusPill.className = 'gate-draft-flag';
+        statusPill.textContent = 'Ready';
+        warnBox.style.display = 'none';
+        warnBox.innerHTML = '';
+        return;
+      }
+
+      box.innerHTML = renderGateCardHtml(res.publicQuestion, res.keyRecord, false);
+      Gate2027Manager.renderMathIn(box);
+
+      if (res.status === 'draft') {
+        statusPill.className = 'gate-draft-flag';
+        statusPill.textContent = 'Draft (Missing: ' + res.missingFields.join(', ') + ')';
+      } else {
+        statusPill.className = 'gate-pub-badge';
+        statusPill.textContent = 'Ready to Publish (' + res.publicQuestion.marks + (Number(res.publicQuestion.marks) === 1 ? ' mark' : ' marks') + ')';
+      }
+
+      if (res.publicQuestion.notationWarnings && res.publicQuestion.notationWarnings.length > 0) {
+        warnBox.style.display = 'block';
+        warnBox.innerHTML = '<strong>Notation Flags:</strong><ul style="margin:4px 0 0; padding-left:18px;">' +
+          res.publicQuestion.notationWarnings.map(w => `<li>${Gate2027Manager.escapeHtml(w)}</li>`).join('') + '</ul>';
+      } else {
+        warnBox.style.display = 'none';
+        warnBox.innerHTML = '';
+      }
+    }
+
+    function getNextAvailableGateNum() {
+      const qs = Gate2027Manager.loadCustomQuestions();
+      return qs.reduce((mx, q) => Math.max(mx, Number(q.number) || 0), 0) + 1;
+    }
+
+    function handleGateSaveQuestion(e, forceOverwrite = false) {
+      if (e) e.preventDefault();
+      document.getElementById('gateDupBanner').style.display = 'none';
+      const raw = collectGateFormRaw();
+      const allowOverwrite = Boolean(forceOverwrite || (gateEditingNumber !== null && Number(gateEditingNumber) === Number(raw.number)));
+      const res = Gate2027Manager.upsertCustomQuestion(raw, { allowOverwrite });
+
+      if (!res.ok) {
+        if (res.duplicate) {
+          const dupBanner = document.getElementById('gateDupBanner');
+          document.getElementById('gateDupMsg').textContent = res.error;
+          dupBanner.style.display = 'block';
+          return;
+        }
+        showToast(res.error, 'error');
+        return;
+      }
+
+      // If user changed Q number during edit, remove old record
+      if (gateEditingNumber !== null && Number(gateEditingNumber) !== Number(res.item.number)) {
+        Gate2027Manager.deleteCustomQuestion(gateEditingNumber);
+      }
+      gateEditingNumber = null;
+      refreshGateSavedUI();
+      clearGateForm();
+      const note = res.status === 'draft'
+        ? `Q${res.item.number} saved as DRAFT (Missing: ${res.missingFields.join(', ')}).`
+        : `Q${res.item.number} saved & published to GATE 2027 custom bank.`;
+      showToast(note, res.status === 'draft' ? 'info' : 'success');
+    }
+
+    function confirmGateOverwrite() {
+      handleGateSaveQuestion(null, true);
+    }
+
+    function useNextAvailableGateNum() {
+      document.getElementById('gateQNum').value = getNextAvailableGateNum();
+      document.getElementById('gateDupBanner').style.display = 'none';
+      updateGateLivePreview();
+    }
+
+    function clearGateForm() {
+      gateEditingNumber = null;
+      document.getElementById('gateEditModePill').style.display = 'none';
+      document.getElementById('gateDupBanner').style.display = 'none';
+      document.getElementById('gateFormHeading').textContent = 'Add / Edit Single Question';
+      document.getElementById('gateQNum').value = getNextAvailableGateNum();
+      document.getElementById('gateQSection').value = 'Physics';
+      document.getElementById('gateQType').value = 'MCQ';
+      document.getElementById('gateQMarks').value = '1';
+      document.getElementById('gateQNeg').value = '';
+      document.getElementById('gateQText').value = '';
+      ['A','B','C','D'].forEach(l => {
+        document.getElementById('gateOpt' + l).value = '';
+        const cb = document.getElementById('gateMsq' + l);
+        if (cb) cb.checked = false;
+      });
+      document.getElementById('gateMcqAns').value = '';
+      document.getElementById('gateNatAns').value = '';
+      document.getElementById('gateNatMin').value = '';
+      document.getElementById('gateNatMax').value = '';
+      document.getElementById('gateNatUnit').value = '';
+      onGateTypeChange();
+    }
+
+    function editGateQuestion(num) {
+      const qs = Gate2027Manager.loadCustomQuestions();
+      const keys = Gate2027Manager.loadCustomKeys();
+      const q = qs.find(x => Number(x.number) === Number(num));
+      if (!q) return;
+      const k = keys[String(num)] || {};
+
+      gateEditingNumber = Number(num);
+      document.getElementById('gateFormHeading').textContent = `Editing Question Q${num}`;
+      const pill = document.getElementById('gateEditModePill');
+      pill.textContent = `Editing Q${num}`;
+      pill.style.display = 'inline-block';
+
+      document.getElementById('gateQNum').value = q.number;
+      document.getElementById('gateQSection').value = q.section || 'Physics';
+      document.getElementById('gateQType').value = q.type || 'MCQ';
+      document.getElementById('gateQMarks').value = q.marks > 0 ? q.marks : '';
+      document.getElementById('gateQNeg').value = q.negMarks ? q.negMarks : '';
+      document.getElementById('gateQText').value = q.question || '';
+      ['A','B','C','D'].forEach((l, i) => {
+        document.getElementById('gateOpt' + l).value = (q.options && q.options[i]) ? q.options[i] : '';
+        const cb = document.getElementById('gateMsq' + l);
+        if (cb) cb.checked = Array.isArray(k.correctIndices) && k.correctIndices.includes(i);
+      });
+      document.getElementById('gateMcqAns').value = (k.correctIndex !== undefined && k.correctIndex !== null) ? String(k.correctIndex) : '';
+      document.getElementById('gateNatAns').value = (k.correctAnswer !== undefined && k.correctAnswer !== null) ? String(k.correctAnswer) : '';
+      document.getElementById('gateNatMin').value = k.natRange ? k.natRange.minRaw : '';
+      document.getElementById('gateNatMax').value = k.natRange ? k.natRange.maxRaw : '';
+      document.getElementById('gateNatUnit').value = k.unit || q.unit || '';
+
+      onGateTypeChange();
+      document.getElementById('gateQuestionForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function deleteGateQuestionUI(num) {
+      Gate2027Manager.deleteCustomQuestion(num);
+      if (gateEditingNumber === Number(num)) clearGateForm();
+      refreshGateSavedUI();
+      showToast(`Deleted Q${num} from custom GATE 2027 bank.`, 'info');
+    }
+
+    function confirmClearGateCustomBank() {
+      Gate2027Manager.clearCustomBank();
+      clearGateForm();
+      refreshGateSavedUI();
+      showToast('All custom GATE 2027 items cleared.', 'info');
+    }
+
+    function exportGateCustomJson() {
+      const qs = Gate2027Manager.loadCustomQuestions();
+      const keys = Gate2027Manager.loadCustomKeys();
+      const payload = JSON.stringify({ settings: Gate2027Manager.loadCustomSettings(), questions: qs, keys }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'gate-2027-custom-bank.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function setGateBatchTab(btn, tab) {
+      document.querySelectorAll('#secGateAdmin .exam-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('gateBatchMd').style.display = tab === 'md' ? 'block' : 'none';
+      document.getElementById('gateBatchJson').style.display = tab === 'json' ? 'block' : 'none';
+    }
+
+    function commitGateBatchItems(items, allowOverwrite) {
+      const reportEl = document.getElementById('gateBatchReport');
+      const existing = Gate2027Manager.loadCustomQuestions();
+      const existingNums = new Set(existing.map(q => Number(q.number)));
+      const skippedDups = [];
+      let added = 0;
+      let drafts = 0;
+      const seen = new Set();
+
+      items.forEach(item => {
+        const num = parseInt(item.number, 10) || (existing.reduce((m, q) => Math.max(m, Number(q.number) || 0), 0) + 1);
+        const isDup = existingNums.has(num) || seen.has(num);
+        if (isDup && !allowOverwrite) {
+          skippedDups.push('Q' + num);
+          return;
+        }
+        seen.add(num);
+        existingNums.add(num);
+        const res = Gate2027Manager.upsertCustomQuestion(Object.assign({}, item, { number: num }), { allowOverwrite: true });
+        if (res.ok) {
+          added++;
+          if (res.status === 'draft') drafts++;
+        }
+      });
+
+      refreshGateSavedUI();
+      clearGateForm();
+      reportEl.style.display = 'block';
+      reportEl.innerHTML = `<strong>Batch Import Summary:</strong> Saved ${added} item(s) (${drafts} kept as Draft due to missing fields).` +
+        (skippedDups.length ? `<br><strong>Duplicate Q# skipped without overwriting:</strong> ${Gate2027Manager.escapeHtml(skippedDups.join(', '))}` : '');
+      showToast(`Imported ${added} GATE question(s).`, added > 0 ? 'success' : 'info');
+    }
+
+    function runGateMarkdownBatch(allowOverwrite) {
+      const raw = document.getElementById('gateBatchMdInput').value;
+      const existing = Gate2027Manager.loadCustomQuestions();
+      const parsed = Gate2027Manager.parseMarkdownBatch(raw, existing);
+      const reportEl = document.getElementById('gateBatchReport');
+      if (parsed.errors.length > 0) {
+        reportEl.style.display = 'block';
+        reportEl.textContent = parsed.errors.join(' ');
+        showToast(parsed.errors[0], 'error');
+        return;
+      }
+      if (parsed.duplicates.length > 0 && !allowOverwrite) {
+        reportEl.style.display = 'block';
+        reportEl.innerHTML = `<strong>Duplicate question number(s) detected:</strong> ${parsed.duplicates.map(n => 'Q' + n).join(', ')}. Existing items are preserved; click "Import &amp; Allow Overwrite of Duplicates" if you intended to replace them.`;
+        commitGateBatchItems(parsed.items, false);
+        return;
+      }
+      commitGateBatchItems(parsed.items, allowOverwrite);
+    }
+
+    function runGateJsonBatch(allowOverwrite) {
+      try {
+        const arr = JSON.parse(document.getElementById('gateBatchJsonInput').value);
+        if (!Array.isArray(arr)) throw new Error('Expected a JSON array of questions');
+        commitGateBatchItems(arr, allowOverwrite);
+      } catch (err) {
+        const reportEl = document.getElementById('gateBatchReport');
+        reportEl.style.display = 'block';
+        reportEl.textContent = 'JSON parse error: ' + err.message;
+        showToast('Invalid JSON: ' + err.message, 'error');
+      }
+    }
+
+    function refreshGateSavedUI() {
+      if (!window.Gate2027Manager) return;
+      const qs = Gate2027Manager.loadCustomQuestions();
+      const keys = Gate2027Manager.loadCustomKeys();
+      const settings = Gate2027Manager.loadCustomSettings();
+      const stats = Gate2027Manager.deriveBankStats(qs);
+
+      document.getElementById('gateBannerTitle').textContent = settings.examTitle;
+      document.getElementById('gateQCountBadge').textContent = stats.totalCount;
+      document.getElementById('gateQCountSub').textContent = `${stats.publishedCount} Published · ${stats.draftCount} Drafts`;
+      document.getElementById('gateTotalMarksBadge').textContent = stats.totalMarks;
+
+      const tbody = document.getElementById('gateSavedTableBody');
+      if (qs.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">No custom GATE 2027 questions added yet. Add a question above or import a batch.</td></tr>';
+      } else {
+        tbody.innerHTML = qs.map(q => {
+          const statusCell = q.status === 'draft'
+            ? `<span class="gate-draft-flag">Draft: ${Gate2027Manager.escapeHtml((q.missingFields || []).join(', '))}</span>`
+            : `<span class="gate-pub-badge">Published</span>`;
+          const noteCell = (q.notationWarnings && q.notationWarnings.length > 0)
+            ? `<span class="gate-draft-flag">${q.notationWarnings.length} flag(s)</span>`
+            : `<span style="color:#10B981; font-weight:600; font-size:0.8rem;">OK</span>`;
+          return `<tr>
+            <td><strong>Q${q.number}</strong></td>
+            <td>${Gate2027Manager.escapeHtml(q.section)}</td>
+            <td>${q.type}</td>
+            <td>${q.marks > 0 ? q.marks : '&mdash;'}</td>
+            <td>${statusCell}</td>
+            <td>${noteCell}</td>
+            <td>
+              <button type="button" class="action-btn btn-edit" onclick="editGateQuestion(${q.number})">Edit</button>
+              <button type="button" class="action-btn btn-del" onclick="deleteGateQuestionUI(${q.number})">Delete</button>
+            </td>
+          </tr>`;
+        }).join('');
+      }
+
+      const prevList = document.getElementById('gateAuthorPreviewList');
+      if (qs.length === 0) {
+        prevList.innerHTML = '<p style="font-size:0.86rem; color:var(--text-muted);">No items to preview.</p>';
+      } else {
+        prevList.innerHTML = qs.map(q => renderGateCardHtml(q, keys[String(q.number)] || {}, true)).join('');
+        Gate2027Manager.renderMathIn(prevList);
+      }
     }
   </script>
 </body>

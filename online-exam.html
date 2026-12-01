@@ -46,14 +46,16 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      max-width: 320px;
+      max-width: 480px;
     }
     .nat-input {
       background: rgba(255,255,255,0.06);
       border: 1.5px solid var(--border-glass);
       border-radius: var(--radius-sm);
       padding: 12px 16px;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
+      width: 240px;
+      max-width: 100%;
       color: var(--text-primary);
       font-family: monospace;
       outline: none;
@@ -65,6 +67,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
+      max-width: 320px;
     }
     .nat-key {
       padding: 10px;
@@ -178,6 +181,83 @@
     .option-btn { display: flex; align-items: center !important; gap: 12px; text-align: left !important; min-height: 48px; padding: 12px 16px; overflow: visible; }
     input.opt-ctrl { width: 17px; height: 17px; accent-color: var(--accent-blue); flex-shrink: 0; cursor: pointer; margin: 0; }
     .sol-nat-box { display: flex; gap: 14px; flex-wrap: wrap; padding: 10px 12px; border-radius: 6px; border: 1px solid #E2E8F0; background: #FFFFFF; font-size: 0.9rem; color: #1E293B; }
+
+    /* ── GATE 2027 Typography, Hanging Indent Options & NAT Unit Badge ── */
+    .options-list.is-hidden-nat, #activeOptionsContainer.is-hidden-nat {
+      display: none !important;
+    }
+    .q-text-gate, #activeQText.q-text-gate, .sol-q-text.q-text-gate {
+      text-align: justify !important;
+      text-justify: inter-word;
+      line-height: 1.82;
+    }
+    @media (max-width: 768px) {
+      .q-text-gate, #activeQText.q-text-gate, .sol-q-text.q-text-gate { text-align: left !important; }
+      .nat-input-row .nat-input { flex: 1; min-width: 0; width: auto !important; }
+    }
+    .q-text-gate .q-inline-num { font-weight: 800; color: #0F172A; margin-right: 4px; }
+    .q-text-gate .gate-disp-wrap, .q-text-gate .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 8px 2px;
+      margin: 12px 0;
+      text-align: center !important;
+      text-align-last: center !important;
+      max-width: 100%;
+    }
+    .gate-para-gap { display: block; height: 10px; }
+    .option-btn.opt-gate-mode {
+      align-items: flex-start !important;
+      gap: 10px;
+    }
+    .option-btn.opt-gate-mode input.opt-ctrl { margin-top: 4px; }
+    .opt-num.opt-gate-lbl {
+      width: auto !important;
+      min-width: 30px;
+      height: auto !important;
+      border: none !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 0;
+      line-height: 1.6;
+      justify-content: flex-start;
+      color: #334155;
+      flex-shrink: 0;
+    }
+    .option-btn.selected .opt-num.opt-gate-lbl { color: var(--accent-blue); }
+    .sol-opt-row.sol-opt-gate { align-items: flex-start; }
+    .sol-opt-row.sol-opt-gate .sol-opt-lbl {
+      width: auto;
+      min-width: 30px;
+      height: auto;
+      border: none;
+      border-radius: 0;
+      font-size: 0.88rem;
+      line-height: 1.65;
+    }
+    .nat-input-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+    .nat-unit-badge {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      color: #1E293B;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .gate-ans-line {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #065F46;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      text-align: left;
+    }
     .katex { font-size: 1em; }
     .katex-display { font-size: 1.05em; }
     @media (max-width: 600px) {
@@ -655,17 +735,20 @@
 
         <!-- GATE Card -->
         <div class="exam-card glass-card" style="--accent1:#F97316;--accent2:#FBBF24">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#F97316,#FBBF24)">GATE PH &middot; 3 Hours</div>
-          <h3 class="exam-name">GATE Physics (PH)</h3>
-          <p class="exam-desc">MCQ, MSQ (Multiple Select) and NAT (Numerical Answer Type) questions with virtual keypad.</p>
+          <div class="exam-tag" style="background:linear-gradient(135deg,#F97316,#FBBF24)">GATE Physics 2027 &middot; 3 Hours</div>
+          <h3 class="exam-name">GATE 2027 Physics Examination</h3>
+          <p class="exam-desc"><strong>GATE Physics 2027 &mdash; Original Practice Paper</strong> &amp; configurable custom question bank with MCQ, MSQ (checkboxes) &amp; NAT (units, scientific notation &amp; range).</p>
           <ul class="exam-features">
-            <li><i data-lucide="check" width="14" height="14"></i> 65 Questions &middot; 100 Total Marks</li>
-            <li><i data-lucide="check" width="14" height="14"></i> General Aptitude + Physics</li>
-            <li><i data-lucide="check" width="14" height="14"></i> NAT & MSQ Section Supported</li>
+            <li><i data-lucide="check" width="14" height="14"></i> 65 Questions &middot; 100 Total Marks &middot; 180 Minutes</li>
+            <li><i data-lucide="check" width="14" height="14"></i> General Aptitude (15) + Physics (85)</li>
+            <li><i data-lucide="check" width="14" height="14"></i> MCQ (+1/&minus;&#8531;, +2/&minus;&#8532;), MSQ &amp; NAT Supported</li>
           </ul>
-          <button class="btn-exam" onclick="startExamSelection('GATE Physics (PH)', 180, 65, 100, 0.33)" style="background:linear-gradient(135deg,#F97316,#FBBF24)">
-            Take GATE PH Exam <i data-lucide="arrow-right" width="16" height="16"></i>
+          <button class="btn-exam" onclick="startExamSelection('GATE Physics 2027 — Original Practice Paper', 180, 65, 100, 0.333333, 'gate-physics-2027-paper1')" style="background:linear-gradient(135deg,#F97316,#FBBF24)">
+            GATE Physics 2027 &mdash; Practice Paper <i data-lucide="arrow-right" width="16" height="16"></i>
           </button>
+          <div id="gateCustomCardSlot" style="margin-top:10px; font-size:0.82rem; display:flex; flex-direction:column; gap:6px;">
+            <a href="admin.html?sec=gate2027" style="color:#EA580C; font-weight:600; text-decoration:underline;">Add / Edit Separate GATE 2027 Questions &rarr;</a>
+          </div>
         </div>
 
         <!-- JEST Card -->
@@ -813,9 +896,11 @@
           </label>
         </div>
 
+        <div id="instEmptyAlert" style="display:none; margin-top:18px; padding:14px 16px; border-radius:var(--radius-sm); background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.35); color:#92400E; font-size:0.9rem;"></div>
+
         <div style="margin-top: 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
           <button class="btn-outline" onclick="backToSelection()">&larr; Back to Examinations</button>
-          <button class="btn-primary" onclick="proceedToExam()">
+          <button class="btn-primary" id="btnProceedExam" onclick="proceedToExam()">
             <span>I am Ready to Begin</span>
             <i data-lucide="play" width="16" height="16"></i>
           </button>
@@ -963,8 +1048,11 @@
 
           <!-- NAT Input (hidden by default) -->
           <div class="nat-input-box" id="natContainer" style="display:none;">
-            <label for="natInput" style="font-size:0.85rem; color:var(--text-secondary); font-weight:600;">Enter Numerical Answer (use keyboard or virtual keypad):</label>
-            <input type="text" inputmode="decimal" class="nat-input" id="natInput" placeholder="Enter value" oninput="handleNatTyped(this.value)" />
+            <label for="natInput" style="font-size:0.85rem; color:var(--text-secondary); font-weight:600;">Enter Numerical Answer (supports decimals, negative numbers, zero &amp; scientific notation like 3.00e8):</label>
+            <div class="nat-input-row">
+              <input type="text" inputmode="decimal" class="nat-input" id="natInput" placeholder="Enter answer" oninput="handleNatTyped(this.value)" />
+              <span id="natUnitBadge" class="nat-unit-badge" style="display:none;"></span>
+            </div>
             <div class="nat-keypad">
               <button class="nat-key" onclick="pressNat('7')">7</button>
               <button class="nat-key" onclick="pressNat('8')">8</button>
@@ -978,7 +1066,8 @@
               <button class="nat-key" onclick="pressNat('0')">0</button>
               <button class="nat-key" onclick="pressNat('.')">.</button>
               <button class="nat-key" onclick="pressNat('-')">-</button>
-              <button class="nat-key" onclick="pressNat('BACK')" style="grid-column:span 2; background:rgba(239,68,68,0.15); color:#EF4444;">Backspace</button>
+              <button class="nat-key" onclick="pressNat('e')">e</button>
+              <button class="nat-key" onclick="pressNat('BACK')" style="background:rgba(239,68,68,0.15); color:#EF4444;">Backspace</button>
               <button class="nat-key" onclick="pressNat('CLEAR')" style="background:rgba(255,255,255,0.08);">Clear</button>
             </div>
           </div>
@@ -1162,6 +1251,8 @@
   <script src="js/tifr-physics-2027-paper1.js"></script>
   <script src="js/jest-physics-2027-paper1.js"></script>
   <script src="js/iit-jam-2027-paper1.js"></script>
+  <script src="js/gate-physics-2027-paper1.js"></script>
+  <script src="js/gate2027-manager.js"></script>
   <script src="js/calculator.js"></script>
   <script src="js/app.js"></script>
   <script>
@@ -1177,7 +1268,8 @@
       window.barcPhysics2027,
       window.tifrPhysics2027Paper1,
       window.jestPhysics2027Paper1,
-      window.iitJam2027Paper1
+      window.iitJam2027Paper1,
+      window.gatePhysics2027Paper1
     ].forEach(p => { if (p) upsertExamPaper(p); });
     // ════════════════════════════════════════════════════════
     // ONLINE EXAM ENGINE SPECIFIC SCRIPT
@@ -1261,6 +1353,27 @@
     let currentQIndex = 0;
     let studentResponses = {}; // { index: selectedOption }
     let studentStatus = {}; // 'answered', 'unanswered', 'marked', 'marked-answered', 'not-visited'
+    let gateSectionOffsets = [];
+
+    function isGatePaperActive(pk = currentPaperKey, nm = selectedExamName) {
+      return pk === 'gate-physics-2027-paper1' || pk === 'gate-physics-2027-custom' || String(nm || '').includes('GATE');
+    }
+
+    function refreshGateCardUI() {
+      const slot = document.getElementById('gateCustomCardSlot');
+      if (!slot || !window.Gate2027Manager) return;
+      const stats = Gate2027Manager.deriveBankStats();
+      const settings = Gate2027Manager.loadCustomSettings();
+      if (stats.publishedCount > 0) {
+        slot.innerHTML = `
+          <button type="button" class="btn-outline" style="width:100%; justify-content:center; padding:9px 12px; font-size:0.84rem; border-color:#F97316; color:#C2410C;" onclick="startExamSelection('${Gate2027Manager.escapeHtml(settings.examTitle).replace(/'/g, "\\'")}', ${settings.durationMinutes}, ${stats.publishedCount}, ${stats.totalMarks}, 0.333333, 'gate-physics-2027-custom')">
+            Launch Custom Set (${stats.publishedCount} Qs &middot; ${stats.totalMarks} Marks)
+          </button>
+          <a href="admin.html?sec=gate2027" style="color:#EA580C; font-weight:600; text-decoration:underline; text-align:center;">Manage Custom Questions (${stats.totalCount} saved${stats.draftCount ? `, ${stats.draftCount} draft` : ''}) &rarr;</a>`;
+      } else {
+        slot.innerHTML = `<a href="admin.html?sec=gate2027" style="color:#EA580C; font-weight:600; text-decoration:underline; text-align:center;">Open GATE 2027 Question Editor (${stats.draftCount ? `${stats.draftCount} draft` : '0'} custom saved) &rarr;</a>`;
+      }
+    }
 
     function startExamSelection(name, min, qCount, marks, neg, paperKey) {
       selectedExamName = name;
@@ -1268,7 +1381,12 @@
       totalQuestionsCount = qCount;
       maxExamMarks = marks;
       negMarkRatio = neg;
-      currentPaperKey = paperKey || (name.includes('CSIR NET') ? 'csir-net-2027-mock1' : (name.includes('BARC') ? 'barc-physics-2027' : (name.includes('TIFR') ? 'tifr-physics-2027-paper1' : (name.includes('JEST Physics 2027') ? 'jest-physics-2027-paper1' : (name.includes('IIT JAM') ? 'iit-jam-2027-paper1' : '')))));
+      currentPaperKey = paperKey || (name.includes('CSIR NET') ? 'csir-net-2027-mock1' : (name.includes('BARC') ? 'barc-physics-2027' : (name.includes('TIFR') ? 'tifr-physics-2027-paper1' : (name.includes('JEST Physics 2027') ? 'jest-physics-2027-paper1' : (name.includes('IIT JAM') ? 'iit-jam-2027-paper1' : (name.includes('GATE') ? 'gate-physics-2027-paper1' : ''))))));
+
+      const instEmptyEl = document.getElementById('instEmptyAlert');
+      const btnProceedEl = document.getElementById('btnProceedExam');
+      if (instEmptyEl) { instEmptyEl.style.display = 'none'; instEmptyEl.innerHTML = ''; }
+      if (btnProceedEl) { btnProceedEl.disabled = false; btnProceedEl.style.opacity = '1'; }
 
       const regPaper = currentPaperKey ? window.examPapersRegistry[currentPaperKey] : null;
       if ((currentPaperKey === 'csir-net-2027-mock1' || name.includes('CSIR NET')) && (regPaper || window.csirNet2027Mock1)?.questions) {
@@ -1301,19 +1419,46 @@
         totalQuestionsCount = ds.totalQuestions || 60;
         maxExamMarks = ds.maxMarks || 100;
         examDurationMin = ds.durationMinutes || 180;
+      } else if (currentPaperKey === 'gate-physics-2027-custom' && window.Gate2027Manager) {
+        const customSettings = Gate2027Manager.loadCustomSettings();
+        const customAll = Gate2027Manager.loadCustomQuestions();
+        const published = customAll.filter(q => q.status !== 'draft').map(Gate2027Manager.stripAnswerKeyFields);
+        const derived = Gate2027Manager.deriveBankStats(customAll);
+        selectedExamName = customSettings.examTitle;
+        examDurationMin = customSettings.durationMinutes || 180;
+        activeQuestionsList = published;
+        totalQuestionsCount = published.length;
+        maxExamMarks = derived.totalMarks;
+        if (published.length === 0) {
+          if (instEmptyEl) {
+            instEmptyEl.style.display = 'block';
+            instEmptyEl.innerHTML = 'No published custom GATE 2027 questions saved yet. <a href="admin.html?sec=gate2027" style="font-weight:700; text-decoration:underline; color:#92400E;">Open Question Editor</a> to add questions one by one or in batches.';
+          }
+          if (btnProceedEl) { btnProceedEl.disabled = true; btnProceedEl.style.opacity = '0.5'; }
+        }
+      } else if ((currentPaperKey === 'gate-physics-2027-paper1' || isGatePaperActive()) && (regPaper || window.gatePhysics2027Paper1)?.questions) {
+        const ds = regPaper || window.gatePhysics2027Paper1;
+        // Strip keys cleanly if any static loader ever attached them
+        activeQuestionsList = window.Gate2027Manager
+          ? ds.questions.map(Gate2027Manager.stripAnswerKeyFields)
+          : ds.questions;
+        totalQuestionsCount = ds.totalQuestions || activeQuestionsList.length;
+        maxExamMarks = ds.maxMarks || activeQuestionsList.reduce((s, q) => s + Number(q.marks || 0), 0);
+        examDurationMin = ds.durationMinutes || 180;
       } else {
         activeQuestionsList = examQuestionsBank;
       }
 
       document.getElementById('instExamBadge').textContent = name.split(' ')[0] + ' ' + (name.split(' ')[1] || '');
-      document.getElementById('instExamTitle').textContent = name;
+      document.getElementById('instExamTitle').textContent = selectedExamName;
       document.getElementById('instDuration').textContent = examDurationMin + ' Minutes';
 
       const isJestPaper = (currentPaperKey === 'jest-physics-2027-paper1' || name.includes('JEST Physics 2027'));
       const isJamPaper = (currentPaperKey === 'iit-jam-2027-paper1' || name.includes('IIT JAM'));
+      const isGatePaper = isGatePaperActive();
       document.getElementById('instMarks').textContent = isJestPaper ? '120 Raw Marks (100 Final Score)' : (maxExamMarks + ' Marks');
 
-      // Show section-wise marking scheme in instructions for JEST 2027 and IIT JAM 2027
+      // Show section-wise marking scheme in instructions
       const instSchemeEl = document.getElementById('instMarkingScheme');
       if (instSchemeEl) {
         if (isJestPaper) {
@@ -1336,6 +1481,16 @@
               <li><strong>Section B &ndash; MSQ (Q31&ndash;Q40):</strong> Multiple-select checkboxes. +2 marks only when the selected set matches the answer key exactly, 0 otherwise, no negative marking (Section B total: 20 marks).</li>
               <li><strong>Section C &ndash; NAT (Q41&ndash;Q60):</strong> Numerical answer input with no negative marking. Q41&ndash;Q50 carry +1 mark each (10 marks) and Q51&ndash;Q60 carry +2 marks each (20 marks; Section C total: 30 marks).</li>
             </ul>`;
+        } else if (isGatePaper) {
+          instSchemeEl.style.display = 'block';
+          instSchemeEl.innerHTML = `
+            <div style="font-weight:700; color:#C2410C; margin-bottom:8px;">GATE 2027 Physics Examination Pattern (${totalQuestionsCount} Questions &middot; ${maxExamMarks} Marks):</div>
+            <ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:4px; font-size:0.88rem; color:var(--text-primary);">
+              <li><strong>MCQ (Multiple Choice Questions):</strong> Four options (A)&ndash;(D) with radio buttons. 1-mark MCQs carry +1 / &minus;1/3 negative marking; 2-mark MCQs carry +2 / &minus;2/3 negative marking.</li>
+              <li><strong>MSQ (Multiple Select Questions):</strong> Checkboxes. Full marks awarded only when your selected set matches the exact answer key; 0 otherwise (no negative marking).</li>
+              <li><strong>NAT (Numerical Answer Type):</strong> Enter integer, negative number, decimal, zero, or scientific notation (e.g. <code>3.00e8</code>). Zero is a valid response; blank is unattempted (no negative marking).</li>
+              <li><strong>Answer Confidentiality:</strong> Answer keys remain excluded during the live attempt and are revealed immediately after submission.</li>
+            </ul>`;
         } else {
           instSchemeEl.style.display = 'none';
           instSchemeEl.innerHTML = '';
@@ -1344,6 +1499,7 @@
 
       // Update section tabs dynamically based on exam type
       const tabsEl = document.getElementById('examNavTabs');
+      gateSectionOffsets = [];
       if (tabsEl) {
         if (currentPaperKey === 'barc-physics-2027' || name.includes('BARC')) {
           tabsEl.innerHTML = `<button class="exam-tab-btn active" onclick="switchSection('Physics', 0)">Physics (Q.1–100)</button>`;
@@ -1361,6 +1517,21 @@
             <button class="exam-tab-btn active" onclick="switchSection('Section A – MCQ', 0)">Section A (Q.1&ndash;30 &middot; MCQ)</button>
             <button class="exam-tab-btn" onclick="switchSection('Section B – MSQ', 30)">Section B (Q.31&ndash;40 &middot; MSQ)</button>
             <button class="exam-tab-btn" onclick="switchSection('Section C – NAT', 40)">Section C (Q.41&ndash;60 &middot; NAT)</button>`;
+        } else if (isGatePaper) {
+          const secStarts = [];
+          activeQuestionsList.forEach((q, idx) => {
+            const s = q.section || q.part || 'Physics';
+            if (!secStarts.some(x => x.sec === s)) secStarts.push({ sec: s, startIdx: idx });
+          });
+          gateSectionOffsets = secStarts;
+          if (secStarts.length === 0) {
+            tabsEl.innerHTML = `<button class="exam-tab-btn active">GATE 2027 (0 Questions)</button>`;
+          } else {
+            tabsEl.innerHTML = secStarts.map((item, si) => {
+              const cnt = activeQuestionsList.filter(q => (q.section || q.part || 'Physics') === item.sec).length;
+              return `<button class="exam-tab-btn ${si === 0 ? 'active' : ''}" onclick="switchSection('${item.sec.replace(/'/g, "\\'")}', ${item.startIdx})">${item.sec} (${cnt} Qs)</button>`;
+            }).join('');
+          }
         } else if (currentPaperKey === 'csir-net-2027-mock1' || name.includes('CSIR NET')) {
           tabsEl.innerHTML = `
             <button class="exam-tab-btn active" onclick="switchSection('Part A: General Aptitude', 0)">Part A: General Aptitude (Q.1–20)</button>
@@ -1389,9 +1560,14 @@
     function backToSelection() {
       document.getElementById('instructionView').style.display = 'none';
       document.getElementById('selectionView').style.display = 'block';
+      refreshGateCardUI();
     }
 
     function proceedToExam() {
+      if (isGatePaperActive() && totalQuestionsCount === 0) {
+        showToast('No published questions available yet. Add questions in Admin -> GATE 2027 Manager.', 'error');
+        return;
+      }
       const checked = document.getElementById('instDeclaration').checked;
       if (!checked) {
         showToast('Please accept the declaration to begin examination.', 'error');
@@ -1416,11 +1592,13 @@
     function initPaletteGrid() {
       const grid = document.getElementById('questionPaletteGrid');
       grid.innerHTML = '';
+      const qList = (activeQuestionsList && activeQuestionsList.length > 0) ? activeQuestionsList : examQuestionsBank;
+      const isGate = isGatePaperActive();
       for (let i = 0; i < totalQuestionsCount; i++) {
         studentStatus[i] = i === 0 ? 'unanswered' : 'not-visited';
         const btn = document.createElement('button');
         btn.className = 'palette-btn ' + (i === 0 ? 'punans pcurrent' : 'pnv');
-        btn.textContent = i + 1;
+        btn.textContent = (isGate && qList[i]?.number) ? qList[i].number : (i + 1);
         btn.id = 'pBtn_' + i;
         btn.onclick = () => jumpToQuestion(i);
         grid.appendChild(btn);
@@ -1529,14 +1707,27 @@
     function loadQuestionDetails(idx) {
       currentQIndex = idx;
       const qData = getActiveQuestionData(idx);
+      const isGate = isGatePaperActive();
+      const qNum = (isGate && qData.number) ? qData.number : (idx + 1);
 
-      document.getElementById('activeQNo').textContent = 'Q. ' + (idx + 1);
+      const qNoBadge = document.getElementById('activeQNo');
+      if (qNoBadge) {
+        qNoBadge.style.display = isGate ? 'none' : 'inline-flex';
+        qNoBadge.textContent = 'Q. ' + qNum;
+      }
       document.getElementById('activeQSubj').textContent = qData.subj || qData.part || 'Physics';
       document.getElementById('activeQType').textContent = qData.type === 'NAT'
         ? 'Numerical Answer Type (NAT)'
         : (qData.type === 'MSQ' ? 'Multiple Select (MSQ)' : 'Single Choice (MCQ)');
       document.getElementById('activeQMarks').textContent = qData.marksDisplay || (qData.marks ? ('+' + Number(qData.marks).toFixed(2) + ' / -' + Number(qData.negMarks).toFixed(3)) : '+2.00 / -0.50');
-      document.getElementById('activeQText').innerHTML = formatQuestionHtml(qData.question || qData.q || '');
+
+      const qTextEl = document.getElementById('activeQText');
+      qTextEl.classList.toggle('q-text-gate', isGate);
+      if (isGate && window.Gate2027Manager) {
+        qTextEl.innerHTML = Gate2027Manager.formatGateQuestionHtml(qData.question || qData.q || '', qNum);
+      } else {
+        qTextEl.innerHTML = formatQuestionHtml(qData.question || qData.q || '');
+      }
 
       // Show marking rules at the start of each part/subsection for JEST 2027 & IIT JAM 2027
       const partBanner = document.getElementById('partMarkingBanner');
@@ -1583,6 +1774,10 @@
         } else if (currentPaperKey === 'iit-jam-2027-paper1' || selectedExamName.includes('IIT JAM')) {
           const activeSecIdx = idx < 30 ? 0 : (idx < 40 ? 1 : 2);
           sectionBtns.forEach((b, i) => b.classList.toggle('active', i === activeSecIdx));
+        } else if (isGate && gateSectionOffsets.length > 1) {
+          const curSec = qData.section || qData.part || 'Physics';
+          const activeSecIdx = Math.max(0, gateSectionOffsets.findIndex(x => x.sec === curSec));
+          sectionBtns.forEach((b, i) => b.classList.toggle('active', i === activeSecIdx));
         } else if (currentPaperKey === 'csir-net-2027-mock1' || selectedExamName.includes('CSIR NET')) {
           const activeSecIdx = idx < 20 ? 0 : (idx < 45 ? 1 : 2);
           sectionBtns.forEach((b, i) => b.classList.toggle('active', i === activeSecIdx));
@@ -1592,25 +1787,49 @@
       // Handle MCQ vs MSQ vs NAT
       const optContainer = document.getElementById('activeOptionsContainer');
       const natContainer = document.getElementById('natContainer');
+      const unitBadge = document.getElementById('natUnitBadge');
 
       if (qData.type === 'NAT') {
-        optContainer.style.display = 'none';
+        optContainer.classList.add('is-hidden-nat');
+        optContainer.style.setProperty('display', 'none', 'important');
         natContainer.style.display = 'block';
         document.getElementById('natInput').value = studentResponses[idx] !== undefined ? studentResponses[idx] : '';
+        if (unitBadge) {
+          const uRaw = qData.inputUnitLabel || qData.unit || '';
+          if (uRaw) {
+            unitBadge.style.display = 'inline-block';
+            const hasDelims = /(\\\(|\\\[|\$)/.test(uRaw);
+            unitBadge.innerHTML = window.Gate2027Manager
+              ? (hasDelims ? Gate2027Manager.formatGateInlineHtml(uRaw) : (/\\/.test(uRaw) ? `\\(${Gate2027Manager.escapeHtml(uRaw)}\\)` : Gate2027Manager.escapeHtml(uRaw)))
+              : uRaw;
+          } else {
+            unitBadge.style.display = 'none';
+            unitBadge.innerHTML = '';
+          }
+        }
       } else {
+        optContainer.classList.remove('is-hidden-nat');
         optContainer.style.display = 'flex';
         natContainer.style.display = 'none';
+        if (unitBadge) { unitBadge.style.display = 'none'; unitBadge.innerHTML = ''; }
 
         const isMsq = qData.type === 'MSQ';
         const isJam = (currentPaperKey === 'iit-jam-2027-paper1' || selectedExamName.includes('IIT JAM'));
-        const showCtrl = isMsq || isJam;
+        const showCtrl = isMsq || isJam || isGate;
         const optButtons = optContainer.querySelectorAll('.option-btn');
         const optsArray = qData.options || qData.opts || [];
         const msqSelected = isMsq && Array.isArray(studentResponses[idx]) ? studentResponses[idx] : [];
+        const letters = ['A','B','C','D'];
 
         optButtons.forEach((btn, i) => {
           const isSelected = isMsq ? msqSelected.includes(i) : (studentResponses[idx] === i);
           btn.classList.toggle('selected', isSelected);
+          btn.classList.toggle('opt-gate-mode', isGate);
+          const lblEl = btn.querySelector('.opt-num');
+          if (lblEl) {
+            lblEl.classList.toggle('opt-gate-lbl', isGate);
+            lblEl.textContent = isGate ? `(${letters[i]})` : letters[i];
+          }
           const ctrl = btn.querySelector('.opt-ctrl');
           if (ctrl) {
             ctrl.type = isMsq ? 'checkbox' : 'radio';
@@ -1619,7 +1838,9 @@
           }
           const content = btn.querySelector('.opt-content');
           if (content && optsArray[i] !== undefined) {
-            content.innerHTML = normalizeMath(String(optsArray[i]));
+            content.innerHTML = (isGate && window.Gate2027Manager)
+              ? Gate2027Manager.formatGateInlineHtml(optsArray[i])
+              : normalizeMath(String(optsArray[i]));
           }
         });
       }
@@ -1853,18 +2074,37 @@
       return expected.every((v, idx) => v === chosen[idx]);
     }
 
-    function gradeNatResponse(resp, q) {
-      const raw = String(resp ?? '').trim();
-      if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(raw)) return false;
+    function gradeNatResponse(resp, q, keyOverride) {
+      if (window.Gate2027Manager && keyOverride) {
+        return Gate2027Manager.gradeGateResponse(q, keyOverride, resp).isCorrect;
+      }
+      const raw = String(resp ?? '').trim().replace(/\s+/g, '');
+      if (!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(raw)) return false;
       const uVal = Number(raw);
-      const expVal = Number(q.correctAnswer !== undefined ? q.correctAnswer : q.ans);
+      const expSrc = (keyOverride && keyOverride.correctAnswer !== undefined) ? keyOverride.correctAnswer : (q.correctAnswer !== undefined ? q.correctAnswer : q.ans);
+      const expVal = Number(expSrc);
       if (!Number.isFinite(uVal) || !Number.isFinite(expVal)) return false;
       if (q.integerOnly && !Number.isInteger(uVal)) return false;
-      return Math.abs(uVal - expVal) <= 1e-6;
+      const tol = Math.max(1e-6, Math.abs(expVal) * 1e-6);
+      return Math.abs(uVal - expVal) <= tol;
     }
 
     function finishAndShowResult() {
       clearInterval(examInterval);
+      if (isGatePaperActive() && currentPaperKey === 'gate-physics-2027-paper1' && window.Gate2027Manager) {
+        return Gate2027Manager.resolvePaperKeys(currentPaperKey)
+          .then(keysMap => _renderExamResultModal(keysMap || {}))
+          .catch(err => {
+            showToast('Could not load answer keys: ' + err.message, 'error');
+          });
+      }
+      const syncKeys = (isGatePaperActive() && currentPaperKey === 'gate-physics-2027-custom' && window.Gate2027Manager)
+        ? Gate2027Manager.loadCustomKeys()
+        : {};
+      return _renderExamResultModal(syncKeys);
+    }
+
+    function _renderExamResultModal(resolvedKeysMap) {
       document.getElementById('cbtInterface').style.display = 'none';
       document.getElementById('resultModal').style.display = 'flex';
 
@@ -1873,6 +2113,7 @@
       const isTifr = (currentPaperKey === 'tifr-physics-2027-paper1' || selectedExamName.includes('TIFR'));
       const isJest = (currentPaperKey === 'jest-physics-2027-paper1' || selectedExamName.includes('JEST Physics 2027'));
       const isJam = (currentPaperKey === 'iit-jam-2027-paper1' || selectedExamName.includes('IIT JAM'));
+      const isGate = isGatePaperActive();
 
       let correct = 0;
       let incorrect = 0;
@@ -1915,6 +2156,16 @@
           'Section B': { title: 'Section B – MSQ (Q31–Q40)', correct: 0, total: 10, marksObtained: 0, thirds: 0, maxMarks: 20 },
           'Section C': { title: 'Section C – NAT (Q41–Q60)', correct: 0, total: 20, marksObtained: 0, thirds: 0, maxMarks: 30 }
         };
+      } else if (isGate) {
+        for (let i = 0; i < totalQuestionsCount; i++) {
+          const q = qList[i];
+          const secName = q.section || q.part || 'Physics';
+          if (!sectionBreakdown[secName]) {
+            sectionBreakdown[secName] = { title: secName, correct: 0, total: 0, marksObtained: 0, thirds: 0, maxMarks: 0 };
+          }
+          sectionBreakdown[secName].total++;
+          sectionBreakdown[secName].maxMarks += Number(q.marks || 0);
+        }
       } else {
         sectionBreakdown = {
           'Part A': { title: 'Part A: General Aptitude', correct: 0, total: 20, marksObtained: 0, thirds: 0, maxMarks: 40 },
@@ -1927,16 +2178,18 @@
 
       for (let i = 0; i < totalQuestionsCount; i++) {
         const q = qList[i % qList.length];
+        const qNum = (isGate && q.number) ? q.number : (i + 1);
+        const gateKey = isGate ? ((resolvedKeysMap && resolvedKeysMap[String(qNum)]) || {}) : null;
         const resp = studentResponses[i];
         const defaultMark = isBarc ? 3 : (isTifr ? (i < 25 ? 3 : 5) : (isJest ? (i < 10 ? 1 : (i < 30 ? 3 : 5)) : (isJam ? (i < 10 ? 1 : (i < 40 ? 2 : (i < 50 ? 1 : 2))) : 2.0)));
         const defaultNeg  = (isBarc || isTifr) ? 1 : (isJest ? (i < 10 ? 0.25 : (i < 30 ? 0.75 : 1.25)) : (isJam ? (i < 10 ? (1 / 3) : (i < 30 ? (2 / 3) : 0)) : (defaultMark * negMarkRatio)));
         const qMarksThirds = q.marksThirds !== undefined ? Number(q.marksThirds) : Math.round(Number(q.marks !== undefined ? q.marks : defaultMark) * 3);
         const qNegThirds   = q.negThirds !== undefined ? Number(q.negThirds) : Math.round(Number(q.negMarks !== undefined ? q.negMarks : defaultNeg) * 3);
-        const qMark = isJam ? (qMarksThirds / 3) : Number(q.marks !== undefined ? q.marks : defaultMark);
-        const qNeg  = isJam ? (qNegThirds / 3) : Number(q.negMarks !== undefined ? q.negMarks : defaultNeg);
-        const correctIdx = q.correctIndex !== undefined ? q.correctIndex : q.ans;
+        const qMark = (isJam || isGate) ? (qMarksThirds / 3) : Number(q.marks !== undefined ? q.marks : defaultMark);
+        const qNeg  = (isJam || isGate) ? (qNegThirds / 3) : Number(q.negMarks !== undefined ? q.negMarks : defaultNeg);
+        const correctIdx = isGate ? gateKey.correctIndex : (q.correctIndex !== undefined ? q.correctIndex : q.ans);
         const optLabels = ['A','B','C','D'];
-        const part = q.part || (isTifr ? (i < 25 ? 'Part A' : 'Part B') : (isJest ? (i < 10 ? 'Part A' : (i < 30 ? 'Part B' : 'Part C')) : (isJam ? (i < 30 ? 'Section A' : (i < 40 ? 'Section B' : 'Section C')) : (i < 20 ? 'Part A' : (i < 45 ? 'Part B' : 'Part C')))));
+        const part = q.section || q.part || (isTifr ? (i < 25 ? 'Part A' : 'Part B') : (isJest ? (i < 10 ? 'Part A' : (i < 30 ? 'Part B' : 'Part C')) : (isJam ? (i < 30 ? 'Section A' : (i < 40 ? 'Section B' : 'Section C')) : (i < 20 ? 'Part A' : (i < 45 ? 'Part B' : 'Part C')))));
 
         let status = 'unattempted';
         let isCorrect = false;
@@ -1945,8 +2198,10 @@
 
         if (hasValidResponse(resp)) {
           totalAttempted++;
-          if (q.type === 'NAT') {
-            isCorrect = gradeNatResponse(resp, q);
+          if (isGate && window.Gate2027Manager) {
+            isCorrect = Gate2027Manager.gradeGateResponse(q, gateKey, resp).isCorrect;
+          } else if (q.type === 'NAT') {
+            isCorrect = gradeNatResponse(resp, q, gateKey);
           } else if (q.type === 'MSQ') {
             isCorrect = gradeMsqResponse(resp, q);
           } else {
@@ -1996,14 +2251,16 @@
 
         let userAnsStr = '–';
         let correctAnsStr = '–';
+        const corIndicesSrc = isGate ? gateKey.correctIndices : q.correctIndices;
+        const corNatSrc = isGate ? gateKey.correctAnswer : q.correctAnswer;
         if (q.type === 'NAT') {
           userAnsStr = hasValidResponse(resp) ? String(resp).trim() : '–';
-          correctAnsStr = String(q.correctAnswer !== undefined ? q.correctAnswer : (q.ans ?? '–'));
+          correctAnsStr = String(corNatSrc !== undefined ? corNatSrc : (q.ans ?? '–'));
         } else if (q.type === 'MSQ') {
           const uArr = Array.isArray(resp) ? resp.slice().sort((a, b) => a - b) : [];
           userAnsStr = uArr.length > 0 ? uArr.map(oi => optLabels[oi] ?? oi).join(', ') : '–';
-          const cArr = Array.isArray(q.correctIndices) ? q.correctIndices.slice().sort((a, b) => a - b) : [];
-          correctAnsStr = cArr.length > 0 ? cArr.map(oi => optLabels[oi] ?? oi).join(', ') : String(q.correctAnswer || '–');
+          const cArr = Array.isArray(corIndicesSrc) ? corIndicesSrc.slice().sort((a, b) => a - b) : [];
+          correctAnsStr = cArr.length > 0 ? cArr.map(oi => optLabels[oi] ?? oi).join(', ') : String(corNatSrc || '–');
         } else {
           userAnsStr = hasValidResponse(resp) ? (optLabels[resp] || String(resp)) : '–';
           correctAnsStr = optLabels[correctIdx] !== undefined ? optLabels[correctIdx] : (correctIdx + 1 || '–');
@@ -2011,10 +2268,11 @@
 
         matrixData.push({
           idx: i,
-          no: i + 1,
+          no: qNum,
           part,
           status,
           q,
+          gateKey,
           qDelta,
           qDeltaThirds,
           respIdx: resp,
@@ -2030,7 +2288,7 @@
       };
 
       const fmtDeltaText = (d) => {
-        if (isJam) {
+        if (isJam || isGate) {
           const dt = d.qDeltaThirds;
           if (!dt) return '0 Marks';
           const sign = dt > 0 ? '+' : '\u2212';
@@ -2046,9 +2304,9 @@
           : (d.qDelta < 0 ? ('\u2212' + fmtTrim(Math.abs(d.qDelta)) + ' Marks') : '0 Marks');
       };
 
-      // BARC, TIFR, JEST, and IIT JAM use exact signed arithmetic; CSIR NET floors at 0
-      const rawScoreExact = (isBarc || isTifr || isJest || isJam)
-        ? (isJam ? (totalThirdsObtained / 3) : totalMarksObtained)
+      // BARC, TIFR, JEST, IIT JAM, and GATE use exact signed arithmetic; CSIR NET floors at 0
+      const rawScoreExact = (isBarc || isTifr || isJest || isJam || isGate)
+        ? ((isJam || isGate) ? (totalThirdsObtained / 3) : totalMarksObtained)
         : Math.max(0, totalMarksObtained);
       const jestFinalExact = (100 * rawScoreExact) / 120;
       const jestFinalDisplay = jestFinalExact.toFixed(2);
@@ -2056,7 +2314,7 @@
 
       const scoreDisplay = isJest
         ? jestFinalDisplay
-        : (isJam
+        : ((isJam || isGate)
           ? formatJamMarks(totalThirdsObtained)
           : (isTifr ? (Number.isInteger(rawScoreExact) ? String(rawScoreExact) : rawScoreExact.toFixed(2)) : rawScoreExact.toFixed(2)));
       const acc = totalAttempted > 0 ? Math.round((correct / totalAttempted) * 100) : 0;
@@ -2099,8 +2357,8 @@
         sortedKeys.forEach(key => {
           const sec = sectionBreakdown[key];
           const pct = sec.total > 0 ? Math.max(0, Math.round((sec.correct / sec.total) * 100)) : 0;
-          const rawSecMarks = (isBarc || isTifr || isJest || isJam) ? sec.marksObtained : Math.max(0, sec.marksObtained);
-          const secMarks = isJam
+          const rawSecMarks = (isBarc || isTifr || isJest || isJam || isGate) ? sec.marksObtained : Math.max(0, sec.marksObtained);
+          const secMarks = (isJam || isGate)
             ? formatJamMarks(sec.thirds)
             : ((isTifr || isJest) ? fmtTrim(rawSecMarks) : rawSecMarks.toFixed(2));
           const maxSecStr = Number.isInteger(sec.maxMarks) ? sec.maxMarks : (sec.maxMarks.toFixed ? sec.maxMarks.toFixed(1) : sec.maxMarks);
@@ -2138,16 +2396,18 @@
         }
       }
 
-      // ── Post-Submission Answer Review (JEST & IIT JAM)
+      // ── Post-Submission Answer Review (JEST, IIT JAM & GATE 2027)
       const jestRevSec = document.getElementById('jestReviewSection');
       const jestRevTitle = document.getElementById('jestReviewTitle');
       const jestRevFilters = document.getElementById('jestReviewFilters');
       const jestRevList = document.getElementById('jestReviewList');
       if (jestRevSec && jestRevFilters && jestRevList) {
-        if (isJest || isJam) {
+        if (isJest || isJam || isGate) {
           jestRevSec.style.display = 'block';
           if (jestRevTitle) {
-            jestRevTitle.textContent = isJam ? 'Detailed Answer Review (Q1–Q60)' : 'Detailed Answer Review';
+            jestRevTitle.textContent = isGate
+              ? `Detailed Answer Review (${totalQuestionsCount} Questions)`
+              : (isJam ? 'Detailed Answer Review (Q1–Q60)' : 'Detailed Answer Review');
           }
           jestRevFilters.innerHTML = `
             <button type="button" class="barc-pill active" onclick="filterJestReview('all', this)">All (${totalQuestionsCount})</button>
@@ -2164,7 +2424,37 @@
             const statusLbl = d.status === 'correct' ? 'Correct' : (d.status === 'incorrect' ? 'Incorrect' : 'Unattempted');
 
             let ansBodyHtml = '';
-            if (q.type === 'NAT') {
+            let gateAnsFooter = '';
+            if (isGate && window.Gate2027Manager) {
+              if (q.type === 'NAT') {
+                const userCol = d.status === 'correct' ? '#047857' : (d.status === 'incorrect' ? '#B91C1C' : '#475569');
+                ansBodyHtml = `<div class="sol-nat-box">
+                  <div>Your Answer: <strong style="color:${userCol};">${escapeHtmlText(d.userAns)}</strong></div>
+                </div>`;
+              } else {
+                const isMsq = q.type === 'MSQ';
+                const usrSet = isMsq && Array.isArray(d.respIdx) ? d.respIdx : [];
+                const corSet = isMsq && Array.isArray(d.gateKey?.correctIndices) ? d.gateKey.correctIndices : [];
+                ansBodyHtml = (q.options || []).map((opt, oi) => {
+                  const isCorOpt = isMsq ? corSet.includes(oi) : (oi === d.correctIdx);
+                  const isUserSel = isMsq ? usrSet.includes(oi) : (d.respIdx === oi);
+                  const rowCls = (isUserSel && isCorOpt)
+                    ? 'sol-opt-row sol-opt-gate is-correct'
+                    : ((isUserSel && !isCorOpt) ? 'sol-opt-row sol-opt-gate is-user-wrong' : 'sol-opt-row sol-opt-gate');
+                  const tag = isUserSel
+                    ? (isCorOpt
+                      ? '<span style="font-size:0.72rem; font-weight:700; margin-left:auto; flex-shrink:0;">Your Answer &check;</span>'
+                      : '<span style="font-size:0.72rem; font-weight:700; margin-left:auto; flex-shrink:0;">Your Answer &times;</span>')
+                    : '';
+                  return `<div class="${rowCls}">
+                    <span class="sol-opt-lbl">(${optLabels[oi]})</span>
+                    <span class="sol-opt-val">${Gate2027Manager.formatGateInlineHtml(String(opt))}</span>
+                    ${tag}
+                  </div>`;
+                }).join('');
+              }
+              gateAnsFooter = `<div class="gate-ans-line">${Gate2027Manager.formatAnswerKeyHtml(q, d.gateKey)}</div>`;
+            } else if (q.type === 'NAT') {
               const userCol = d.status === 'correct' ? '#047857' : (d.status === 'incorrect' ? '#B91C1C' : '#475569');
               ansBodyHtml = `<div class="sol-nat-box">
                 <div>Your Answer: <strong style="color:${userCol};">${escapeHtmlText(d.userAns)}</strong></div>
@@ -2197,18 +2487,23 @@
               ? `<span style="font-size:0.72rem; font-weight:600; padding:3px 8px; border-radius:100px; background:rgba(37,99,235,0.1); color:#1D4ED8;">${q.type}</span>`
               : '';
 
+            const qStemHtml = isGate && window.Gate2027Manager
+              ? `<div class="sol-q-text q-text-gate">${Gate2027Manager.formatGateQuestionHtml(q.question || '', d.no)}</div>`
+              : `<div class="sol-q-text">${formatQuestionHtml(q.question || '')}</div>`;
+
             return `<div class="sol-card" data-status="${d.status}">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <span style="font-weight:700; color:#1E293B; font-size:0.95rem;">Q${d.no}.</span>
+                  ${isGate ? '' : `<span style="font-weight:700; color:#1E293B; font-size:0.95rem;">Q${d.no}.</span>`}
                   <span style="font-size:0.75rem; font-weight:600; padding:3px 9px; border-radius:100px; background:rgba(124,58,237,0.1); color:#6D28D9;">${d.part}</span>
                   ${typePill}
                   <span style="font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:100px; background:${statusBg}; color:${statusCol};">${statusLbl}</span>
                 </div>
                 <div style="font-size:0.82rem; font-weight:700; color:${statusCol};">${deltaText}</div>
               </div>
-              <div class="sol-q-text">${formatQuestionHtml(q.question || '')}</div>
+              ${qStemHtml}
               <div>${ansBodyHtml}</div>
+              ${gateAnsFooter}
             </div>`;
           }).join('');
           renderMathIn(jestRevSec);
@@ -2256,10 +2551,12 @@
       document.getElementById('resultModal').style.display = 'none';
       document.getElementById('mainFooter').style.display = 'block';
       document.getElementById('selectionView').style.display = 'block';
+      refreshGateCardUI();
     }
 
     // Auto-initialize if opened with paper query parameter
     document.addEventListener('DOMContentLoaded', () => {
+      refreshGateCardUI();
       const urlParams = new URLSearchParams(window.location.search);
       const paper = urlParams.get('paper') || urlParams.get('mock') || urlParams.get('exam');
       if (paper === 'csir-net-2027-mock1' || paper === 'csir-2027-mock1' || paper === '10' || paper === 'csir') {
@@ -2272,6 +2569,10 @@
         startExamSelection('JEST Physics 2027 — Original Practice Paper', 180, 40, 100, 0.25, 'jest-physics-2027-paper1');
       } else if (paper === 'iit-jam-2027-paper1' || paper === 'iit-jam-2027' || paper === 'iit-jam' || paper === 'jam') {
         startExamSelection('IIT JAM Physics 2027 – Model Paper 1', 180, 60, 100, 0.333333, 'iit-jam-2027-paper1');
+      } else if (paper === 'gate-physics-2027-paper1' || paper === 'gate-2027' || paper === 'gate') {
+        startExamSelection('GATE Physics 2027 — Original Practice Paper', 180, 65, 100, 0.333333, 'gate-physics-2027-paper1');
+      } else if (paper === 'gate-physics-2027-custom' || paper === 'gate-2027-custom' || paper === 'gate-custom') {
+        startExamSelection('GATE 2027 Physics Examination (Custom Set)', 180, 0, 0, 0.333333, 'gate-physics-2027-custom');
       }
     });
 
