@@ -171,14 +171,19 @@
       .nat-key { padding: 8px; font-size: 0.9rem; }
     }
     /* ── Math rendering: overflow, sizing, spacing ─────────────────────── */
-    .q-text, #activeQText { line-height: 1.8; overflow-x: auto; word-break: break-word; }
-    .q-text .katex-display, #activeQText .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; margin: 8px 0; }
-    .opt-content { overflow: visible; word-break: break-word; flex: 1; }
+    .q-text, #activeQText { line-height: 1.85; overflow-x: auto; word-break: break-word; text-align: left !important; }
+    .q-text .katex-display, #activeQText .katex-display { overflow-x: auto; overflow-y: hidden; padding: 8px 2px; margin: 12px 0; text-align: center !important; text-align-last: center !important; }
+    .opt-content { overflow: visible; word-break: break-word; flex: 1; text-align: left !important; line-height: 1.6; }
     .opt-content .katex-display { overflow-x: auto; overflow-y: hidden; margin: 2px 0; text-align: left; }
-    .option-btn { display: flex; align-items: center; gap: 12px; text-align: left; min-height: 48px; padding: 10px 16px; overflow: visible; }
+    .option-btn { display: flex; align-items: center !important; gap: 12px; text-align: left !important; min-height: 48px; padding: 12px 16px; overflow: visible; }
     .katex { font-size: 1em; }
     .katex-display { font-size: 1.05em; }
-    @media (max-width: 600px) { .katex { font-size: 0.95em; } .opt-content { font-size: 0.9rem; } }
+    @media (max-width: 600px) {
+      .katex { font-size: 0.92em; }
+      #activeQText .katex-display, .q-text .katex-display { font-size: 0.88em; }
+      .opt-content { font-size: 0.9rem; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+      .option-btn { align-items: center !important; padding: 10px 12px !important; }
+    }
 
     /* ── CBT Question Palette Indicators ───────────────────────────────── */
     .palette-btn.pnv { background: rgba(255,255,255,0.08); color: var(--text-muted); border: 1px solid rgba(255,255,255,0.12); }
@@ -621,16 +626,16 @@
 
         <!-- TIFR Card -->
         <div class="exam-card glass-card" style="--accent1:#10B981;--accent2:#06B6D4">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#10B981,#06B6D4)">TIFR GS &middot; 3 Hours</div>
-          <h3 class="exam-name">TIFR GS Physics</h3>
-          <p class="exam-desc">Deep conceptual and mathematical questions testing fundamental principles of physics.</p>
+          <div class="exam-tag" style="background:linear-gradient(135deg,#10B981,#06B6D4)">TIFR GS &middot; TIFR Physics 2027</div>
+          <h3 class="exam-name">TIFR Physics 2027 &ndash; Expected Model Question Paper 1</h3>
+          <p class="exam-desc">TIFR GS Physics Expected Model Question Paper &ndash; 1: Part A Physics (Q1&ndash;25: +3/&minus;1) &amp; Part B Advanced Physics (Q26&ndash;40: +5/&minus;1).</p>
           <ul class="exam-features">
-            <li><i data-lucide="check" width="14" height="14"></i> 40 High-Concept Questions</li>
-            <li><i data-lucide="check" width="14" height="14"></i> Negative Marking for Wrong Answers</li>
-            <li><i data-lucide="check" width="14" height="14"></i> Conceptual Rigour Testing</li>
+            <li><i data-lucide="check" width="14" height="14"></i> 40 Questions &middot; 150 Maximum Marks &middot; 3 Hours</li>
+            <li><i data-lucide="check" width="14" height="14"></i> Part A: 25 Qs (+3/&minus;1) &middot; Part B: 15 Qs (+5/&minus;1)</li>
+            <li><i data-lucide="check" width="14" height="14"></i> Expected Model Question Paper &ndash; 1 &amp; Auto-Evaluation</li>
           </ul>
-          <button class="btn-exam" onclick="startExamSelection('TIFR GS Physics', 180, 40, 120, 0.25)" style="background:linear-gradient(135deg,#10B981,#06B6D4)">
-            Take TIFR Exam <i data-lucide="arrow-right" width="16" height="16"></i>
+          <button class="btn-exam" onclick="startExamSelection('TIFR Physics 2027 – Expected Model Question Paper 1', 180, 40, 150, 1, 'tifr-physics-2027-paper1')" style="background:linear-gradient(135deg,#10B981,#06B6D4)">
+            Expected Model Question Paper &ndash; 1 <i data-lucide="arrow-right" width="16" height="16"></i>
           </button>
         </div>
 
@@ -1064,6 +1069,7 @@
 
   <script src="js/csir-net-2027-mock1.js"></script>
   <script src="js/barc-physics-2027.js"></script>
+  <script src="js/tifr-physics-2027-paper1.js"></script>
   <script src="js/calculator.js"></script>
   <script src="js/app.js"></script>
   <script>
@@ -1156,7 +1162,7 @@
       totalQuestionsCount = qCount;
       maxExamMarks = marks;
       negMarkRatio = neg;
-      currentPaperKey = paperKey || (name.includes('CSIR NET') ? 'csir-net-2027-mock1' : (name.includes('BARC') ? 'barc-physics-2027' : ''));
+      currentPaperKey = paperKey || (name.includes('CSIR NET') ? 'csir-net-2027-mock1' : (name.includes('BARC') ? 'barc-physics-2027' : (name.includes('TIFR') ? 'tifr-physics-2027-paper1' : '')));
 
       if ((currentPaperKey === 'csir-net-2027-mock1' || name.includes('CSIR NET')) && window.csirNet2027Mock1 && window.csirNet2027Mock1.questions) {
         activeQuestionsList = window.csirNet2027Mock1.questions;
@@ -1168,6 +1174,11 @@
         totalQuestionsCount = window.barcPhysics2027.totalQuestions || 100;
         maxExamMarks = window.barcPhysics2027.maxMarks || 300;
         examDurationMin = window.barcPhysics2027.durationMinutes || 120;
+      } else if ((currentPaperKey === 'tifr-physics-2027-paper1' || name.includes('TIFR')) && window.tifrPhysics2027Paper1 && window.tifrPhysics2027Paper1.questions) {
+        activeQuestionsList = window.tifrPhysics2027Paper1.questions;
+        totalQuestionsCount = window.tifrPhysics2027Paper1.totalQuestions || 40;
+        maxExamMarks = window.tifrPhysics2027Paper1.maxMarks || 150;
+        examDurationMin = window.tifrPhysics2027Paper1.durationMinutes || 180;
       } else {
         activeQuestionsList = examQuestionsBank;
       }
@@ -1182,6 +1193,10 @@
       if (tabsEl) {
         if (currentPaperKey === 'barc-physics-2027' || name.includes('BARC')) {
           tabsEl.innerHTML = `<button class="exam-tab-btn active" onclick="switchSection('Physics', 0)">Physics (Q.1–100)</button>`;
+        } else if (currentPaperKey === 'tifr-physics-2027-paper1' || name.includes('TIFR')) {
+          tabsEl.innerHTML = `
+            <button class="exam-tab-btn active" onclick="switchSection('Part A – Physics', 0)">Part A &ndash; Physics (Q.1&ndash;25)</button>
+            <button class="exam-tab-btn" onclick="switchSection('Part B – Advanced Physics', 25)">Part B &ndash; Advanced Physics (Q.26&ndash;40)</button>`;
         } else if (currentPaperKey === 'csir-net-2027-mock1' || name.includes('CSIR NET')) {
           tabsEl.innerHTML = `
             <button class="exam-tab-btn active" onclick="switchSection('Part A: General Aptitude', 0)">Part A: General Aptitude (Q.1–20)</button>
@@ -1276,7 +1291,7 @@
 
       // 6. Normalize LaTeX commands inside math: \\frac → \frac etc.
       //    Only collapse double-backslash before known LaTeX command names
-      text = text.replace(/\\{2}(frac|sqrt|dfrac|tfrac|cfrac|alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|iota|kappa|lambda|mu|nu|xi|pi|varpi|rho|varrho|sigma|varsigma|tau|upsilon|phi|varphi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Upsilon|Phi|Psi|Omega|partial|nabla|infty|pm|mp|times|div|cdot|circ|bullet|leq|geq|neq|approx|equiv|sim|simeq|propto|left|right|langle|rangle|lvert|rvert|lVert|rVert|begin|end|text|mathrm|mathbf|mathit|mathcal|mathbb|vec|hat|tilde|bar|dot|ddot|int|iint|iiint|oint|sum|prod|lim|max|min|sup|inf|sin|cos|tan|cot|sec|csc|arcsin|arccos|arctan|exp|log|ln|det|tr|ker|dim|forall|exists|hbar|ell|quad|qquad|over|under|underbrace|overbrace|pmatrix|bmatrix|vmatrix|Vmatrix|matrix|cases|align|equation|gather|Re|Im|to|rightarrow|leftarrow|Rightarrow|Leftarrow|leftrightarrow|Leftrightarrow|uparrow|downarrow|oplus|otimes|odot|bra|ket|braket|not|setminus|subset|supset|cup|cap|in|notin|emptyset)(?=[^a-zA-Z]|$)/g, '\\$1');
+      text = text.replace(/\\{2}(frac|sqrt|dfrac|tfrac|cfrac|alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|iota|kappa|lambda|mu|nu|xi|pi|varpi|rho|varrho|sigma|varsigma|tau|upsilon|phi|varphi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Upsilon|Phi|Psi|Omega|partial|nabla|infty|pm|mp|times|div|cdot|circ|bullet|leq|geq|neq|approx|equiv|sim|simeq|propto|left|right|langle|rangle|lvert|rvert|lVert|rVert|begin|end|text|mathrm|mathbf|mathit|mathcal|mathbb|vec|hat|tilde|bar|overline|dot|ddot|int|iint|iiint|oint|sum|prod|lim|max|min|sup|inf|sin|cos|tan|cot|sec|csc|arcsin|arccos|arctan|exp|log|ln|det|tr|ker|dim|forall|exists|hbar|ell|quad|qquad|over|under|underbrace|overbrace|pmatrix|bmatrix|vmatrix|Vmatrix|matrix|cases|align|equation|gather|Re|Im|to|rightarrow|leftarrow|Rightarrow|Leftarrow|leftrightarrow|Leftrightarrow|uparrow|downarrow|oplus|otimes|odot|bra|ket|braket|not|setminus|subset|supset|cup|cap|in|notin|emptyset|ldots|dots)(?=[^a-zA-Z]|$)/g, '\\$1');
 
       // 7. CRITICAL FIX FOR HTML TAG CONFLICTS:
       // Prevent browser HTML parser from misinterpreting '<' and '>' inside math (e.g. T<Tc -> <t_c> tag, 0<s<3 -> <s> tag).
@@ -1302,11 +1317,25 @@
       return text.trim();
     }
 
+    // Format question HTML while preserving standalone display math blocks and prose paragraph spacing
+    function formatQuestionHtml(raw) {
+      const norm = normalizeMath(raw);
+      const parts = norm.split(/(\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$)/g);
+      return parts.map(part => {
+        if (part.startsWith('\\[') || part.startsWith('$$')) {
+          return part;
+        }
+        return part
+          .replace(/^\n+|\n+$/g, '')
+          .replace(/\n{2,}/g, '<span style="display:block;height:10px;"></span>');
+      }).join('\n');
+    }
+
     // ── Render math in a DOM element ─────────────────────────────────────────
-    function renderMathIn(el) {
+    function renderMathIn(el, retryCount = 0) {
       if (!el) return;
-      if (window.renderMathInElement) {
-        renderMathInElement(el, {
+      if (typeof window.renderMathInElement === 'function') {
+        window.renderMathInElement(el, {
           delimiters: [
             { left: '\\[', right: '\\]', display: true },
             { left: '$$', right: '$$', display: true },
@@ -1317,6 +1346,8 @@
           errorColor: '#cc0000',
           strict: false
         });
+      } else if (retryCount < 25) {
+        setTimeout(() => renderMathIn(el, retryCount + 1), 100);
       }
     }
 
@@ -1329,7 +1360,19 @@
       document.getElementById('activeQSubj').textContent = qData.subj || qData.part || 'Physics';
       document.getElementById('activeQType').textContent = qData.type === 'NAT' ? 'Numerical Answer Type (NAT)' : 'Single Choice (MCQ)';
       document.getElementById('activeQMarks').textContent = qData.marksDisplay || (qData.marks ? ('+' + Number(qData.marks).toFixed(2) + ' / -' + Number(qData.negMarks).toFixed(3)) : '+2.00 / -0.50');
-      document.getElementById('activeQText').innerHTML = normalizeMath(qData.question || qData.q || '');
+      document.getElementById('activeQText').innerHTML = formatQuestionHtml(qData.question || qData.q || '');
+
+      // Sync section tabs when moving across Part A / Part B / Part C
+      const sectionBtns = document.querySelectorAll('.exam-tab-btn');
+      if (sectionBtns.length > 1) {
+        if (currentPaperKey === 'tifr-physics-2027-paper1' || selectedExamName.includes('TIFR')) {
+          const activeSecIdx = idx < 25 ? 0 : 1;
+          sectionBtns.forEach((b, i) => b.classList.toggle('active', i === activeSecIdx));
+        } else if (currentPaperKey === 'csir-net-2027-mock1' || selectedExamName.includes('CSIR NET')) {
+          const activeSecIdx = idx < 20 ? 0 : (idx < 45 ? 1 : 2);
+          sectionBtns.forEach((b, i) => b.classList.toggle('active', i === activeSecIdx));
+        }
+      }
 
       // Handle MCQ vs NAT
       const optContainer = document.getElementById('activeOptionsContainer');
@@ -1509,8 +1552,9 @@
     }
 
     function switchSection(secName, startIndex) {
+      const matchKey = secName.split(':')[0].split('–')[0].trim();
       document.querySelectorAll('.exam-tab-btn').forEach(b => {
-        b.classList.toggle('active', b.textContent.includes(secName.split(':')[0]));
+        b.classList.toggle('active', b.textContent.includes(matchKey));
       });
       jumpToQuestion(startIndex);
       showToast('Switched to ' + secName, 'info');
@@ -1529,6 +1573,7 @@
 
       const qList = (activeQuestionsList && activeQuestionsList.length > 0) ? activeQuestionsList : examQuestionsBank;
       const isBarc = (currentPaperKey === 'barc-physics-2027' || selectedExamName.includes('BARC'));
+      const isTifr = (currentPaperKey === 'tifr-physics-2027-paper1' || selectedExamName.includes('TIFR'));
       
       let correct = 0;
       let incorrect = 0;
@@ -1553,6 +1598,11 @@
             sectionBreakdown[s].maxMarks += Number(q.marks || 3);
           }
         });
+      } else if (isTifr) {
+        sectionBreakdown = {
+          'Part A': { title: 'Part A – Physics', correct: 0, total: 25, marksObtained: 0, maxMarks: 75 },
+          'Part B': { title: 'Part B – Advanced Physics', correct: 0, total: 15, marksObtained: 0, maxMarks: 75 }
+        };
       } else {
         sectionBreakdown = {
           'Part A': { title: 'Part A: General Aptitude', correct: 0, total: 20, marksObtained: 0, maxMarks: 40 },
@@ -1567,8 +1617,8 @@
       for (let i = 0; i < totalQuestionsCount; i++) {
         const q = qList[i % qList.length];
         const resp = studentResponses[i];
-        const qMark = Number(q.marks || (isBarc ? 3 : 2.0));
-        const qNeg  = Number(q.negMarks !== undefined ? q.negMarks : (isBarc ? 1 : qMark * negMarkRatio));
+        const qMark = Number(q.marks || (isBarc ? 3 : (isTifr ? (i < 25 ? 3 : 5) : 2.0)));
+        const qNeg  = Number(q.negMarks !== undefined ? q.negMarks : ((isBarc || isTifr) ? 1 : qMark * negMarkRatio));
         const correctIdx = q.correctIndex !== undefined ? q.correctIndex : q.ans;
         const optLabels = ['A','B','C','D'];
 
@@ -1591,7 +1641,7 @@
               const s = q.subj || 'Core Physics';
               if (sectionBreakdown[s]) { sectionBreakdown[s].correct++; sectionBreakdown[s].marksObtained += qMark; }
             } else {
-              const part = q.part || (i < 20 ? 'Part A' : (i < 45 ? 'Part B' : 'Part C'));
+              const part = q.part || (isTifr ? (i < 25 ? 'Part A' : 'Part B') : (i < 20 ? 'Part A' : (i < 45 ? 'Part B' : 'Part C')));
               if (sectionBreakdown[part]) { sectionBreakdown[part].correct++; sectionBreakdown[part].marksObtained += qMark; }
             }
           } else {
@@ -1599,7 +1649,7 @@
             totalMarksObtained -= qNeg;
             status = 'incorrect';
             if (!isBarc) {
-              const part = q.part || (i < 20 ? 'Part A' : (i < 45 ? 'Part B' : 'Part C'));
+              const part = q.part || (isTifr ? (i < 25 ? 'Part A' : 'Part B') : (i < 20 ? 'Part A' : (i < 45 ? 'Part B' : 'Part C')));
               if (sectionBreakdown[part]) sectionBreakdown[part].marksObtained -= qNeg;
             } else {
               const s = q.subj || 'Core Physics';
@@ -1618,9 +1668,11 @@
         });
       }
 
-      // BARC allows negative total; CSIR NET floors at 0 (per existing logic)
-      const rawScore = isBarc ? totalMarksObtained : Math.max(0, totalMarksObtained);
-      const scoreDisplay = rawScore.toFixed(2);
+      // BARC and TIFR use exact signed scoring formula without clamping negative totals; CSIR NET floors at 0
+      const rawScore = (isBarc || isTifr) ? totalMarksObtained : Math.max(0, totalMarksObtained);
+      const scoreDisplay = isTifr
+        ? (Number.isInteger(rawScore) ? String(rawScore) : rawScore.toFixed(2))
+        : rawScore.toFixed(2);
       const acc = totalAttempted > 0 ? Math.round((correct / totalAttempted) * 100) : 0;
       const timeTakenMin = Math.max(1, Math.round((examDurationMin * 60 - examTotalSeconds) / 60));
 
@@ -1637,13 +1689,17 @@
         sortedKeys.forEach(key => {
           const sec = sectionBreakdown[key];
           const pct = sec.total > 0 ? Math.max(0, Math.round((sec.correct / sec.total) * 100)) : 0;
-          const secMarks = (isBarc ? sec.marksObtained : Math.max(0, sec.marksObtained)).toFixed(2);
+          const rawSecMarks = (isBarc || isTifr) ? sec.marksObtained : Math.max(0, sec.marksObtained);
+          const secMarks = isTifr
+            ? (Number.isInteger(rawSecMarks) ? String(rawSecMarks) : rawSecMarks.toFixed(2))
+            : rawSecMarks.toFixed(2);
+          const maxSecStr = Number.isInteger(sec.maxMarks) ? sec.maxMarks : (sec.maxMarks.toFixed ? sec.maxMarks.toFixed(1) : sec.maxMarks);
           const gradColor = pct >= 70 ? '#10B981' : (pct >= 40 ? '#FBBF24' : '#EF4444');
           bHtml += `
             <div>
               <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:4px;">
                 <span><strong>${sec.title}</strong> (${sec.correct}/${sec.total} Correct)</span>
-                <strong style="color:${gradColor}">${secMarks} / ${sec.maxMarks.toFixed ? sec.maxMarks.toFixed(1) : sec.maxMarks} Marks (${pct}%)</strong>
+                <strong style="color:${gradColor}">${secMarks} / ${maxSecStr} Marks (${pct}%)</strong>
               </div>
               <div class="pb-track"><div class="pb-fill" style="width:${pct}%; background:${gradColor};"></div></div>
             </div>
@@ -1652,19 +1708,24 @@
         breakdownEl.innerHTML = bHtml;
       }
 
-      // ── Answer Key Matrix
+      // ── Answer Key Matrix (shown for BARC only; keep clean scorecard for CSIR NET & TIFR)
       const aksEl = document.getElementById('ansKeySection');
       const akgEl = document.getElementById('ansKeyGrid');
       if (aksEl && akgEl) {
-        aksEl.style.display = 'block';
-        akgEl.innerHTML = matrixData.map(d => {
-          const cls = d.status === 'correct' ? 'correct' : (d.status === 'incorrect' ? 'incorrect' : 'unatt');
-          const title = `Q${d.no}: Your answer: ${d.userAns} | Correct: ${d.correctAns}`;
-          return `<div class="ans-matrix-cell ${cls}" title="${title}">
-            <div style="font-size:0.65rem; color:inherit; opacity:0.7;">${d.no}</div>
-            <div>${d.correctAns}</div>
-          </div>`;
-        }).join('');
+        if (isBarc) {
+          aksEl.style.display = 'block';
+          akgEl.innerHTML = matrixData.map(d => {
+            const cls = d.status === 'correct' ? 'correct' : (d.status === 'incorrect' ? 'incorrect' : 'unatt');
+            const title = `Q${d.no}: Your answer: ${d.userAns} | Correct: ${d.correctAns}`;
+            return `<div class="ans-matrix-cell ${cls}" title="${title}">
+              <div style="font-size:0.65rem; color:inherit; opacity:0.7;">${d.no}</div>
+              <div>${d.correctAns}</div>
+            </div>`;
+          }).join('');
+        } else {
+          aksEl.style.display = 'none';
+          akgEl.innerHTML = '';
+        }
       }
 
       // ── Save attempt to localStorage
@@ -1704,6 +1765,16 @@
         startExamSelection('CSIR NET Physical Sciences 2027 – Advanced Mock Test 01', 180, 75, 277.5, 0.25, 'csir-net-2027-mock1');
       } else if (paper === 'barc-physics-2027' || paper === 'barc' || paper === 'barc-2027') {
         startExamSelection('BARC Physics 2027 – Full-Length Model Examination', 120, 100, 300, 0.333333, 'barc-physics-2027');
+      } else if (paper === 'tifr-physics-2027-paper1' || paper === 'tifr-2027-paper1' || paper === 'tifr-2027' || paper === 'tifr') {
+        startExamSelection('TIFR Physics 2027 – Expected Model Question Paper 1', 180, 40, 150, 1, 'tifr-physics-2027-paper1');
+      }
+    });
+
+    // Ensure math renders reliably after full asset load / refresh
+    window.addEventListener('load', () => {
+      const cbt = document.getElementById('cbtInterface');
+      if (cbt && cbt.style.display !== 'none') {
+        renderMathIn(document.getElementById('questionPanel'));
       }
     });
   </script>
