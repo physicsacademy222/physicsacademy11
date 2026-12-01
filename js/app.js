@@ -161,6 +161,9 @@ const searchData = [
   { title: 'Practice Books', type: 'Resource', url: 'practice-books.html', icon: '✏' },
   { title: 'Dashboard', type: 'Account', url: 'dashboard.html', icon: '📊' },
   { title: 'Pricing', type: 'Info', url: 'pricing.html', icon: '💰' },
+  { title: 'Contact Us', type: 'Support', url: 'contact.html', icon: '📬' },
+  { title: 'YouTube — Physics Academy', type: 'Social', url: 'https://youtube.com/@physicsacademy3?si=gxmlrKy_Tz0CaRVq', icon: '▶' },
+  { title: 'WhatsApp (+91 95440 02185)', type: 'Support', url: 'https://wa.me/919544002185?text=Hello%20Physics%20Academy%2C%20I%20would%20like%20to%20know%20more%20about%20Physics%20entrance%20examination%20preparation.', icon: '💬' },
 ];
 
 function toggleSearch() {
@@ -990,12 +993,62 @@ function checkAuth() {
 }
 
 // ══════════════════════════════════════════
+// OFFICIAL FOOTER SOCIAL & CONTACT LINKS
+// ══════════════════════════════════════════
+function initFooterSocials() {
+  const waUrl = 'https://wa.me/919544002185?text=Hello%20Physics%20Academy%2C%20I%20would%20like%20to%20know%20more%20about%20Physics%20entrance%20examination%20preparation.';
+  const ytUrl = 'https://youtube.com/@physicsacademy3?si=gxmlrKy_Tz0CaRVq';
+  const mailUrl = 'mailto:physicsacademy222@gmail.com';
+
+  document.querySelectorAll('.footer-brand').forEach(brand => {
+    if (!brand.querySelector('.footer-social')) {
+      const social = document.createElement('div');
+      social.className = 'footer-social';
+      social.innerHTML = `
+        <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" aria-label="YouTube - Physics Academy" title="Subscribe on YouTube" class="social-btn yt">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/>
+            <path fill="#FFFFFF" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </a>
+        <a href="${waUrl}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +91 95440 02185" title="Chat on WhatsApp" class="social-btn wa">
+          <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+            <path fill="#25D366" d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.352.616 4.648 1.787 6.667L2.667 29.333l6.832-1.792A13.28 13.28 0 0 0 16.004 29.333C23.367 29.333 29.333 23.36 29.333 16S23.367 2.667 16.004 2.667z"/>
+            <path fill="#FFFFFF" d="M23.22 20.684c-.305.86-1.773 1.644-2.455 1.747-.63.095-1.428.135-2.303-.144-.531-.169-1.213-.395-2.087-.772-3.671-1.585-6.068-5.28-6.251-5.524-.183-.244-1.491-1.984-1.491-3.785 0-1.8.943-2.685 1.277-3.052.335-.367.731-.459.974-.459.244 0 .487.002.7.013.224.011.525-.085.822.628.305.732 1.036 2.533 1.127 2.716.091.183.152.397.03.641-.122.244-.183.397-.366.61-.183.214-.385.477-.55.64-.183.183-.374.382-.16.748.213.366.948 1.564 2.036 2.534 1.399 1.247 2.578 1.633 2.944 1.816.366.183.579.153.792-.091.214-.244.914-1.068 1.158-1.434.244-.366.487-.305.822-.183.335.122 2.132 1.006 2.498 1.189.366.183.61.275.701.427.091.153.091.886-.214 1.747z"/>
+          </svg>
+        </a>
+        <a href="${mailUrl}" aria-label="Email physicsacademy222@gmail.com" title="Email Us" class="social-btn gmail">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+            <path fill="#4285F4" d="M2 7.2V18.2A1.8 1.8 0 0 0 3.8 20H6.5V10.6L2 7.2Z"/>
+            <path fill="#34A853" d="M17.5 10.6V20h2.7a1.8 1.8 0 0 0 1.8-1.8V7.2l-4.5 3.4Z"/>
+            <path fill="#EA4335" d="M6.5 10.6 12 14.75 17.5 10.6V6.2L12 10.35 6.5 6.2v4.4Z"/>
+            <path fill="#C5221F" d="M2 7.2 6.5 10.6V6.2L4.95 5.03A1.85 1.85 0 0 0 2 6.51V7.2Z"/>
+            <path fill="#FBBC05" d="M17.5 10.6 22 7.2v-.69a1.85 1.85 0 0 0-2.95-1.48L17.5 6.2v4.4Z"/>
+          </svg>
+        </a>
+      `;
+      brand.appendChild(social);
+    }
+    if (!brand.querySelector('.footer-contact-mini')) {
+      const mini = document.createElement('div');
+      mini.className = 'footer-contact-mini';
+      mini.innerHTML = `
+        <a href="${waUrl}" target="_blank" rel="noopener noreferrer">WhatsApp: +91 95440 02185</a>
+        <a href="${mailUrl}">Email: physicsacademy222@gmail.com</a>
+      `;
+      brand.appendChild(mini);
+    }
+  });
+}
+
+// ══════════════════════════════════════════
 // MAIN INIT
 // ══════════════════════════════════════════
 document.addEventListener('DOMContentLoaded', () => {
   // Core
   initTheme();
   initNavbar();
+  initFooterSocials();
   updateLiveBadges();
   initMobileDropdowns();
 

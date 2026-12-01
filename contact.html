@@ -180,6 +180,8 @@
                   <option value="TIFR">TIFR GS Physics</option>
                   <option value="IIT JAM">IIT JAM Physics</option>
                   <option value="BARC">BARC Scientific Officer</option>
+                  <option value="CUET PG">CUET PG Physics (SCQP24)</option>
+                  <option value="SET">SET Physics</option>
                   <option value="Other">General Inquiry</option>
                 </select>
               </div>
@@ -203,48 +205,104 @@
               <i data-lucide="send" width="16" height="16"></i> Send Inquiry Message
             </button>
           </form>
+
+          <div id="contactFormActions" style="display:none; margin-top:18px; padding:16px; border-radius:12px; background:#F0FDF4; border:1px solid #BBF7D0;">
+            <div style="font-size:0.88rem; font-weight:600; color:#166534; margin-bottom:10px;">Your inquiry is ready! You can also send it immediately via WhatsApp or Email:</div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a id="contactFormWaLink" href="https://wa.me/919544002185?text=Hello%20Physics%20Academy%2C%20I%20would%20like%20to%20know%20more%20about%20Physics%20entrance%20examination%20preparation." target="_blank" rel="noopener noreferrer" class="btn-contact-action btn-contact-wa" style="width:auto; flex:1; min-width:170px; padding:10px 14px; font-size:0.84rem;">Chat on WhatsApp</a>
+              <a id="contactFormMailLink" href="mailto:physicsacademy222@gmail.com" class="btn-contact-action btn-contact-gmail" style="width:auto; flex:1; min-width:170px; padding:10px 14px; font-size:0.84rem;">Email Us</a>
+            </div>
+          </div>
         </div>
 
-        <!-- Contact Channels -->
+        <!-- Official Contact Channels -->
         <div style="display:flex; flex-direction:column; gap:20px;">
-          <div class="glass-card" style="padding:28px;">
-            <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;">
-              <div style="width:44px; height:44px; border-radius:10px; background:rgba(37,99,235,0.2); color:#2563EB; display:flex; align-items:center; justify-content:center;">
-                <i data-lucide="mail" width="22" height="22"></i>
+          <!-- YouTube -->
+          <article class="contact-channel-card cc-yt" style="padding:26px;">
+            <div class="contact-card-head">
+              <div class="contact-icon-badge yt" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28">
+                  <path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/>
+                  <path fill="#FFFFFF" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
               </div>
               <div>
-                <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase;">Official Academic Email</div>
-                <div style="font-weight:700; color:var(--text-primary);">contact@physicsacademy.in</div>
+                <div class="contact-meta-label">YouTube</div>
+                <h3 class="contact-meta-title">Physics Academy</h3>
               </div>
             </div>
-            <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.6;">Our academic mentors respond to all legitimate student queries within 24&ndash;48 business hours.</p>
-          </div>
+            <div class="contact-detail-row">
+              <span class="contact-detail-caption">Official Channel</span>
+              <a href="https://youtube.com/@physicsacademy3?si=gxmlrKy_Tz0CaRVq" target="_blank" rel="noopener noreferrer" class="contact-detail-link">youtube.com/@physicsacademy3</a>
+            </div>
+            <p class="contact-card-desc">Free physics video lectures, previous year solution walkthroughs, and conceptual masterclasses.</p>
+            <a href="https://youtube.com/@physicsacademy3?si=gxmlrKy_Tz0CaRVq" target="_blank" rel="noopener noreferrer" class="btn-contact-action btn-contact-yt">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path fill="#FFFFFF" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/>
+                <path fill="#DC2626" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+              Subscribe on YouTube
+            </a>
+          </article>
 
-          <div class="glass-card" style="padding:28px;">
-            <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;">
-              <div style="width:44px; height:44px; border-radius:10px; background:rgba(16,185,129,0.2); color:#10B981; display:flex; align-items:center; justify-content:center;">
-                <i data-lucide="message-square" width="22" height="22"></i>
+          <!-- WhatsApp -->
+          <article class="contact-channel-card cc-wa" style="padding:26px;">
+            <div class="contact-card-head">
+              <div class="contact-icon-badge wa" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="28" height="28">
+                  <path fill="#25D366" d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.352.616 4.648 1.787 6.667L2.667 29.333l6.832-1.792A13.28 13.28 0 0 0 16.004 29.333C23.367 29.333 29.333 23.36 29.333 16S23.367 2.667 16.004 2.667z"/>
+                  <path fill="#FFFFFF" d="M23.22 20.684c-.305.86-1.773 1.644-2.455 1.747-.63.095-1.428.135-2.303-.144-.531-.169-1.213-.395-2.087-.772-3.671-1.585-6.068-5.28-6.251-5.524-.183-.244-1.491-1.984-1.491-3.785 0-1.8.943-2.685 1.277-3.052.335-.367.731-.459.974-.459.244 0 .487.002.7.013.224.011.525-.085.822.628.305.732 1.036 2.533 1.127 2.716.091.183.152.397.03.641-.122.244-.183.397-.366.61-.183.214-.385.477-.55.64-.183.183-.374.382-.16.748.213.366.948 1.564 2.036 2.534 1.399 1.247 2.578 1.633 2.944 1.816.366.183.579.153.792-.091.214-.244.914-1.068 1.158-1.434.244-.366.487-.305.822-.183.335.122 2.132 1.006 2.498 1.189.366.183.61.275.701.427.091.153.091.886-.214 1.747z"/>
+                </svg>
               </div>
               <div>
-                <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase;">Telegram Student Community</div>
-                <div style="font-weight:700; color:var(--text-primary);">t.me/physicsacademy</div>
+                <div class="contact-meta-label">WhatsApp</div>
+                <h3 class="contact-meta-title">Direct Support</h3>
               </div>
             </div>
-            <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.6;">Join thousands of Physics aspirants for daily problem discussions, formula quizzes and exam updates.</p>
-          </div>
+            <div class="contact-detail-row">
+              <span class="contact-detail-caption">Contact Number</span>
+              <a href="https://wa.me/919544002185?text=Hello%20Physics%20Academy%2C%20I%20would%20like%20to%20know%20more%20about%20Physics%20entrance%20examination%20preparation." target="_blank" rel="noopener noreferrer" class="contact-detail-link">+91 95440 02185</a>
+            </div>
+            <p class="contact-card-desc">Message us directly on WhatsApp for quick help on courses, test series, and Physics entrance preparation.</p>
+            <a href="https://wa.me/919544002185?text=Hello%20Physics%20Academy%2C%20I%20would%20like%20to%20know%20more%20about%20Physics%20entrance%20examination%20preparation." target="_blank" rel="noopener noreferrer" class="btn-contact-action btn-contact-wa">
+              <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+                <path fill="#FFFFFF" d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.352.616 4.648 1.787 6.667L2.667 29.333l6.832-1.792A13.28 13.28 0 0 0 16.004 29.333C23.367 29.333 29.333 23.36 29.333 16S23.367 2.667 16.004 2.667z"/>
+                <path fill="#16A34A" d="M23.22 20.684c-.305.86-1.773 1.644-2.455 1.747-.63.095-1.428.135-2.303-.144-.531-.169-1.213-.395-2.087-.772-3.671-1.585-6.068-5.28-6.251-5.524-.183-.244-1.491-1.984-1.491-3.785 0-1.8.943-2.685 1.277-3.052.335-.367.731-.459.974-.459.244 0 .487.002.7.013.224.011.525-.085.822.628.305.732 1.036 2.533 1.127 2.716.091.183.152.397.03.641-.122.244-.183.397-.366.61-.183.214-.385.477-.55.64-.183.183-.374.382-.16.748.213.366.948 1.564 2.036 2.534 1.399 1.247 2.578 1.633 2.944 1.816.366.183.579.153.792-.091.214-.244.914-1.068 1.158-1.434.244-.366.487-.305.822-.183.335.122 2.132 1.006 2.498 1.189.366.183.61.275.701.427.091.153.091.886-.214 1.747z"/>
+              </svg>
+              Chat on WhatsApp
+            </a>
+          </article>
 
-          <div class="glass-card" style="padding:28px;">
-            <div style="display:flex; align-items:center; gap:14px; margin-bottom:12px;">
-              <div style="width:44px; height:44px; border-radius:10px; background:rgba(239,68,68,0.2); color:#EF4444; display:flex; align-items:center; justify-content:center;">
-                <i data-lucide="youtube" width="22" height="22"></i>
+          <!-- Email -->
+          <article class="contact-channel-card cc-gmail" style="padding:26px;">
+            <div class="contact-card-head">
+              <div class="contact-icon-badge gmail" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26">
+                  <path fill="#4285F4" d="M2 7.2V18.2A1.8 1.8 0 0 0 3.8 20H6.5V10.6L2 7.2Z"/>
+                  <path fill="#34A853" d="M17.5 10.6V20h2.7a1.8 1.8 0 0 0 1.8-1.8V7.2l-4.5 3.4Z"/>
+                  <path fill="#EA4335" d="M6.5 10.6 12 14.75 17.5 10.6V6.2L12 10.35 6.5 6.2v4.4Z"/>
+                  <path fill="#C5221F" d="M2 7.2 6.5 10.6V6.2L4.95 5.03A1.85 1.85 0 0 0 2 6.51V7.2Z"/>
+                  <path fill="#FBBC05" d="M17.5 10.6 22 7.2v-.69a1.85 1.85 0 0 0-2.95-1.48L17.5 6.2v4.4Z"/>
+                </svg>
               </div>
               <div>
-                <div style="font-size:0.8rem; color:var(--text-muted); text-transform:uppercase;">YouTube Learning Channel</div>
-                <div style="font-weight:700; color:var(--text-primary);">youtube.com/@physicsacademy</div>
+                <div class="contact-meta-label">Email</div>
+                <h3 class="contact-meta-title">Official Academic Email</h3>
               </div>
             </div>
-            <p style="font-size:0.85rem; color:var(--text-secondary); line-height:1.6;">Free video lectures, previous year paper breakdown walkthroughs and conceptual masterclasses.</p>
-          </div>
+            <div class="contact-detail-row">
+              <span class="contact-detail-caption">Email Address</span>
+              <a href="mailto:physicsacademy222@gmail.com" class="contact-detail-link">physicsacademy222@gmail.com</a>
+            </div>
+            <p class="contact-card-desc">Our academic mentors respond to all student queries and solution requests within 24&ndash;48 business hours.</p>
+            <a href="mailto:physicsacademy222@gmail.com" class="btn-contact-action btn-contact-gmail">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2.5" fill="#FFFFFF"/>
+                <path fill="#EA4335" d="M4 6.5 12 12.4 20 6.5v2.2L12 14.6 4 8.7V6.5Z"/>
+              </svg>
+              Email Us
+            </a>
+          </article>
         </div>
       </div>
     </div>
@@ -254,6 +312,34 @@
   <footer class="footer">
     <div class="footer-bottom">
       <div class="container">
+        <div class="footer-social" style="justify-content:center; margin-bottom:14px;">
+          <a href="https://youtube.com/@physicsacademy3?si=gxmlrKy_Tz0CaRVq" target="_blank" rel="noopener noreferrer" aria-label="YouTube - Physics Academy" title="Subscribe on YouTube" class="social-btn yt">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/>
+              <path fill="#FFFFFF" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </a>
+          <a href="https://wa.me/919544002185?text=Hello%20Physics%20Academy%2C%20I%20would%20like%20to%20know%20more%20about%20Physics%20entrance%20examination%20preparation." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +91 95440 02185" title="Chat on WhatsApp" class="social-btn wa">
+            <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+              <path fill="#25D366" d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.352.616 4.648 1.787 6.667L2.667 29.333l6.832-1.792A13.28 13.28 0 0 0 16.004 29.333C23.367 29.333 29.333 23.36 29.333 16S23.367 2.667 16.004 2.667z"/>
+              <path fill="#FFFFFF" d="M23.22 20.684c-.305.86-1.773 1.644-2.455 1.747-.63.095-1.428.135-2.303-.144-.531-.169-1.213-.395-2.087-.772-3.671-1.585-6.068-5.28-6.251-5.524-.183-.244-1.491-1.984-1.491-3.785 0-1.8.943-2.685 1.277-3.052.335-.367.731-.459.974-.459.244 0 .487.002.7.013.224.011.525-.085.822.628.305.732 1.036 2.533 1.127 2.716.091.183.152.397.03.641-.122.244-.183.397-.366.61-.183.214-.385.477-.55.64-.183.183-.374.382-.16.748.213.366.948 1.564 2.036 2.534 1.399 1.247 2.578 1.633 2.944 1.816.366.183.579.153.792-.091.214-.244.914-1.068 1.158-1.434.244-.366.487-.305.822-.183.335.122 2.132 1.006 2.498 1.189.366.183.61.275.701.427.091.153.091.886-.214 1.747z"/>
+            </svg>
+          </a>
+          <a href="mailto:physicsacademy222@gmail.com" aria-label="Email physicsacademy222@gmail.com" title="Email Us" class="social-btn gmail">
+            <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+              <path fill="#4285F4" d="M2 7.2V18.2A1.8 1.8 0 0 0 3.8 20H6.5V10.6L2 7.2Z"/>
+              <path fill="#34A853" d="M17.5 10.6V20h2.7a1.8 1.8 0 0 0 1.8-1.8V7.2l-4.5 3.4Z"/>
+              <path fill="#EA4335" d="M6.5 10.6 12 14.75 17.5 10.6V6.2L12 10.35 6.5 6.2v4.4Z"/>
+              <path fill="#C5221F" d="M2 7.2 6.5 10.6V6.2L4.95 5.03A1.85 1.85 0 0 0 2 6.51V7.2Z"/>
+              <path fill="#FBBC05" d="M17.5 10.6 22 7.2v-.69a1.85 1.85 0 0 0-2.95-1.48L17.5 6.2v4.4Z"/>
+            </svg>
+          </a>
+        </div>
+        <p style="margin-bottom:8px;">
+          WhatsApp: <a href="https://wa.me/919544002185?text=Hello%20Physics%20Academy%2C%20I%20would%20like%20to%20know%20more%20about%20Physics%20entrance%20examination%20preparation." target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue); font-weight:600;">+91 95440 02185</a>
+          &nbsp;&middot;&nbsp;
+          Email: <a href="mailto:physicsacademy222@gmail.com" style="color:var(--accent-blue); font-weight:600;">physicsacademy222@gmail.com</a>
+        </p>
         <p>&copy; 2027 Physics Academy. All Rights Reserved. Student contact and technical helpdesk portal.</p>
       </div>
     </div>
@@ -263,7 +349,29 @@
   <script>
     function handleContactSubmit(e) {
       e.preventDefault();
-      showToast('Thank you! Your message has been transmitted to our academic team.', 'success');
+      const name = (document.getElementById('cName')?.value || '').trim();
+      const email = (document.getElementById('cEmail')?.value || '').trim();
+      const exam = (document.getElementById('cExam')?.value || '').trim();
+      const subj = (document.getElementById('cSubject')?.value || '').trim();
+      const msg = (document.getElementById('cMessage')?.value || '').trim();
+
+      const composedText = `Hello Physics Academy,\n\nName: ${name}\nEmail: ${email}\nTarget Exam: ${exam}\nTopic: ${subj}\n\nQuery:\n${msg}`;
+      const waLink = document.getElementById('contactFormWaLink');
+      const mailLink = document.getElementById('contactFormMailLink');
+      const actionsBox = document.getElementById('contactFormActions');
+
+      if (waLink) {
+        waLink.href = 'https://wa.me/919544002185?text=' + encodeURIComponent(composedText);
+      }
+      if (mailLink) {
+        const mailSubj = `[${exam} - ${subj}] Student Inquiry from ${name}`;
+        mailLink.href = 'mailto:physicsacademy222@gmail.com?subject=' + encodeURIComponent(mailSubj) + '&body=' + encodeURIComponent(composedText);
+      }
+      if (actionsBox) {
+        actionsBox.style.display = 'block';
+      }
+
+      showToast('Inquiry prepared! Send directly via WhatsApp or Email below.', 'success');
       e.target.reset();
     }
   </script>
