@@ -383,35 +383,107 @@
 
     /* ── Solution Review Cards ── */
     .sol-card {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border-glass);
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
       border-radius: var(--radius-sm);
-      padding: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+      text-align: left;
       transition: border-color 0.2s ease;
     }
     .sol-card:hover {
-      border-color: rgba(255, 255, 255, 0.2);
+      border-color: #CBD5E1;
+    }
+    .sol-q-text {
+      line-height: 1.8;
+      color: #0F172A;
+      margin-bottom: 12px;
+      text-align: left;
+      overflow: visible;
+      word-break: break-word;
+    }
+    .sol-q-text .katex-display, .sol-card .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 8px 2px;
+      margin: 10px 0;
+      text-align: center !important;
+      text-align-last: center !important;
     }
     .sol-opt-row {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 10px;
-      padding: 8px 12px;
+      padding: 10px 12px;
       border-radius: 6px;
       margin-bottom: 6px;
       font-size: 0.9rem;
-      border: 1px solid transparent;
-      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid #E2E8F0;
+      background: #FFFFFF;
+      color: #1E293B;
+      text-align: left;
+      overflow: visible;
+    }
+    .sol-opt-row .sol-opt-lbl {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+    .sol-opt-row .sol-opt-val {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+      overflow: visible;
+      word-break: break-word;
+      line-height: 1.65;
     }
     .sol-opt-row.is-correct {
       background: rgba(16, 185, 129, 0.12);
-      border-color: rgba(16, 185, 129, 0.4);
-      color: #10B981;
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #047857;
     }
     .sol-opt-row.is-user-wrong {
-      background: rgba(239, 68, 68, 0.12);
-      border-color: rgba(239, 68, 68, 0.4);
-      color: #EF4444;
+      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #B91C1C;
+    }
+    .part-marking-banner {
+      background: rgba(124, 58, 237, 0.06);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      border-left: 4px solid #7C3AED;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.86rem;
+      color: var(--text-primary);
+      text-align: left;
+      line-height: 1.55;
+    }
+    .jest-dual-score-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 14px 0 20px;
+    }
+    .jest-dual-card {
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      text-align: center;
+      font-size: 0.92rem;
+      color: #334155;
+    }
+    @media (max-width: 600px) {
+      .jest-dual-score-box { grid-template-columns: 1fr; }
+      #jestReviewSection .katex-display { font-size: 0.88em; }
     }
     .sol-box {
       margin-top: 14px;
@@ -596,16 +668,16 @@
 
         <!-- JEST Card -->
         <div class="exam-card glass-card" style="--accent1:#7C3AED;--accent2:#EC4899">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">JEST &middot; 3 Hours</div>
+          <div class="exam-tag" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">JEST Physics 2027 &middot; 3 Hours</div>
           <h3 class="exam-name">JEST Physics Examination</h3>
-          <p class="exam-desc">Joint Entrance Screening Test for PhD & Integrated PhD programs in premiere institutes.</p>
+          <p class="exam-desc"><strong>JEST Physics 2027 &mdash; Original Practice Paper</strong>: 40 MCQs across Part A (+1/&minus;0.25), Part B (+3/&minus;0.75) &amp; Part C (+5/&minus;1.25).</p>
           <ul class="exam-features">
-            <li><i data-lucide="check" width="14" height="14"></i> Part A, Part B & Part C questions</li>
-            <li><i data-lucide="check" width="14" height="14"></i> Advanced Mathematical & Quantum</li>
-            <li><i data-lucide="check" width="14" height="14"></i> Detailed Step-by-Step Solutions</li>
+            <li><i data-lucide="check" width="14" height="14"></i> 40 Questions &middot; 120 Raw Marks &rarr; Final Score / 100</li>
+            <li><i data-lucide="check" width="14" height="14"></i> Part A (Q1&ndash;10), Part B (Q11&ndash;30), Part C (Q31&ndash;40)</li>
+            <li><i data-lucide="check" width="14" height="14"></i> Scaled Evaluation (5/6 &times; Raw) &amp; Answer Review</li>
           </ul>
-          <button class="btn-exam" onclick="startExamSelection('JEST Physics', 180, 50, 100, 0.33)" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">
-            Take JEST Exam <i data-lucide="arrow-right" width="16" height="16"></i>
+          <button class="btn-exam" onclick="startExamSelection('JEST Physics 2027 — Original Practice Paper', 180, 40, 100, 0.25, 'jest-physics-2027-paper1')" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">
+            JEST Physics 2027 &mdash; Practice Paper <i data-lucide="arrow-right" width="16" height="16"></i>
           </button>
         </div>
 
@@ -729,6 +801,7 @@
           <p>5. Click on <strong>Save & Next</strong> to save your answer for the current question and then go to the next question.</p>
           <p>6. Click on <strong>Mark for Review & Next</strong> to save your answer for the current question, mark it for review, and then go to the next question.</p>
           <p>7. For NAT questions, enter your numeric answer using the on-screen virtual keypad or your keyboard.</p>
+          <div id="instMarkingScheme" style="display:none; background:rgba(124,58,237,0.06); border:1px solid rgba(124,58,237,0.25); border-left:4px solid #7C3AED; border-radius:8px; padding:16px 18px; margin-top:6px;"></div>
         </div>
 
         <div style="margin-top: 24px; padding: 18px; background: rgba(37,99,235,0.08); border-radius: var(--radius-sm); border: 1px solid rgba(37,99,235,0.2);">
@@ -850,6 +923,7 @@
 
         <!-- Active Question Card -->
         <div class="question-panel" id="questionPanel">
+          <div id="partMarkingBanner" class="part-marking-banner" style="display:none;"></div>
           <div class="q-meta">
             <span class="q-badge qno" id="activeQNo">Q. 1</span>
             <span class="q-badge subj" id="activeQSubj">Quantum Mechanics</span>
@@ -959,7 +1033,7 @@
       <div class="result-grid-stats">
         <div class="r-stat">
           <div class="r-stat-val" style="color:var(--accent-blue);" id="resScore">124.5</div>
-          <div class="r-stat-lbl">Marks Obtained</div>
+          <div class="r-stat-lbl" id="resScoreLabel">Marks Obtained</div>
         </div>
         <div class="r-stat">
           <div class="r-stat-val" style="color:var(--accent-green);" id="resAccuracy">82%</div>
@@ -974,6 +1048,9 @@
           <div class="r-stat-lbl">Time Taken</div>
         </div>
       </div>
+
+      <!-- Dual Raw + Final Score Banner (JEST scaled scoring) -->
+      <div id="jestDualScoreBox" class="jest-dual-score-box" style="display:none;"></div>
 
       <h4 style="font-size:1rem; margin-bottom:12px;">Section & Subject-wise Breakdown:</h4>
       <div id="resBreakdownContainer" style="display:flex; flex-direction:column; gap:12px; margin-bottom:24px;">
@@ -1004,6 +1081,13 @@
       <div id="ansKeySection" style="display:none; margin-bottom:20px;">
         <h4 style="font-size:1rem; margin-bottom:12px;">Answer Key Matrix:</h4>
         <div class="ans-matrix-grid" id="ansKeyGrid"></div>
+      </div>
+
+      <!-- Post-Submission Answer Review (JEST) -->
+      <div id="jestReviewSection" class="barc-review-wrap" style="display:none; margin-bottom:20px;">
+        <h4 style="font-size:1.05rem; margin-bottom:10px;">Detailed Answer Review (Q1&ndash;Q40)</h4>
+        <div id="jestReviewFilters" class="barc-filter-pills"></div>
+        <div id="jestReviewList"></div>
       </div>
 
             <div style="display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap;">
@@ -1070,9 +1154,23 @@
   <script src="js/csir-net-2027-mock1.js"></script>
   <script src="js/barc-physics-2027.js"></script>
   <script src="js/tifr-physics-2027-paper1.js"></script>
+  <script src="js/jest-physics-2027-paper1.js"></script>
   <script src="js/calculator.js"></script>
   <script src="js/app.js"></script>
   <script>
+    // Idempotent paper registry so re-importing the same paperKey updates the single entry
+    window.examPapersRegistry = window.examPapersRegistry || {};
+    function upsertExamPaper(paperObj) {
+      if (!paperObj || !paperObj.paperKey) return null;
+      window.examPapersRegistry[paperObj.paperKey] = paperObj;
+      return window.examPapersRegistry[paperObj.paperKey];
+    }
+    [
+      window.csirNet2027Mock1,
+      window.barcPhysics2027,
+      window.tifrPhysics2027Paper1,
+      window.jestPhysics2027Paper1
+    ].forEach(p => { if (p) upsertExamPaper(p); });
     // ════════════════════════════════════════════════════════
     // ONLINE EXAM ENGINE SPECIFIC SCRIPT
     // ════════════════════════════════════════════════════════
@@ -1162,23 +1260,33 @@
       totalQuestionsCount = qCount;
       maxExamMarks = marks;
       negMarkRatio = neg;
-      currentPaperKey = paperKey || (name.includes('CSIR NET') ? 'csir-net-2027-mock1' : (name.includes('BARC') ? 'barc-physics-2027' : (name.includes('TIFR') ? 'tifr-physics-2027-paper1' : '')));
+      currentPaperKey = paperKey || (name.includes('CSIR NET') ? 'csir-net-2027-mock1' : (name.includes('BARC') ? 'barc-physics-2027' : (name.includes('TIFR') ? 'tifr-physics-2027-paper1' : (name.includes('JEST Physics 2027') ? 'jest-physics-2027-paper1' : ''))));
 
-      if ((currentPaperKey === 'csir-net-2027-mock1' || name.includes('CSIR NET')) && window.csirNet2027Mock1 && window.csirNet2027Mock1.questions) {
-        activeQuestionsList = window.csirNet2027Mock1.questions;
-        totalQuestionsCount = window.csirNet2027Mock1.totalQuestions || 75;
-        maxExamMarks = window.csirNet2027Mock1.maxMarks || 277.5;
-        examDurationMin = window.csirNet2027Mock1.durationMinutes || 180;
-      } else if ((currentPaperKey === 'barc-physics-2027' || name.includes('BARC')) && window.barcPhysics2027 && window.barcPhysics2027.questions) {
-        activeQuestionsList = window.barcPhysics2027.questions;
-        totalQuestionsCount = window.barcPhysics2027.totalQuestions || 100;
-        maxExamMarks = window.barcPhysics2027.maxMarks || 300;
-        examDurationMin = window.barcPhysics2027.durationMinutes || 120;
-      } else if ((currentPaperKey === 'tifr-physics-2027-paper1' || name.includes('TIFR')) && window.tifrPhysics2027Paper1 && window.tifrPhysics2027Paper1.questions) {
-        activeQuestionsList = window.tifrPhysics2027Paper1.questions;
-        totalQuestionsCount = window.tifrPhysics2027Paper1.totalQuestions || 40;
-        maxExamMarks = window.tifrPhysics2027Paper1.maxMarks || 150;
-        examDurationMin = window.tifrPhysics2027Paper1.durationMinutes || 180;
+      const regPaper = currentPaperKey ? window.examPapersRegistry[currentPaperKey] : null;
+      if ((currentPaperKey === 'csir-net-2027-mock1' || name.includes('CSIR NET')) && (regPaper || window.csirNet2027Mock1)?.questions) {
+        const ds = regPaper || window.csirNet2027Mock1;
+        activeQuestionsList = ds.questions;
+        totalQuestionsCount = ds.totalQuestions || 75;
+        maxExamMarks = ds.maxMarks || 277.5;
+        examDurationMin = ds.durationMinutes || 180;
+      } else if ((currentPaperKey === 'barc-physics-2027' || name.includes('BARC')) && (regPaper || window.barcPhysics2027)?.questions) {
+        const ds = regPaper || window.barcPhysics2027;
+        activeQuestionsList = ds.questions;
+        totalQuestionsCount = ds.totalQuestions || 100;
+        maxExamMarks = ds.maxMarks || 300;
+        examDurationMin = ds.durationMinutes || 120;
+      } else if ((currentPaperKey === 'tifr-physics-2027-paper1' || name.includes('TIFR')) && (regPaper || window.tifrPhysics2027Paper1)?.questions) {
+        const ds = regPaper || window.tifrPhysics2027Paper1;
+        activeQuestionsList = ds.questions;
+        totalQuestionsCount = ds.totalQuestions || 40;
+        maxExamMarks = ds.maxMarks || 150;
+        examDurationMin = ds.durationMinutes || 180;
+      } else if ((currentPaperKey === 'jest-physics-2027-paper1' || name.includes('JEST Physics 2027')) && (regPaper || window.jestPhysics2027Paper1)?.questions) {
+        const ds = regPaper || window.jestPhysics2027Paper1;
+        activeQuestionsList = ds.questions;
+        totalQuestionsCount = ds.totalQuestions || 40;
+        maxExamMarks = ds.maxMarks || 100;
+        examDurationMin = ds.durationMinutes || 180;
       } else {
         activeQuestionsList = examQuestionsBank;
       }
@@ -1186,7 +1294,28 @@
       document.getElementById('instExamBadge').textContent = name.split(' ')[0] + ' ' + (name.split(' ')[1] || '');
       document.getElementById('instExamTitle').textContent = name;
       document.getElementById('instDuration').textContent = examDurationMin + ' Minutes';
-      document.getElementById('instMarks').textContent = maxExamMarks + ' Marks';
+
+      const isJestPaper = (currentPaperKey === 'jest-physics-2027-paper1' || name.includes('JEST Physics 2027'));
+      document.getElementById('instMarks').textContent = isJestPaper ? '120 Raw Marks (100 Final Score)' : (maxExamMarks + ' Marks');
+
+      // Show section-wise marking scheme in instructions for JEST 2027
+      const instSchemeEl = document.getElementById('instMarkingScheme');
+      if (instSchemeEl) {
+        if (isJestPaper) {
+          instSchemeEl.style.display = 'block';
+          instSchemeEl.innerHTML = `
+            <div style="font-weight:700; color:#6D28D9; margin-bottom:8px;">Section-wise Marking &amp; Scaling Scheme (JEST Physics 2027):</div>
+            <ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:4px; font-size:0.88rem; color:var(--text-primary);">
+              <li><strong>Part A (Q1&ndash;Q10):</strong> +1 for a correct answer, &minus;0.25 for an incorrect answer, 0 if unanswered (10 raw marks).</li>
+              <li><strong>Part B (Q11&ndash;Q30):</strong> +3 for a correct answer, &minus;0.75 for an incorrect answer, 0 if unanswered (60 raw marks).</li>
+              <li><strong>Part C (Q31&ndash;Q40):</strong> +5 for a correct answer, &minus;1.25 for an incorrect answer, 0 if unanswered (50 raw marks).</li>
+              <li><strong>Final Score Conversion:</strong> Total raw weight = 120 marks. Final score out of 100 is calculated using <em>S</em><sub>100</sub> = (100 &times; <em>S</em><sub>raw</sub>) / 120 = (5/6) <em>S</em><sub>raw</sub>, rounded to two decimal places on display.</li>
+            </ul>`;
+        } else {
+          instSchemeEl.style.display = 'none';
+          instSchemeEl.innerHTML = '';
+        }
+      }
 
       // Update section tabs dynamically based on exam type
       const tabsEl = document.getElementById('examNavTabs');
@@ -1197,6 +1326,11 @@
           tabsEl.innerHTML = `
             <button class="exam-tab-btn active" onclick="switchSection('Part A – Physics', 0)">Part A &ndash; Physics (Q.1&ndash;25)</button>
             <button class="exam-tab-btn" onclick="switchSection('Part B – Advanced Physics', 25)">Part B &ndash; Advanced Physics (Q.26&ndash;40)</button>`;
+        } else if (isJestPaper) {
+          tabsEl.innerHTML = `
+            <button class="exam-tab-btn active" onclick="switchSection('Part A', 0)">Part A (Q.1&ndash;10 &middot; +1/&minus;0.25)</button>
+            <button class="exam-tab-btn" onclick="switchSection('Part B', 10)">Part B (Q.11&ndash;30 &middot; +3/&minus;0.75)</button>
+            <button class="exam-tab-btn" onclick="switchSection('Part C', 30)">Part C (Q.31&ndash;40 &middot; +5/&minus;1.25)</button>`;
         } else if (currentPaperKey === 'csir-net-2027-mock1' || name.includes('CSIR NET')) {
           tabsEl.innerHTML = `
             <button class="exam-tab-btn active" onclick="switchSection('Part A: General Aptitude', 0)">Part A: General Aptitude (Q.1–20)</button>
@@ -1291,7 +1425,7 @@
 
       // 6. Normalize LaTeX commands inside math: \\frac → \frac etc.
       //    Only collapse double-backslash before known LaTeX command names
-      text = text.replace(/\\{2}(frac|sqrt|dfrac|tfrac|cfrac|alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|iota|kappa|lambda|mu|nu|xi|pi|varpi|rho|varrho|sigma|varsigma|tau|upsilon|phi|varphi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Upsilon|Phi|Psi|Omega|partial|nabla|infty|pm|mp|times|div|cdot|circ|bullet|leq|geq|neq|approx|equiv|sim|simeq|propto|left|right|langle|rangle|lvert|rvert|lVert|rVert|begin|end|text|mathrm|mathbf|mathit|mathcal|mathbb|vec|hat|tilde|bar|overline|dot|ddot|int|iint|iiint|oint|sum|prod|lim|max|min|sup|inf|sin|cos|tan|cot|sec|csc|arcsin|arccos|arctan|exp|log|ln|det|tr|ker|dim|forall|exists|hbar|ell|quad|qquad|over|under|underbrace|overbrace|pmatrix|bmatrix|vmatrix|Vmatrix|matrix|cases|align|equation|gather|Re|Im|to|rightarrow|leftarrow|Rightarrow|Leftarrow|leftrightarrow|Leftrightarrow|uparrow|downarrow|oplus|otimes|odot|bra|ket|braket|not|setminus|subset|supset|cup|cap|in|notin|emptyset|ldots|dots)(?=[^a-zA-Z]|$)/g, '\\$1');
+      text = text.replace(/\\{2}(frac|sqrt|dfrac|tfrac|cfrac|alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|iota|kappa|lambda|mu|nu|xi|pi|varpi|rho|varrho|sigma|varsigma|tau|upsilon|phi|varphi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Upsilon|Phi|Psi|Omega|partial|nabla|infty|pm|mp|times|div|cdot|circ|bullet|leq|geq|neq|ll|gg|approx|equiv|sim|simeq|propto|left|right|big|Big|langle|rangle|lvert|rvert|lVert|rVert|begin|end|text|mathrm|mathbf|mathit|mathcal|mathbb|vec|hat|tilde|bar|overline|dot|ddot|int|iint|iiint|oint|sum|prod|lim|max|min|sup|inf|sin|cos|tan|cot|sec|csc|arcsin|arccos|arctan|exp|log|ln|det|tr|ker|dim|forall|exists|hbar|ell|quad|qquad|over|under|underbrace|overbrace|pmatrix|bmatrix|vmatrix|Vmatrix|matrix|cases|align|aligned|equation|gather|Re|Im|to|rightarrow|leftarrow|Rightarrow|Leftarrow|leftrightarrow|Leftrightarrow|uparrow|downarrow|oplus|otimes|odot|bra|ket|braket|not|setminus|subset|supset|cup|cap|in|notin|emptyset|ldots|dots)(?=[^a-zA-Z]|$)/g, '\\$1');
 
       // 7. CRITICAL FIX FOR HTML TAG CONFLICTS:
       // Prevent browser HTML parser from misinterpreting '<' and '>' inside math (e.g. T<Tc -> <t_c> tag, 0<s<3 -> <s> tag).
@@ -1362,11 +1496,33 @@
       document.getElementById('activeQMarks').textContent = qData.marksDisplay || (qData.marks ? ('+' + Number(qData.marks).toFixed(2) + ' / -' + Number(qData.negMarks).toFixed(3)) : '+2.00 / -0.50');
       document.getElementById('activeQText').innerHTML = formatQuestionHtml(qData.question || qData.q || '');
 
+      // Show marking rules at the start of each part for JEST 2027 (Q1, Q11, Q31)
+      const partBanner = document.getElementById('partMarkingBanner');
+      if (partBanner) {
+        const isJest = (currentPaperKey === 'jest-physics-2027-paper1' || selectedExamName.includes('JEST Physics 2027'));
+        if (isJest && (idx === 0 || idx === 10 || idx === 30)) {
+          partBanner.style.display = 'block';
+          if (idx === 0) {
+            partBanner.innerHTML = '<strong>Part A &mdash; Q1 to Q10</strong> &middot; Marking Rule: <strong>+1</strong> for a correct answer, <strong>&minus;0.25</strong> for an incorrect answer, <strong>0</strong> if unanswered (10 raw marks).';
+          } else if (idx === 10) {
+            partBanner.innerHTML = '<strong>Part B &mdash; Q11 to Q30</strong> &middot; Marking Rule: <strong>+3</strong> for a correct answer, <strong>&minus;0.75</strong> for an incorrect answer, <strong>0</strong> if unanswered (60 raw marks).';
+          } else {
+            partBanner.innerHTML = '<strong>Part C &mdash; Q31 to Q40</strong> &middot; Marking Rule: <strong>+5</strong> for a correct answer, <strong>&minus;1.25</strong> for an incorrect answer, <strong>0</strong> if unanswered (50 raw marks).';
+          }
+        } else {
+          partBanner.style.display = 'none';
+          partBanner.innerHTML = '';
+        }
+      }
+
       // Sync section tabs when moving across Part A / Part B / Part C
       const sectionBtns = document.querySelectorAll('.exam-tab-btn');
       if (sectionBtns.length > 1) {
         if (currentPaperKey === 'tifr-physics-2027-paper1' || selectedExamName.includes('TIFR')) {
           const activeSecIdx = idx < 25 ? 0 : 1;
+          sectionBtns.forEach((b, i) => b.classList.toggle('active', i === activeSecIdx));
+        } else if (currentPaperKey === 'jest-physics-2027-paper1' || selectedExamName.includes('JEST Physics 2027')) {
+          const activeSecIdx = idx < 10 ? 0 : (idx < 30 ? 1 : 2);
           sectionBtns.forEach((b, i) => b.classList.toggle('active', i === activeSecIdx));
         } else if (currentPaperKey === 'csir-net-2027-mock1' || selectedExamName.includes('CSIR NET')) {
           const activeSecIdx = idx < 20 ? 0 : (idx < 45 ? 1 : 2);
@@ -1574,7 +1730,8 @@
       const qList = (activeQuestionsList && activeQuestionsList.length > 0) ? activeQuestionsList : examQuestionsBank;
       const isBarc = (currentPaperKey === 'barc-physics-2027' || selectedExamName.includes('BARC'));
       const isTifr = (currentPaperKey === 'tifr-physics-2027-paper1' || selectedExamName.includes('TIFR'));
-      
+      const isJest = (currentPaperKey === 'jest-physics-2027-paper1' || selectedExamName.includes('JEST Physics 2027'));
+
       let correct = 0;
       let incorrect = 0;
       let unattempted = 0;
@@ -1603,6 +1760,12 @@
           'Part A': { title: 'Part A – Physics', correct: 0, total: 25, marksObtained: 0, maxMarks: 75 },
           'Part B': { title: 'Part B – Advanced Physics', correct: 0, total: 15, marksObtained: 0, maxMarks: 75 }
         };
+      } else if (isJest) {
+        sectionBreakdown = {
+          'Part A': { title: 'Part A (Q1–Q10 · +1/−0.25)', correct: 0, total: 10, marksObtained: 0, maxMarks: 10 },
+          'Part B': { title: 'Part B (Q11–Q30 · +3/−0.75)', correct: 0, total: 20, marksObtained: 0, maxMarks: 60 },
+          'Part C': { title: 'Part C (Q31–Q40 · +5/−1.25)', correct: 0, total: 10, marksObtained: 0, maxMarks: 50 }
+        };
       } else {
         sectionBreakdown = {
           'Part A': { title: 'Part A: General Aptitude', correct: 0, total: 20, marksObtained: 0, maxMarks: 40 },
@@ -1611,19 +1774,22 @@
         };
       }
 
-      // ── Answer key matrix data
       const matrixData = [];
 
       for (let i = 0; i < totalQuestionsCount; i++) {
         const q = qList[i % qList.length];
         const resp = studentResponses[i];
-        const qMark = Number(q.marks || (isBarc ? 3 : (isTifr ? (i < 25 ? 3 : 5) : 2.0)));
-        const qNeg  = Number(q.negMarks !== undefined ? q.negMarks : ((isBarc || isTifr) ? 1 : qMark * negMarkRatio));
+        const defaultMark = isBarc ? 3 : (isTifr ? (i < 25 ? 3 : 5) : (isJest ? (i < 10 ? 1 : (i < 30 ? 3 : 5)) : 2.0));
+        const defaultNeg  = (isBarc || isTifr) ? 1 : (isJest ? (i < 10 ? 0.25 : (i < 30 ? 0.75 : 1.25)) : (defaultMark * negMarkRatio));
+        const qMark = Number(q.marks !== undefined ? q.marks : defaultMark);
+        const qNeg  = Number(q.negMarks !== undefined ? q.negMarks : defaultNeg);
         const correctIdx = q.correctIndex !== undefined ? q.correctIndex : q.ans;
         const optLabels = ['A','B','C','D'];
+        const part = q.part || (isTifr ? (i < 25 ? 'Part A' : 'Part B') : (isJest ? (i < 10 ? 'Part A' : (i < 30 ? 'Part B' : 'Part C')) : (i < 20 ? 'Part A' : (i < 45 ? 'Part B' : 'Part C'))));
 
         let status = 'unattempted';
         let isCorrect = false;
+        let qDelta = 0;
 
         if (resp !== undefined && resp !== null && resp !== '') {
           totalAttempted++;
@@ -1635,25 +1801,26 @@
 
           if (isCorrect) {
             correct++;
+            qDelta = qMark;
             totalMarksObtained += qMark;
             status = 'correct';
             if (isBarc) {
               const s = q.subj || 'Core Physics';
               if (sectionBreakdown[s]) { sectionBreakdown[s].correct++; sectionBreakdown[s].marksObtained += qMark; }
-            } else {
-              const part = q.part || (isTifr ? (i < 25 ? 'Part A' : 'Part B') : (i < 20 ? 'Part A' : (i < 45 ? 'Part B' : 'Part C')));
-              if (sectionBreakdown[part]) { sectionBreakdown[part].correct++; sectionBreakdown[part].marksObtained += qMark; }
+            } else if (sectionBreakdown[part]) {
+              sectionBreakdown[part].correct++;
+              sectionBreakdown[part].marksObtained += qMark;
             }
           } else {
             incorrect++;
+            qDelta = -qNeg;
             totalMarksObtained -= qNeg;
             status = 'incorrect';
-            if (!isBarc) {
-              const part = q.part || (isTifr ? (i < 25 ? 'Part A' : 'Part B') : (i < 20 ? 'Part A' : (i < 45 ? 'Part B' : 'Part C')));
-              if (sectionBreakdown[part]) sectionBreakdown[part].marksObtained -= qNeg;
-            } else {
+            if (isBarc) {
               const s = q.subj || 'Core Physics';
               if (sectionBreakdown[s]) sectionBreakdown[s].marksObtained -= qNeg;
+            } else if (sectionBreakdown[part]) {
+              sectionBreakdown[part].marksObtained -= qNeg;
             }
           }
         } else {
@@ -1661,25 +1828,64 @@
         }
 
         matrixData.push({
+          idx: i,
           no: i + 1,
+          part,
           status,
+          q,
+          qDelta,
+          respIdx: resp,
+          correctIdx,
           userAns: resp !== undefined && resp !== null ? optLabels[resp] || resp : '–',
           correctAns: optLabels[correctIdx] !== undefined ? optLabels[correctIdx] : (correctIdx + 1 || '–')
         });
       }
 
-      // BARC and TIFR use exact signed scoring formula without clamping negative totals; CSIR NET floors at 0
-      const rawScore = (isBarc || isTifr) ? totalMarksObtained : Math.max(0, totalMarksObtained);
-      const scoreDisplay = isTifr
-        ? (Number.isInteger(rawScore) ? String(rawScore) : rawScore.toFixed(2))
-        : rawScore.toFixed(2);
+      const fmtTrim = (v) => {
+        const r = Math.round(v * 100) / 100;
+        return Number.isInteger(r) ? String(r) : r.toFixed(2).replace(/0$/, '');
+      };
+
+      // BARC, TIFR, and JEST allow exact signed arithmetic without clamping negative totals; CSIR NET floors at 0
+      const rawScoreExact = (isBarc || isTifr || isJest) ? totalMarksObtained : Math.max(0, totalMarksObtained);
+      const jestFinalExact = (100 * rawScoreExact) / 120;
+      const jestFinalDisplay = jestFinalExact.toFixed(2);
+      const jestRawDisplay = fmtTrim(rawScoreExact);
+
+      const scoreDisplay = isJest
+        ? jestFinalDisplay
+        : (isTifr ? (Number.isInteger(rawScoreExact) ? String(rawScoreExact) : rawScoreExact.toFixed(2)) : rawScoreExact.toFixed(2));
       const acc = totalAttempted > 0 ? Math.round((correct / totalAttempted) * 100) : 0;
       const timeTakenMin = Math.max(1, Math.round((examDurationMin * 60 - examTotalSeconds) / 60));
 
-      document.getElementById('resScore').textContent = scoreDisplay + ' / ' + maxExamMarks;
+      const scoreLblEl = document.getElementById('resScoreLabel');
+      if (scoreLblEl) scoreLblEl.textContent = isJest ? 'Final Score (/ 100)' : 'Marks Obtained';
+      document.getElementById('resScore').textContent = scoreDisplay + ' / ' + (isJest ? 100 : maxExamMarks);
       document.getElementById('resAccuracy').textContent = acc + '%';
       document.getElementById('resAttempted').textContent = totalAttempted + ' / ' + totalQuestionsCount;
       document.getElementById('resTimeTaken').textContent = timeTakenMin + ' min';
+
+      // ── Dual Raw + Final Score banner (JEST)
+      const dualBox = document.getElementById('jestDualScoreBox');
+      if (dualBox) {
+        if (isJest) {
+          dualBox.style.display = 'grid';
+          dualBox.innerHTML = `
+            <div class="jest-dual-card">
+              <div style="font-size:0.75rem; color:#64748B; text-transform:uppercase; font-weight:700; letter-spacing:0.04em;">Raw Weight Score</div>
+              <div style="font-size:1.2rem; font-weight:800; color:#6D28D9; margin-top:4px;">Raw marks: ${jestRawDisplay} / 120</div>
+            </div>
+            <div class="jest-dual-card">
+              <div style="font-size:0.75rem; color:#64748B; text-transform:uppercase; font-weight:700; letter-spacing:0.04em;">Converted Final Score</div>
+              <div style="font-size:1.2rem; font-weight:800; color:#059669; margin-top:4px;">Final score: ${jestFinalDisplay} / 100</div>
+              <div style="font-size:0.74rem; color:#64748B; margin-top:2px;">\\(S_{100} = \\frac{100\\,S_{\\mathrm{raw}}}{120}\\)</div>
+            </div>`;
+          renderMathIn(dualBox);
+        } else {
+          dualBox.style.display = 'none';
+          dualBox.innerHTML = '';
+        }
+      }
 
       // ── Subject / Section breakdown
       const breakdownEl = document.getElementById('resBreakdownContainer');
@@ -1689,9 +1895,9 @@
         sortedKeys.forEach(key => {
           const sec = sectionBreakdown[key];
           const pct = sec.total > 0 ? Math.max(0, Math.round((sec.correct / sec.total) * 100)) : 0;
-          const rawSecMarks = (isBarc || isTifr) ? sec.marksObtained : Math.max(0, sec.marksObtained);
-          const secMarks = isTifr
-            ? (Number.isInteger(rawSecMarks) ? String(rawSecMarks) : rawSecMarks.toFixed(2))
+          const rawSecMarks = (isBarc || isTifr || isJest) ? sec.marksObtained : Math.max(0, sec.marksObtained);
+          const secMarks = (isTifr || isJest)
+            ? fmtTrim(rawSecMarks)
             : rawSecMarks.toFixed(2);
           const maxSecStr = Number.isInteger(sec.maxMarks) ? sec.maxMarks : (sec.maxMarks.toFixed ? sec.maxMarks.toFixed(1) : sec.maxMarks);
           const gradColor = pct >= 70 ? '#10B981' : (pct >= 40 ? '#FBBF24' : '#EF4444');
@@ -1708,7 +1914,7 @@
         breakdownEl.innerHTML = bHtml;
       }
 
-      // ── Answer Key Matrix (shown for BARC only; keep clean scorecard for CSIR NET & TIFR)
+      // ── Answer Key Matrix (shown for BARC only)
       const aksEl = document.getElementById('ansKeySection');
       const akgEl = document.getElementById('ansKeyGrid');
       if (aksEl && akgEl) {
@@ -1728,6 +1934,66 @@
         }
       }
 
+      // ── Post-Submission Answer Review (JEST)
+      const jestRevSec = document.getElementById('jestReviewSection');
+      const jestRevFilters = document.getElementById('jestReviewFilters');
+      const jestRevList = document.getElementById('jestReviewList');
+      if (jestRevSec && jestRevFilters && jestRevList) {
+        if (isJest) {
+          jestRevSec.style.display = 'block';
+          jestRevFilters.innerHTML = `
+            <button type="button" class="barc-pill active" onclick="filterJestReview('all', this)">All (${totalQuestionsCount})</button>
+            <button type="button" class="barc-pill" onclick="filterJestReview('correct', this)">Correct (${correct})</button>
+            <button type="button" class="barc-pill" onclick="filterJestReview('incorrect', this)">Incorrect (${incorrect})</button>
+            <button type="button" class="barc-pill" onclick="filterJestReview('unattempted', this)">Unattempted (${unattempted})</button>
+          `;
+          const optLabels = ['A','B','C','D'];
+          jestRevList.innerHTML = matrixData.map(d => {
+            const q = d.q;
+            const deltaText = d.qDelta > 0
+              ? ('+' + fmtTrim(d.qDelta) + ' Marks')
+              : (d.qDelta < 0 ? ('\u2212' + fmtTrim(Math.abs(d.qDelta)) + ' Marks') : '0 Marks');
+            const statusBg = d.status === 'correct' ? 'rgba(16,185,129,0.14)' : (d.status === 'incorrect' ? 'rgba(239,68,68,0.14)' : 'rgba(100,116,139,0.12)');
+            const statusCol = d.status === 'correct' ? '#047857' : (d.status === 'incorrect' ? '#B91C1C' : '#475569');
+            const statusLbl = d.status === 'correct' ? 'Correct' : (d.status === 'incorrect' ? 'Incorrect' : 'Unattempted');
+            const optsHtml = (q.options || []).map((opt, oi) => {
+              const isCorOpt = oi === d.correctIdx;
+              const isUserWrong = (d.respIdx === oi && !isCorOpt);
+              const isUserRight = (d.respIdx === oi && isCorOpt);
+              const rowCls = isCorOpt ? 'sol-opt-row is-correct' : (isUserWrong ? 'sol-opt-row is-user-wrong' : 'sol-opt-row');
+              const tag = isUserRight
+                ? '<span style="font-size:0.72rem; font-weight:700; margin-left:auto; flex-shrink:0;">Your Answer &check;</span>'
+                : (isCorOpt
+                  ? '<span style="font-size:0.72rem; font-weight:700; margin-left:auto; flex-shrink:0;">Correct Option</span>'
+                  : (isUserWrong ? '<span style="font-size:0.72rem; font-weight:700; margin-left:auto; flex-shrink:0;">Your Answer &times;</span>' : ''));
+              return `<div class="${rowCls}">
+                <span class="sol-opt-lbl">${optLabels[oi]}</span>
+                <span class="sol-opt-val">${normalizeMath(String(opt))}</span>
+                ${tag}
+              </div>`;
+            }).join('');
+
+            return `<div class="sol-card" data-status="${d.status}">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span style="font-weight:700; color:#1E293B; font-size:0.95rem;">Q${d.no}.</span>
+                  <span style="font-size:0.75rem; font-weight:600; padding:3px 9px; border-radius:100px; background:rgba(124,58,237,0.1); color:#6D28D9;">${d.part}</span>
+                  <span style="font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:100px; background:${statusBg}; color:${statusCol};">${statusLbl}</span>
+                </div>
+                <div style="font-size:0.82rem; font-weight:700; color:${statusCol};">${deltaText}</div>
+              </div>
+              <div class="sol-q-text">${formatQuestionHtml(q.question || '')}</div>
+              <div>${optsHtml}</div>
+            </div>`;
+          }).join('');
+          renderMathIn(jestRevSec);
+        } else {
+          jestRevSec.style.display = 'none';
+          jestRevFilters.innerHTML = '';
+          jestRevList.innerHTML = '';
+        }
+      }
+
       // ── Save attempt to localStorage
       try {
         const histKey = 'physicsAcademy_examHistory';
@@ -1738,7 +2004,8 @@
           paperKey: currentPaperKey,
           date: new Date().toLocaleDateString('en-IN'),
           score: scoreDisplay,
-          maxMarks: maxExamMarks,
+          maxMarks: isJest ? 100 : maxExamMarks,
+          rawMarks: isJest ? jestRawDisplay : undefined,
           accuracy: acc,
           attempted: totalAttempted,
           total: totalQuestionsCount,
@@ -1749,6 +2016,15 @@
         });
         localStorage.setItem(histKey, JSON.stringify(hist.slice(0, 50)));
       } catch (e) { /* Storage not available */ }
+    }
+
+    function filterJestReview(statusFilter, btnEl) {
+      document.querySelectorAll('#jestReviewFilters .barc-pill').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.querySelectorAll('#jestReviewList .sol-card').forEach(card => {
+        const st = card.getAttribute('data-status');
+        card.style.display = (statusFilter === 'all' || st === statusFilter) ? 'block' : 'none';
+      });
     }
 
     function closeResultAndRestart() {
@@ -1767,6 +2043,8 @@
         startExamSelection('BARC Physics 2027 – Full-Length Model Examination', 120, 100, 300, 0.333333, 'barc-physics-2027');
       } else if (paper === 'tifr-physics-2027-paper1' || paper === 'tifr-2027-paper1' || paper === 'tifr-2027' || paper === 'tifr') {
         startExamSelection('TIFR Physics 2027 – Expected Model Question Paper 1', 180, 40, 150, 1, 'tifr-physics-2027-paper1');
+      } else if (paper === 'jest-physics-2027-paper1' || paper === 'jest-2027' || paper === 'jest') {
+        startExamSelection('JEST Physics 2027 — Original Practice Paper', 180, 40, 100, 0.25, 'jest-physics-2027-paper1');
       }
     });
 
