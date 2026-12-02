@@ -151,7 +151,7 @@
     {
       slug: 'tifr-physics-mock-2027',
       title: 'TIFR Physics 2027',
-      subtitle: '10 Full-Length Mock Tests (01–05 Live, 06–10 Coming Soon)',
+      subtitle: '10 Full-Length Mock Tests (All 10 Live)',
       examination: 'TIFR GS Physics',
       examFilter: 'TIFR Physics',
       subject: 'Physics',
