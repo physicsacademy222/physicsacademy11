@@ -381,7 +381,19 @@
     const map = {};
     DEFAULT_MOCK_PACKAGES.forEach((p) => { map[p.slug] = clone(p); });
     stored.forEach((p) => {
-      if (p && p.slug) map[p.slug] = Object.assign({}, map[p.slug] || {}, p);
+      if (p && p.slug) {
+        const def = map[p.slug];
+        const merged = Object.assign({}, def || {}, p);
+        if (def && Number(def.totalTests || 0) > Number(p.totalTests || 0)) {
+          merged.totalTests = def.totalTests;
+          merged.subtitle = def.subtitle;
+          merged.questionPattern = def.questionPattern;
+          merged.questionTypes = def.questionTypes;
+          merged.defaultSections = clone(def.defaultSections);
+          merged.features = clone(def.features);
+        }
+        map[p.slug] = merged;
+      }
     });
     return Object.values(map);
   }
