@@ -236,7 +236,7 @@
         </div>
 
         <div class="ts-detail-meta-grid">
-          <div class="ts-kpi-box"><span>Complete Package Price</span><strong>&#8377;${pkg.priceInr} INR (10 Mock Tests)</strong></div>
+          <div class="ts-kpi-box"><span>Complete Package Price</span><strong>&#8377;${pkg.priceInr} INR (${pkg.totalTests || slots.length} Mock Tests)</strong></div>
           <div class="ts-kpi-box"><span>Test Availability</span><strong>${stats.availableCount} Published &middot; ${stats.upcomingCount} Coming Soon</strong></div>
           <div class="ts-kpi-box"><span>Student Progress</span><strong>${stats.completedCount} / ${stats.availableCount} Completed (${progressPct}%)</strong></div>
           <div class="ts-kpi-box"><span>Enrollment &amp; Validity</span><strong>${enrolled ? 'Enrolled' : 'Locked'} &middot; ${mgr.escapeHtml(pkg.session)}</strong></div>
@@ -252,7 +252,7 @@
         </div>
 
         <div class="ts-report-tabs">
-          <button type="button" class="ts-filter-chip ${activeMtTab === 'mocks' ? 'active' : ''}" onclick="switchMtDetailTab('mocks')">10 Mock Test Slots</button>
+          <button type="button" class="ts-filter-chip ${activeMtTab === 'mocks' ? 'active' : ''}" onclick="switchMtDetailTab('mocks')">${pkg.totalTests || slots.length} Mock Test Slots</button>
           <button type="button" class="ts-filter-chip ${activeMtTab === 'syllabus' ? 'active' : ''}" onclick="switchMtDetailTab('syllabus')">Syllabus &amp; Exam Pattern</button>
           <button type="button" class="ts-filter-chip ${activeMtTab === 'features' ? 'active' : ''}" onclick="switchMtDetailTab('features')">Package Features</button>
         </div>
@@ -260,7 +260,7 @@
         ${activeMtTab === 'mocks' ? `
           <div id="mtSlotsContainer">
             <div class="ts-chip-row" style="margin-bottom:14px;">
-              <button type="button" class="ts-filter-chip ${mtSlotFilter === 'all' ? 'active' : ''}" onclick="filterMtSlots('all')">All 10 Slots</button>
+              <button type="button" class="ts-filter-chip ${mtSlotFilter === 'all' ? 'active' : ''}" onclick="filterMtSlots('all')">All ${pkg.totalTests || slots.length} Slots</button>
               <button type="button" class="ts-filter-chip ${mtSlotFilter === 'available' ? 'active' : ''}" onclick="filterMtSlots('available')">Available (${stats.availableCount})</button>
               <button type="button" class="ts-filter-chip ${mtSlotFilter === 'upcoming' ? 'active' : ''}" onclick="filterMtSlots('upcoming')">Coming Soon / Scheduled (${stats.upcomingCount})</button>
               <button type="button" class="ts-filter-chip ${mtSlotFilter === 'completed' ? 'active' : ''}" onclick="filterMtSlots('completed')">Completed (${stats.completedCount})</button>
