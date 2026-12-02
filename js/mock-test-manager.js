@@ -102,12 +102,12 @@
     {
       slug: 'csir-net-ga-mock-dec-2026',
       title: 'CSIR NET General Aptitude December 2026',
-      subtitle: '20 Part A Mock Tests (01–10 Live, 11–20 Coming Soon)',
+      subtitle: '25 Part A Mock Tests (All 25 Live)',
       examination: 'CSIR-UGC NET',
       examFilter: 'CSIR NET General Aptitude',
       subject: 'General Aptitude (Part A)',
       session: 'December 2026',
-      totalTests: 20,
+      totalTests: 25,
       priceInr: 99,
       mode: 'Online CBT',
       sectionsLabel: 'Part A – General Aptitude',
@@ -131,7 +131,7 @@
         { name: 'Part A – General Aptitude', maxAttemptableQuestions: 20, positiveMarks: 2, negativeMarks: 0.5 }
       ],
       features: [
-        '20 Complete Part A Mock Tests (01–10 Live)',
+        '25 Complete Part A Mock Tests (All 25 Live)',
         'Numerical Ability',
         'Quantitative Aptitude',
         'Logical and Analytical Reasoning',
