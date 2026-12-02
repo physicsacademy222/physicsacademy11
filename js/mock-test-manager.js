@@ -102,19 +102,19 @@
     {
       slug: 'csir-net-ga-mock-dec-2026',
       title: 'CSIR NET General Aptitude December 2026',
-      subtitle: 'Part A – Full-Length General Aptitude Mock Tests',
+      subtitle: '20 Part A Mock Tests (01–10 Live, 11–20 Coming Soon)',
       examination: 'CSIR-UGC NET',
       examFilter: 'CSIR NET General Aptitude',
       subject: 'General Aptitude (Part A)',
       session: 'December 2026',
-      totalTests: 10,
+      totalTests: 20,
       priceInr: 99,
       mode: 'Online CBT',
       sectionsLabel: 'Part A – General Aptitude',
       coverage: 'Complete General Aptitude Part A syllabus',
       difficulty: 'Actual examination-oriented',
-      questionPattern: 'CSIR NET Part A examination simulation',
-      questionTypes: 'MCQ (Configurable Question Count)',
+      questionPattern: 'CSIR NET Part A examination simulation (Attempt all 20 questions)',
+      questionTypes: 'Single-correct MCQ (20 Questions · 40 Marks)',
       validity: 'Until the December 2026 examination, subject to administrator configuration',
       isAptitudePackage: true,
       combinedTestSeriesSlug: null,
@@ -128,10 +128,10 @@
       defaultPositiveMarks: 2,
       defaultNegativeMarks: 0.5,
       defaultSections: [
-        { name: 'Part A – General Aptitude', maxAttemptableQuestions: 15, positiveMarks: 2, negativeMarks: 0.5 }
+        { name: 'Part A – General Aptitude', maxAttemptableQuestions: 20, positiveMarks: 2, negativeMarks: 0.5 }
       ],
       features: [
-        '10 Complete Part A Mock Tests',
+        '20 Complete Part A Mock Tests (01–10 Live)',
         'Numerical Ability',
         'Quantitative Aptitude',
         'Logical and Analytical Reasoning',
@@ -461,33 +461,38 @@
   }
 
   function seedPreloadedMockTests(slotsMap) {
-    const pre = global.GATE_GA_MOCK_TESTS_DATA;
-    if (!pre || typeof pre !== 'object') return;
+    const datasets = [
+      { data: global.GATE_GA_MOCK_TESTS_DATA, pkgSlug: 'gate-ga-mock-2027', defaultDur: 25, defaultMax: 15, defaultPos: 1, defaultNeg: 0.3333 },
+      { data: global.CSIR_GA_MOCK_TESTS_DATA, pkgSlug: 'csir-net-ga-mock-dec-2026', defaultDur: 30, defaultMax: 40, defaultPos: 2, defaultNeg: 0.5 }
+    ];
     const allQ = readJson(STORAGE_KEYS.questions, {});
     const allK = readJson(STORAGE_KEYS.keys, {});
     let changedSlots = false;
     let changedQ = false;
 
-    Object.keys(pre).forEach((slotId) => {
-      const def = pre[slotId];
-      if (!def || !Array.isArray(def.questions)) return;
-      const existingQ = Array.isArray(allQ[slotId]) ? allQ[slotId] : [];
-      if (existingQ.length === 0) {
-        const slotList = slotsMap['gate-ga-mock-2027'] || [];
-        const sIdx = slotList.findIndex((s) => s.id === slotId);
-        if (sIdx >= 0) {
-          slotList[sIdx] = Object.assign({}, slotList[sIdx], {
-            title: def.title || slotList[sIdx].title,
-            durationMinutes: def.durationMinutes || 25,
-            maxMarks: def.maxMarks || 15,
-            positiveMarks: def.positiveMarks !== undefined ? def.positiveMarks : 1,
-            negativeMarks: def.negativeMarks !== undefined ? def.negativeMarks : 0.3333,
-            sections: def.sections || slotList[sIdx].sections,
-            status: def.status || 'published',
-            publishedAt: def.publishedAt || '2026-12-01'
-          });
-          changedSlots = true;
-        }
+    datasets.forEach((ds) => {
+      const pre = ds.data;
+      if (!pre || typeof pre !== 'object') return;
+      Object.keys(pre).forEach((slotId) => {
+        const def = pre[slotId];
+        if (!def || !Array.isArray(def.questions)) return;
+        const existingQ = Array.isArray(allQ[slotId]) ? allQ[slotId] : [];
+        if (existingQ.length === 0) {
+          const slotList = slotsMap[ds.pkgSlug] || [];
+          const sIdx = slotList.findIndex((s) => s.id === slotId);
+          if (sIdx >= 0) {
+            slotList[sIdx] = Object.assign({}, slotList[sIdx], {
+              title: def.title || slotList[sIdx].title,
+              durationMinutes: def.durationMinutes || ds.defaultDur,
+              maxMarks: def.maxMarks || ds.defaultMax,
+              positiveMarks: def.positiveMarks !== undefined ? def.positiveMarks : ds.defaultPos,
+              negativeMarks: def.negativeMarks !== undefined ? def.negativeMarks : ds.defaultNeg,
+              sections: def.sections || slotList[sIdx].sections,
+              status: def.status || 'published',
+              publishedAt: def.publishedAt || '2026-12-02'
+            });
+            changedSlots = true;
+          }
         const qArr = [];
         const kObj = {};
         def.questions.forEach((item) => {
@@ -521,6 +526,7 @@
         allK[slotId] = kObj;
         changedQ = true;
       }
+      });
     });
 
     if (changedSlots) writeJson(STORAGE_KEYS.slots, slotsMap);
