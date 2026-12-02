@@ -151,7 +151,7 @@
     {
       slug: 'tifr-physics-mock-2027',
       title: 'TIFR Physics 2027',
-      subtitle: 'Graduate School Entrance Examination – Full-Length Mock Test Series',
+      subtitle: '10 Full-Length Mock Tests (01–05 Live, 06–10 Coming Soon)',
       examination: 'TIFR GS Physics',
       examFilter: 'TIFR Physics',
       subject: 'Physics',
@@ -159,11 +159,11 @@
       totalTests: 10,
       priceInr: 99,
       mode: 'Online CBT Simulation',
-      sectionsLabel: 'Section A & Section B (Configurable)',
+      sectionsLabel: 'Section A (25 Qs: +3/−1) & Section B (15 Qs: +5/0)',
       coverage: 'Complete relevant TIFR Physics syllabus',
       difficulty: 'Conceptual and Advanced',
       questionPattern: 'TIFR GS conceptual & analytical pattern',
-      questionTypes: 'MCQ & NAT (Configurable)',
+      questionTypes: 'Single-correct MCQ (40 Questions · 150 Marks)',
       validity: 'Until the TIFR GS 2027 examination, subject to administrator configuration',
       isAptitudePackage: false,
       combinedTestSeriesSlug: null,
@@ -178,7 +178,7 @@
       defaultNegativeMarks: 1,
       defaultSections: [
         { name: 'Section A', maxAttemptableQuestions: 0, positiveMarks: 3, negativeMarks: 1 },
-        { name: 'Section B', maxAttemptableQuestions: 0, positiveMarks: 5, negativeMarks: 1 }
+        { name: 'Section B', maxAttemptableQuestions: 0, positiveMarks: 5, negativeMarks: 0 }
       ],
       features: [
         '10 Full-Length Mock Tests',
@@ -475,7 +475,8 @@
   function seedPreloadedMockTests(slotsMap) {
     const datasets = [
       { data: global.GATE_GA_MOCK_TESTS_DATA, pkgSlug: 'gate-ga-mock-2027', defaultDur: 25, defaultMax: 15, defaultPos: 1, defaultNeg: 0.3333 },
-      { data: global.CSIR_GA_MOCK_TESTS_DATA, pkgSlug: 'csir-net-ga-mock-dec-2026', defaultDur: 30, defaultMax: 40, defaultPos: 2, defaultNeg: 0.5 }
+      { data: global.CSIR_GA_MOCK_TESTS_DATA, pkgSlug: 'csir-net-ga-mock-dec-2026', defaultDur: 30, defaultMax: 40, defaultPos: 2, defaultNeg: 0.5 },
+      { data: global.TIFR_PHYSICS_MOCK_TESTS_DATA, pkgSlug: 'tifr-physics-mock-2027', defaultDur: 180, defaultMax: 150, defaultPos: 3, defaultNeg: 1 }
     ];
     const allQ = readJson(STORAGE_KEYS.questions, {});
     const allK = readJson(STORAGE_KEYS.keys, {});
