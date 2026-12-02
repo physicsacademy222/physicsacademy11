@@ -200,7 +200,7 @@
     {
       slug: 'tifr-physics-ts-2027',
       title: 'TIFR Physics 2027 Test Series',
-      subtitle: '10 Full-Length Test Series (01–05 Live, 06–10 Coming Soon)',
+      subtitle: '10 Full-Length Test Series (01–10 Live)',
       examination: 'TIFR GS Physics',
       examFilter: 'TIFR Physics',
       subject: 'Physics',
