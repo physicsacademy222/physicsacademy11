@@ -198,6 +198,53 @@
       ]
     },
     {
+      slug: 'jest-physics-mock-2027',
+      title: 'JEST Physics 2027',
+      subtitle: '10 Full-Length Mock Tests',
+      examination: 'JEST Physics',
+      examFilter: 'JEST Physics',
+      subject: 'Physics',
+      session: '2027',
+      totalTests: 10,
+      priceInr: 99,
+      mode: 'Online CBT Simulation',
+      sectionsLabel: 'Section A (1-Mark MCQ), Section B (3-Mark MCQ) & Section C (3-Mark NAT)',
+      coverage: 'Complete JEST Physics syllabus',
+      difficulty: 'Conceptual and Advanced',
+      questionPattern: 'JEST Physics MCQ & NAT pattern',
+      questionTypes: 'MCQ & Numerical Answer Type (50 Questions · 100 Marks)',
+      validity: 'Until the JEST 2027 examination, subject to administrator configuration',
+      isAptitudePackage: false,
+      combinedTestSeriesSlug: null,
+      themeKey: 'teal-emerald-deep',
+      posterGradient: 'linear-gradient(135deg, #064E3B 0%, #047857 52%, #10B981 100%)',
+      accentColor: '#059669',
+      goldColor: '#A7F3D0',
+      badgeBg: 'rgba(167, 243, 208, 0.22)',
+      equationPreview: '$\\hat{H}|\\psi\\rangle=E|\\psi\\rangle$',
+      defaultDurationMin: 180,
+      defaultPositiveMarks: 1,
+      defaultNegativeMarks: 0.3333,
+      defaultSections: [
+        { name: 'Section A', maxAttemptableQuestions: 0, positiveMarks: 1, negativeMarks: 0.3333 },
+        { name: 'Section B', maxAttemptableQuestions: 0, positiveMarks: 3, negativeMarks: 1 },
+        { name: 'Section C', maxAttemptableQuestions: 0, positiveMarks: 3, negativeMarks: 0 }
+      ],
+      features: [
+        '10 Full-Length Mock Tests',
+        'Advanced Conceptual & Analytical Physics Questions',
+        'JEST Previous-Year Pattern-Based Original Questions',
+        'Real Examination CBT Simulation',
+        'Detailed Mathematical Solutions',
+        'Accuracy and Time Management Analysis'
+      ],
+      syllabus: [
+        { unit: 'Mathematical Methods & Classical Mechanics', details: 'Vector calculus, differential equations, complex analysis, matrices, Lagrangian & Hamiltonian dynamics, central force motion & small oscillations.' },
+        { unit: 'Quantum Mechanics & Electromagnetism', details: 'Schrödinger equation, angular momentum, perturbation theory, electrostatics, magnetostatics, Maxwell equations & electromagnetic waves.' },
+        { unit: 'Thermodynamics, Statistical, Electronics & Modern Physics', details: 'Laws of thermodynamics, ensembles, partition functions, semiconductor devices, op-amps, atomic, nuclear & condensed matter physics.' }
+      ]
+    },
+    {
       slug: 'gate-ga-mock-2027',
       title: 'GATE General Aptitude 2027',
       subtitle: 'Full-Length General Aptitude Mock Test Series',
