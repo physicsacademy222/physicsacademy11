@@ -476,7 +476,8 @@
     const datasets = [
       { data: global.GATE_GA_MOCK_TESTS_DATA, pkgSlug: 'gate-ga-mock-2027', defaultDur: 25, defaultMax: 15, defaultPos: 1, defaultNeg: 0.3333 },
       { data: global.CSIR_GA_MOCK_TESTS_DATA, pkgSlug: 'csir-net-ga-mock-dec-2026', defaultDur: 30, defaultMax: 40, defaultPos: 2, defaultNeg: 0.5 },
-      { data: global.TIFR_PHYSICS_MOCK_TESTS_DATA, pkgSlug: 'tifr-physics-mock-2027', defaultDur: 180, defaultMax: 150, defaultPos: 3, defaultNeg: 1 }
+      { data: global.TIFR_PHYSICS_MOCK_TESTS_DATA, pkgSlug: 'tifr-physics-mock-2027', defaultDur: 180, defaultMax: 150, defaultPos: 3, defaultNeg: 1 },
+      { data: global.IIT_JAM_PHYSICS_MOCK_TESTS_DATA, pkgSlug: 'iit-jam-physics-mock-2027', defaultDur: 180, defaultMax: 100, defaultPos: 1, defaultNeg: 0.3333 }
     ];
     const allQ = readJson(STORAGE_KEYS.questions, {});
     const allK = readJson(STORAGE_KEYS.keys, {});
