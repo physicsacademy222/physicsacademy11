@@ -1,4 +1,4 @@
-/* ============================================================================
+﻿/* ============================================================================
  * TIFR Physics 2027 Test Series — Test Series 01 to 05 (200 MCQs)
  * 40 Questions per test | Section A: 1-25 (+3/-1) | Section B: 26-40 (+5/0)
  * Max Marks: 150 | Duration: 180 min
@@ -53,7 +53,7 @@
     // =========================================================================
     // TEST SERIES 01
     // =========================================================================
-    'tifr-physics-ts-2027__mock-01': {
+    'tifr-physics-2027__test-01': {
       testNo: 1,
       title: 'TIFR Physics 2027 – Test Series 01',
       durationMinutes: 180,
@@ -195,7 +195,7 @@
     // =========================================================================
     // TEST SERIES 02
     // =========================================================================
-    'tifr-physics-ts-2027__mock-02': {
+    'tifr-physics-2027__test-02': {
       testNo: 2,
       title: 'TIFR Physics 2027 – Test Series 02',
       durationMinutes: 180,
@@ -332,7 +332,7 @@
     // =========================================================================
     // TEST SERIES 03
     // =========================================================================
-    'tifr-physics-ts-2027__mock-03': {
+    'tifr-physics-2027__test-03': {
       testNo: 3,
       title: 'TIFR Physics 2027 – Test Series 03',
       durationMinutes: 180,
@@ -469,7 +469,7 @@
     // =========================================================================
     // TEST SERIES 04
     // =========================================================================
-    'tifr-physics-ts-2027__mock-04': {
+    'tifr-physics-2027__test-04': {
       testNo: 4,
       title: 'TIFR Physics 2027 – Test Series 04',
       durationMinutes: 180,
@@ -602,7 +602,7 @@
           ['$\\dfrac{m}{3}$', '$-\\dfrac{m}{5}$', '$\\dfrac{m}{5}$', '$-\\dfrac{m}{3}$'], 3)
       ]
     },
-    'tifr-physics-ts-2027__mock-05': {
+    'tifr-physics-2027__test-05': {
       title: 'TIFR Physics 2027 – Test Series 05',
       questions: [
         // SECTION A (Q1–Q25: +3 / -1)
@@ -780,7 +780,7 @@
           ], 3)
       ]
     },
-    'tifr-physics-ts-2027__mock-06': {
+    'tifr-physics-2027__test-06': {
       title: 'TIFR Physics 2027 – Test Series 06',
       questions: [
         // SECTION A (Q3–Q25: +3 / -1; Q1–Q2 omitted in source)
@@ -922,7 +922,7 @@
           ['$5$', '$\\dfrac{5}{2}$', '$\\sqrt{5}$', '$\\dfrac{5}{\\sqrt{2}}$'], 0)
       ]
     },
-    'tifr-physics-ts-2027__mock-07': {
+    'tifr-physics-2027__test-07': {
       title: 'TIFR Physics 2027 – Test Series 07',
       questions: [
         // SECTION A (Q1–Q25: +3 / -1)
@@ -1070,7 +1070,7 @@
           ['$\\dfrac{\\sqrt{2}}{3}$', '$\\dfrac{1}{3}$', '$\\dfrac{2\\sqrt{2}}{3}$', '$\\dfrac{1}{6}$'], 0)
       ]
     },
-    'tifr-physics-ts-2027__mock-08': {
+    'tifr-physics-2027__test-08': {
       title: 'TIFR Physics 2027 – Test Series 08',
       questions: [
         // SECTION A (Q1–Q25: +3 / -1)
@@ -1223,7 +1223,7 @@
           ], 1)
       ]
     },
-    'tifr-physics-ts-2027__mock-09': {
+    'tifr-physics-2027__test-09': {
       title: 'TIFR Physics 2027 – Test Series 09',
       questions: [
         // SECTION A (Q1–Q25: +3 / -1)
@@ -1386,7 +1386,7 @@
           ], 1)
       ]
     },
-    'tifr-physics-ts-2027__mock-10': {
+    'tifr-physics-2027__test-10': {
       title: 'TIFR Physics 2027 – Test Series 10',
       questions: [
         // SECTION A (Q1–Q25: +3 / -1)

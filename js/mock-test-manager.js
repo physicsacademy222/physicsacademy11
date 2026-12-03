@@ -198,53 +198,6 @@
       ]
     },
     {
-      slug: 'tifr-physics-ts-2027',
-      title: 'TIFR Physics 2027 Test Series',
-      subtitle: '10 Full-Length Test Series (01–10 Live)',
-      examination: 'TIFR GS Physics',
-      examFilter: 'TIFR Physics',
-      subject: 'Physics',
-      session: '2027',
-      totalTests: 10,
-      priceInr: 99,
-      mode: 'Online CBT Simulation',
-      sectionsLabel: 'Section A (25 Qs: +3/−1) & Section B (15 Qs: +5/0)',
-      coverage: 'Complete relevant TIFR Physics syllabus',
-      difficulty: 'Conceptual and Advanced',
-      questionPattern: 'TIFR GS 2023–2024 conceptual & analytical pattern',
-      questionTypes: 'Single-correct MCQ (40 Questions · 150 Marks)',
-      validity: 'Until the TIFR GS 2027 examination, subject to administrator configuration',
-      isAptitudePackage: false,
-      combinedTestSeriesSlug: null,
-      themeKey: 'indigo-violet-deep',
-      posterGradient: 'linear-gradient(135deg, #312E81 0%, #4338CA 52%, #6D28D9 100%)',
-      accentColor: '#4F46E5',
-      goldColor: '#DDD6FE',
-      badgeBg: 'rgba(221, 214, 254, 0.22)',
-      equationPreview: '$\\hat{H}|\\psi\\rangle=E|\\psi\\rangle$',
-      defaultDurationMin: 180,
-      defaultPositiveMarks: 3,
-      defaultNegativeMarks: 1,
-      defaultSections: [
-        { name: 'Section A', maxAttemptableQuestions: 0, positiveMarks: 3, negativeMarks: 1 },
-        { name: 'Section B', maxAttemptableQuestions: 0, positiveMarks: 5, negativeMarks: 0 }
-      ],
-      features: [
-        '10 Full-Length Test Series (01–05 Live)',
-        'Advanced Conceptual Physics Questions',
-        'Mathematical Problem-Solving',
-        'Real Examination Simulation'
-      ],
-      syllabus: [
-        'Mathematical Physics',
-        'Classical Mechanics',
-        'Quantum Mechanics',
-        'Electromagnetic Theory',
-        'Thermodynamics & Statistical Mechanics',
-        'Electronics, Optics & Modern Physics'
-      ]
-    },
-    {
       slug: 'gate-ga-mock-2027',
       title: 'GATE General Aptitude 2027',
       subtitle: 'Full-Length General Aptitude Mock Test Series',
@@ -523,8 +476,7 @@
     const datasets = [
       { data: global.GATE_GA_MOCK_TESTS_DATA, pkgSlug: 'gate-ga-mock-2027', defaultDur: 25, defaultMax: 15, defaultPos: 1, defaultNeg: 0.3333 },
       { data: global.CSIR_GA_MOCK_TESTS_DATA, pkgSlug: 'csir-net-ga-mock-dec-2026', defaultDur: 30, defaultMax: 40, defaultPos: 2, defaultNeg: 0.5 },
-      { data: global.TIFR_PHYSICS_MOCK_TESTS_DATA, pkgSlug: 'tifr-physics-mock-2027', defaultDur: 180, defaultMax: 150, defaultPos: 3, defaultNeg: 1 },
-      { data: global.TIFR_PHYSICS_TS_2027_DATA, pkgSlug: 'tifr-physics-ts-2027', defaultDur: 180, defaultMax: 150, defaultPos: 3, defaultNeg: 1 }
+      { data: global.TIFR_PHYSICS_MOCK_TESTS_DATA, pkgSlug: 'tifr-physics-mock-2027', defaultDur: 180, defaultMax: 150, defaultPos: 3, defaultNeg: 1 }
     ];
     const allQ = readJson(STORAGE_KEYS.questions, {});
     const allK = readJson(STORAGE_KEYS.keys, {});

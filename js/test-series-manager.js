@@ -232,7 +232,7 @@
       defaultNegativeMarks: 1,
       defaultSections: [
         { name: 'Section A – Core Physics', positiveMarks: 3, negativeMarks: 1 },
-        { name: 'Section B – Advanced Physics', positiveMarks: 5, negativeMarks: 1 }
+        { name: 'Section B – Advanced Physics', positiveMarks: 5, negativeMarks: 0 }
       ],
       topics: [
         'Mathematical Methods',
@@ -639,7 +639,66 @@
       }
     });
     if (dirty) writeJson(STORAGE_KEYS.slots, stored);
+    seedPreloadedTestSeries(stored);
     return stored;
+  }
+
+  function seedPreloadedTestSeries(slotsMap) {
+    const datasets = [
+      { data: global.TIFR_PHYSICS_TS_2027_DATA, pkgSlug: 'tifr-physics-2027', defaultDur: 180, defaultMax: 150, defaultPos: 3, defaultNeg: 1 }
+    ];
+    const allQ = readJson(STORAGE_KEYS.questions, {});
+    const allK = readJson(STORAGE_KEYS.keys, {});
+    let changedSlots = false;
+    let changedQ = false;
+
+    datasets.forEach((ds) => {
+      if (!ds.data) return;
+      const pkgSlots = slotsMap[ds.pkgSlug];
+      if (!Array.isArray(pkgSlots)) return;
+      Object.keys(ds.data).forEach((testId) => {
+        const entry = ds.data[testId];
+        if (!entry || !Array.isArray(entry.questions) || entry.questions.length === 0) return;
+
+        const existingQ = allQ[testId];
+        if (!Array.isArray(existingQ) || existingQ.length !== entry.questions.length) {
+          const cleanQs = [];
+          const keyMap = {};
+          entry.questions.forEach((q) => {
+            const { correctOption, ...rest } = q;
+            cleanQs.push(rest);
+            if (correctOption !== undefined && correctOption !== null) {
+              keyMap[q.id] = correctOption;
+            }
+          });
+          allQ[testId] = cleanQs;
+          allK[testId] = keyMap;
+          changedQ = true;
+        }
+
+        const slot = pkgSlots.find((s) => s.id === testId);
+        if (slot) {
+          const computedMax = entry.questions.reduce((sum, q) => sum + Number(q.positiveMarks || ds.defaultPos), 0);
+          if (slot.status !== 'published' || slot.maxMarks !== computedMax || slot.title !== entry.title) {
+            slot.title = entry.title || slot.title;
+            slot.status = 'published';
+            slot.durationMinutes = ds.defaultDur;
+            slot.maxMarks = computedMax || ds.defaultMax;
+            slot.positiveMarks = ds.defaultPos;
+            slot.negativeMarks = ds.defaultNeg;
+            slot.testCategory = 'full';
+            slot.updatedAt = slot.updatedAt || new Date().toISOString();
+            changedSlots = true;
+          }
+        }
+      });
+    });
+
+    if (changedQ) {
+      writeJson(STORAGE_KEYS.questions, allQ);
+      writeJson(STORAGE_KEYS.keys, allK);
+    }
+    if (changedSlots) writeJson(STORAGE_KEYS.slots, slotsMap);
   }
 
   function ensurePackageSlots(slug) {
