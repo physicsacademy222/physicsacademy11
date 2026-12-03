@@ -646,7 +646,8 @@
   function seedPreloadedTestSeries(slotsMap) {
     const datasets = [
       { data: global.TIFR_PHYSICS_TS_2027_DATA, pkgSlug: 'tifr-physics-2027', defaultDur: 180, defaultMax: 150, defaultPos: 3, defaultNeg: 1 },
-      { data: global.IIT_JAM_PHYSICS_TS_2027_DATA, pkgSlug: 'iit-jam-physics-2027', defaultDur: 180, defaultMax: 100, defaultPos: 1, defaultNeg: 0.3333 }
+      { data: global.IIT_JAM_PHYSICS_TS_2027_DATA, pkgSlug: 'iit-jam-physics-2027', defaultDur: 180, defaultMax: 100, defaultPos: 1, defaultNeg: 0.3333 },
+      { data: global.GATE_GA_TS_2027_DATA, pkgSlug: 'gate-ga-2027', defaultDur: 25, defaultMax: 15, defaultPos: 1, defaultNeg: 0.3333 }
     ];
     const allQ = readJson(STORAGE_KEYS.questions, {});
     const allK = readJson(STORAGE_KEYS.keys, {});
