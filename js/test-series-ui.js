@@ -219,9 +219,6 @@
           try {
             const verifyRes = await fetch(`${cfg.paymentApiBaseUrl}${cfg.endpoints.verifyPayment}`, {
               method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                Authorization: user.accessToken ? `Bearer ${user.accessToken}` : ''
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 razorpay_order_id: response.razorpay_order_id,
