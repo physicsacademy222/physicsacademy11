@@ -450,6 +450,12 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   flex-shrink: 0;
 }
 
+@media (max-width: 768px) {
+  .hero-mobile-hide {
+    display: none !important;
+  }
+}
+
 @media (min-width: 1025px) {
   .nav-links {
     gap: 2px;
