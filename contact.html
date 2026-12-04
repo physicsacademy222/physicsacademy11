@@ -359,22 +359,6 @@
       const subj = (document.getElementById('cSubject')?.value || '').trim();
       const msg = (document.getElementById('cMessage')?.value || '').trim();
 
-      const composedText = `Hello Physics Academy,\n\nName: ${name}\nEmail: ${email}\nTarget Exam: ${exam}\nTopic: ${subj}\n\nQuery:\n${msg}`;
-      const waLink = document.getElementById('contactFormWaLink');
-      const mailLink = document.getElementById('contactFormMailLink');
-      const actionsBox = document.getElementById('contactFormActions');
-
-      if (waLink) {
-        waLink.href = 'https://wa.me/919544002185?text=' + encodeURIComponent(composedText);
-      }
-      if (mailLink) {
-        const mailSubj = `[${exam} - ${subj}] Student Inquiry from ${name}`;
-        mailLink.href = 'mailto:physicsacademy222@gmail.com?subject=' + encodeURIComponent(mailSubj) + '&body=' + encodeURIComponent(composedText);
-      }
-      if (actionsBox) {
-        actionsBox.style.display = 'block';
-      }
-
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/contact_messages`, {
           method: 'POST',
@@ -395,13 +379,12 @@
         if (!res.ok) {
           throw new Error('Supabase insert failed: ' + res.status);
         }
-        showToast('Message sent and saved! You can also reach us via WhatsApp or Email below.', 'success');
+        showToast('Your message has been sent successfully! We will get back to you soon.', 'success');
+        form.reset();
       } catch (err) {
         console.error(err);
-        showToast('Prepared WhatsApp/Email links below (database save failed).', 'error');
+        showToast('Could not send message. Please try again.', 'error');
       }
-
-      form.reset();
     }
   </script>
 </body>
