@@ -450,6 +450,13 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   flex-shrink: 0;
 }
 
+@media (min-width: 1025px) {
+  .nav-actions {
+    order: -1;
+    margin-right: 8px;
+  }
+}
+
 .nav-search-btn, .theme-toggle {
   width: 36px;
   height: 36px;
