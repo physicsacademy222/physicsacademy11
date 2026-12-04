@@ -69,6 +69,11 @@
       border-color: rgba(37,99,235,0.3);
     }
   </style>
+  <style>
+    .dash-welcome, .dash-stats-grid, .dash-split-grid,
+    #myTestSeriesSection > div:first-child a,
+    #myMockTestsSection > div:first-child a { display: none !important; }
+  </style>
 </head>
 <body>
 
@@ -783,7 +788,13 @@
       }
     }
 
-    document.addEventListener('DOMContentLoaded', renderAvailablePackagesInAccount);
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAvailablePackagesInAccount();
+      const mtSec = document.getElementById('myMockTestsSection');
+      if (mtSec && window.location.hash !== '#myMockTestsSection') {
+        mtSec.style.display = 'none';
+      }
+    });
   </script>
 </body>
 </html>

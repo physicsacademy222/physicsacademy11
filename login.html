@@ -89,6 +89,8 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-auth.js"></script>
   <script src="js/app.js"></script>
   <script>
     function getSafeRedirectUrl() {
@@ -107,20 +109,23 @@
       }
     });
 
-    function handleFormLogin(e) {
+    async function handleFormLogin(e) {
       e.preventDefault();
-      const email = document.getElementById('loginEmail').value;
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPass').value;
       const role = document.querySelector('input[name="userRole"]:checked').value;
       const safeRedirect = getSafeRedirectUrl();
 
-      showToast('Authenticating with Physics Academy secure server...', 'info');
-      setTimeout(() => {
-        const userObj = {
-          name: role === 'admin' ? 'Platform Administrator' : 'Physics Scholar',
+      showToast('Signing in with Supabase...', 'info');
+      try {
+        await paSupabaseSignIn(email, password);
+        const saved = JSON.parse(localStorage.getItem('pa_user') || '{}');
+        localStorage.setItem('pa-user', JSON.stringify({
+          id: saved.id || '',
+          name: saved.name || 'Physics Scholar',
           email: email,
           role: role
-        };
-        localStorage.setItem('pa-user', JSON.stringify(userObj));
+        }));
         if (safeRedirect && role !== 'admin') {
           window.location.href = safeRedirect;
         } else if (role === 'admin') {
@@ -128,20 +133,18 @@
         } else {
           window.location.href = 'dashboard.html';
         }
-      }, 1000);
+      } catch (err) {
+        showToast(err.message || 'Invalid email or password.', 'error');
+      }
     }
 
-    function simulateGoogleLogin() {
-      const safeRedirect = getSafeRedirectUrl();
-      showToast('Connecting with Google OAuth 2.0...', 'info');
-      setTimeout(() => {
-        localStorage.setItem('pa-user', JSON.stringify({
-          name: 'Google Verified Student',
-          email: 'student@gmail.com',
-          role: 'student'
-        }));
-        window.location.href = safeRedirect || 'dashboard.html';
-      }, 1200);
+    async function simulateGoogleLogin() {
+      showToast('Redirecting to Google Sign-In...', 'info');
+      try {
+        await paSupabaseGoogleSignIn();
+      } catch (err) {
+        showToast(err.message || 'Google Sign-In failed.', 'error');
+      }
     }
   </script>
 </body>
