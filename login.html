@@ -124,7 +124,8 @@
           id: saved.id || '',
           name: saved.name || 'Physics Scholar',
           email: email,
-          role: role
+          role: role,
+          accessToken: saved.accessToken || ''
         }));
         if (safeRedirect && role !== 'admin') {
           window.location.href = safeRedirect;

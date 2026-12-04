@@ -138,7 +138,8 @@
           id: saved.id || '',
           name: name,
           email: email,
-          role: 'student'
+          role: 'student',
+          accessToken: saved.accessToken || ''
         }));
         showToast(safeRedirect ? 'Registration successful! Returning to your test series...' : 'Registration successful! Redirecting to your dashboard...', 'success');
         setTimeout(() => {
