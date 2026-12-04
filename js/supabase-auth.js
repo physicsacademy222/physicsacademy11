@@ -41,11 +41,6 @@
     });
     if (error) throw error;
     if (data?.user) {
-      await sb.from('profiles').upsert({
-        id: data.user.id,
-        full_name: fullName,
-        email: email
-      });
       saveLocalSession(data.user, fullName);
     }
     return data;
