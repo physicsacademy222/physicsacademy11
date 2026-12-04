@@ -75,11 +75,34 @@
     return data;
   };
 
+  global.paSupabaseSyncSession = async function () {
+    const sb = getClient();
+    if (!sb) return null;
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session || !session.user) return null;
+    const user = session.user;
+    const fullName = user.user_metadata?.full_name || user.user_metadata?.name || user.email.split('@')[0] || 'Physics Scholar';
+    await sb.from('profiles').upsert({
+      id: user.id,
+      full_name: fullName,
+      email: user.email
+    });
+    saveLocalSession(user, fullName);
+    localStorage.setItem('pa-user', JSON.stringify({
+      id: user.id,
+      name: fullName,
+      email: user.email,
+      role: 'student'
+    }));
+    return user;
+  };
+
   global.paSupabaseSignOut = async function () {
     const sb = getClient();
     if (sb) {
       await sb.auth.signOut();
     }
     localStorage.removeItem('pa_user');
+    localStorage.removeItem('pa-user');
   };
 })(window);
