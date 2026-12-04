@@ -2295,22 +2295,28 @@
       document.getElementById('activeQType').textContent = qData.type === 'NAT'
         ? 'Numerical Answer Type (NAT)'
         : (qData.type === 'MSQ' ? 'Multiple Select (MSQ)' : 'Single Choice (MCQ)');
-      document.getElementById('activeQMarks').textContent = qData.marksDisplay || (qData.marks ? ('+' + Number(qData.marks).toFixed(2) + ' / -' + Number(qData.negMarks).toFixed(3)) : '+2.00 / -0.50');
+      const posM = Number(qData.marks !== undefined ? qData.marks : (qData.positiveMarks !== undefined ? qData.positiveMarks : 2));
+      const negRaw = qData.negMarks !== undefined ? qData.negMarks : (qData.negativeMarks !== undefined ? qData.negativeMarks : 0);
+      const negM = typeof negRaw === 'string' && negRaw.includes('/') ? (Number(negRaw.split('/')[0]) / Number(negRaw.split('/')[1])) : Number(negRaw);
+      const safePos = Number.isFinite(posM) ? posM : 0;
+      const safeNeg = Number.isFinite(negM) ? negM : 0;
+      document.getElementById('activeQMarks').textContent = qData.marksDisplay || ('+' + safePos.toFixed(2) + ' / -' + safeNeg.toFixed(2));
 
       const qTextEl = document.getElementById('activeQText');
       qTextEl.classList.toggle('q-text-gate', isGate);
       qTextEl.classList.toggle('q-text-cuet', isCuet);
       qTextEl.classList.toggle('q-text-set', isSet);
+      const rawQText = qData.question || qData.questionText || qData.q || '';
       if (activeTsContext && window.TestSeriesManager) {
-        qTextEl.innerHTML = TestSeriesManager.formatMathHtml(qData.question || qData.q || '');
+        qTextEl.innerHTML = TestSeriesManager.formatMathHtml(rawQText);
       } else if (isSet && window.Set2027Manager) {
-        qTextEl.innerHTML = Set2027Manager.formatSetQuestionHtml(qData.question || qData.q || '', qNum);
+        qTextEl.innerHTML = Set2027Manager.formatSetQuestionHtml(rawQText, qNum);
       } else if (isCuet && window.Cuet2027Manager) {
-        qTextEl.innerHTML = Cuet2027Manager.formatCuetQuestionHtml(qData.question || qData.q || '', qNum);
+        qTextEl.innerHTML = Cuet2027Manager.formatCuetQuestionHtml(rawQText, qNum);
       } else if (isGate && window.Gate2027Manager) {
-        qTextEl.innerHTML = Gate2027Manager.formatGateQuestionHtml(qData.question || qData.q || '', qNum);
+        qTextEl.innerHTML = Gate2027Manager.formatGateQuestionHtml(rawQText, qNum);
       } else {
-        qTextEl.innerHTML = formatQuestionHtml(qData.question || qData.q || '');
+        qTextEl.innerHTML = formatQuestionHtml(rawQText);
       }
 
       const diagBox = document.getElementById('activeQDiagramBox');
