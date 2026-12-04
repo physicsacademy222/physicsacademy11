@@ -451,9 +451,16 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 
 @media (min-width: 1025px) {
+  .nav-links {
+    gap: 2px;
+  }
+  .nav-link {
+    padding: 6px 8px;
+    font-size: 0.82rem;
+  }
   .nav-actions {
-    order: -1;
-    margin-right: 8px;
+    gap: 6px;
+    margin-left: auto;
   }
 }
 
