@@ -627,6 +627,27 @@
   </style>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script src="js/platform-config.js"></script>
+  <style>
+    .exam-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    @media (max-width: 1200px) { .exam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .exam-grid { grid-template-columns: 1fr; } }
+    .pa-reg-card { display: flex; flex-direction: column; justify-content: space-between; border-radius: 18px; overflow: hidden; border: 1px solid #E2E8F0; background: #FFFFFF; box-shadow: 0 8px 24px rgba(15,23,42,0.06); transition: transform 0.25s ease, box-shadow 0.25s ease; padding: 0; }
+    .pa-reg-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(15,23,42,0.12); }
+    .pa-reg-head { padding: 18px 18px 16px; color: #FFFFFF; position: relative; }
+    .pa-reg-live { display: inline-flex; align-items: center; gap: 6px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; background: rgba(255,255,255,0.22); padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .pa-reg-live-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 8px #4ADE80; }
+    .pa-reg-title { margin: 0; font-size: 1.15rem; font-weight: 800; color: #FFFFFF; line-height: 1.3; }
+    .pa-reg-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .pa-seat-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px 12px; }
+    .pa-seat-row { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: #0F172A; margin-bottom: 6px; }
+    .pa-seat-bar { height: 7px; border-radius: 999px; background: #E2E8F0; overflow: hidden; }
+    .pa-seat-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #10B981, #059669); transition: width 0.6s ease; }
+    .pa-date-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.76rem; color: #334155; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 10px; padding: 8px 10px; font-weight: 600; }
+    .pa-prize-box { background: linear-gradient(135deg, #FEF3C7, #FDE68A); border: 1px solid #F59E0B; border-radius: 12px; padding: 10px 12px; }
+    .pa-benefit-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 7px; font-size: 0.78rem; color: #334155; }
+    .pa-benefit-list li { display: flex; align-items: flex-start; gap: 7px; line-height: 1.35; }
+    .pa-fee-row { font-weight: 800; color: #0F172A; font-size: 0.95rem; text-align: center; padding-top: 4px; }
+  </style>
 </head>
 <body>
 
@@ -767,155 +788,247 @@
     <div class="container" style="margin-top: 40px;">
       <div class="exam-grid">
         <!-- CSIR Card -->
-        <!-- CSIR NET Card -->
-        <div class="exam-card glass-card" style="--accent1:#10B981;--accent2:#2563EB">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#10B981,#2563EB)">CSIR NET Physical Science</div>
-          <h3 class="exam-name">CSIR NET Physical Science</h3>
-          <div style="background:linear-gradient(135deg,#FEF3C7,#FDE68A); border:1px solid #F59E0B; border-radius:12px; padding:12px; margin:10px 0;">
-            <div style="font-size:0.95rem; font-weight:800; color:#92400E; margin-bottom:4px;">🏆 First Prize: ₹5,000</div>
-            <div style="font-size:0.84rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹3,000</div>
-            <div style="font-size:0.84rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹1,000</div>
+        <div class="pa-reg-card">
+          <div class="pa-reg-head" style="background:linear-gradient(135deg,#059669,#2563EB)">
+            <div class="pa-reg-live"><span class="pa-reg-live-dot"></span> REGISTRATION OPEN</div>
+            <h3 class="pa-reg-title">CSIR NET Physical Science</h3>
           </div>
-          <ul class="exam-features">
-            <li><i data-lucide="target" width="14" height="14"></i> <strong>Real Examination Experience:</strong> Experience a realistic computer-based examination environment.</li>
-            <li><i data-lucide="award" width="14" height="14"></i> <strong>National-Level Ranking:</strong> Compare your performance with participants at the national level.</li>
-            <li><i data-lucide="bar-chart-2" width="14" height="14"></i> <strong>Detailed Performance Reports:</strong> Get detailed performance analysis, scores, accuracy and subject-wise performance insights.</li>
-          </ul>
-          <div style="font-weight:700; color:#0F172A; margin:10px 0 8px; font-size:0.95rem;">Enrollment Fee: ₹49 only</div>
-          <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('CSIR NET Physical Sciences 2027 – Advanced Mock Test 01', 180, 75, 277.5, 0.25, 'csir-net-2027-mock1', 'CSIR NET Physical Science')" style="background:linear-gradient(135deg,#10B981,#2563EB)">
-            Enroll Now — ₹49 &rarr;
-          </button>
+          <div class="pa-reg-body">
+            <div class="pa-seat-box">
+              <div class="pa-seat-row"><span>56 / 1,000 Filled</span><span style="color:#059669;">944 Available</span></div>
+              <div class="pa-seat-bar"><div class="pa-seat-fill" style="width:5.6%"></div></div>
+            </div>
+            <div class="pa-date-box">
+              <span>📅 04 Dec 2026 – 30 Dec 2026</span>
+              
+            </div>
+            <div class="pa-prize-box">
+              <div style="font-size:0.9rem; font-weight:800; color:#92400E; margin-bottom:2px;">🥇 First Prize: ₹5,000</div>
+              <div style="font-size:0.8rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹3,000</div>
+              <div style="font-size:0.8rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹1,000</div>
+            </div>
+            <ul class="pa-benefit-list">
+              <li><i data-lucide="target" width="14" height="14" style="flex-shrink:0; color:#2563EB;"></i><span><strong>Real Examination Experience:</strong> Realistic CBT environment.</span></li>
+              <li><i data-lucide="award" width="14" height="14" style="flex-shrink:0; color:#059669;"></i><span><strong>National-Level Ranking:</strong> Compare at the national level.</span></li>
+              <li><i data-lucide="bar-chart-2" width="14" height="14" style="flex-shrink:0; color:#7C3AED;"></i><span><strong>Detailed Performance Reports:</strong> Scores, accuracy &amp; insights.</span></li>
+            </ul>
+            <div class="pa-fee-row">Enrollment Fee: ₹49 Only</div>
+            <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('CSIR NET Physical Sciences 2027 – Advanced Mock Test 01', 180, 75, 277.5, 0.25, 'csir-net-2027-mock1', 'CSIR NET Physical Science')" style="background:linear-gradient(135deg,#059669,#2563EB); width:100%;">
+              Enroll Now — ₹49 &rarr;
+            </button>
+          </div>
         </div>
-
-        <!-- GATE Card -->
-        <div class="exam-card glass-card" style="--accent1:#F97316;--accent2:#FBBF24">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#F97316,#FBBF24)">GATE Physics</div>
-          <h3 class="exam-name">GATE Physics</h3>
-          <div style="background:linear-gradient(135deg,#FEF3C7,#FDE68A); border:1px solid #F59E0B; border-radius:12px; padding:12px; margin:10px 0;">
-            <div style="font-size:0.95rem; font-weight:800; color:#92400E; margin-bottom:4px;">🏆 First Prize: ₹2,000</div>
-            <div style="font-size:0.84rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹1,000</div>
-            <div style="font-size:0.84rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹500</div>
+        <div class="pa-reg-card">
+          <div class="pa-reg-head" style="background:linear-gradient(135deg,#2563EB,#06B6D4)">
+            <div class="pa-reg-live"><span class="pa-reg-live-dot"></span> REGISTRATION OPEN</div>
+            <h3 class="pa-reg-title">IIT JAM Physics</h3>
           </div>
-          <ul class="exam-features">
-            <li><i data-lucide="target" width="14" height="14"></i> <strong>Real Examination Experience:</strong> Experience a realistic computer-based examination environment.</li>
-            <li><i data-lucide="award" width="14" height="14"></i> <strong>National-Level Ranking:</strong> Compare your performance with participants at the national level.</li>
-            <li><i data-lucide="bar-chart-2" width="14" height="14"></i> <strong>Detailed Performance Reports:</strong> Get detailed performance analysis, scores, accuracy and subject-wise performance insights.</li>
-          </ul>
-          <div style="font-weight:700; color:#0F172A; margin:10px 0 8px; font-size:0.95rem;">Enrollment Fee: ₹49 only</div>
-          <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('GATE Physics 2027 — Original Practice Paper', 180, 65, 100, 0.333333, 'gate-physics-2027-paper1', 'GATE Physics')" style="background:linear-gradient(135deg,#F97316,#FBBF24)">
-            Enroll Now — ₹49 &rarr;
-          </button>
+          <div class="pa-reg-body">
+            <div class="pa-seat-box">
+              <div class="pa-seat-row"><span>57 / 1,000 Filled</span><span style="color:#059669;">943 Available</span></div>
+              <div class="pa-seat-bar"><div class="pa-seat-fill" style="width:5.7%"></div></div>
+            </div>
+            <div class="pa-date-box">
+              <span>📅 04 Dec 2026 – 30 Dec 2026</span>
+              
+            </div>
+            <div class="pa-prize-box">
+              <div style="font-size:0.9rem; font-weight:800; color:#92400E; margin-bottom:2px;">🥇 First Prize: ₹3,000</div>
+              <div style="font-size:0.8rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹2,000</div>
+              <div style="font-size:0.8rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹1,000</div>
+            </div>
+            <ul class="pa-benefit-list">
+              <li><i data-lucide="target" width="14" height="14" style="flex-shrink:0; color:#2563EB;"></i><span><strong>Real Examination Experience:</strong> Realistic CBT environment.</span></li>
+              <li><i data-lucide="award" width="14" height="14" style="flex-shrink:0; color:#059669;"></i><span><strong>National-Level Ranking:</strong> Compare at the national level.</span></li>
+              <li><i data-lucide="bar-chart-2" width="14" height="14" style="flex-shrink:0; color:#7C3AED;"></i><span><strong>Detailed Performance Reports:</strong> Scores, accuracy &amp; insights.</span></li>
+            </ul>
+            <div class="pa-fee-row">Enrollment Fee: ₹49 Only</div>
+            <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('IIT JAM Physics 2027 – Model Paper 1', 180, 60, 100, 0.333333, 'iit-jam-2027-paper1', 'IIT JAM Physics')" style="background:linear-gradient(135deg,#2563EB,#06B6D4); width:100%;">
+              Enroll Now — ₹49 &rarr;
+            </button>
+          </div>
         </div>
-
-        <!-- JEST Card -->
-        <div class="exam-card glass-card" style="--accent1:#7C3AED;--accent2:#EC4899">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">JEST Physics</div>
-          <h3 class="exam-name">JEST Physics</h3>
-          <div style="background:linear-gradient(135deg,#FEF3C7,#FDE68A); border:1px solid #F59E0B; border-radius:12px; padding:12px; margin:10px 0;">
-            <div style="font-size:0.95rem; font-weight:800; color:#92400E; margin-bottom:4px;">🏆 First Prize: ₹2,000</div>
-            <div style="font-size:0.84rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹1,000</div>
-            <div style="font-size:0.84rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹500</div>
+        <div class="pa-reg-card">
+          <div class="pa-reg-head" style="background:linear-gradient(135deg,#EA580C,#F59E0B)">
+            <div class="pa-reg-live"><span class="pa-reg-live-dot"></span> REGISTRATION OPEN</div>
+            <h3 class="pa-reg-title">GATE Physics</h3>
           </div>
-          <ul class="exam-features">
-            <li><i data-lucide="target" width="14" height="14"></i> <strong>Real Examination Experience:</strong> Experience a realistic computer-based examination environment.</li>
-            <li><i data-lucide="award" width="14" height="14"></i> <strong>National-Level Ranking:</strong> Compare your performance with participants at the national level.</li>
-            <li><i data-lucide="bar-chart-2" width="14" height="14"></i> <strong>Detailed Performance Reports:</strong> Get detailed performance analysis, scores, accuracy and subject-wise performance insights.</li>
-          </ul>
-          <div style="font-weight:700; color:#0F172A; margin:10px 0 8px; font-size:0.95rem;">Enrollment Fee: ₹49 only</div>
-          <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('JEST Physics 2027 — Original Practice Paper', 180, 40, 100, 0.25, 'jest-physics-2027-paper1', 'JEST Physics')" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">
-            Enroll Now — ₹49 &rarr;
-          </button>
+          <div class="pa-reg-body">
+            <div class="pa-seat-box">
+              <div class="pa-seat-row"><span>76 / 1,000 Filled</span><span style="color:#059669;">924 Available</span></div>
+              <div class="pa-seat-bar"><div class="pa-seat-fill" style="width:7.6%"></div></div>
+            </div>
+            <div class="pa-date-box">
+              <span>📅 04 Dec 2026 – 30 Dec 2026</span>
+              
+            </div>
+            <div class="pa-prize-box">
+              <div style="font-size:0.9rem; font-weight:800; color:#92400E; margin-bottom:2px;">🥇 First Prize: ₹2,000</div>
+              <div style="font-size:0.8rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹1,000</div>
+              <div style="font-size:0.8rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹500</div>
+            </div>
+            <ul class="pa-benefit-list">
+              <li><i data-lucide="target" width="14" height="14" style="flex-shrink:0; color:#2563EB;"></i><span><strong>Real Examination Experience:</strong> Realistic CBT environment.</span></li>
+              <li><i data-lucide="award" width="14" height="14" style="flex-shrink:0; color:#059669;"></i><span><strong>National-Level Ranking:</strong> Compare at the national level.</span></li>
+              <li><i data-lucide="bar-chart-2" width="14" height="14" style="flex-shrink:0; color:#7C3AED;"></i><span><strong>Detailed Performance Reports:</strong> Scores, accuracy &amp; insights.</span></li>
+            </ul>
+            <div class="pa-fee-row">Enrollment Fee: ₹49 Only</div>
+            <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('GATE Physics 2027 — Original Practice Paper', 180, 65, 100, 0.333333, 'gate-physics-2027-paper1', 'GATE Physics')" style="background:linear-gradient(135deg,#EA580C,#F59E0B); width:100%;">
+              Enroll Now — ₹49 &rarr;
+            </button>
+          </div>
         </div>
-
-        <!-- IIT JAM Card -->
-        <div class="exam-card glass-card" style="--accent1:#0EA5E9;--accent2:#06B6D4">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#0EA5E9,#06B6D4)">IIT JAM Physics</div>
-          <h3 class="exam-name">IIT JAM Physics</h3>
-          <div style="background:linear-gradient(135deg,#FEF3C7,#FDE68A); border:1px solid #F59E0B; border-radius:12px; padding:12px; margin:10px 0;">
-            <div style="font-size:0.95rem; font-weight:800; color:#92400E; margin-bottom:4px;">🏆 First Prize: ₹3,000</div>
-            <div style="font-size:0.84rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹2,000</div>
-            <div style="font-size:0.84rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹1,000</div>
+        <div class="pa-reg-card">
+          <div class="pa-reg-head" style="background:linear-gradient(135deg,#0D9488,#06B6D4)">
+            <div class="pa-reg-live"><span class="pa-reg-live-dot"></span> REGISTRATION OPEN</div>
+            <h3 class="pa-reg-title">TIFR Physics</h3>
           </div>
-          <ul class="exam-features">
-            <li><i data-lucide="target" width="14" height="14"></i> <strong>Real Examination Experience:</strong> Experience a realistic computer-based examination environment.</li>
-            <li><i data-lucide="award" width="14" height="14"></i> <strong>National-Level Ranking:</strong> Compare your performance with participants at the national level.</li>
-            <li><i data-lucide="bar-chart-2" width="14" height="14"></i> <strong>Detailed Performance Reports:</strong> Get detailed performance analysis, scores, accuracy and subject-wise performance insights.</li>
-          </ul>
-          <div style="font-weight:700; color:#0F172A; margin:10px 0 8px; font-size:0.95rem;">Enrollment Fee: ₹49 only</div>
-          <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('IIT JAM Physics 2027 – Model Paper 1', 180, 60, 100, 0.333333, 'iit-jam-2027-paper1', 'IIT JAM Physics')" style="background:linear-gradient(135deg,#0EA5E9,#06B6D4)">
-            Enroll Now — ₹49 &rarr;
-          </button>
+          <div class="pa-reg-body">
+            <div class="pa-seat-box">
+              <div class="pa-seat-row"><span>48 / 1,000 Filled</span><span style="color:#059669;">952 Available</span></div>
+              <div class="pa-seat-bar"><div class="pa-seat-fill" style="width:4.8%"></div></div>
+            </div>
+            <div class="pa-date-box">
+              <span>📅 04 Dec 2026 – 30 Dec 2026</span>
+              <div>Milestone: 13 Dec 2026</div>
+            </div>
+            <div class="pa-prize-box">
+              <div style="font-size:0.9rem; font-weight:800; color:#92400E; margin-bottom:2px;">🥇 First Prize: ₹2,000</div>
+              <div style="font-size:0.8rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹1,000</div>
+              <div style="font-size:0.8rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹500</div>
+            </div>
+            <ul class="pa-benefit-list">
+              <li><i data-lucide="target" width="14" height="14" style="flex-shrink:0; color:#2563EB;"></i><span><strong>Real Examination Experience:</strong> Realistic CBT environment.</span></li>
+              <li><i data-lucide="award" width="14" height="14" style="flex-shrink:0; color:#059669;"></i><span><strong>National-Level Ranking:</strong> Compare at the national level.</span></li>
+              <li><i data-lucide="bar-chart-2" width="14" height="14" style="flex-shrink:0; color:#7C3AED;"></i><span><strong>Detailed Performance Reports:</strong> Scores, accuracy &amp; insights.</span></li>
+            </ul>
+            <div class="pa-fee-row">Enrollment Fee: ₹49 Only</div>
+            <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('TIFR Physics 2027 – Expected Model Question Paper 1', 180, 40, 150, 1, 'tifr-physics-2027-paper1', 'TIFR Physics')" style="background:linear-gradient(135deg,#0D9488,#06B6D4); width:100%;">
+              Enroll Now — ₹49 &rarr;
+            </button>
+          </div>
         </div>
-
-        <!-- TIFR Card -->
-        <div class="exam-card glass-card" style="--accent1:#10B981;--accent2:#06B6D4">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#10B981,#06B6D4)">TIFR Physics</div>
-          <h3 class="exam-name">TIFR Physics</h3>
-          <div style="background:linear-gradient(135deg,#FEF3C7,#FDE68A); border:1px solid #F59E0B; border-radius:12px; padding:12px; margin:10px 0;">
-            <div style="font-size:0.95rem; font-weight:800; color:#92400E; margin-bottom:4px;">🏆 First Prize: ₹2,000</div>
-            <div style="font-size:0.84rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹1,000</div>
-            <div style="font-size:0.84rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹500</div>
+        <div class="pa-reg-card">
+          <div class="pa-reg-head" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">
+            <div class="pa-reg-live"><span class="pa-reg-live-dot"></span> REGISTRATION OPEN</div>
+            <h3 class="pa-reg-title">JEST Physics</h3>
           </div>
-          <ul class="exam-features">
-            <li><i data-lucide="target" width="14" height="14"></i> <strong>Real Examination Experience:</strong> Experience a realistic computer-based examination environment.</li>
-            <li><i data-lucide="award" width="14" height="14"></i> <strong>National-Level Ranking:</strong> Compare your performance with participants at the national level.</li>
-            <li><i data-lucide="bar-chart-2" width="14" height="14"></i> <strong>Detailed Performance Reports:</strong> Get detailed performance analysis, scores, accuracy and subject-wise performance insights.</li>
-          </ul>
-          <div style="font-weight:700; color:#0F172A; margin:10px 0 8px; font-size:0.95rem;">Enrollment Fee: ₹49 only</div>
-          <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('TIFR Physics 2027 – Expected Model Question Paper 1', 180, 40, 150, 1, 'tifr-physics-2027-paper1', 'TIFR Physics')" style="background:linear-gradient(135deg,#10B981,#06B6D4)">
-            Enroll Now — ₹49 &rarr;
-          </button>
+          <div class="pa-reg-body">
+            <div class="pa-seat-box">
+              <div class="pa-seat-row"><span>87 / 1,000 Filled</span><span style="color:#059669;">913 Available</span></div>
+              <div class="pa-seat-bar"><div class="pa-seat-fill" style="width:8.7%"></div></div>
+            </div>
+            <div class="pa-date-box">
+              <span>📅 04 Dec 2026 – 30 Dec 2026</span>
+              
+            </div>
+            <div class="pa-prize-box">
+              <div style="font-size:0.9rem; font-weight:800; color:#92400E; margin-bottom:2px;">🥇 First Prize: ₹2,000</div>
+              <div style="font-size:0.8rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹1,000</div>
+              <div style="font-size:0.8rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹500</div>
+            </div>
+            <ul class="pa-benefit-list">
+              <li><i data-lucide="target" width="14" height="14" style="flex-shrink:0; color:#2563EB;"></i><span><strong>Real Examination Experience:</strong> Realistic CBT environment.</span></li>
+              <li><i data-lucide="award" width="14" height="14" style="flex-shrink:0; color:#059669;"></i><span><strong>National-Level Ranking:</strong> Compare at the national level.</span></li>
+              <li><i data-lucide="bar-chart-2" width="14" height="14" style="flex-shrink:0; color:#7C3AED;"></i><span><strong>Detailed Performance Reports:</strong> Scores, accuracy &amp; insights.</span></li>
+            </ul>
+            <div class="pa-fee-row">Enrollment Fee: ₹49 Only</div>
+            <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('JEST Physics 2027 — Original Practice Paper', 180, 40, 100, 0.25, 'jest-physics-2027-paper1', 'JEST Physics')" style="background:linear-gradient(135deg,#7C3AED,#EC4899); width:100%;">
+              Enroll Now — ₹49 &rarr;
+            </button>
+          </div>
         </div>
-
-        <!-- BARC Card -->
-        <div class="exam-card glass-card" style="--accent1:#EF4444;--accent2:#F97316">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#EF4444,#F97316)">BARC Physics</div>
-          <h3 class="exam-name">BARC Physics</h3>
-          <div style="background:linear-gradient(135deg,#FEF3C7,#FDE68A); border:1px solid #F59E0B; border-radius:12px; padding:12px; margin:10px 0;">
-            <div style="font-size:0.95rem; font-weight:800; color:#92400E; margin-bottom:4px;">🏆 First Prize: ₹2,000</div>
-            <div style="font-size:0.84rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹1,000</div>
-            <div style="font-size:0.84rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹500</div>
+        <div class="pa-reg-card">
+          <div class="pa-reg-head" style="background:linear-gradient(135deg,#10B981,#14B8A6)">
+            <div class="pa-reg-live"><span class="pa-reg-live-dot"></span> REGISTRATION OPEN</div>
+            <h3 class="pa-reg-title">CUET PG Physics</h3>
           </div>
-          <ul class="exam-features">
-            <li><i data-lucide="target" width="14" height="14"></i> <strong>Real Examination Experience:</strong> Experience a realistic computer-based examination environment.</li>
-            <li><i data-lucide="award" width="14" height="14"></i> <strong>National-Level Ranking:</strong> Compare your performance with participants at the national level.</li>
-            <li><i data-lucide="bar-chart-2" width="14" height="14"></i> <strong>Detailed Performance Reports:</strong> Get detailed performance analysis, scores, accuracy and subject-wise performance insights.</li>
-          </ul>
-          <div style="font-weight:700; color:#0F172A; margin:10px 0 8px; font-size:0.95rem;">Enrollment Fee: ₹49 only</div>
-          <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('BARC Physics 2027 – Full-Length Model Examination', 120, 100, 300, 0.333333, 'barc-physics-2027', 'BARC Physics')" style="background:linear-gradient(135deg,#EF4444,#F97316)">
-            Enroll Now — ₹49 &rarr;
-          </button>
+          <div class="pa-reg-body">
+            <div class="pa-seat-box">
+              <div class="pa-seat-row"><span>32 / 1,000 Filled</span><span style="color:#059669;">968 Available</span></div>
+              <div class="pa-seat-bar"><div class="pa-seat-fill" style="width:3.2%"></div></div>
+            </div>
+            <div class="pa-date-box">
+              <span>📅 04 Dec 2026 – 30 Dec 2026</span>
+              
+            </div>
+            <div class="pa-prize-box">
+              <div style="font-size:0.9rem; font-weight:800; color:#92400E; margin-bottom:2px;">🥇 First Prize: ₹2,000</div>
+              <div style="font-size:0.8rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹1,000</div>
+              <div style="font-size:0.8rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹500</div>
+            </div>
+            <ul class="pa-benefit-list">
+              <li><i data-lucide="target" width="14" height="14" style="flex-shrink:0; color:#2563EB;"></i><span><strong>Real Examination Experience:</strong> Realistic CBT environment.</span></li>
+              <li><i data-lucide="award" width="14" height="14" style="flex-shrink:0; color:#059669;"></i><span><strong>National-Level Ranking:</strong> Compare at the national level.</span></li>
+              <li><i data-lucide="bar-chart-2" width="14" height="14" style="flex-shrink:0; color:#7C3AED;"></i><span><strong>Detailed Performance Reports:</strong> Scores, accuracy &amp; insights.</span></li>
+            </ul>
+            <div class="pa-fee-row">Enrollment Fee: ₹49 Only</div>
+            <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('CUET PG Physics 2027 — Mock Test 1', 90, 75, 300, 0.25, 'cuet-pg-2027-mock1', 'CUET PG Physics')" style="background:linear-gradient(135deg,#10B981,#14B8A6); width:100%;">
+              Enroll Now — ₹49 &rarr;
+            </button>
+          </div>
         </div>
-
-        <!-- CUET PG Card -->
-        <div class="exam-card glass-card" style="--accent1:#0D9488;--accent2:#10B981">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#0D9488,#10B981)">CUET PG Physics</div>
-          <h3 class="exam-name">CUET PG Physics</h3>
-          <div style="background:linear-gradient(135deg,#FEF3C7,#FDE68A); border:1px solid #F59E0B; border-radius:12px; padding:12px; margin:10px 0;">
-            <div style="font-size:0.95rem; font-weight:800; color:#92400E; margin-bottom:4px;">🏆 First Prize: ₹2,000</div>
-            <div style="font-size:0.84rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹1,000</div>
-            <div style="font-size:0.84rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹500</div>
+        <div class="pa-reg-card">
+          <div class="pa-reg-head" style="background:linear-gradient(135deg,#EF4444,#F97316)">
+            <div class="pa-reg-live"><span class="pa-reg-live-dot"></span> REGISTRATION OPEN</div>
+            <h3 class="pa-reg-title">BARC Physics</h3>
           </div>
-          <ul class="exam-features">
-            <li><i data-lucide="target" width="14" height="14"></i> <strong>Real Examination Experience:</strong> Experience a realistic computer-based examination environment.</li>
-            <li><i data-lucide="award" width="14" height="14"></i> <strong>National-Level Ranking:</strong> Compare your performance with participants at the national level.</li>
-            <li><i data-lucide="bar-chart-2" width="14" height="14"></i> <strong>Detailed Performance Reports:</strong> Get detailed performance analysis, scores, accuracy and subject-wise performance insights.</li>
-          </ul>
-          <div style="font-weight:700; color:#0F172A; margin:10px 0 8px; font-size:0.95rem;">Enrollment Fee: ₹49 only</div>
-          <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('CUET PG Physics 2027 — Mock Test 1', 90, 75, 300, 0.25, 'cuet-pg-2027-mock1', 'CUET PG Physics')" style="background:linear-gradient(135deg,#0D9488,#10B981)">
-            Enroll Now — ₹49 &rarr;
-          </button>
+          <div class="pa-reg-body">
+            <div class="pa-seat-box">
+              <div class="pa-seat-row"><span>16 / 1,000 Filled</span><span style="color:#059669;">984 Available</span></div>
+              <div class="pa-seat-bar"><div class="pa-seat-fill" style="width:1.6%"></div></div>
+            </div>
+            <div class="pa-date-box">
+              <span>📅 04 Dec 2026 – 30 Dec 2026</span>
+              
+            </div>
+            <div class="pa-prize-box">
+              <div style="font-size:0.9rem; font-weight:800; color:#92400E; margin-bottom:2px;">🥇 First Prize: ₹2,000</div>
+              <div style="font-size:0.8rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹1,000</div>
+              <div style="font-size:0.8rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹500</div>
+            </div>
+            <ul class="pa-benefit-list">
+              <li><i data-lucide="target" width="14" height="14" style="flex-shrink:0; color:#2563EB;"></i><span><strong>Real Examination Experience:</strong> Realistic CBT environment.</span></li>
+              <li><i data-lucide="award" width="14" height="14" style="flex-shrink:0; color:#059669;"></i><span><strong>National-Level Ranking:</strong> Compare at the national level.</span></li>
+              <li><i data-lucide="bar-chart-2" width="14" height="14" style="flex-shrink:0; color:#7C3AED;"></i><span><strong>Detailed Performance Reports:</strong> Scores, accuracy &amp; insights.</span></li>
+            </ul>
+            <div class="pa-fee-row">Enrollment Fee: ₹49 Only</div>
+            <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('BARC Physics 2027 – Full-Length Model Examination', 120, 100, 300, 0.333333, 'barc-physics-2027', 'BARC Physics')" style="background:linear-gradient(135deg,#EF4444,#F97316); width:100%;">
+              Enroll Now — ₹49 &rarr;
+            </button>
+          </div>
         </div>
-
-        <!-- SET Card -->
-        <div class="exam-card glass-card" style="--accent1:#4F46E5;--accent2:#7C3AED">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#4F46E5,#7C3AED)">SET Physics</div>
-          <h3 class="exam-name">SET Physics</h3>
-          <div style="background:linear-gradient(135deg,#FEF3C7,#FDE68A); border:1px solid #F59E0B; border-radius:12px; padding:12px; margin:10px 0;">
-            <div style="font-size:0.95rem; font-weight:800; color:#92400E; margin-bottom:4px;">🏆 First Prize: ₹2,000</div>
-            <div style="font-size:0.84rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹1,000</div>
-            <div style="font-size:0.84rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹500</div>
+        <div class="pa-reg-card">
+          <div class="pa-reg-head" style="background:linear-gradient(135deg,#6D28D9,#4F46E5)">
+            <div class="pa-reg-live"><span class="pa-reg-live-dot"></span> REGISTRATION OPEN</div>
+            <h3 class="pa-reg-title">SET Physics</h3>
           </div>
+          <div class="pa-reg-body">
+            <div class="pa-seat-box">
+              <div class="pa-seat-row"><span>27 / 1,000 Filled</span><span style="color:#059669;">973 Available</span></div>
+              <div class="pa-seat-bar"><div class="pa-seat-fill" style="width:2.7%"></div></div>
+            </div>
+            <div class="pa-date-box">
+              <span>📅 04 Dec 2026 – 30 Dec 2026</span>
+              
+            </div>
+            <div class="pa-prize-box">
+              <div style="font-size:0.9rem; font-weight:800; color:#92400E; margin-bottom:2px;">🥇 First Prize: ₹2,000</div>
+              <div style="font-size:0.8rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹1,000</div>
+              <div style="font-size:0.8rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹500</div>
+            </div>
+            <ul class="pa-benefit-list">
+              <li><i data-lucide="target" width="14" height="14" style="flex-shrink:0; color:#2563EB;"></i><span><strong>Real Examination Experience:</strong> Realistic CBT environment.</span></li>
+              <li><i data-lucide="award" width="14" height="14" style="flex-shrink:0; color:#059669;"></i><span><strong>National-Level Ranking:</strong> Compare at the national level.</span></li>
+              <li><i data-lucide="bar-chart-2" width="14" height="14" style="flex-shrink:0; color:#7C3AED;"></i><span><strong>Detailed Performance Reports:</strong> Scores, accuracy &amp; insights.</span></li>
+            </ul>
+            <div class="pa-fee-row">Enrollment Fee: ₹49 Only</div>
+            <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('SET Physics 2027', 120, 100, 400, 0.25, 'set-physics-2027', 'SET Physics')" style="background:linear-gradient(135deg,#6D28D9,#4F46E5); width:100%;">
+              Enroll Now — ₹49 &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
           <ul class="exam-features">
             <li><i data-lucide="target" width="14" height="14"></i> <strong>Real Examination Experience:</strong> Experience a realistic computer-based examination environment.</li>
             <li><i data-lucide="award" width="14" height="14"></i> <strong>National-Level Ranking:</strong> Compare your performance with participants at the national level.</li>
