@@ -23,7 +23,7 @@
   }
 
   global.JEST_PHYSICS_MOCK_TESTS_DATA = {
-Mock Test 01 : 40 questions     'jest-physics-mock-2027__mock-01': {
+'jest-physics-mock-2027__mock-01': {
       title: 'JEST Physics 2027 – Mock Test 01',
       durationMinutes: 180,
       totalMarks: 100,
