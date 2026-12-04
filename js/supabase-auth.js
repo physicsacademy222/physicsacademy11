@@ -17,16 +17,19 @@
     return global._paSupabaseClient;
   }
 
-  function saveLocalSession(user, fullName) {
+  function saveLocalSession(user, fullName, accessToken) {
     const email = user?.email || '';
     const name = fullName || user?.user_metadata?.full_name || user?.user_metadata?.name || email.split('@')[0] || 'Physics Scholar';
-    localStorage.setItem('pa_user', JSON.stringify({
+    const payload = {
       id: user?.id || '',
       name: name,
       email: email,
       role: 'student',
-      loggedIn: true
-    }));
+      loggedIn: true,
+      accessToken: accessToken || ''
+    };
+    localStorage.setItem('pa_user', JSON.stringify(payload));
+    localStorage.setItem('pa-user', JSON.stringify(payload));
   }
 
   global.paSupabaseSignUp = async function (fullName, email, password) {
@@ -41,7 +44,7 @@
     });
     if (error) throw error;
     if (data?.user) {
-      saveLocalSession(data.user, fullName);
+      saveLocalSession(data.user, fullName, data.session?.access_token);
     }
     return data;
   };
@@ -58,7 +61,7 @@
     if (data.user) {
       const { data: prof } = await sb.from('profiles').select('full_name').eq('id', data.user.id).single();
       if (prof?.full_name) fullName = prof.full_name;
-      saveLocalSession(data.user, fullName);
+      saveLocalSession(data.user, fullName, data.session?.access_token);
     }
     return data;
   };
@@ -87,13 +90,7 @@
       full_name: fullName,
       email: user.email
     });
-    saveLocalSession(user, fullName);
-    localStorage.setItem('pa-user', JSON.stringify({
-      id: user.id,
-      name: fullName,
-      email: user.email,
-      role: 'student'
-    }));
+    saveLocalSession(user, fullName, session.access_token);
     return user;
   };
 
