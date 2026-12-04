@@ -23,7 +23,15 @@ const PACKAGE_PRICES_INR = {
   'gate-physics-mock-2027': 1,
   'iit-jam-physics-mock-2027': 1,
   'cuet-pg-physics-mock-2027': 1,
-  'barc-physics-mock-2027': 1
+  'barc-physics-mock-2027': 1,
+  'csir-net-2027-mock1': 49,
+  'gate-physics-2027-paper1': 49,
+  'jest-physics-2027-paper1': 49,
+  'iit-jam-2027-paper1': 49,
+  'tifr-physics-2027-paper1': 49,
+  'barc-physics-2027': 49,
+  'cuet-pg-2027-mock1': 49,
+  'set-physics-2027': 49
 };
 
 module.exports = async function handler(req, res) {

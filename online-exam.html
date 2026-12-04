@@ -625,6 +625,8 @@
       line-height: 1.7;
     }
   </style>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="js/platform-config.js"></script>
 </head>
 <body>
 
@@ -765,136 +767,164 @@
     <div class="container" style="margin-top: 40px;">
       <div class="exam-grid">
         <!-- CSIR Card -->
+        <!-- CSIR NET Card -->
         <div class="exam-card glass-card" style="--accent1:#10B981;--accent2:#2563EB">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#10B981,#2563EB)">CSIR NET 2027 &middot; 3 Hours</div>
-          <h3 class="exam-name">CSIR NET Physical Sciences 2027 &ndash; Advanced Mock Test 01</h3>
-          <p class="exam-desc">Part A General Aptitude (Q1-20) + Part B Physical Sciences (Q21-45) + Part C Advanced Physical Sciences (Q46-75).</p>
+          <div class="exam-tag" style="background:linear-gradient(135deg,#10B981,#2563EB)">CSIR NET Physical Science</div>
+          <h3 class="exam-name">CSIR NET Physical Science</h3>
+          <div style="background:linear-gradient(135deg,#FEF3C7,#FDE68A); border:1px solid #F59E0B; border-radius:12px; padding:12px; margin:10px 0;">
+            <div style="font-size:0.95rem; font-weight:800; color:#92400E; margin-bottom:4px;">🏆 First Prize: ₹5,000</div>
+            <div style="font-size:0.84rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹3,000</div>
+            <div style="font-size:0.84rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹1,000</div>
+          </div>
           <ul class="exam-features">
-            <li><i data-lucide="check" width="14" height="14"></i> 75 Questions &middot; 277.5 Maximum Marks</li>
-            <li><i data-lucide="check" width="14" height="14"></i> Part A (+2/-0.5), Part B (+3.5/-0.875), Part C (+5/-1.25)</li>
-            <li><i data-lucide="check" width="14" height="14"></i> Official Model Examination & Auto-Evaluation</li>
+            <li><i data-lucide="target" width="14" height="14"></i> <strong>Real Examination Experience:</strong> Experience a realistic computer-based examination environment.</li>
+            <li><i data-lucide="award" width="14" height="14"></i> <strong>National-Level Ranking:</strong> Compare your performance with participants at the national level.</li>
+            <li><i data-lucide="bar-chart-2" width="14" height="14"></i> <strong>Detailed Performance Reports:</strong> Get detailed performance analysis, scores, accuracy and subject-wise performance insights.</li>
           </ul>
-          <button class="btn-exam" onclick="startExamSelection('CSIR NET Physical Sciences 2027 – Advanced Mock Test 01', 180, 75, 277.5, 0.25, 'csir-net-2027-mock1')" style="background:linear-gradient(135deg,#10B981,#2563EB)">
-            Take Advanced Mock 01 <i data-lucide="arrow-right" width="16" height="16"></i>
+          <div style="font-weight:700; color:#0F172A; margin:10px 0 8px; font-size:0.95rem;">Enrollment Fee: ₹49 only</div>
+          <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('CSIR NET Physical Sciences 2027 – Advanced Mock Test 01', 180, 75, 277.5, 0.25, 'csir-net-2027-mock1', 'CSIR NET Physical Science')" style="background:linear-gradient(135deg,#10B981,#2563EB)">
+            Enroll Now — ₹49 &rarr;
           </button>
         </div>
 
         <!-- GATE Card -->
         <div class="exam-card glass-card" style="--accent1:#F97316;--accent2:#FBBF24">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#F97316,#FBBF24)">GATE Physics 2027 &middot; 3 Hours</div>
-          <h3 class="exam-name">GATE 2027 Physics Examination</h3>
-          <p class="exam-desc"><strong>GATE Physics 2027 &mdash; Original Practice Paper</strong> &amp; configurable custom question bank with MCQ, MSQ (checkboxes) &amp; NAT (units, scientific notation &amp; range).</p>
-          <ul class="exam-features">
-            <li><i data-lucide="check" width="14" height="14"></i> 65 Questions &middot; 100 Total Marks &middot; 180 Minutes</li>
-            <li><i data-lucide="check" width="14" height="14"></i> General Aptitude (15) + Physics (85)</li>
-            <li><i data-lucide="check" width="14" height="14"></i> MCQ (+1/&minus;&#8531;, +2/&minus;&#8532;), MSQ &amp; NAT Supported</li>
-          </ul>
-          <button class="btn-exam" onclick="startExamSelection('GATE Physics 2027 — Original Practice Paper', 180, 65, 100, 0.333333, 'gate-physics-2027-paper1')" style="background:linear-gradient(135deg,#F97316,#FBBF24)">
-            GATE Physics 2027 &mdash; Practice Paper <i data-lucide="arrow-right" width="16" height="16"></i>
-          </button>
-          <div id="gateCustomCardSlot" style="margin-top:10px; font-size:0.82rem; display:flex; flex-direction:column; gap:6px;">
-            <a href="admin.html?sec=gate2027" style="color:#EA580C; font-weight:600; text-decoration:underline;">Add / Edit Separate GATE 2027 Questions &rarr;</a>
+          <div class="exam-tag" style="background:linear-gradient(135deg,#F97316,#FBBF24)">GATE Physics</div>
+          <h3 class="exam-name">GATE Physics</h3>
+          <div style="background:linear-gradient(135deg,#FEF3C7,#FDE68A); border:1px solid #F59E0B; border-radius:12px; padding:12px; margin:10px 0;">
+            <div style="font-size:0.95rem; font-weight:800; color:#92400E; margin-bottom:4px;">🏆 First Prize: ₹2,000</div>
+            <div style="font-size:0.84rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹1,000</div>
+            <div style="font-size:0.84rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹500</div>
           </div>
+          <ul class="exam-features">
+            <li><i data-lucide="target" width="14" height="14"></i> <strong>Real Examination Experience:</strong> Experience a realistic computer-based examination environment.</li>
+            <li><i data-lucide="award" width="14" height="14"></i> <strong>National-Level Ranking:</strong> Compare your performance with participants at the national level.</li>
+            <li><i data-lucide="bar-chart-2" width="14" height="14"></i> <strong>Detailed Performance Reports:</strong> Get detailed performance analysis, scores, accuracy and subject-wise performance insights.</li>
+          </ul>
+          <div style="font-weight:700; color:#0F172A; margin:10px 0 8px; font-size:0.95rem;">Enrollment Fee: ₹49 only</div>
+          <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('GATE Physics 2027 — Original Practice Paper', 180, 65, 100, 0.333333, 'gate-physics-2027-paper1', 'GATE Physics')" style="background:linear-gradient(135deg,#F97316,#FBBF24)">
+            Enroll Now — ₹49 &rarr;
+          </button>
         </div>
 
         <!-- JEST Card -->
         <div class="exam-card glass-card" style="--accent1:#7C3AED;--accent2:#EC4899">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">JEST Physics 2027 &middot; 3 Hours</div>
-          <h3 class="exam-name">JEST Physics Examination</h3>
-          <p class="exam-desc"><strong>JEST Physics 2027 &mdash; Original Practice Paper</strong>: 40 MCQs across Part A (+1/&minus;0.25), Part B (+3/&minus;0.75) &amp; Part C (+5/&minus;1.25).</p>
+          <div class="exam-tag" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">JEST Physics</div>
+          <h3 class="exam-name">JEST Physics</h3>
+          <div style="background:linear-gradient(135deg,#FEF3C7,#FDE68A); border:1px solid #F59E0B; border-radius:12px; padding:12px; margin:10px 0;">
+            <div style="font-size:0.95rem; font-weight:800; color:#92400E; margin-bottom:4px;">🏆 First Prize: ₹2,000</div>
+            <div style="font-size:0.84rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹1,000</div>
+            <div style="font-size:0.84rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹500</div>
+          </div>
           <ul class="exam-features">
-            <li><i data-lucide="check" width="14" height="14"></i> 40 Questions &middot; 120 Raw Marks &rarr; Final Score / 100</li>
-            <li><i data-lucide="check" width="14" height="14"></i> Part A (Q1&ndash;10), Part B (Q11&ndash;30), Part C (Q31&ndash;40)</li>
-            <li><i data-lucide="check" width="14" height="14"></i> Scaled Evaluation (5/6 &times; Raw) &amp; Answer Review</li>
+            <li><i data-lucide="target" width="14" height="14"></i> <strong>Real Examination Experience:</strong> Experience a realistic computer-based examination environment.</li>
+            <li><i data-lucide="award" width="14" height="14"></i> <strong>National-Level Ranking:</strong> Compare your performance with participants at the national level.</li>
+            <li><i data-lucide="bar-chart-2" width="14" height="14"></i> <strong>Detailed Performance Reports:</strong> Get detailed performance analysis, scores, accuracy and subject-wise performance insights.</li>
           </ul>
-          <button class="btn-exam" onclick="startExamSelection('JEST Physics 2027 — Original Practice Paper', 180, 40, 100, 0.25, 'jest-physics-2027-paper1')" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">
-            JEST Physics 2027 &mdash; Practice Paper <i data-lucide="arrow-right" width="16" height="16"></i>
+          <div style="font-weight:700; color:#0F172A; margin:10px 0 8px; font-size:0.95rem;">Enrollment Fee: ₹49 only</div>
+          <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('JEST Physics 2027 — Original Practice Paper', 180, 40, 100, 0.25, 'jest-physics-2027-paper1', 'JEST Physics')" style="background:linear-gradient(135deg,#7C3AED,#EC4899)">
+            Enroll Now — ₹49 &rarr;
           </button>
         </div>
 
         <!-- IIT JAM Card -->
         <div class="exam-card glass-card" style="--accent1:#0EA5E9;--accent2:#06B6D4">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#0EA5E9,#06B6D4)">IIT JAM Physics 2027 &middot; 3 Hours</div>
-          <h3 class="exam-name">IIT JAM Physics Examination</h3>
-          <p class="exam-desc"><strong>IIT JAM Physics 2027 &ndash; Model Paper 1</strong>: Section A (MCQ: 50), Section B (MSQ: 20), Section C (NAT: 30).</p>
+          <div class="exam-tag" style="background:linear-gradient(135deg,#0EA5E9,#06B6D4)">IIT JAM Physics</div>
+          <h3 class="exam-name">IIT JAM Physics</h3>
+          <div style="background:linear-gradient(135deg,#FEF3C7,#FDE68A); border:1px solid #F59E0B; border-radius:12px; padding:12px; margin:10px 0;">
+            <div style="font-size:0.95rem; font-weight:800; color:#92400E; margin-bottom:4px;">🏆 First Prize: ₹3,000</div>
+            <div style="font-size:0.84rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹2,000</div>
+            <div style="font-size:0.84rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹1,000</div>
+          </div>
           <ul class="exam-features">
-            <li><i data-lucide="check" width="14" height="14"></i> 60 Questions &middot; 100 Maximum Marks &middot; 180 Minutes</li>
-            <li><i data-lucide="check" width="14" height="14"></i> Sec A (+1/&minus;&#8531;, +2/&minus;&#8532;), Sec B (MSQ +2), Sec C (NAT +1/+2)</li>
-            <li><i data-lucide="check" width="14" height="14"></i> Exact Fraction Scoring &amp; Answer Review</li>
+            <li><i data-lucide="target" width="14" height="14"></i> <strong>Real Examination Experience:</strong> Experience a realistic computer-based examination environment.</li>
+            <li><i data-lucide="award" width="14" height="14"></i> <strong>National-Level Ranking:</strong> Compare your performance with participants at the national level.</li>
+            <li><i data-lucide="bar-chart-2" width="14" height="14"></i> <strong>Detailed Performance Reports:</strong> Get detailed performance analysis, scores, accuracy and subject-wise performance insights.</li>
           </ul>
-          <button class="btn-exam" onclick="startExamSelection('IIT JAM Physics 2027 – Model Paper 1', 180, 60, 100, 0.333333, 'iit-jam-2027-paper1')" style="background:linear-gradient(135deg,#0EA5E9,#06B6D4)">
-            IIT JAM Physics 2027 &ndash; Model Paper 1 <i data-lucide="arrow-right" width="16" height="16"></i>
+          <div style="font-weight:700; color:#0F172A; margin:10px 0 8px; font-size:0.95rem;">Enrollment Fee: ₹49 only</div>
+          <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('IIT JAM Physics 2027 – Model Paper 1', 180, 60, 100, 0.333333, 'iit-jam-2027-paper1', 'IIT JAM Physics')" style="background:linear-gradient(135deg,#0EA5E9,#06B6D4)">
+            Enroll Now — ₹49 &rarr;
           </button>
         </div>
 
         <!-- TIFR Card -->
         <div class="exam-card glass-card" style="--accent1:#10B981;--accent2:#06B6D4">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#10B981,#06B6D4)">TIFR GS &middot; TIFR Physics 2027</div>
-          <h3 class="exam-name">TIFR Physics 2027 &ndash; Expected Model Question Paper 1</h3>
-          <p class="exam-desc">TIFR GS Physics Expected Model Question Paper &ndash; 1: Part A Physics (Q1&ndash;25: +3/&minus;1) &amp; Part B Advanced Physics (Q26&ndash;40: +5/&minus;1).</p>
+          <div class="exam-tag" style="background:linear-gradient(135deg,#10B981,#06B6D4)">TIFR Physics</div>
+          <h3 class="exam-name">TIFR Physics</h3>
+          <div style="background:linear-gradient(135deg,#FEF3C7,#FDE68A); border:1px solid #F59E0B; border-radius:12px; padding:12px; margin:10px 0;">
+            <div style="font-size:0.95rem; font-weight:800; color:#92400E; margin-bottom:4px;">🏆 First Prize: ₹2,000</div>
+            <div style="font-size:0.84rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹1,000</div>
+            <div style="font-size:0.84rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹500</div>
+          </div>
           <ul class="exam-features">
-            <li><i data-lucide="check" width="14" height="14"></i> 40 Questions &middot; 150 Maximum Marks &middot; 3 Hours</li>
-            <li><i data-lucide="check" width="14" height="14"></i> Part A: 25 Qs (+3/&minus;1) &middot; Part B: 15 Qs (+5/&minus;1)</li>
-            <li><i data-lucide="check" width="14" height="14"></i> Expected Model Question Paper &ndash; 1 &amp; Auto-Evaluation</li>
+            <li><i data-lucide="target" width="14" height="14"></i> <strong>Real Examination Experience:</strong> Experience a realistic computer-based examination environment.</li>
+            <li><i data-lucide="award" width="14" height="14"></i> <strong>National-Level Ranking:</strong> Compare your performance with participants at the national level.</li>
+            <li><i data-lucide="bar-chart-2" width="14" height="14"></i> <strong>Detailed Performance Reports:</strong> Get detailed performance analysis, scores, accuracy and subject-wise performance insights.</li>
           </ul>
-          <button class="btn-exam" onclick="startExamSelection('TIFR Physics 2027 – Expected Model Question Paper 1', 180, 40, 150, 1, 'tifr-physics-2027-paper1')" style="background:linear-gradient(135deg,#10B981,#06B6D4)">
-            Expected Model Question Paper &ndash; 1 <i data-lucide="arrow-right" width="16" height="16"></i>
+          <div style="font-weight:700; color:#0F172A; margin:10px 0 8px; font-size:0.95rem;">Enrollment Fee: ₹49 only</div>
+          <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('TIFR Physics 2027 – Expected Model Question Paper 1', 180, 40, 150, 1, 'tifr-physics-2027-paper1', 'TIFR Physics')" style="background:linear-gradient(135deg,#10B981,#06B6D4)">
+            Enroll Now — ₹49 &rarr;
           </button>
         </div>
 
         <!-- BARC Card -->
         <div class="exam-card glass-card" style="--accent1:#EF4444;--accent2:#F97316">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#EF4444,#F97316)">BARC Scientific Officer &middot; 2 Hours</div>
-          <h3 class="exam-name">BARC Physics 2027 &ndash; Full-Length Model Examination</h3>
-          <p class="exam-desc">Complete 100 MCQs screening examination simulation for OCES/DGFS Scientific Officer recruitment with realistic CBT interface.</p>
+          <div class="exam-tag" style="background:linear-gradient(135deg,#EF4444,#F97316)">BARC Physics</div>
+          <h3 class="exam-name">BARC Physics</h3>
+          <div style="background:linear-gradient(135deg,#FEF3C7,#FDE68A); border:1px solid #F59E0B; border-radius:12px; padding:12px; margin:10px 0;">
+            <div style="font-size:0.95rem; font-weight:800; color:#92400E; margin-bottom:4px;">🏆 First Prize: ₹2,000</div>
+            <div style="font-size:0.84rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹1,000</div>
+            <div style="font-size:0.84rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹500</div>
+          </div>
           <ul class="exam-features">
-            <li><i data-lucide="check" width="14" height="14"></i> 100 Questions &middot; 300 Maximum Marks &middot; 120 Minutes</li>
-            <li><i data-lucide="check" width="14" height="14"></i> +3.00 for Correct &middot; -1.00 for Incorrect Answer</li>
-            <li><i data-lucide="check" width="14" height="14"></i> Virtual Scientific Calculator &middot; Full Detailed Solutions</li>
-            <li><i data-lucide="check" width="14" height="14"></i> <em>Practice Mock Test &middot; Full Syllabus Coverage</em></li>
+            <li><i data-lucide="target" width="14" height="14"></i> <strong>Real Examination Experience:</strong> Experience a realistic computer-based examination environment.</li>
+            <li><i data-lucide="award" width="14" height="14"></i> <strong>National-Level Ranking:</strong> Compare your performance with participants at the national level.</li>
+            <li><i data-lucide="bar-chart-2" width="14" height="14"></i> <strong>Detailed Performance Reports:</strong> Get detailed performance analysis, scores, accuracy and subject-wise performance insights.</li>
           </ul>
-          <button class="btn-exam" onclick="startExamSelection('BARC Physics 2027 – Full-Length Model Examination', 120, 100, 300, 0.333333, 'barc-physics-2027')" style="background:linear-gradient(135deg,#EF4444,#F97316)">
-            Take BARC 2027 Exam <i data-lucide="arrow-right" width="16" height="16"></i>
+          <div style="font-weight:700; color:#0F172A; margin:10px 0 8px; font-size:0.95rem;">Enrollment Fee: ₹49 only</div>
+          <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('BARC Physics 2027 – Full-Length Model Examination', 120, 100, 300, 0.333333, 'barc-physics-2027', 'BARC Physics')" style="background:linear-gradient(135deg,#EF4444,#F97316)">
+            Enroll Now — ₹49 &rarr;
           </button>
         </div>
 
         <!-- CUET PG Card -->
         <div class="exam-card glass-card" style="--accent1:#0D9488;--accent2:#10B981">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#0D9488,#10B981)">CUET PG &middot; SCQP24</div>
-          <h3 class="exam-name">CUET PG Physics Examination</h3>
-          <p class="exam-desc">Domain-specific physics test for Central Universities. Includes <strong>CUET PG Physics 2027 — Mock Test 1</strong> (75 MCQs &middot; 90 Mins &middot; 300 Marks).</p>
-          <ul class="exam-features">
-            <li><i data-lucide="check" width="14" height="14"></i> 75 MCQs (a)&ndash;(d) &middot; 1 Physics Section</li>
-            <li><i data-lucide="check" width="14" height="14"></i> +4 Correct &middot; &minus;1 Incorrect &middot; 0 Unanswered</li>
-            <li><i data-lucide="check" width="14" height="14"></i> Auto-Saved Progress &amp; Post-Submit Justifications</li>
-          </ul>
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            <button class="btn-exam" onclick="startExamSelection('CUET PG Physics 2027 — Mock Test 1', 90, 75, 300, 0.25, 'cuet-pg-2027-mock1')" style="background:linear-gradient(135deg,#0D9488,#10B981)">
-              CUET PG Physics 2027 — Mock Test 1 <i data-lucide="arrow-right" width="16" height="16"></i>
-            </button>
-            <button type="button" class="btn-outline" style="width:100%; justify-content:center; padding:8px 12px; font-size:0.84rem;" onclick="startExamSelection('CUET PG Physics', 105, 75, 300, 0.25)">
-              Take Standard CUET PG Practice
-            </button>
-            <a href="admin.html?sec=cuet2027" style="color:#0F766E; font-weight:600; font-size:0.82rem; text-decoration:underline; text-align:center;">Open CUET PG 2027 Draft Manager &rarr;</a>
+          <div class="exam-tag" style="background:linear-gradient(135deg,#0D9488,#10B981)">CUET PG Physics</div>
+          <h3 class="exam-name">CUET PG Physics</h3>
+          <div style="background:linear-gradient(135deg,#FEF3C7,#FDE68A); border:1px solid #F59E0B; border-radius:12px; padding:12px; margin:10px 0;">
+            <div style="font-size:0.95rem; font-weight:800; color:#92400E; margin-bottom:4px;">🏆 First Prize: ₹2,000</div>
+            <div style="font-size:0.84rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹1,000</div>
+            <div style="font-size:0.84rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹500</div>
           </div>
+          <ul class="exam-features">
+            <li><i data-lucide="target" width="14" height="14"></i> <strong>Real Examination Experience:</strong> Experience a realistic computer-based examination environment.</li>
+            <li><i data-lucide="award" width="14" height="14"></i> <strong>National-Level Ranking:</strong> Compare your performance with participants at the national level.</li>
+            <li><i data-lucide="bar-chart-2" width="14" height="14"></i> <strong>Detailed Performance Reports:</strong> Get detailed performance analysis, scores, accuracy and subject-wise performance insights.</li>
+          </ul>
+          <div style="font-weight:700; color:#0F172A; margin:10px 0 8px; font-size:0.95rem;">Enrollment Fee: ₹49 only</div>
+          <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('CUET PG Physics 2027 — Mock Test 1', 90, 75, 300, 0.25, 'cuet-pg-2027-mock1', 'CUET PG Physics')" style="background:linear-gradient(135deg,#0D9488,#10B981)">
+            Enroll Now — ₹49 &rarr;
+          </button>
         </div>
 
         <!-- SET Card -->
         <div class="exam-card glass-card" style="--accent1:#4F46E5;--accent2:#7C3AED">
-          <div class="exam-tag" style="background:linear-gradient(135deg,#4F46E5,#7C3AED)">SET Physics &middot; 400 Marks</div>
-          <h3 class="exam-name">SET Physics 2027</h3>
-          <p class="exam-desc">Full 100-question State Eligibility Test examination divided into Part A (Questions 1&ndash;50) and Part B (Questions 51&ndash;100).</p>
-          <ul class="exam-features">
-            <li><i data-lucide="check" width="14" height="14"></i> 100 MCQs (a)&ndash;(d) &middot; Part A (200) + Part B (200)</li>
-            <li><i data-lucide="check" width="14" height="14"></i> Correct +4 | Wrong &minus;1 | Unanswered 0</li>
-            <li><i data-lucide="check" width="14" height="14"></i> Answer Review &amp; Part-wise Score Breakdown</li>
-          </ul>
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            <button class="btn-exam" onclick="startExamSelection('SET Physics 2027', 120, 100, 400, 0.25, 'set-physics-2027')" style="background:linear-gradient(135deg,#4F46E5,#7C3AED)">
-              SET Physics 2027 <i data-lucide="arrow-right" width="16" height="16"></i>
-            </button>
-            <div id="setCustomCardSlot" style="display:flex; flex-direction:column; gap:6px; font-size:0.82rem;"></div>
+          <div class="exam-tag" style="background:linear-gradient(135deg,#4F46E5,#7C3AED)">SET Physics</div>
+          <h3 class="exam-name">SET Physics</h3>
+          <div style="background:linear-gradient(135deg,#FEF3C7,#FDE68A); border:1px solid #F59E0B; border-radius:12px; padding:12px; margin:10px 0;">
+            <div style="font-size:0.95rem; font-weight:800; color:#92400E; margin-bottom:4px;">🏆 First Prize: ₹2,000</div>
+            <div style="font-size:0.84rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹1,000</div>
+            <div style="font-size:0.84rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹500</div>
           </div>
+          <ul class="exam-features">
+            <li><i data-lucide="target" width="14" height="14"></i> <strong>Real Examination Experience:</strong> Experience a realistic computer-based examination environment.</li>
+            <li><i data-lucide="award" width="14" height="14"></i> <strong>National-Level Ranking:</strong> Compare your performance with participants at the national level.</li>
+            <li><i data-lucide="bar-chart-2" width="14" height="14"></i> <strong>Detailed Performance Reports:</strong> Get detailed performance analysis, scores, accuracy and subject-wise performance insights.</li>
+          </ul>
+          <div style="font-weight:700; color:#0F172A; margin:10px 0 8px; font-size:0.95rem;">Enrollment Fee: ₹49 only</div>
+          <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('SET Physics 2027', 120, 100, 400, 0.25, 'set-physics-2027', 'SET Physics')" style="background:linear-gradient(135deg,#4F46E5,#7C3AED)">
+            Enroll Now — ₹49 &rarr;
+          </button>
         </div>
       </div>
     </div>
