@@ -222,11 +222,13 @@
               headers: {
                 'Content-Type': 'application/json',
                 Authorization: user.accessToken ? `Bearer ${user.accessToken}` : ''
-              },
+              headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature
+                razorpay_signature: response.razorpay_signature,
+                packageSlug: pkg.slug,
+                productType: 'test-series'
               })
             });
             const verifyData = await verifyRes.json();
@@ -234,21 +236,25 @@
               throw new Error(verifyData.error || 'Server payment signature verification failed.');
             }
             mgr.recordVerifiedEnrollment({
-              id: verifyData.enrollment && verifyData.enrollment.id,
+              id: verifyData.accessCode || response.razorpay_payment_id,
               packageSlug: pkg.slug,
               userEmail: user.email,
               userName: user.name,
-              amountPaidInr: 99,
+              amountPaidInr: pkg.priceInr || 1,
               paymentOrderId: response.razorpay_order_id,
               paymentId: response.razorpay_payment_id,
               verificationSource: 'server',
               verifiedByServerOrAdmin: true
             });
-            closeTsModal();
-            if (typeof global.showToast === 'function') {
-              global.showToast(`Enrollment verified for ${pkg.title}! All published tests are unlocked.`, 'success');
+            const destUrl = `test-series-detail.html?series=${encodeURIComponent(pkg.slug)}`;
+            if (statusBox) {
+              statusBox.innerHTML = `<div class="ts-gateway-ready" style="padding:14px;">
+                <div style="font-weight:700; color:#065F46; margin-bottom:6px;">Payment Successful!</div>
+                <p style="margin:0 0 8px;"><strong>${mgr.escapeHtml(pkg.title)}</strong> is now unlocked. Access Code: <code>${mgr.escapeHtml(verifyData.accessCode || response.razorpay_payment_id)}</code></p>
+                <a href="${destUrl}" class="btn-primary" style="display:inline-block; padding:6px 14px; font-size:0.85rem;">Access My Test Series</a>
+              </div>`;
             }
-            window.location.href = `test-series-detail.html?series=${encodeURIComponent(pkg.slug)}`;
+            setTimeout(() => { window.location.href = destUrl; }, 1800);
           } catch (vErr) {
             if (statusBox) {
               statusBox.innerHTML = `<div class="ts-gateway-warning"><strong>Verification Error:</strong> ${mgr.escapeHtml(vErr.message)}</div>`;

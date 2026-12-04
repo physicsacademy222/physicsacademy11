@@ -238,12 +238,20 @@
             paymentId: resp.razorpay_payment_id,
             orderId: resp.razorpay_order_id,
             userEmail: user.email,
-            userName: user.name
+            userName: user.name,
+            amountPaidInr: pkg.priceInr || 1,
+            verificationSource: 'server',
+            verifiedByServerOrAdmin: true
           });
-          if (typeof global.showToast === 'function') {
-            global.showToast(`Payment verified! Access Code: ${vData.accessCode || resp.razorpay_payment_id}`, 'success');
+          const destUrl = `mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}`;
+          if (statusBox) {
+            statusBox.innerHTML = `<div class="ts-gateway-ready" style="padding:14px;">
+              <div style="font-weight:700; color:#065F46; margin-bottom:6px;">Payment Successful!</div>
+              <p style="margin:0 0 8px;"><strong>${mgr.escapeHtml(pkg.title)}</strong> is now unlocked. Access Code: <code>${mgr.escapeHtml(vData.accessCode || resp.razorpay_payment_id)}</code></p>
+              <a href="${destUrl}" class="btn-primary" style="display:inline-block; padding:6px 14px; font-size:0.85rem;">Access My Mock Tests</a>
+            </div>`;
           }
-          window.location.href = `mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}`;
+          setTimeout(() => { window.location.href = destUrl; }, 1800);
         }
       });
       rzp.open();
