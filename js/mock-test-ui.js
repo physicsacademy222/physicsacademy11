@@ -124,12 +124,7 @@
     const pkg = mgr.getPackageBySlug(packageSlug);
     if (!pkg) return;
 
-    const user = mgr.getCurrentUser();
-    if (!user) {
-      const returnUrl = `mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}&enroll=1`;
-      window.location.href = mgr.buildAuthRedirectUrl(returnUrl);
-      return;
-    }
+    const user = mgr.getCurrentUser() || { name: 'Guest Student', email: 'guest@physicsacademy.online', role: 'guest' };
 
     if (mgr.isUserEnrolled(pkg.slug, user.email)) {
       if (typeof global.showToast === 'function') {
@@ -205,16 +200,9 @@
     }
 
     try {
-      const token = (typeof global.paGetFreshAccessToken === 'function' ? await global.paGetFreshAccessToken() : '') || user.accessToken || '';
-      if (!token) {
-        throw new Error('Your login session has expired. Please log out and sign in again to continue.');
-      }
       const createRes = await fetch(`${cfg.paymentApiBaseUrl}${cfg.endpoints.createOrder}`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ packageSlug: pkg.slug, productType: 'mock-test' })
       });
       const orderData = await createRes.json();
@@ -227,15 +215,30 @@
         name: 'Physics Academy Mock Tests',
         description: `${pkg.title} (10 Full-Length Mock Tests)`,
         order_id: orderData.orderId,
-        prefill: { name: user.name, email: user.email },
         handler: async function (resp) {
-          const verifyToken = (typeof global.paGetFreshAccessToken === 'function' ? await global.paGetFreshAccessToken() : '') || token;
           const vRes = await fetch(`${cfg.paymentApiBaseUrl}${cfg.endpoints.verifyPayment}`, {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `Bearer ${verifyToken}`
-            },
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              razorpay_order_id: resp.razorpay_order_id,
+              razorpay_payment_id: resp.razorpay_payment_id,
+              razorpay_signature: resp.razorpay_signature,
+              packageSlug: pkg.slug,
+              productType: 'mock-test'
+            })
+          });
+          const vData = await vRes.json().catch(() => ({}));
+          if (!vRes.ok || !vData.verified) {
+            if (typeof global.showToast === 'function') global.showToast(vData.error || 'Payment verification failed.', 'error');
+            return;
+          }
+          mgr.enrollUser(pkg.slug, user.email, resp.razorpay_payment_id, vData.accessCode || '');
+          if (typeof global.showToast === 'function') {
+            global.showToast(`Payment verified! Access Code: ${vData.accessCode || resp.razorpay_payment_id}`, 'success');
+          }
+          window.location.href = `mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}`;
+        }
+      });
             body: JSON.stringify({
               razorpay_order_id: resp.razorpay_order_id,
               razorpay_payment_id: resp.razorpay_payment_id,

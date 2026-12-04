@@ -104,12 +104,7 @@
     const pkg = mgr.getPackageBySlug(packageSlug);
     if (!pkg) return;
 
-    const user = mgr.getCurrentUser();
-    if (!user) {
-      const returnTarget = `test-series-detail.html?series=${encodeURIComponent(pkg.slug)}&enroll=1`;
-      window.location.href = mgr.buildAuthRedirectUrl(returnTarget);
-      return;
-    }
+    const user = mgr.getCurrentUser() || { name: 'Guest Student', email: 'guest@physicsacademy.online', role: 'guest' };
 
     if (mgr.isUserEnrolled(pkg.slug, user.email)) {
       if (typeof global.showToast === 'function') {
@@ -201,17 +196,10 @@
     }
 
     try {
-      const token = (typeof global.paGetFreshAccessToken === 'function' ? await global.paGetFreshAccessToken() : '') || user.accessToken || '';
-      if (!token) {
-        throw new Error('Your login session has expired. Please log out and sign in again to continue.');
-      }
       if (statusBox) statusBox.innerHTML = '<div class="ts-gateway-ready">Creating verified payment order...</div>';
       const createRes = await fetch(`${cfg.paymentApiBaseUrl}${cfg.endpoints.createOrder}`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ packageSlug: pkg.slug })
       });
       const orderData = await createRes.json();
