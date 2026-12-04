@@ -259,6 +259,9 @@
         <div id="myTestSeriesSummaryBar" class="ts-detail-meta-grid" style="margin-bottom:18px;"></div>
         <div id="myTestSeriesPackagesContainer" style="display:flex; flex-direction:column; gap:16px;"></div>
 
+        <h4 style="font-size:1.05rem; margin:24px 0 12px;">Available Test Series Packages to Purchase</h4>
+        <div id="availableTestSeriesGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:16px; margin-bottom:24px;"></div>
+
         <h4 style="font-size:1.05rem; margin:24px 0 12px;">Previous Test Series Attempts</h4>
         <div id="myTestSeriesAttemptsContainer" class="glass-card" style="padding:20px;"></div>
       </section>
@@ -275,6 +278,9 @@
 
         <div id="myMockTestsSummaryBar" class="ts-detail-meta-grid" style="margin-bottom:18px;"></div>
         <div id="myMockTestsPackagesContainer" style="display:flex; flex-direction:column; gap:16px;"></div>
+
+        <h4 style="font-size:1.05rem; margin:24px 0 12px;">Available Mock Test Packages to Purchase</h4>
+        <div id="availableMockTestsGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:16px; margin-bottom:24px;"></div>
 
         <div id="myMockTestsPerfGraphBox" style="margin-top:18px;"></div>
 
@@ -739,6 +745,46 @@
           }).join('')}
         </div>`;
     }
+
+    function renderAvailablePackagesInAccount() {
+      const tsGrid = document.getElementById('availableTestSeriesGrid');
+      if (tsGrid && typeof window.getTestSeriesCatalog === 'function') {
+        const tsList = window.getTestSeriesCatalog();
+        tsGrid.innerHTML = tsList.map(pkg => `
+          <div class="glass-card" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div>
+              <div style="font-size:0.75rem; font-weight:700; color:var(--accent-blue); text-transform:uppercase;">${pkg.examination} &middot; ${pkg.totalTests} Tests</div>
+              <h4 style="margin:4px 0 6px; font-size:1.05rem;">${pkg.title}</h4>
+              <p style="font-size:0.82rem; color:var(--text-muted); margin:0;">${pkg.subtitle || pkg.testPattern || ''}</p>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:10px; border-top:1px solid #E2E8F0;">
+              <span style="font-size:1.1rem; font-weight:800; color:#0F172A;">&#8377;${pkg.priceInr || 99}</span>
+              <button type="button" class="btn-primary" style="padding:7px 14px; font-size:0.82rem;" onclick="if(window.TestSeriesUI && window.TestSeriesUI.openPurchaseModal){ window.TestSeriesUI.openPurchaseModal('${pkg.slug}'); } else if(typeof enrollTestSeriesPackage==='function'){ enrollTestSeriesPackage('${pkg.slug}'); }">Buy / Open</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const mtGrid = document.getElementById('availableMockTestsGrid');
+      if (mtGrid && typeof window.getMockTestCatalog === 'function') {
+        const mtList = window.getMockTestCatalog();
+        mtGrid.innerHTML = mtList.map(pkg => `
+          <div class="glass-card" style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div>
+              <div style="font-size:0.75rem; font-weight:700; color:#7C3AED; text-transform:uppercase;">${pkg.examination} &middot; ${pkg.totalTests} Mock Tests</div>
+              <h4 style="margin:4px 0 6px; font-size:1.05rem;">${pkg.title}</h4>
+              <p style="font-size:0.82rem; color:var(--text-muted); margin:0;">${pkg.subtitle || pkg.questionPattern || ''}</p>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:10px; border-top:1px solid #E2E8F0;">
+              <span style="font-size:1.1rem; font-weight:800; color:#0F172A;">&#8377;${pkg.priceInr || 99}</span>
+              <button type="button" class="btn-primary" style="padding:7px 14px; font-size:0.82rem;" onclick="if(window.MockTestUI && window.MockTestUI.openPurchaseModal){ window.MockTestUI.openPurchaseModal('${pkg.slug}'); } else if(typeof enrollMockTestPackage==='function'){ enrollMockTestPackage('${pkg.slug}'); }">Buy / Open</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', renderAvailablePackagesInAccount);
   </script>
 </body>
 </html>
