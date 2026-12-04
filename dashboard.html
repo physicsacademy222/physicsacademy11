@@ -513,9 +513,9 @@
           pkgCont.innerHTML = `
             <div class="glass-card" style="padding:24px; text-align:center;">
               <p style="color:var(--text-secondary); margin:0 0 12px; font-size:0.92rem;">
-                You do not have any active enrolled Test Series packages yet. Complete ₹99 package enrollment to unlock tests here.
+                You do not have any active enrolled Test Series packages yet. Complete ₹1 package enrollment to unlock tests here.
               </p>
-              <a href="test-series.html" class="btn-primary" style="display:inline-flex;">Explore Test Series Packages (&ndash; &#8377;99) &rarr;</a>
+              <a href="test-series.html" class="btn-primary" style="display:inline-flex;">Explore Test Series Packages (&ndash; &#8377;1) &rarr;</a>
             </div>`;
         } else {
           pkgCont.innerHTML = enrolledStats.map((s) => {
@@ -613,7 +613,7 @@
         if (!enrolledStats.length) {
           pkgCont.innerHTML = `<div class="glass-card" style="padding:24px; text-align:center;">
             <p style="color:var(--text-secondary); margin:0 0 12px; font-size:0.92rem;">You have not purchased any Full-Length Mock Test packages yet.</p>
-            <a href="mock-test.html" class="btn-primary" style="display:inline-flex;">Explore Mock Test Packages (&ndash; &#8377;99) &rarr;</a>
+            <a href="mock-test.html" class="btn-primary" style="display:inline-flex;">Explore Mock Test Packages (&ndash; &#8377;1) &rarr;</a>
           </div>`;
         } else {
           pkgCont.innerHTML = enrolledStats.map((s) => {
@@ -764,7 +764,7 @@
               <p style="font-size:0.82rem; color:var(--text-muted); margin:0;">${pkg.subtitle || pkg.testPattern || ''}</p>
             </div>
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:10px; border-top:1px solid #E2E8F0;">
-              <span style="font-size:1.1rem; font-weight:800; color:#0F172A;">&#8377;${pkg.priceInr || 99}</span>
+              <span style="font-size:1.1rem; font-weight:800; color:#0F172A;">&#8377;${pkg.priceInr || 1}</span>
               <button type="button" class="btn-primary" style="padding:7px 14px; font-size:0.82rem;" onclick="if(window.TestSeriesUI && window.TestSeriesUI.openPurchaseModal){ window.TestSeriesUI.openPurchaseModal('${pkg.slug}'); } else if(typeof enrollTestSeriesPackage==='function'){ enrollTestSeriesPackage('${pkg.slug}'); }">Buy / Open</button>
             </div>
           </div>
@@ -782,7 +782,7 @@
               <p style="font-size:0.82rem; color:var(--text-muted); margin:0;">${pkg.subtitle || pkg.questionPattern || ''}</p>
             </div>
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:10px; border-top:1px solid #E2E8F0;">
-              <span style="font-size:1.1rem; font-weight:800; color:#0F172A;">&#8377;${pkg.priceInr || 99}</span>
+              <span style="font-size:1.1rem; font-weight:800; color:#0F172A;">&#8377;${pkg.priceInr || 1}</span>
               <button type="button" class="btn-primary" style="padding:7px 14px; font-size:0.82rem;" onclick="if(window.MockTestUI && window.MockTestUI.openPurchaseModal){ window.MockTestUI.openPurchaseModal('${pkg.slug}'); } else if(typeof enrollMockTestPackage==='function'){ enrollMockTestPackage('${pkg.slug}'); }">Buy / Open</button>
             </div>
           </div>

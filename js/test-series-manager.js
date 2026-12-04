@@ -1,6 +1,6 @@
 /**
  * Physics Academy — Online Test Series 2026-2027 Shared Platform Module
- * Manages the 5 official ₹99 INR test series packages (70 configurable test slots),
+ * Manages the 5 official ₹1 INR test series packages (70 configurable test slots),
  * strict key separation, server-verified enrollment & Razorpay flow, KaTeX formatting,
  * MCQ/MSQ/NAT evaluation, post-test analytics, dashboard aggregation & Admin CRUD.
  *
@@ -46,7 +46,7 @@
     'Progress tracking across mobile, tablet & desktop'
   ];
 
-  // Five official ₹99 INR packages totalling 70 configurable online tests
+  // Five official ₹1 INR packages totalling 70 configurable online tests
   const DEFAULT_PACKAGES = [
     {
       slug: 'csir-net-physics-dec-2026',
@@ -57,7 +57,7 @@
       subjectFilter: 'Physics',
       session: 'December 2026',
       totalTests: 10,
-      priceInr: 99,
+      priceInr: 1,
       testPattern: 'Part A, Part B and Part C',
       difficulty: 'Examination-oriented',
       mode: 'Online CBT',
@@ -92,7 +92,7 @@
         'General Aptitude'
       ],
       highlights: [
-        '10 Structured Online CBT Tests (₹99 Complete Package)',
+        '10 Structured Online CBT Tests (₹1 Complete Package)',
         'Part A, Part B & Part C Real Exam Simulation',
         'Configurable Topic, Unit, Mixed & Full-Length Tests',
         'Complete Stepwise Mathematical Solutions',
@@ -143,7 +143,7 @@
       subjectFilter: 'General Aptitude',
       session: 'December 2026',
       totalTests: 20,
-      priceInr: 99,
+      priceInr: 1,
       testPattern: 'Part A General Aptitude (20 Qs Pattern)',
       difficulty: 'Examination-oriented',
       mode: 'Online CBT',
@@ -178,7 +178,7 @@
         'Time, Speed and Distance'
       ],
       highlights: [
-        '20 Structured Part A Online CBT Tests (₹99 Package)',
+        '20 Structured Part A Online CBT Tests (₹1 Package)',
         'Fast Numerical & Quantitative Problem Drills',
         'Graphical Analysis & Data Interpretation Practice',
         'Complete Stepwise Mathematical & Logical Solutions',
@@ -213,7 +213,7 @@
       subjectFilter: 'Physics',
       session: '2027',
       totalTests: 10,
-      priceInr: 99,
+      priceInr: 1,
       testPattern: 'TIFR GS Section A & Section B (Conceptual & Analytical)',
       difficulty: 'Conceptual and Advanced',
       mode: 'Online CBT',
@@ -247,7 +247,7 @@
         'Advanced Conceptual Problem-Solving'
       ],
       highlights: [
-        '10 Conceptual & Advanced Physics Tests (₹99 Package)',
+        '10 Conceptual & Advanced Physics Tests (₹1 Package)',
         'First-Principles & Analytical Derivation Focus',
         'Configurable Section A & Section B Marking Rules',
         'Detailed Stepwise Solutions & Formula Insights',
@@ -282,7 +282,7 @@
       subjectFilter: 'General Aptitude',
       session: '2027',
       totalTests: 20,
-      priceInr: 99,
+      priceInr: 1,
       testPattern: 'Verbal, Quantitative, Analytical & Spatial Aptitude',
       difficulty: 'Examination-oriented',
       mode: 'Online CBT',
@@ -318,7 +318,7 @@
         'Probability and Statistics'
       ],
       highlights: [
-        '20 Structured GATE General Aptitude Tests (₹99 Package)',
+        '20 Structured GATE General Aptitude Tests (₹1 Package)',
         'Covers Verbal, Quantitative, Analytical & Spatial GA',
         'Exact 1-Mark (−1/3) & 2-Mark (−2/3) Negative Marking Support',
         'Detailed Step-by-Step Explanations & Solutions',
@@ -357,7 +357,7 @@
       subjectFilter: 'Physics',
       session: '2027',
       totalTests: 10,
-      priceInr: 99,
+      priceInr: 1,
       testPattern: 'Section A (MCQ), Section B (MSQ) and Section C (NAT)',
       difficulty: 'Examination-oriented',
       mode: 'Online CBT',
@@ -390,7 +390,7 @@
         'Devices and Electronics'
       ],
       highlights: [
-        '10 Structured IIT JAM CBT Tests (₹99 Package)',
+        '10 Structured IIT JAM CBT Tests (₹1 Package)',
         'Full Support for MCQ, MSQ & NAT Question Formats',
         'Stepwise Mathematical Derivations & Conceptual Clarity',
         'Section-Wise & Topic-Wise Strength Analysis',
@@ -582,7 +582,7 @@
           accentColor: '#2563EB',
           secondaryColor: '#7C3AED',
           softBg: 'rgba(37, 99, 235, 0.08)',
-          priceInr: 99,
+          priceInr: 1,
           totalTests: 10,
           mode: 'Online CBT',
           topics: [],
@@ -1497,7 +1497,7 @@
       totalTests: totalTestsConfigured,
       publishedTests,
       upcomingTests,
-      packagePriceInr: 99
+      packagepriceInr: 1
     };
   }
 
