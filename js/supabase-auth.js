@@ -78,6 +78,17 @@
     return data;
   };
 
+  global.paGetFreshAccessToken = async function () {
+    const sb = getClient();
+    if (!sb) return '';
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session || !session.access_token) return '';
+    const user = session.user;
+    const fullName = user?.user_metadata?.full_name || user?.user_metadata?.name || user?.email?.split('@')[0] || 'Physics Scholar';
+    saveLocalSession(user, fullName, session.access_token);
+    return session.access_token;
+  };
+
   global.paSupabaseSyncSession = async function () {
     const sb = getClient();
     if (!sb) return null;

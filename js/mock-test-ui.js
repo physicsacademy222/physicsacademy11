@@ -205,11 +205,15 @@
     }
 
     try {
+      const token = (typeof global.paGetFreshAccessToken === 'function' ? await global.paGetFreshAccessToken() : '') || user.accessToken || '';
+      if (!token) {
+        throw new Error('Your login session has expired. Please log out and sign in again to continue.');
+      }
       const createRes = await fetch(`${cfg.paymentApiBaseUrl}${cfg.endpoints.createOrder}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: user.accessToken ? `Bearer ${user.accessToken}` : ''
+          Authorization: `Bearer ${token}`
         },
         body: JSON.stringify({ packageSlug: pkg.slug, productType: 'mock-test' })
       });
@@ -225,11 +229,12 @@
         order_id: orderData.orderId,
         prefill: { name: user.name, email: user.email },
         handler: async function (resp) {
+          const verifyToken = (typeof global.paGetFreshAccessToken === 'function' ? await global.paGetFreshAccessToken() : '') || token;
           const vRes = await fetch(`${cfg.paymentApiBaseUrl}${cfg.endpoints.verifyPayment}`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
-              Authorization: user.accessToken ? `Bearer ${user.accessToken}` : ''
+              Authorization: `Bearer ${verifyToken}`
             },
             body: JSON.stringify({
               razorpay_order_id: resp.razorpay_order_id,

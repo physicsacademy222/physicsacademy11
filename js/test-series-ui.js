@@ -201,12 +201,16 @@
     }
 
     try {
+      const token = (typeof global.paGetFreshAccessToken === 'function' ? await global.paGetFreshAccessToken() : '') || user.accessToken || '';
+      if (!token) {
+        throw new Error('Your login session has expired. Please log out and sign in again to continue.');
+      }
       if (statusBox) statusBox.innerHTML = '<div class="ts-gateway-ready">Creating verified payment order...</div>';
       const createRes = await fetch(`${cfg.paymentApiBaseUrl}${cfg.endpoints.createOrder}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: user.accessToken ? `Bearer ${user.accessToken}` : ''
+          Authorization: `Bearer ${token}`
         },
         body: JSON.stringify({ packageSlug: pkg.slug })
       });
