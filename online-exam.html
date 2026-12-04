@@ -1852,6 +1852,61 @@
       }
     }
 
+    async function enrollOnlineExamWithRazorpay(examName, mins, qCount, maxMarks, negFrac, slug, displayTitle) {
+      if (localStorage.getItem('pa_online_exam_unlocked_' + slug)) {
+        startExamSelection(examName, mins, qCount, maxMarks, negFrac, slug);
+        return;
+      }
+      const cfg = window.PA_PLATFORM_CONFIG || {};
+      if (!cfg.razorpayKeyId || typeof window.Razorpay !== 'function') {
+        if (typeof showToast === 'function') showToast('Razorpay Checkout is not loaded. Please refresh.', 'error');
+        return;
+      }
+      try {
+        if (typeof showToast === 'function') showToast('Creating ₹49 order for ' + displayTitle + '...', 'info');
+        const res = await fetch(`${cfg.paymentApiBaseUrl || window.location.origin}/api/create-order`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ packageSlug: slug, productType: 'online-exam' })
+        });
+        const orderData = await res.json();
+        if (!res.ok || !orderData.orderId) throw new Error(orderData.error || 'Could not create order.');
+
+        const rzp = new window.Razorpay({
+          key: orderData.keyId || cfg.razorpayKeyId,
+          amount: orderData.amount,
+          currency: 'INR',
+          name: 'Physics Academy',
+          description: displayTitle + ' — Online Examination (₹49)',
+          order_id: orderData.orderId,
+          handler: async function (resp) {
+            const vRes = await fetch(`${cfg.paymentApiBaseUrl || window.location.origin}/api/verify-payment`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                razorpay_order_id: resp.razorpay_order_id,
+                razorpay_payment_id: resp.razorpay_payment_id,
+                razorpay_signature: resp.razorpay_signature,
+                packageSlug: slug,
+                productType: 'online-exam'
+              })
+            });
+            const vData = await vRes.json().catch(() => ({}));
+            if (!vRes.ok || !vData.verified) {
+              if (typeof showToast === 'function') showToast(vData.error || 'Payment verification failed.', 'error');
+              return;
+            }
+            localStorage.setItem('pa_online_exam_unlocked_' + slug, vData.accessCode || resp.razorpay_payment_id);
+            if (typeof showToast === 'function') showToast('Payment verified! Opening ' + displayTitle + '...', 'success');
+            startExamSelection(examName, mins, qCount, maxMarks, negFrac, slug);
+          }
+        });
+        rzp.open();
+      } catch (err) {
+        if (typeof showToast === 'function') showToast(err.message || 'Payment failed.', 'error');
+      }
+    }
+
     function startExamSelection(name, min, qCount, marks, neg, paperKey) {
       selectedExamName = name;
       examDurationMin = min;
