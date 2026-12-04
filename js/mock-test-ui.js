@@ -246,19 +246,6 @@
           window.location.href = `mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}`;
         }
       });
-            packageSlug: pkg.slug,
-            userEmail: user.email,
-            userName: user.name,
-            amountPaidInr: pkg.priceInr,
-            paymentOrderId: resp.razorpay_order_id,
-            paymentId: resp.razorpay_payment_id,
-            verificationSource: 'server',
-            verifiedByServerOrAdmin: true
-          });
-          closeModal();
-          window.location.href = `mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}`;
-        }
-      });
       rzp.open();
     } catch (err) {
       if (statusBox) statusBox.innerHTML = `<div class="ts-gateway-warning" style="margin-top:12px;">${mgr.escapeHtml(err.message)}</div>`;
