@@ -232,27 +232,20 @@
             if (typeof global.showToast === 'function') global.showToast(vData.error || 'Payment verification failed.', 'error');
             return;
           }
-          mgr.enrollUser(pkg.slug, user.email, resp.razorpay_payment_id, vData.accessCode || '');
+          mgr.recordVerifiedEnrollment({
+            id: vData.accessCode || resp.razorpay_payment_id,
+            packageSlug: pkg.slug,
+            paymentId: resp.razorpay_payment_id,
+            orderId: resp.razorpay_order_id,
+            userEmail: user.email,
+            userName: user.name
+          });
           if (typeof global.showToast === 'function') {
             global.showToast(`Payment verified! Access Code: ${vData.accessCode || resp.razorpay_payment_id}`, 'success');
           }
           window.location.href = `mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}`;
         }
       });
-            body: JSON.stringify({
-              razorpay_order_id: resp.razorpay_order_id,
-              razorpay_payment_id: resp.razorpay_payment_id,
-              razorpay_signature: resp.razorpay_signature,
-              productType: 'mock-test'
-            })
-          });
-          const vData = await vRes.json();
-          if (!vRes.ok || !vData.verified) {
-            if (statusBox) statusBox.innerHTML = `<div class="ts-gateway-warning">${mgr.escapeHtml(vData.error || 'Server verification failed.')}</div>`;
-            return;
-          }
-          mgr.recordVerifiedEnrollment({
-            id: vData.enrollment && vData.enrollment.id,
             packageSlug: pkg.slug,
             userEmail: user.email,
             userName: user.name,
