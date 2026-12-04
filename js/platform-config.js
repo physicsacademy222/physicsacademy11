@@ -9,10 +9,10 @@
   'use strict';
 
   const DEFAULT_CONFIG = {
-    supabaseUrl: '',
-    supabaseAnonKey: '',
-    razorpayKeyId: '',
-    paymentApiBaseUrl: '',
+    supabaseUrl: 'https://pikgzmzxcutuywetrect.supabase.co',
+    supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBpa2d6bXp4Y3V0dXl3ZXRyZWN0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NDY4NTEsImV4cCI6MjExMTUyMjg1MX0.pYDY3N0Xx2_A726-BjoA0crpRPU_mng37EhBKkpscI4',
+    razorpayKeyId: 'rzp_live_U5xQW2P0PEwRaQ',
+    paymentApiBaseUrl: typeof window !== 'undefined' ? window.location.origin : '',
     endpoints: {
       createOrder: '/api/create-order',
       verifyPayment: '/api/verify-payment',
