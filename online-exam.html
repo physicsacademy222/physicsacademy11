@@ -3500,20 +3500,8 @@
       const aksEl = document.getElementById('ansKeySection');
       const akgEl = document.getElementById('ansKeyGrid');
       if (aksEl && akgEl) {
-        if (isBarc) {
-          aksEl.style.display = 'block';
-          akgEl.innerHTML = matrixData.map(d => {
-            const cls = d.status === 'correct' ? 'correct' : (d.status === 'incorrect' ? 'incorrect' : 'unatt');
-            const title = `Q${d.no}: Your answer: ${d.userAns} | Correct: ${d.correctAns}`;
-            return `<div class="ans-matrix-cell ${cls}" title="${title}">
-              <div style="font-size:0.65rem; color:inherit; opacity:0.7;">${d.no}</div>
-              <div>${d.correctAns}</div>
-            </div>`;
-          }).join('');
-        } else {
-          aksEl.style.display = 'none';
-          akgEl.innerHTML = '';
-        }
+        aksEl.style.display = 'none';
+        akgEl.innerHTML = '';
       }
 
       // ── Post-Submission Answer Review (JEST, IIT JAM, GATE 2027, CUET PG 2027 & SET Physics 2027)
@@ -3522,7 +3510,7 @@
       const jestRevFilters = document.getElementById('jestReviewFilters');
       const jestRevList = document.getElementById('jestReviewList');
       if (jestRevSec && jestRevFilters && jestRevList) {
-        if (isJest || isJam || isGate || isCuet || isSet) {
+        if (false && (isJest || isJam || isGate || isCuet || isSet)) {
           jestRevSec.style.display = 'block';
           if (jestRevTitle) {
             jestRevTitle.textContent = isSet
