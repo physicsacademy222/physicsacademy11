@@ -478,7 +478,7 @@
         ovGrid.innerHTML = `
           <div class="ts-overview-tile"><div class="ts-ov-num">${ov.totalPackages}</div><div class="ts-ov-lbl">Examination Test Series</div><div class="ts-ov-sub">CSIR NET, TIFR, GATE &amp; IIT JAM</div></div>
           <div class="ts-overview-tile"><div class="ts-ov-num">${ov.totalTests}</div><div class="ts-ov-lbl">Structured Online Tests</div><div class="ts-ov-sub">${ov.publishedTests} Published &middot; ${ov.upcomingTests} Scheduled/Upcoming</div></div>
-          <div class="ts-overview-tile"><div class="ts-ov-num">&#8377;${ov.packagePriceInr}</div><div class="ts-ov-lbl">Per Test Series</div><div class="ts-ov-sub">Complete one-time package fee</div></div>
+          <div class="ts-overview-tile"><div class="ts-ov-num">&#8377;${ov.packagePriceInr || 1}</div><div class="ts-ov-lbl">Per Test Series</div><div class="ts-ov-sub">Complete one-time package fee</div></div>
           <div class="ts-overview-tile"><div class="ts-ov-num">LaTeX</div><div class="ts-ov-lbl">Detailed Mathematical Solutions</div><div class="ts-ov-sub">Stepwise calculations &amp; concepts</div></div>
           <div class="ts-overview-tile"><div class="ts-ov-num">CBT</div><div class="ts-ov-lbl">Real CBT Examination Experience</div><div class="ts-ov-sub">MCQ, MSQ &amp; NAT engine</div></div>
         `;
