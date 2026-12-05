@@ -656,7 +656,12 @@
     .pa-benefit-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.78rem; color: #334155; }
     .pa-benefit-list li { display: flex; align-items: flex-start; gap: 8px; line-height: 1.35; }
     .pa-benefit-ico { width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .pa-fee-row { font-weight: 800; color: #0F172A; font-size: 1rem; text-align: center; padding-top: 4px; margin-top: auto; }  </style>
+    .pa-fee-row { font-weight: 800; color: #0F172A; font-size: 1rem; text-align: center; padding-top: 4px; margin-top: auto; }
+    @media (max-width: 640px) {
+      .section-tabs, .exam-section-tabs { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; overflow-x: visible !important; }
+      .section-tab { flex: 1 1 auto !important; min-width: 120px !important; text-align: center !important; white-space: normal !important; }
+      .q-text-set, .q-text { text-align: left !important; overflow-wrap: break-word !important; }
+    }  </style>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script src="js/platform-config.js"></script>
   <style>
