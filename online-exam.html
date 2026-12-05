@@ -2460,8 +2460,12 @@
       text = text.replace(/^#{1,6}\s+/gm, '');
       text = text.replace(/^-{3,}\s*$/gm, '');
 
-      // 3. Clean stray ChatGPT backslashes: \_ -> _
+      // 3. Clean stray ChatGPT backslashes: \_ -> _, \\, -> \,, \* -> *
       text = text.replace(/\\_/g, '_');
+      text = text.replace(/\\{2},/g, '\\,');
+      text = text.replace(/\\+\*/g, '*');
+      // Remove unintended commas between numbers and physical units
+      text = text.replace(/(\d)\s*,\s*(?=(?:\\?(?:mu|Omega|text|mathrm)|[mµμkMGT]?[AVΩFHJCKWTsm]|Å|nm|Hz|eV|MeV|GeV|rad|deg)\b)/g, '$1 ');
 
       // 4. Normalize display math: \\[ ... \\] → \[ ... \]  (double-backslash → single)
       text = text.replace(/\\{2,}\[/g, '\\[');
