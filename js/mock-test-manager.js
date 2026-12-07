@@ -558,26 +558,33 @@
         const qArr = [];
         const kObj = {};
         def.questions.forEach((item) => {
-          const qId = `${slotId}__q${item.number}`;
+          const qNum = item.number !== undefined ? item.number : item.questionNumber;
+          const qId = `${slotId}__q${qNum}`;
+          const rawPos = item.marks !== undefined ? item.marks : (item.positiveMarks !== undefined ? item.positiveMarks : 1);
+          const rawNeg = item.negMarks !== undefined ? item.negMarks : (item.negativeMarks !== undefined ? item.negativeMarks : 0);
+          const posNum = Number(rawPos);
+          const negNum = typeof rawNeg === 'string' && rawNeg.includes('/') ? (Number(rawNeg.split('/')[0]) / Number(rawNeg.split('/')[1])) : Number(rawNeg);
+          const safePos = Number.isFinite(posNum) ? posNum : 0;
+          const safeNeg = Number.isFinite(negNum) ? negNum : 0;
           qArr.push({
             id: qId,
-            number: item.number,
+            number: qNum,
             section: item.section,
             part: item.section,
-            subj: item.subject,
-            topic: item.topic,
+            subj: item.subject || 'Physics',
+            topic: item.topic || 'Physics',
             type: item.type || 'MCQ',
             difficulty: item.difficulty || 'Moderate',
-            marks: item.marks,
-            negMarks: item.negMarks,
-            marksDisplay: `+${Number(item.marks).toFixed(2)} / -${Number(item.negMarks).toFixed(3)}`,
-            question: item.question,
+            marks: safePos,
+            negMarks: safeNeg,
+            marksDisplay: `+${safePos.toFixed(2)} / -${safeNeg.toFixed(2)}`,
+            question: item.question || item.questionText || '',
             options: item.options,
             inputUnitLabel: '',
             questionDiagramUrl: ''
           });
           kObj[qId] = {
-            correctIndex: item.correctIndex,
+            correctIndex: item.correctIndex !== undefined ? item.correctIndex : (typeof item.correctOption === 'string' ? ['A','B','C','D'].indexOf(item.correctOption.toUpperCase()) : -1),
             conceptualExplanation: item.conceptualExplanation || '',
             relevantFormulas: item.relevantFormulas || '',
             stepwiseSolution: item.stepwiseSolution || '',
