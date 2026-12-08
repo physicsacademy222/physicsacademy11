@@ -783,7 +783,13 @@
     'tifr-physics-2027__test-06': {
       title: 'TIFR Physics 2027 – Test Series 06',
       questions: [
-        // SECTION A (Q3–Q25: +3 / -1; Q1–Q2 omitted in source)
+        // SECTION A (Q1–Q25: +3 / -1)
+        qSecA(1, 'Mathematical Physics', 'Jacobian Transformation',
+          'Consider the transformation from Cartesian coordinates $(x, y)$ to new coordinates $(u, v)$, defined by $u = x^2 - y^2$ and $v = 2xy$. The Jacobian determinant $J = \\dfrac{\\partial(u, v)}{\\partial(x, y)}$ at the point $(x, y) = (1, 2)$ is',
+          ['$10$', '$20$', '$-12$', '$16$'], 1),
+        qSecA(2, 'Mathematical Physics', 'Dirac Delta Function',
+          'Consider the integral $I = \\int_{-\\infty}^{+\\infty} e^x \\delta(x^2 - 4)\\,dx$, where $\\delta(x)$ represents the Dirac delta function. The value of the integral is',
+          ['$2\\cosh 2$', '$\\dfrac{e^2}{4}$', '$\\dfrac{\\sinh 2}{2}$', '$\\dfrac{\\cosh 2}{2}$'], 3),
         qSecA(3, 'Mathematical Physics', 'Conditional Probability',
           'Two independent radiation sources A and B produce detectable events according to Poisson distributions. During a particular observation interval, the expected numbers of events from the two sources are $\\langle N_A\\rangle = \\lambda$ and $\\langle N_B\\rangle = 2\\lambda$, where $\\lambda > 0$. It is observed that exactly three events have occurred in total during this interval. Given this information, the conditional probability that exactly one of the three events originated from source A is',
           ['$\\dfrac{4}{9}$', '$\\dfrac{1}{3}$', '$\\dfrac{8}{27}$', '$\\dfrac{2}{9}$'], 0),
