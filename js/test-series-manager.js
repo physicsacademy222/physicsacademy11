@@ -647,7 +647,8 @@
     const datasets = [
       { data: global.TIFR_PHYSICS_TS_2027_DATA, pkgSlug: 'tifr-physics-2027', defaultDur: 180, defaultMax: 150, defaultPos: 3, defaultNeg: 1 },
       { data: global.IIT_JAM_PHYSICS_TS_2027_DATA, pkgSlug: 'iit-jam-physics-2027', defaultDur: 180, defaultMax: 100, defaultPos: 1, defaultNeg: 0.3333 },
-      { data: global.GATE_GA_TS_2027_DATA, pkgSlug: 'gate-ga-2027', defaultDur: 25, defaultMax: 15, defaultPos: 1, defaultNeg: 0.3333 }
+      { data: global.GATE_GA_TS_2027_DATA, pkgSlug: 'gate-ga-2027', defaultDur: 25, defaultMax: 15, defaultPos: 1, defaultNeg: 0.3333 },
+      { data: global.CSIR_GA_TS_2027_DATA, pkgSlug: 'csir-net-ga-dec-2026', defaultDur: 30, defaultMax: 40, defaultPos: 2, defaultNeg: 0.5 }
     ];
     const allQ = readJson(STORAGE_KEYS.questions, {});
     const allK = readJson(STORAGE_KEYS.keys, {});
@@ -1430,7 +1431,9 @@
     const tokens = [];
     let masked = src.replace(/(\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$[^\n$]+?\$)/g, (m) => {
       const idx = tokens.length;
-      tokens.push(m);
+      // Encode < and > as HTML entities inside math delimiters so DOM innerHTML
+      // never parses expressions like \(f<u<2f\) or \(0<x<L\) as HTML tags before KaTeX runs.
+      tokens.push(m.replace(/</g, '&lt;').replace(/>/g, '&gt;'));
       return `@@MATH_${idx}@@`;
     });
 
@@ -1448,14 +1451,23 @@
       const bodyRows = rows.slice(2).map(parseRow);
       const thead = `<thead><tr>${headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead>`;
       const tbody = `<tbody>${bodyRows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
-      return `\n<div class="cuet-table-wrap"><table class="cuet-match-table">${thead}${tbody}</table></div>\n`;
+      return `\n\n<div class="cuet-table-wrap"><table class="cuet-match-table">${thead}${tbody}</table></div>\n\n`;
+    });
+
+    // Convert Markdown bullet lists (- item) into clean semantic unordered lists
+    masked = masked.replace(/(?:^|\n\n)((?:- [^\r\n]+(?:\r?\n|$))+)/g, (_, block) => {
+      const items = block.trim().split(/\r?\n/).map((line) => line.replace(/^- +/, '').trim()).filter(Boolean);
+      if (!items.length) return _;
+      return `\n\n<ul class="pa-math-list">${items.map((it) => `<li>${it}</li>`).join('')}</ul>\n\n`;
     });
 
     masked = masked
-      .replace(/\r?\n\r?\n/g, '</p><p>')
+      .replace(/\r?\n\r?\n+/g, '</p><p>')
       .replace(/\r?\n/g, '<br/>');
 
-    let out = `<p>${masked}</p>`;
+    let out = `<p>${masked}</p>`
+      .replace(/<p>\s*(<div class="cuet-table-wrap">[\s\S]*?<\/div>|<ul class="pa-math-list">[\s\S]*?<\/ul>)\s*<\/p>/g, '$1')
+      .replace(/<p>\s*<\/p>/g, '');
     out = out.replace(/@@MATH_(\d+)@@/g, (_, idxStr) => tokens[Number(idxStr)] || '');
     return out;
   }
