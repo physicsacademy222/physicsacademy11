@@ -134,7 +134,8 @@
       return;
     }
 
-    openCheckoutModal(pkg, user);
+    window.location.href = `mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}`;
+    return;
   }
 
   function openCheckoutModal(pkg, user) {
