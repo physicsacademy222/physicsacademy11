@@ -664,14 +664,28 @@
         if (!entry || !Array.isArray(entry.questions) || entry.questions.length === 0) return;
 
         const existingQ = allQ[testId];
-        if (!Array.isArray(existingQ) || existingQ.length !== entry.questions.length) {
+        const existingK = allK[testId] || {};
+        const firstId = entry.questions[0] && entry.questions[0].id;
+        const needsReseed = !Array.isArray(existingQ) || existingQ.length !== entry.questions.length || (firstId && typeof existingK[firstId] === 'string') || (existingQ[0] && !existingQ[0].question);
+        if (needsReseed) {
           const cleanQs = [];
           const keyMap = {};
+          const letters = ['A', 'B', 'C', 'D'];
           entry.questions.forEach((q) => {
             const { correctOption, ...rest } = q;
+            rest.question = q.question || q.questionText || '';
+            rest.number = q.number !== undefined ? q.number : q.questionNumber;
             cleanQs.push(rest);
             if (correctOption !== undefined && correctOption !== null) {
-              keyMap[q.id] = correctOption;
+              if (q.type === 'NAT') {
+                keyMap[q.id] = { correctAnswer: String(correctOption) };
+              } else if (q.type === 'MSQ' && Array.isArray(correctOption)) {
+                keyMap[q.id] = { correctIndices: correctOption.map((l) => letters.indexOf(String(l).toUpperCase())).filter((i) => i >= 0) };
+              } else if (typeof correctOption === 'string') {
+                keyMap[q.id] = { correctIndex: letters.indexOf(correctOption.trim().toUpperCase()) };
+              } else {
+                keyMap[q.id] = correctOption;
+              }
             }
           });
           allQ[testId] = cleanQs;
