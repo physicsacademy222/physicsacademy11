@@ -181,6 +181,19 @@
     .option-btn { display: flex; align-items: center !important; gap: 12px; text-align: left !important; min-height: 48px; padding: 12px 16px; overflow: visible; }
     input.opt-ctrl { width: 17px; height: 17px; accent-color: var(--accent-blue); flex-shrink: 0; cursor: pointer; margin: 0; }
     .sol-nat-box { display: flex; gap: 14px; flex-wrap: wrap; padding: 10px 12px; border-radius: 6px; border: 1px solid #E2E8F0; background: #FFFFFF; font-size: 0.9rem; color: #1E293B; }
+    .q-text-jam, #activeQText.q-text-jam { text-align: justify !important; text-justify: inter-word; line-height: 1.82; max-width: 100%; overflow-x: hidden; overflow-wrap: break-word; }
+    .q-text-jam p { margin: 0 0 12px 0; }
+    .q-text-jam p:last-child { margin-bottom: 0; }
+    .q-text-jam .pa-math-list { margin: 8px 0 12px 0; padding-left: 22px; text-align: left; list-style-type: disc; display: flex; flex-direction: column; gap: 6px; }
+    .q-text .katex-display, #activeQText .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 8px 4px; margin: 12px 0; text-align: center !important; text-align-last: center !important; }
+    .opt-content { min-width: 0; overflow-x: auto; overflow-y: hidden; word-break: break-word; flex: 1; text-align: left !important; line-height: 1.6; }
+    .opt-content p { margin: 0; }
+    .option-btn { width: 100%; box-sizing: border-box; min-height: 50px; padding: 12px 16px; }
+    @media (max-width: 768px) {
+      .q-text-jam, #activeQText.q-text-jam { text-align: left !important; font-size: 0.96rem; line-height: 1.75; }
+      .q-text .katex-display, #activeQText .katex-display { font-size: 0.95em; }
+      .option-btn { padding: 11px 12px; min-height: 46px; gap: 10px; }
+    }
 
     /* ── GATE 2027 Typography, Hanging Indent Options & NAT Unit Badge ── */
     .options-list.is-hidden-nat, #activeOptionsContainer.is-hidden-nat {
@@ -660,7 +673,7 @@
     @media (max-width: 640px) {
       .section-tabs, .exam-section-tabs { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; overflow-x: visible !important; }
       .section-tab { flex: 1 1 auto !important; min-width: 120px !important; text-align: center !important; white-space: normal !important; }
-      .q-text-set, .q-text { text-align: left !important; overflow-wrap: break-word !important; }
+      .q-text-set, .q-text-jam, #activeQText.q-text-jam, .q-text { text-align: left !important; overflow-wrap: break-word !important; }
     }  </style>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script src="js/platform-config.js"></script>
@@ -1546,18 +1559,18 @@
   <script src="js/set-physics-2027.js"></script>
   <script src="js/set2027-manager.js"></script>
   <script src="js/platform-config.js"></script>
-  <script src="js/test-series-manager.js"></script>
-  <script src="js/test-series-ui.js"></script>
+  <script src="js/test-series-manager.js?v=4"></script>
+  <script src="js/test-series-ui.js?v=3"></script>
   <script src="js/gate-ga-mock-tests.js?v=20"></script>
   <script src="js/csir-ga-mock-tests.js?v=2"></script>
   <script src="js/tifr-physics-mock-tests.js?v=3"></script>
   <script src="js/jest-physics-mock-tests.js?v=2"></script>
-  <script src="js/iit-jam-physics-mock-tests.js?v=2"></script>
+  <script src="js/iit-jam-physics-mock-tests.js?v=4"></script>
   <script src="js/tifr-physics-ts-2027.js?v=3"></script>
   <script src="js/iit-jam-physics-ts-2027.js?v=2"></script>
   <script src="js/gate-ga-ts-2027.js?v=1"></script>
-  <script src="js/mock-test-manager.js?v=2"></script>
-  <script src="js/mock-test-ui.js"></script>
+  <script src="js/mock-test-manager.js?v=4"></script>
+  <script src="js/mock-test-ui.js?v=4"></script>
   <script src="js/calculator.js"></script>
   <script src="js/app.js"></script>
   <script>
@@ -1739,10 +1752,17 @@
       return true;
     }
 
-    function startTestSeriesAttempt(slotId, isResume, slotKind = 'test-series') {
+    async function startTestSeriesAttempt(slotId, isResume, slotKind = 'test-series') {
       const isMt = slotKind === 'mock-test';
       const mgr = isMt ? window.MockTestManager : window.TestSeriesManager;
       if (!mgr) return false;
+      if (isMt && typeof mgr.ensureSlotLoaded === 'function') {
+        try {
+          await mgr.ensureSlotLoaded(slotId);
+        } catch (err) {
+          console.error('Mock test JSON load failed:', err);
+        }
+      }
       const slot = mgr.getSlotById(slotId);
       const pkg = slot ? mgr.getPackageBySlug(slot.packageSlug) : null;
       if (!slot || !pkg) {
@@ -1756,7 +1776,7 @@
       if (btnProceedEl) { btnProceedEl.disabled = false; btnProceedEl.style.opacity = '1'; }
 
       const user = mgr.getCurrentUser();
-      const enrolled = user ? mgr.isUserEnrolled(pkg.slug, user.email) : false;
+      const enrolled = isMt ? mgr.isUserEnrolled(pkg.slug, user ? user.email : '') : (user ? mgr.isUserEnrolled(pkg.slug, user.email) : false);
       const questions = isMt ? mgr.getStudentMockQuestions(slotId) : mgr.getStudentTestQuestions(slotId);
       const userAttempts = user ? mgr.getSlotAttempts(slotId, user.email) : [];
       const limitReached = Number(slot.attemptLimit) > 0 && userAttempts.length >= Number(slot.attemptLimit);
@@ -1789,20 +1809,27 @@
       document.getElementById('instDuration').textContent = examDurationMin + ' Minutes';
       document.getElementById('instMarks').textContent = maxExamMarks > 0 ? (maxExamMarks + ' Marks') : 'Pending Questions';
 
+      const isJamPkg = pkg.slug === 'iit-jam-physics-mock-2027';
       const instSchemeEl = document.getElementById('instMarkingScheme');
       if (instSchemeEl) {
         instSchemeEl.style.display = 'block';
-        const secListHtml = (slot.sections || []).map((sec) => {
-          const capNote = Number(sec.maxAttemptableQuestions) > 0 ? ` &middot; Max Attemptable: ${sec.maxAttemptableQuestions}` : '';
-          return `<li><strong>${mgr.escapeHtml(sec.name)}:</strong> +${sec.positiveMarks} mark(s) correct &middot; &minus;${sec.negativeMarks} wrong &middot; 0 unanswered${capNote}</li>`;
-        }).join('');
+        const secListHtml = isJamPkg
+          ? `
+            <li><strong>Section A – MCQ (30 Questions &middot; 50 Marks):</strong> Q1–Q10 carry +1 mark (&minus;1/3 wrong); Q11–Q30 carry +2 marks (&minus;2/3 wrong); 0 unanswered.</li>
+            <li><strong>Section B – MSQ (10 Questions &middot; 20 Marks):</strong> Q31–Q40 carry +2 marks (all correct options only); 0 wrong or partial; 0 unanswered.</li>
+            <li><strong>Section C – NAT (20 Questions &middot; 30 Marks):</strong> Q41–Q50 carry +1 mark; Q51–Q60 carry +2 marks; 0 negative marking.</li>
+          `
+          : (slot.sections || []).map((sec) => {
+              const capNote = Number(sec.maxAttemptableQuestions) > 0 ? ` &middot; Max Attemptable: ${sec.maxAttemptableQuestions}` : '';
+              return `<li><strong>${mgr.escapeHtml(sec.name)}:</strong> +${sec.positiveMarks} mark(s) correct &middot; &minus;${sec.negativeMarks} wrong &middot; 0 unanswered${capNote}</li>`;
+            }).join('');
         instSchemeEl.innerHTML = `
           <div style="font-weight:700; color:#1D4ED8; margin-bottom:8px;">${isMt ? 'Mock Test' : 'Test Series'} Configuration (${totalQuestionsCount} Questions &middot; ${maxExamMarks} Marks):</div>
           <ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:4px; font-size:0.88rem; color:var(--text-primary);">
             ${secListHtml || `<li><strong>Marking Rule:</strong> +${slot.positiveMarks} correct, &minus;${slot.negativeMarks} incorrect, 0 unanswered.</li>`}
-            <li><strong>Question Formats Supported:</strong> MCQ (single-correct radio), MSQ (exact set match, checkbox), NAT (numerical with unit display).</li>
+            <li><strong>Question Formats Supported:</strong> MCQ (single-correct radio), MSQ (exact set match, checkbox), NAT (numerical input).</li>
             <li><strong>Attempt Limit:</strong> ${Number(slot.attemptLimit) > 0 ? `${userAttempts.length} of ${slot.attemptLimit} attempts used` : 'Unlimited'} &middot; <strong>Validity:</strong> ${mgr.escapeHtml(pkg.validity)}</li>
-            <li><strong>Answer Confidentiality:</strong> Correct answers and stepwise mathematical solutions remain hidden until submission.</li>
+            <li><strong>Answer Confidentiality:</strong> ${isJamPkg ? 'Answer keys remain securely on the server and are never revealed during or after submission. Only your scorecard and performance metrics are displayed.' : 'Correct answers and stepwise mathematical solutions remain hidden until submission.'}</li>
           </ul>
           ${slot.instructions ? `<div style="margin-top:10px; padding:10px 12px; border-radius:8px; background:rgba(37,99,235,0.06); font-size:0.86rem;">${mgr.formatMathHtml(slot.instructions)}</div>` : ''}`;
         mgr.renderMathInContainer(instSchemeEl);
@@ -1853,16 +1880,16 @@
         document.getElementById('instructionView').style.display = 'block';
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-      return isPublished && user && enrolled && !limitReached;
+      return isPublished && (isMt ? true : Boolean(user)) && enrolled && !limitReached;
     }
 
-    function restoreLiveTsSession(slotId, slotKind = 'test-series') {
+    async function restoreLiveTsSession(slotId, slotKind = 'test-series') {
       const isMt = slotKind === 'mock-test';
       const prefix = isMt ? 'pa_mt_live_' : 'pa_ts_live_';
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem(prefix + slotId) || 'null'); } catch (e) {}
       if (!saved || saved.slotId !== slotId) return false;
-      const canRun = startTestSeriesAttempt(slotId, true, slotKind);
+      const canRun = await startTestSeriesAttempt(slotId, true, slotKind);
       if (!canRun) {
         clearLiveTsState(slotId, slotKind);
         return false;
@@ -2574,10 +2601,15 @@
       const safeNeg = Number.isFinite(negM) ? negM : 0;
       document.getElementById('activeQMarks').textContent = qData.marksDisplay || ('+' + safePos.toFixed(2) + ' / -' + safeNeg.toFixed(2));
 
+      const isJam = Boolean(
+        (activeTsContext && activeTsContext.pkg && activeTsContext.pkg.slug === 'iit-jam-physics-mock-2027') ||
+        (currentPaperKey && currentPaperKey.indexOf('iit-jam') >= 0)
+      );
       const qTextEl = document.getElementById('activeQText');
       qTextEl.classList.toggle('q-text-gate', isGate);
       qTextEl.classList.toggle('q-text-cuet', isCuet);
       qTextEl.classList.toggle('q-text-set', isSet);
+      qTextEl.classList.toggle('q-text-jam', isJam);
       const rawQText = qData.question || qData.questionText || qData.q || '';
       if (activeTsContext && window.TestSeriesManager) {
         qTextEl.innerHTML = TestSeriesManager.formatMathHtml(rawQText);
@@ -3050,8 +3082,8 @@
       return Math.abs(uVal - expVal) <= tol;
     }
 
-    function finishAndShowResult() {
-      clearInterval(examInterval);
+    async function finishAndShowResult() {
+      if (window.__submittingTsExam) return;
       if (activeTsContext) {
         const isMt = activeTsContext.kind === 'mock-test';
         const mgr = isMt ? window.MockTestManager : window.TestSeriesManager;
@@ -3059,18 +3091,41 @@
         if (!mgr || !ui) return;
         flushTsQuestionTime();
         const { pkg, slot, questionTimesSec, startedAtMs } = activeTsContext;
-        clearLiveTsState(slot.id, activeTsContext.kind);
         const totalTimeSec = Math.max(1, Math.round((Date.now() - (startedAtMs || Date.now())) / 1000));
-        const keysMap = isMt ? mgr.resolveMockKeysAfterSubmit(slot.id) : mgr.resolveTestKeysAfterSubmit(slot.id);
-        const attempt = isMt
-          ? mgr.evaluateAndSaveMockAttempt({
-              pkg, slot, questions: activeQuestionsList, keysMap, responses: studentResponses,
-              questionTimesSec, totalTimeSec, user: mgr.getCurrentUser()
-            })
-          : mgr.evaluateAndSaveAttempt({
-              pkg, slot, questions: activeQuestionsList, keysMap, responses: studentResponses,
+        const useServerJam = isMt && ((mgr.isJamMockSlot && mgr.isJamMockSlot(slot.id)) || pkg.slug === 'iit-jam-physics-mock-2027');
+
+        let attempt;
+        if (useServerJam) {
+          window.__submittingTsExam = true;
+          try {
+            attempt = await mgr.submitJamMockAttemptOnServer({
+              pkg, slot, responses: studentResponses,
               questionTimesSec, totalTimeSec, user: mgr.getCurrentUser()
             });
+          } catch (err) {
+            window.__submittingTsExam = false;
+            window.__examAutoSubmitted = false;
+            if (typeof showToast === 'function') showToast(err.message || 'Server grading error. Please try submitting again.', 'error');
+            else alert(err.message || 'Could not grade IIT JAM mock test on server. Please retry.');
+            return;
+          }
+          window.__submittingTsExam = false;
+          clearInterval(examInterval);
+          clearLiveTsState(slot.id, activeTsContext.kind);
+        } else {
+          clearInterval(examInterval);
+          clearLiveTsState(slot.id, activeTsContext.kind);
+          const keysMap = isMt ? mgr.resolveMockKeysAfterSubmit(slot.id) : mgr.resolveTestKeysAfterSubmit(slot.id);
+          attempt = isMt
+            ? mgr.evaluateAndSaveMockAttempt({
+                pkg, slot, questions: activeQuestionsList, keysMap, responses: studentResponses,
+                questionTimesSec, totalTimeSec, user: mgr.getCurrentUser()
+              })
+            : mgr.evaluateAndSaveAttempt({
+                pkg, slot, questions: activeQuestionsList, keysMap, responses: studentResponses,
+                questionTimesSec, totalTimeSec, user: mgr.getCurrentUser()
+              });
+        }
 
         document.getElementById('cbtInterface').style.display = 'none';
         document.getElementById('resultModal').style.display = 'flex';
@@ -3112,10 +3167,15 @@
             (isMt ? ui.renderMockAnalyticsHtml(attempt, mgr.getUserAttempts()) : ui.renderAnalyticsDashboardHtml(attempt, mgr.getUserAttempts()));
         }
         if (tsSolPanel) {
-          tsSolPanel.style.display = 'block';
-          tsSolPanel.innerHTML = '<h4 style="font-size:1.05rem; margin:16px 0 12px;">Detailed Solution Review (Answers Unlocked Post-Submission)</h4>' +
-            (isMt ? ui.renderMockSolutionReviewHtml(attempt, 'mtPostSubmitSolReview') : ui.renderSolutionReviewHtml(attempt, 'tsPostSubmitSolReview'));
-          mgr.renderMathInContainer(tsSolPanel);
+          if (attempt.hideAnswers || pkg.slug === 'iit-jam-physics-mock-2027') {
+            tsSolPanel.style.display = 'block';
+            tsSolPanel.innerHTML = '<div style="margin-top:16px; padding:14px 16px; border-radius:10px; background:#F8FAFC; border:1px solid #CBD5E1; color:#334155; font-size:0.9rem;"><strong>Answer Key Confidentiality:</strong> Correct answers and solutions remain locked server-side for IIT JAM Physics 2027 Mock Tests. Review your scorecard and topic/section performance metrics above.</div>';
+          } else {
+            tsSolPanel.style.display = 'block';
+            tsSolPanel.innerHTML = '<h4 style="font-size:1.05rem; margin:16px 0 12px;">Detailed Solution Review (Answers Unlocked Post-Submission)</h4>' +
+              (isMt ? ui.renderMockSolutionReviewHtml(attempt, 'mtPostSubmitSolReview') : ui.renderSolutionReviewHtml(attempt, 'tsPostSubmitSolReview'));
+            mgr.renderMathInContainer(tsSolPanel);
+          }
         }
         if (backBtn) {
           backBtn.style.display = 'inline-flex';
@@ -3124,6 +3184,7 @@
         }
         return attempt;
       }
+      clearInterval(examInterval);
 
       const liveMgr = getLiveAttemptManager();
       if (liveMgr) {
@@ -3497,7 +3558,8 @@
       const jestRevFilters = document.getElementById('jestReviewFilters');
       const jestRevList = document.getElementById('jestReviewList');
       if (jestRevSec && jestRevFilters && jestRevList) {
-        if (false && (isJest || isJam || isGate || isCuet || isSet)) {
+        const isJamMockTest = Boolean(activeTsContext && activeTsContext.kind === 'mock-test' && isJam);
+        if (isJamMockTest) {
           jestRevSec.style.display = 'block';
           if (jestRevTitle) {
             jestRevTitle.textContent = isSet
@@ -3697,7 +3759,7 @@
     }
 
     // Auto-initialize if opened with tsSlot, paper query parameter, or active attempt
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
       refreshGateCardUI();
       refreshSetCardUI();
       const urlParams = new URLSearchParams(window.location.search);
@@ -3708,23 +3770,23 @@
       if (mtSlot) {
         let hasLiveMt = false;
         try { hasLiveMt = Boolean(localStorage.getItem('pa_mt_live_' + mtSlot)); } catch (e) {}
-        if (hasLiveMt && restoreLiveTsSession(mtSlot, 'mock-test')) return;
-        startTestSeriesAttempt(mtSlot, false, 'mock-test');
+        if (hasLiveMt && await restoreLiveTsSession(mtSlot, 'mock-test')) return;
+        await startTestSeriesAttempt(mtSlot, false, 'mock-test');
         return;
       }
       if (tsSlot) {
         let hasLive = false;
         try { hasLive = Boolean(localStorage.getItem('pa_ts_live_' + tsSlot)); } catch (e) {}
-        if (hasLive && restoreLiveTsSession(tsSlot, 'test-series')) return;
-        startTestSeriesAttempt(tsSlot, false, 'test-series');
+        if (hasLive && await restoreLiveTsSession(tsSlot, 'test-series')) return;
+        await startTestSeriesAttempt(tsSlot, false, 'test-series');
         return;
       }
       if (!paper) {
         try {
           const activeMt = localStorage.getItem('pa_active_mt_slot');
-          if (activeMt && restoreLiveTsSession(activeMt, 'mock-test')) return;
+          if (activeMt && await restoreLiveTsSession(activeMt, 'mock-test')) return;
           const activeTs = localStorage.getItem('pa_active_ts_slot');
-          if (activeTs && restoreLiveTsSession(activeTs, 'test-series')) return;
+          if (activeTs && await restoreLiveTsSession(activeTs, 'test-series')) return;
         } catch (e) {}
       }
 
