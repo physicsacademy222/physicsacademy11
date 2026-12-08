@@ -19,6 +19,39 @@
     liveAttemptPrefix: 'pa_mt_live_'
   };
 
+  const JAM_PKG_SLUG = 'iit-jam-physics-mock-2027';
+  const jamMemoryState = {
+    manifestLoaded: false,
+    manifestPromise: null,
+    slotsMeta: {},
+    questionsBySlot: {},
+    slotPromises: {}
+  };
+
+  function isJamMockSlot(slotId) {
+    return String(slotId || '').startsWith(JAM_PKG_SLUG + '__');
+  }
+
+  // Purge any previously cached IIT JAM questions or keys from localStorage
+  function scrubLegacyJamStorage() {
+    try {
+      [STORAGE_KEYS.questions, STORAGE_KEYS.keys].forEach((k) => {
+        const raw = localStorage.getItem(k);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return;
+        let touched = false;
+        Object.keys(parsed).forEach((slotKey) => {
+          if (isJamMockSlot(slotKey)) {
+            delete parsed[slotKey];
+            touched = true;
+          }
+        });
+        if (touched) localStorage.setItem(k, JSON.stringify(parsed));
+      });
+    } catch (e) {}
+  }
+
   const COMMON_MOCK_FEATURES = [
     'Full-Length Examination Simulation',
     'Real CBT-Based Examination Experience',
@@ -516,7 +549,94 @@
     });
     if (dirty) writeJson(STORAGE_KEYS.slots, stored);
     seedPreloadedMockTests(stored);
+    applyJamManifestToSlots(stored);
     return stored;
+  }
+
+  function applyJamManifestToSlots(slotsMap) {
+    const jamSlots = slotsMap[JAM_PKG_SLUG];
+    if (!Array.isArray(jamSlots) || jamSlots.length === 0) return false;
+    let updated = false;
+    for (let i = 0; i < jamSlots.length; i++) {
+      const s = jamSlots[i];
+      const meta = jamMemoryState.slotsMeta[s.id];
+      const targetTitle = meta ? meta.title : `Mock Test ${String(s.slotNumber || i + 1).padStart(2, '0')}`;
+      const targetDur = meta ? Number(meta.durationMinutes || 180) : 180;
+      const targetMax = meta ? Number(meta.maxMarks || 100) : 100;
+      const targetSecs = meta && Array.isArray(meta.sections) ? clone(meta.sections) : [
+        { name: 'Section A – MCQ', questionCount: 30, attemptLimit: 30, maxMarks: 50 },
+        { name: 'Section B – MSQ', questionCount: 10, attemptLimit: 10, maxMarks: 20 },
+        { name: 'Section C – NAT', questionCount: 20, attemptLimit: 20, maxMarks: 30 }
+      ];
+      if (s.status !== 'published' || Number(s.maxMarks) !== targetMax || Number(s.durationMinutes) !== targetDur || s.title !== targetTitle || !s.file) {
+        jamSlots[i] = Object.assign({}, s, {
+          title: targetTitle,
+          durationMinutes: targetDur,
+          maxMarks: targetMax,
+          positiveMarks: meta && meta.positiveMarks !== undefined ? meta.positiveMarks : 1,
+          negativeMarks: meta && meta.negativeMarks !== undefined ? meta.negativeMarks : 0.3333,
+          sections: targetSecs,
+          status: (meta && meta.status) || 'published',
+          publishedAt: (meta && meta.publishedAt) || s.publishedAt || '2026-12-08',
+          questionCount: meta ? Number(meta.questionCount || 60) : 60,
+          file: (meta && meta.file) || `data/iit-jam-physics-mock-${String(s.slotNumber || i + 1).padStart(2, '0')}.json`
+        });
+        updated = true;
+      }
+    }
+    if (updated) writeJson(STORAGE_KEYS.slots, slotsMap);
+    return updated;
+  }
+
+  async function ensureJamMockTestsLoaded() {
+    if (jamMemoryState.manifestLoaded) return jamMemoryState.slotsMeta;
+    if (jamMemoryState.manifestPromise) return jamMemoryState.manifestPromise;
+    jamMemoryState.manifestPromise = (async () => {
+      try {
+        const res = await fetch('data/iit-jam-physics-mock-2027.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('Failed to load IIT JAM manifest');
+        const doc = await res.json();
+        const tests = Array.isArray(doc && doc.tests) ? doc.tests : [];
+        tests.forEach((t) => {
+          if (t && t.slotId) jamMemoryState.slotsMeta[t.slotId] = t;
+        });
+        jamMemoryState.manifestLoaded = true;
+        const stored = readJson(STORAGE_KEYS.slots, {});
+        if (stored[JAM_PKG_SLUG]) applyJamManifestToSlots(stored);
+      } catch (e) {
+        console.warn('Could not load IIT JAM manifest JSON:', e);
+      } finally {
+        jamMemoryState.manifestPromise = null;
+      }
+      return jamMemoryState.slotsMeta;
+    })();
+    return jamMemoryState.manifestPromise;
+  }
+
+  async function ensureSlotLoaded(slotId) {
+    if (!isJamMockSlot(slotId)) return getStudentMockQuestions(slotId);
+    if (Array.isArray(jamMemoryState.questionsBySlot[slotId]) && jamMemoryState.questionsBySlot[slotId].length > 0) {
+      return getStudentMockQuestions(slotId);
+    }
+    if (jamMemoryState.slotPromises[slotId]) return jamMemoryState.slotPromises[slotId];
+    jamMemoryState.slotPromises[slotId] = (async () => {
+      await ensureJamMockTestsLoaded();
+      const meta = jamMemoryState.slotsMeta[slotId];
+      const match = String(slotId).match(/mock-(\d+)$/);
+      const pad = match ? match[1].padStart(2, '0') : '01';
+      const fileUrl = (meta && meta.file) ? meta.file : `data/iit-jam-physics-mock-${pad}.json`;
+      const res = await fetch(fileUrl, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`Failed to fetch mock test JSON (${res.status})`);
+      const doc = await res.json();
+      const qs = Array.isArray(doc && doc.questions) ? doc.questions.map(stripKeyFields) : [];
+      jamMemoryState.questionsBySlot[slotId] = qs;
+      return getStudentMockQuestions(slotId);
+    })();
+    try {
+      return await jamMemoryState.slotPromises[slotId];
+    } finally {
+      delete jamMemoryState.slotPromises[slotId];
+    }
   }
 
   function seedPreloadedMockTests(slotsMap) {
@@ -524,8 +644,7 @@
       { data: global.GATE_GA_MOCK_TESTS_DATA, pkgSlug: 'gate-ga-mock-2027', defaultDur: 25, defaultMax: 15, defaultPos: 1, defaultNeg: 0.3333 },
       { data: global.CSIR_GA_MOCK_TESTS_DATA, pkgSlug: 'csir-net-ga-mock-dec-2026', defaultDur: 30, defaultMax: 40, defaultPos: 2, defaultNeg: 0.5 },
       { data: global.TIFR_PHYSICS_MOCK_TESTS_DATA, pkgSlug: 'tifr-physics-mock-2027', defaultDur: 180, defaultMax: 150, defaultPos: 3, defaultNeg: 1 },
-      { data: global.JEST_PHYSICS_MOCK_TESTS_DATA, pkgSlug: 'jest-physics-mock-2027', defaultDur: 180, defaultMax: 100, defaultPos: 1, defaultNeg: 0.3333 },
-      { data: global.IIT_JAM_PHYSICS_MOCK_TESTS_DATA, pkgSlug: 'iit-jam-physics-mock-2027', defaultDur: 180, defaultMax: 100, defaultPos: 1, defaultNeg: 0.3333 }
+      { data: global.JEST_PHYSICS_MOCK_TESTS_DATA, pkgSlug: 'jest-physics-mock-2027', defaultDur: 180, defaultMax: 100, defaultPos: 1, defaultNeg: 0.3333 }
     ];
     const allQ = readJson(STORAGE_KEYS.questions, {});
     const allK = readJson(STORAGE_KEYS.keys, {});
@@ -641,6 +760,13 @@
   }
 
   function getSlotQuestionCount(slotId) {
+    if (isJamMockSlot(slotId)) {
+      if (Array.isArray(jamMemoryState.questionsBySlot[slotId]) && jamMemoryState.questionsBySlot[slotId].length > 0) {
+        return jamMemoryState.questionsBySlot[slotId].length;
+      }
+      const meta = jamMemoryState.slotsMeta[slotId];
+      return meta ? Number(meta.questionCount || 60) : 60;
+    }
     const qMap = readJson(STORAGE_KEYS.questions, {});
     return Array.isArray(qMap[slotId]) ? qMap[slotId].length : 0;
   }
@@ -676,6 +802,8 @@
     delete copy.correctIndex;
     delete copy.correctIndices;
     delete copy.correctAnswer;
+    delete copy.correctOption;
+    delete copy.integerOnly;
     delete copy.tolerance;
     delete copy.rangeMin;
     delete copy.rangeMax;
@@ -687,11 +815,18 @@
   }
 
   function getStudentMockQuestions(slotId) {
+    if (isJamMockSlot(slotId)) {
+      const qs = jamMemoryState.questionsBySlot[slotId];
+      return (Array.isArray(qs) ? qs : []).map(stripKeyFields);
+    }
     const allQ = readJson(STORAGE_KEYS.questions, {});
     return (Array.isArray(allQ[slotId]) ? allQ[slotId] : []).map(stripKeyFields);
   }
 
   function getAdminSlotQuestionsWithKeys(slotId) {
+    if (isJamMockSlot(slotId)) {
+      return getStudentMockQuestions(slotId);
+    }
     const allQ = readJson(STORAGE_KEYS.questions, {});
     const allK = readJson(STORAGE_KEYS.keys, {});
     const list = Array.isArray(allQ[slotId]) ? allQ[slotId] : [];
@@ -768,6 +903,7 @@
   }
 
   function resolveMockKeysAfterSubmit(slotId) {
+    if (isJamMockSlot(slotId)) return {};
     const allK = readJson(STORAGE_KEYS.keys, {});
     return clone(allK[slotId] || {});
   }
@@ -875,6 +1011,7 @@
   }
 
   async function syncEnrollmentsFromServer() {
+    await ensureJamMockTestsLoaded();
     const cfg = global.PA_PLATFORM_CONFIG || {};
     const diag = typeof global.getGatewayDiagnostics === 'function' ? global.getGatewayDiagnostics() : { isPaymentConfigured: false };
     const user = getCurrentUser();
@@ -916,7 +1053,7 @@
   }
 
   function getUserAttempts(userEmail) {
-    const email = (userEmail || (getCurrentUser() || {}).email || '').toLowerCase();
+    const email = (userEmail !== undefined ? userEmail : ((getCurrentUser() || {}).email || 'guest')).toLowerCase();
     if (!email) return [];
     return loadAttempts().filter((a) => String(a.userEmail || '').toLowerCase() === email);
   }
@@ -1157,6 +1294,10 @@
       perQuestion
     };
 
+    return persistAttemptRecord(attemptRecord, pkg, slot);
+  }
+
+  function persistAttemptRecord(attemptRecord, pkg, slot) {
     const allAttempts = loadAttempts();
     allAttempts.unshift(attemptRecord);
     writeJson(STORAGE_KEYS.attempts, allAttempts.slice(0, 200));
@@ -1173,20 +1314,63 @@
         slotId: slot.id,
         attemptId: attemptRecord.id,
         date: attemptRecord.dateLabel,
-        score: netScore.toFixed(2),
-        maxMarks: maxMarks.toFixed(2),
-        accuracy: accuracy.toFixed(1),
-        attempted,
-        total: totalQuestions,
+        score: Number(attemptRecord.score || 0).toFixed(2),
+        maxMarks: Number(attemptRecord.maxMarks || 0).toFixed(2),
+        accuracy: Number(attemptRecord.accuracy || 0).toFixed(1),
+        attempted: attemptRecord.attempted,
+        total: attemptRecord.totalQuestions,
         timeTaken: Math.max(1, Math.round(attemptRecord.timeTakenSec / 60)),
-        correct,
-        incorrect,
-        unattempted
+        correct: attemptRecord.correct,
+        incorrect: attemptRecord.incorrect,
+        unattempted: attemptRecord.unattempted
       });
       localStorage.setItem(histKey, JSON.stringify(hist.slice(0, 60)));
     } catch (e) {}
 
     return attemptRecord;
+  }
+
+  async function submitJamMockAttemptOnServer({ pkg, slot, responses, questionTimesSec, totalTimeSec, user }) {
+    const cfg = global.PA_PLATFORM_CONFIG || {};
+    const apiBase = (cfg.paymentApiBaseUrl || global.location.origin || '').replace(/\/$/, '');
+    const res = await fetch(`${apiBase}/api/grade-mock-test`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        slotId: slot.id,
+        responses: responses || {},
+        questionTimesSec: questionTimesSec || {},
+        totalTimeSec: Math.max(0, Math.round(Number(totalTimeSec || 0)))
+      })
+    });
+    if (!res.ok) {
+      let msg = `Server grading failed (${res.status})`;
+      try {
+        const errData = await res.json();
+        if (errData && errData.error) msg = errData.error;
+      } catch (e) {}
+      throw new Error(msg);
+    }
+    const graded = await res.json();
+    const activeUser = user || getCurrentUser() || { email: 'guest', name: 'Guest Student' };
+    const existingForSlot = getSlotAttempts(slot.id, activeUser.email);
+    const attemptRecord = Object.assign({
+      id: 'mtatt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      kind: 'mock-test',
+      packageSlug: pkg.slug,
+      packageTitle: pkg.title,
+      examination: pkg.examination,
+      slotId: slot.id,
+      slotNumber: slot.slotNumber,
+      testTitle: `${pkg.title} – ${slot.title}`,
+      userEmail: String(activeUser.email || '').toLowerCase(),
+      userName: activeUser.name || 'Student',
+      attemptNumber: existingForSlot.length + 1,
+      submittedAt: new Date().toISOString(),
+      dateLabel: new Date().toLocaleDateString('en-IN'),
+      hideAnswers: true
+    }, graded);
+    return persistAttemptRecord(attemptRecord, pkg, slot);
   }
 
   function getOverviewStatistics() {
@@ -1250,10 +1434,16 @@
     };
   }
 
+  scrubLegacyJamStorage();
+
   global.MockTestManager = {
     STORAGE_KEYS,
     COMMON_MOCK_FEATURES,
     DEFAULT_MOCK_PACKAGES,
+    isJamMockSlot,
+    ensureJamMockTestsLoaded,
+    ensureSlotLoaded,
+    submitJamMockAttemptOnServer,
     escapeHtml,
     sanitizeAssetUrl,
     formatMathHtml,
