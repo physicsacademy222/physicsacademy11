@@ -1175,16 +1175,26 @@
       let correctDisplay = '—';
       if (q.type === 'NAT') {
         selectedDisplay = g.attempted ? String(resp).trim() : 'Not Answered';
+        const natVal = qKey.correctAnswer !== undefined ? qKey.correctAnswer : (q.answer !== undefined ? q.answer : (q.correctOption !== undefined ? q.correctOption : '—'));
         correctDisplay = Number.isFinite(Number(qKey.rangeMin)) && Number.isFinite(Number(qKey.rangeMax))
-          ? `${qKey.rangeMin} to ${qKey.rangeMax}` : String(qKey.correctAnswer !== undefined ? qKey.correctAnswer : '—');
+          ? `${qKey.rangeMin} to ${qKey.rangeMax}` : String(natVal);
       } else if (q.type === 'MSQ') {
         const sArr = Array.isArray(resp) ? [...resp].sort((a, b) => a - b) : [];
-        const cArr = Array.isArray(qKey.correctIndices) ? [...qKey.correctIndices].sort((a, b) => a - b) : [];
+        const cArr = Array.isArray(qKey.correctIndices) && qKey.correctIndices.length
+          ? [...qKey.correctIndices].map(Number).filter((i) => i >= 0 && i < letters.length).sort((a, b) => a - b)
+          : (Array.isArray(q.correctOption) ? q.correctOption.map((l) => letters.indexOf(String(l).toUpperCase())).filter((i) => i >= 0).sort((a, b) => a - b) : []);
         selectedDisplay = sArr.length ? sArr.map((i) => `(${letters[i]})`).join(', ') : 'Not Answered';
         correctDisplay = cArr.length ? cArr.map((i) => `(${letters[i]})`).join(', ') : '—';
       } else {
         selectedDisplay = g.attempted ? `(${letters[Number(resp)]})` : 'Not Answered';
-        correctDisplay = Number.isInteger(Number(qKey.correctIndex)) ? `(${letters[Number(qKey.correctIndex)]})` : '—';
+        const cIdx = Number(qKey.correctIndex);
+        if (Number.isInteger(cIdx) && cIdx >= 0 && cIdx < letters.length) {
+          correctDisplay = `(${letters[cIdx]})`;
+        } else if (typeof q.correctOption === 'string' && q.correctOption.trim()) {
+          correctDisplay = `(${q.correctOption.trim().toUpperCase()})`;
+        } else {
+          correctDisplay = '—';
+        }
       }
 
       perQuestion.push({
