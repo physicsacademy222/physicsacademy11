@@ -3166,7 +3166,7 @@
             (isMt ? ui.renderMockAnalyticsHtml(attempt, mgr.getUserAttempts()) : ui.renderAnalyticsDashboardHtml(attempt, mgr.getUserAttempts()));
         }
         if (tsSolPanel) {
-          if (attempt.hideAnswers || pkg.slug === 'iit-jam-physics-mock-2027') {
+          if (attempt.hideAnswers && pkg.slug !== 'iit-jam-physics-mock-2027') {
             tsSolPanel.style.display = 'block';
             tsSolPanel.innerHTML = '<div style="margin-top:16px; padding:14px 16px; border-radius:10px; background:#F8FAFC; border:1px solid #CBD5E1; color:#334155; font-size:0.9rem;"><strong>Answer Key Confidentiality:</strong> Correct answers and solutions remain locked server-side for IIT JAM Physics 2027 Mock Tests. Review your scorecard and topic/section performance metrics above.</div>';
           } else {
