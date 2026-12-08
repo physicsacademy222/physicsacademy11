@@ -1831,19 +1831,6 @@
           instEmptyEl.innerHTML = `<strong>${slot.status === 'scheduled' ? 'Scheduled' : 'Coming Soon'}:</strong> No questions have been published for <strong>${mgr.escapeHtml(slot.title)}</strong> yet. <a href="${detailHref}" style="font-weight:700; text-decoration:underline; color:#92400E;">Return to Package Schedule</a>.`;
         }
         if (btnProceedEl) { btnProceedEl.disabled = true; btnProceedEl.style.opacity = '0.5'; }
-      } else if (!user) {
-        const authTarget = `online-exam.html?${isMt ? 'mtSlot' : 'tsSlot'}=${encodeURIComponent(slotId)}`;
-        if (instEmptyEl) {
-          instEmptyEl.style.display = 'block';
-          instEmptyEl.innerHTML = `<strong>Authentication Required:</strong> Please log in and verify enrollment in <strong>${mgr.escapeHtml(pkg.title)}</strong> before attempting. <a href="${mgr.buildAuthRedirectUrl(authTarget)}" style="font-weight:700; text-decoration:underline; color:#92400E;">Sign In &rarr;</a>`;
-        }
-        if (btnProceedEl) { btnProceedEl.disabled = true; btnProceedEl.style.opacity = '0.5'; }
-      } else if (!enrolled) {
-        if (instEmptyEl) {
-          instEmptyEl.style.display = 'block';
-          instEmptyEl.innerHTML = `<strong>Enrollment Required (₹${pkg.priceInr}):</strong> Only verified enrolled students can unlock <strong>${mgr.escapeHtml(pkg.title)}</strong>. <a href="${detailHref}&enroll=1" style="font-weight:700; text-decoration:underline; color:#92400E;">Enroll in Package (&ndash; &#8377;${pkg.priceInr}) &rarr;</a>`;
-        }
-        if (btnProceedEl) { btnProceedEl.disabled = true; btnProceedEl.style.opacity = '0.5'; }
       } else if (limitReached) {
         if (instEmptyEl) {
           instEmptyEl.style.display = 'block';
