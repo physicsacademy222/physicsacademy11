@@ -665,27 +665,35 @@
 
         const existingQ = allQ[testId];
         const existingK = allK[testId] || {};
-        const firstId = entry.questions[0] && entry.questions[0].id;
-        const needsReseed = !Array.isArray(existingQ) || existingQ.length !== entry.questions.length || (firstId && typeof existingK[firstId] === 'string') || (existingQ[0] && !existingQ[0].question);
+        const firstQ = entry.questions[0];
+        const firstId = firstQ && (firstQ.id || ('q' + (firstQ.number !== undefined ? firstQ.number : (firstQ.questionNumber !== undefined ? firstQ.questionNumber : 1))));
+        const needsReseed = !Array.isArray(existingQ) || existingQ.length !== entry.questions.length || (firstId && (!existingK[firstId] || typeof existingK[firstId] === 'string')) || (existingQ[0] && (!existingQ[0].question || !existingQ[0].id));
         if (needsReseed) {
           const cleanQs = [];
           const keyMap = {};
           const letters = ['A', 'B', 'C', 'D'];
-          entry.questions.forEach((q) => {
-            const { correctOption, ...rest } = q;
+          entry.questions.forEach((q, idx) => {
+            const { correctOption, correctIndex, correctIndices, correctAnswer, ...rest } = q;
+            rest.number = q.number !== undefined ? q.number : (q.questionNumber !== undefined ? q.questionNumber : (idx + 1));
+            rest.id = q.id || ('q' + rest.number);
             rest.question = q.question || q.questionText || '';
-            rest.number = q.number !== undefined ? q.number : q.questionNumber;
             cleanQs.push(rest);
             if (correctOption !== undefined && correctOption !== null) {
               if (q.type === 'NAT') {
-                keyMap[q.id] = { correctAnswer: String(correctOption) };
+                keyMap[rest.id] = { correctAnswer: String(correctOption) };
               } else if (q.type === 'MSQ' && Array.isArray(correctOption)) {
-                keyMap[q.id] = { correctIndices: correctOption.map((l) => letters.indexOf(String(l).toUpperCase())).filter((i) => i >= 0) };
+                keyMap[rest.id] = { correctIndices: correctOption.map((l) => letters.indexOf(String(l).toUpperCase())).filter((i) => i >= 0) };
               } else if (typeof correctOption === 'string') {
-                keyMap[q.id] = { correctIndex: letters.indexOf(correctOption.trim().toUpperCase()) };
+                keyMap[rest.id] = { correctIndex: letters.indexOf(correctOption.trim().toUpperCase()) };
               } else {
-                keyMap[q.id] = correctOption;
+                keyMap[rest.id] = correctOption;
               }
+            } else if (correctIndex !== undefined && correctIndex !== null) {
+              keyMap[rest.id] = { correctIndex: Number(correctIndex) };
+            } else if (Array.isArray(correctIndices)) {
+              keyMap[rest.id] = { correctIndices: correctIndices };
+            } else if (correctAnswer !== undefined && correctAnswer !== null) {
+              keyMap[rest.id] = { correctAnswer: String(correctAnswer) };
             }
           });
           allQ[testId] = cleanQs;
