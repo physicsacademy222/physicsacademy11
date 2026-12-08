@@ -3095,7 +3095,7 @@
         const useServerJam = isMt && ((mgr.isJamMockSlot && mgr.isJamMockSlot(slot.id)) || pkg.slug === 'iit-jam-physics-mock-2027');
 
         let attempt;
-        if (useServerJam) {
+        if (useServerJam && typeof mgr.submitJamMockAttemptOnServer === 'function') {
           window.__submittingTsExam = true;
           try {
             attempt = await mgr.submitJamMockAttemptOnServer({
@@ -3103,11 +3103,10 @@
               questionTimesSec, totalTimeSec, user: mgr.getCurrentUser()
             });
           } catch (err) {
-            window.__submittingTsExam = false;
-            window.__examAutoSubmitted = false;
-            if (typeof showToast === 'function') showToast(err.message || 'Server grading error. Please try submitting again.', 'error');
-            else alert(err.message || 'Could not grade IIT JAM mock test on server. Please retry.');
-            return;
+            attempt = mgr.evaluateAndSaveAttempt({
+              pkg, slot, responses: studentResponses,
+              questionTimesSec, totalTimeSec, user: mgr.getCurrentUser()
+            });
           }
           window.__submittingTsExam = false;
           clearInterval(examInterval);
