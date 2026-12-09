@@ -745,10 +745,10 @@
     return stored;
   }
 
-  function buildFreeSlice(dataObj, srcPrefix, dstPrefix, labelPrefix) {
+  function buildFreeSlice(dataObj, srcPrefix, dstPrefix, labelPrefix, liveCount) {
     if (!dataObj || typeof dataObj !== 'object') return null;
     const out = {};
-    for (let i = 1; i <= 5; i++) {
+    for (let i = 1; i <= liveCount; i++) {
       const pad = '0' + i;
       const srcKey = srcPrefix + '__test-' + pad;
       const dstKey = dstPrefix + '__test-' + pad;
@@ -768,9 +768,9 @@
       { data: global.GATE_GA_TS_2027_DATA, pkgSlug: 'gate-ga-2027', defaultDur: 25, defaultMax: 15, defaultPos: 1, defaultNeg: 0.3333 },
       { data: global.CSIR_GA_TS_2027_DATA, pkgSlug: 'csir-net-ga-dec-2026', defaultDur: 30, defaultMax: 40, defaultPos: 2, defaultNeg: 0.5 },
       { data: global.CSIR_PHYSICS_TS_2027_DATA, pkgSlug: 'csir-net-physics-dec-2026', defaultDur: 180, defaultMax: 200, defaultPos: 2, defaultNeg: 0.5 },
-      { data: buildFreeSlice(global.CSIR_PHYSICS_TS_2027_DATA, 'csir-net-physics-dec-2026', 'csir-net-physics-free-2027', 'CSIR-NET Physical Science 2027'), pkgSlug: 'csir-net-physics-free-2027', defaultDur: 180, defaultMax: 200, defaultPos: 2, defaultNeg: 0.5 },
-      { data: buildFreeSlice(global.CSIR_GA_TS_2027_DATA, 'csir-net-ga-dec-2026', 'csir-net-ga-free-2027', 'CSIR-NET General Aptitude 2027'), pkgSlug: 'csir-net-ga-free-2027', defaultDur: 30, defaultMax: 40, defaultPos: 2, defaultNeg: 0.5 },
-      { data: buildFreeSlice(global.TIFR_PHYSICS_TS_2027_DATA, 'tifr-physics-2027', 'tifr-physics-free-2027', 'TIFR Physics 2027'), pkgSlug: 'tifr-physics-free-2027', defaultDur: 180, defaultMax: 150, defaultPos: 3, defaultNeg: 1 }
+      { data: buildFreeSlice(global.CSIR_PHYSICS_TS_2027_DATA, 'csir-net-physics-dec-2026', 'csir-net-physics-free-2027', 'CSIR-NET Physical Science 2027', 2), pkgSlug: 'csir-net-physics-free-2027', defaultDur: 180, defaultMax: 200, defaultPos: 2, defaultNeg: 0.5 },
+      { data: buildFreeSlice(global.CSIR_GA_TS_2027_DATA, 'csir-net-ga-dec-2026', 'csir-net-ga-free-2027', 'CSIR-NET General Aptitude 2027', 3), pkgSlug: 'csir-net-ga-free-2027', defaultDur: 30, defaultMax: 40, defaultPos: 2, defaultNeg: 0.5 },
+      { data: buildFreeSlice(global.TIFR_PHYSICS_TS_2027_DATA, 'tifr-physics-2027', 'tifr-physics-free-2027', 'TIFR Physics 2027', 2), pkgSlug: 'tifr-physics-free-2027', defaultDur: 180, defaultMax: 150, defaultPos: 3, defaultNeg: 1 }
     ];
     const allQ = readJson(STORAGE_KEYS.questions, {});
     const allK = readJson(STORAGE_KEYS.keys, {});
