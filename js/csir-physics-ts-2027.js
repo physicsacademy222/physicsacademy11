@@ -10,7 +10,7 @@
     return { id: 'q' + num, number: num, section: 'Part C', type: 'MCQ', marks: 5, negMarks: 1.25, question: question, options: options, correctIndex: correctIndex };
   }
   global.CSIR_PHYSICS_TS_2027_DATA = {
-    'test-01': {
+    'csir-net-physics-dec-2026__test-01': {
       title: 'CSIR-NET Physical Science 2027 – Test Series 01',
       duration: 180,
       maxMarks: 200,
@@ -92,7 +92,7 @@
         qC(75, "According to a simplified semiempirical mass formula, the binding energy of a nucleus is\n\n\\\\[ B(A,Z)=a_vA-a_sA^{2/3} -a\\_{\\mathrm{sym}}\\frac{(A-2Z)^2}{A} -a_c\\frac{Z^2}{A^{1/3}}. \\\\]\n\nThe symmetry and Coulomb coefficients are\n\n\\\\[ a\\_{\\mathrm{sym}}=25\\\\,\\mathrm{MeV}, \\\\]\n\n\\\\[ a_c=0.8\\\\,\\mathrm{MeV}. \\\\]\n\nFor a fixed mass number \\\\(A=125\\\\), neglecting pairing effects and the neutron-proton rest-mass difference, the integer value of \\\\(Z\\\\) that maximizes the binding energy is", ["48", "50", "52", "56"], 2),
       ]
     },
-    'test-02': {
+    'csir-net-physics-dec-2026__test-02': {
       title: 'CSIR-NET Physical Science 2027 – Test Series 02',
       duration: 180,
       maxMarks: 200,
@@ -174,7 +174,7 @@
         qC(75, "A two-level atomic system has equal degeneracies for its upper and lower energy levels. The populations of the upper and lower levels are\n\n\\\\[ N_2=5\\times10^{16} \\\\]\n\nand\n\n\\\\[ N_1=2\\times10^{16}, \\\\]\n\nrespectively.\n\nThe Einstein coefficients for stimulated absorption and stimulated emission satisfy\n\n\\\\[ B\\_{12}=B\\_{21}=B. \\\\]\n\nFor the incident radiation, the stimulated transition probability per atom per unit time is\n\n\\\\[ B\\rho(\\nu)=4\\times10^2\\\\,\\text{s}^{-1}. \\\\]\n\nNeglecting spontaneous emission, the net rate of photon production through stimulated transitions is", ["\\\\(2.0\\times10^{19}\\\\,\\text{s}^{-1}\\\\)", "\\\\(8.0\\times10^{18}\\\\,\\text{s}^{-1}\\\\)", "\\\\(1.2\\times10^{19}\\\\,\\text{s}^{-1}\\\\)", "\\\\(2.8\\times10^{19}\\\\,\\text{s}^{-1}\\\\)"], 2),
       ]
     },
-    'test-03': {
+    'csir-net-physics-dec-2026__test-03': {
       title: 'CSIR-NET Physical Science 2027 – Test Series 03',
       duration: 180,
       maxMarks: 200,
@@ -256,7 +256,7 @@
         qC(75, "Which of the following processes conserves electric charge and baryon number but changes strangeness, and therefore cannot proceed through the strong interaction?", ["\\\\[ \\pi^-+p\\rightarrow K^0+\\Lambda^0 \\\\]", "\\\\[ K^-+p\\rightarrow\\pi^0+\\Lambda^0 \\\\]", "\\\\[ \\Delta^{++}\\rightarrow p+\\pi^+ \\\\]", "\\\\[ \\Lambda^0\\rightarrow p+\\pi^- \\\\]"], 3),
       ]
     },
-    'test-04': {
+    'csir-net-physics-dec-2026__test-04': {
       title: 'CSIR-NET Physical Science 2027 – Test Series 04',
       duration: 180,
       maxMarks: 200,
@@ -338,7 +338,7 @@
         qC(75, "Consider a simplified semiempirical nuclear binding energy formula\n\n\\\\[ B(A,Z)=a_vA-a_sA^{2/3} -a_c\\frac{Z^2}{A^{1/3}} -a\\_{\\mathrm{sym}}\\frac{(A-2Z)^2}{A}. \\\\]\n\nFor a hypothetical sequence of nuclei satisfying\n\n\\\\[ Z=\\frac A2, \\\\]\n\nneglect the pairing contribution and treat \\\\(A\\\\) as a continuous variable.\n\nThe surface and Coulomb coefficients are\n\n\\\\[ a_s=18\\ \\mathrm{MeV}, \\qquad a_c=0.75\\ \\mathrm{MeV}. \\\\]\n\nThe mass number \\\\(A\\\\) at which the binding energy per nucleon is maximum is", ["24", "36", "48", "72"], 2),
       ]
     },
-    'test-05': {
+    'csir-net-physics-dec-2026__test-05': {
       title: 'CSIR-NET Physical Science 2027 – Test Series 05',
       duration: 180,
       maxMarks: 200,
@@ -419,7 +419,7 @@
         qC(74, "A radioactive parent nucleus \\\\(P\\\\) decays into a radioactive daughter nucleus \\\\(D\\\\), which subsequently decays into a stable nucleus \\\\(S\\\\):\n\n\\\\[ P\\xrightarrow{\\lambda_P} D\\xrightarrow{\\lambda_D}S. \\\\]\n\nThe half-lives of the parent and daughter nuclei are 6 hours and 2 hours, respectively.\n\nAt \\\\(t=0\\\\), the sample contains only parent nuclei.\n\nThe time at which the number of daughter nuclei reaches its maximum value is", ["\\\\(\\displaystyle \\frac{3\\ln3}{\\ln2}\\text{ hours}\\\\)", "\\\\(\\displaystyle \\frac{2\\ln3}{\\ln2}\\text{ hours}\\\\)", "\\\\(\\displaystyle \\frac{6\\ln2}{\\ln3}\\text{ hours}\\\\)", "\\\\(\\displaystyle \\frac{4\\ln3}{\\ln2}\\text{ hours}\\\\)"], 0),
       ]
     },
-    'test-06': {
+    'csir-net-physics-dec-2026__test-06': {
       title: 'CSIR-NET Physical Science 2027 – Test Series 06',
       duration: 180,
       maxMarks: 200,
@@ -501,7 +501,7 @@
         qC(75, "An even-even nucleus is described by the harmonic quadrupole vibrational model. Each quadrupole phonon carries angular momentum and parity\n\n\\\\[ J^\\pi=2^+. \\\\]\n\nThe one-phonon excitation energy is \\\\(\\hbar\\omega\\\\).\n\nAt excitation energy \\\\(2\\hbar\\omega\\\\), two identical quadrupole phonons combine to form the allowed two-phonon multiplets.\n\nThe total number of independent magnetic substates associated with all the allowed two-phonon multiplets is", ["9", "10", "15", "25"], 2),
       ]
     },
-    'test-07': {
+    'csir-net-physics-dec-2026__test-07': {
       title: 'CSIR-NET Physical Science 2027 – Test Series 07',
       duration: 180,
       maxMarks: 200,
@@ -583,7 +583,7 @@
         qC(75, "According to the nuclear shell model, an odd-neutron nucleus has all other nucleons paired, while its unpaired neutron occupies the \\\\(d\\_{3/2}\\\\) orbital.\n\nFor a neutron,\n\n\\\\[ g_l=0,\\qquad g_s=-3.826. \\\\]\n\nThe magnetic dipole moment predicted by the single-particle Schmidt model is approximately", ["\\\\(-1.913\\mu_N\\\\)", "\\\\(-1.148\\mu_N\\\\)", "\\\\(2.678\\mu_N\\\\)", "\\\\(1.148\\mu_N\\\\)"], 3),
       ]
     },
-    'test-08': {
+    'csir-net-physics-dec-2026__test-08': {
       title: 'CSIR-NET Physical Science 2027 – Test Series 08',
       duration: 180,
       maxMarks: 200,
@@ -665,7 +665,7 @@
         qC(75, "An even-even nucleus is described by the harmonic quadrupole vibrational model.\n\nEach quadrupole phonon has angular momentum and parity\n\n\\\\[ J^\\pi=2^+ \\\\]\n\nand possesses five independent magnetic substates corresponding to\n\n\\\\[ m=-2,-1,0,1,2. \\\\]\n\nConsider all possible three-phonon states at excitation energy\n\n\\\\[ E=3\\hbar\\omega. \\\\]\n\nTaking into account that the quadrupole phonons are identical bosons, the total number of independent three-phonon magnetic substates is", ["15", "25", "35", "125"], 2),
       ]
     },
-    'test-09': {
+    'csir-net-physics-dec-2026__test-09': {
       title: 'CSIR-NET Physical Science 2027 – Test Series 09',
       duration: 180,
       maxMarks: 200,
@@ -747,7 +747,7 @@
         qC(75, "A nucleus consists of an inert spin-zero core and a single unpaired neutron occupying the \\\\(1f\\_{7/2}\\\\) orbital.\n\nUse the free-neutron gyromagnetic factors\n\n\\\\[ g_l=0,\\qquad g_s=-3.826. \\\\]\n\nAccording to the Schmidt single-particle model, the ground-state spin, parity and magnetic dipole moment of the nucleus are", ["\\\\[ I^\\pi=\\frac72^+,\\qquad \\mu=+1.913\\mu_N \\\\]", "\\\\[ I^\\pi=\\frac52^-,\\qquad \\mu=-1.913\\mu_N \\\\]", "\\\\[ I^\\pi=\\frac72^-,\\qquad \\mu=-3.826\\mu_N \\\\]", "\\\\[ I^\\pi=\\frac72^-,\\qquad \\mu=-1.913\\mu_N \\\\]\n\nwhere \\\\(\\mu_N\\\\) is the nuclear magneton."], 3),
       ]
     },
-    'test-10': {
+    'csir-net-physics-dec-2026__test-10': {
       title: 'CSIR-NET Physical Science 2027 – Test Series 10',
       duration: 180,
       maxMarks: 200,
