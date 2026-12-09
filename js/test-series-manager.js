@@ -205,6 +205,108 @@
       ]
     },
     {
+      slug: 'csir-net-physics-free-2027',
+      isFreeSeries: true,
+      title: 'CSIR-NET Physical Science 2027',
+      examination: 'Free Test Series – CSIR-UGC NET Physical Sciences',
+      examFilter: 'CSIR NET',
+      subject: 'Physical Sciences',
+      subjectFilter: 'Physics',
+      session: '2027',
+      totalTests: 5,
+      priceInr: 0,
+      testPattern: 'Part A, Part B and Part C',
+      difficulty: 'Examination-oriented',
+      mode: 'Online CBT',
+      questionTypes: 'MCQ (Part A, Part B & Part C)',
+      coverage: 'Complete CSIR-NET Physical Sciences syllabus',
+      validity: 'Free open access for 2027 CSIR-NET Physical Sciences aspirants',
+      description: 'Five completely free online CBT tests covering the complete CSIR-NET Physical Sciences syllabus with real examination simulation, section-wise performance analysis, and complete answer keys after submission.',
+      themeKey: 'royal-violet',
+      gradient: 'linear-gradient(135deg, #2563EB 0%, #7C3AED 100%)',
+      accentColor: '#2563EB',
+      topics: ['Part A Aptitude', 'Mathematical Physics', 'Classical Mechanics', 'Quantum Mechanics', 'EMT', 'Thermodynamics & Stat Mech'],
+      highlights: [
+        'Five free online CBT tests',
+        'Complete Physical Sciences syllabus coverage',
+        'Real examination simulation (180 min, 200 marks)',
+        'Section-wise performance analysis',
+        'Correct answer keys after submission',
+        'Question-wise time analysis & tracking'
+      ],
+      syllabus: [
+        { unit: 'Part A – General Aptitude', details: '20 questions (max 15 attempts), +2 / −0.5 marks.' },
+        { unit: 'Part B – Core Physical Sciences', details: '25 questions (max 20 attempts), +3.5 / −0.875 marks.' },
+        { unit: 'Part C – Advanced Physical Sciences', details: '30 questions (max 20 attempts), +5 / −1.25 marks.' }
+      ]
+    },
+    {
+      slug: 'csir-net-ga-free-2027',
+      isFreeSeries: true,
+      title: 'CSIR-NET General Aptitude 2027',
+      examination: 'Free Test Series – CSIR-UGC NET Part A',
+      examFilter: 'CSIR NET',
+      subject: 'General Aptitude (Part A)',
+      subjectFilter: 'General Aptitude',
+      session: '2027',
+      totalTests: 5,
+      priceInr: 0,
+      testPattern: 'Part A (20 Qs)',
+      difficulty: 'Examination-oriented',
+      mode: 'Online CBT',
+      questionTypes: 'Single Correct MCQ',
+      coverage: 'Complete General Aptitude Part A syllabus',
+      validity: 'Free open access for 2027 CSIR-UGC NET aspirants',
+      description: 'Five completely free General Aptitude Part A tests covering numerical ability, quantitative aptitude, logical & analytical reasoning, data interpretation, and speed-accuracy analysis.',
+      themeKey: 'teal-emerald',
+      gradient: 'linear-gradient(135deg, #0D9488 0%, #059669 50%, #0891B2 100%)',
+      accentColor: '#0D9488',
+      topics: ['Numerical Ability', 'Quantitative Aptitude', 'Logical Reasoning', 'Data Interpretation', 'Graphical Analysis', 'Problem Solving'],
+      highlights: [
+        'Five free General Aptitude tests',
+        'Numerical, quantitative & analytical reasoning',
+        'Data interpretation & graphical analysis',
+        'Correct answer keys after submission',
+        'Speed and accuracy analysis'
+      ],
+      syllabus: [
+        { unit: 'Part A – General Aptitude', details: '20 MCQs, +2 / −0.5 marks, 30 minutes.' }
+      ]
+    },
+    {
+      slug: 'tifr-physics-free-2027',
+      isFreeSeries: true,
+      title: 'TIFR Physics 2027',
+      examination: 'Free Test Series – TIFR Graduate School Entrance Examination',
+      examFilter: 'TIFR',
+      subject: 'Physics',
+      subjectFilter: 'Physics',
+      session: '2027',
+      totalTests: 5,
+      priceInr: 0,
+      testPattern: 'Section A & Section B',
+      difficulty: 'Conceptual and Advanced',
+      mode: 'Online CBT',
+      questionTypes: 'MCQ (Section A & Section B)',
+      coverage: 'Complete relevant TIFR Physics syllabus',
+      validity: 'Free open access for 2027 TIFR GS Physics aspirants',
+      description: 'Five completely free TIFR Physics tests featuring advanced conceptual questions, first-principles reasoning, topic-wise performance analysis, and complete answer keys after submission.',
+      themeKey: 'indigo-purple',
+      gradient: 'linear-gradient(135deg, #312E81 0%, #2563EB 50%, #7C3AED 100%)',
+      accentColor: '#312E81',
+      topics: ['Mathematical Physics', 'Classical Mechanics', 'Quantum Mechanics', 'Electromagnetic Theory', 'Statistical Mechanics', 'Experimental Physics'],
+      highlights: [
+        'Five free TIFR Physics tests',
+        'Advanced conceptual physics questions',
+        'First-principles reasoning & derivations',
+        'Correct answer keys after submission',
+        'Topic-wise performance & time tracking'
+      ],
+      syllabus: [
+        { unit: 'Section A & Section B', details: '40 MCQs (25 × 3 + 15 × 5 = 150 marks), 180 minutes.' }
+      ]
+    },
+    {
       slug: 'tifr-physics-2027',
       title: 'TIFR Physics 2027',
       examination: 'TIFR Graduate School Entrance Examination',
@@ -643,13 +745,32 @@
     return stored;
   }
 
+  function buildFreeSlice(dataObj, srcPrefix, dstPrefix, labelPrefix) {
+    if (!dataObj || typeof dataObj !== 'object') return null;
+    const out = {};
+    for (let i = 1; i <= 5; i++) {
+      const pad = '0' + i;
+      const srcKey = srcPrefix + '__test-' + pad;
+      const dstKey = dstPrefix + '__test-' + pad;
+      if (dataObj[srcKey]) {
+        out[dstKey] = Object.assign({}, dataObj[srcKey], {
+          title: labelPrefix + ' – Free Test ' + pad
+        });
+      }
+    }
+    return out;
+  }
+
   function seedPreloadedTestSeries(slotsMap) {
     const datasets = [
       { data: global.TIFR_PHYSICS_TS_2027_DATA, pkgSlug: 'tifr-physics-2027', defaultDur: 180, defaultMax: 150, defaultPos: 3, defaultNeg: 1 },
       { data: global.IIT_JAM_PHYSICS_TS_2027_DATA, pkgSlug: 'iit-jam-physics-2027', defaultDur: 180, defaultMax: 100, defaultPos: 1, defaultNeg: 0.3333 },
       { data: global.GATE_GA_TS_2027_DATA, pkgSlug: 'gate-ga-2027', defaultDur: 25, defaultMax: 15, defaultPos: 1, defaultNeg: 0.3333 },
       { data: global.CSIR_GA_TS_2027_DATA, pkgSlug: 'csir-net-ga-dec-2026', defaultDur: 30, defaultMax: 40, defaultPos: 2, defaultNeg: 0.5 },
-      { data: global.CSIR_PHYSICS_TS_2027_DATA, pkgSlug: 'csir-net-physics-dec-2026', defaultDur: 180, defaultMax: 200, defaultPos: 2, defaultNeg: 0.5 }
+      { data: global.CSIR_PHYSICS_TS_2027_DATA, pkgSlug: 'csir-net-physics-dec-2026', defaultDur: 180, defaultMax: 200, defaultPos: 2, defaultNeg: 0.5 },
+      { data: buildFreeSlice(global.CSIR_PHYSICS_TS_2027_DATA, 'csir-net-physics-dec-2026', 'csir-net-physics-free-2027', 'CSIR-NET Physical Science 2027'), pkgSlug: 'csir-net-physics-free-2027', defaultDur: 180, defaultMax: 200, defaultPos: 2, defaultNeg: 0.5 },
+      { data: buildFreeSlice(global.CSIR_GA_TS_2027_DATA, 'csir-net-ga-dec-2026', 'csir-net-ga-free-2027', 'CSIR-NET General Aptitude 2027'), pkgSlug: 'csir-net-ga-free-2027', defaultDur: 30, defaultMax: 40, defaultPos: 2, defaultNeg: 0.5 },
+      { data: buildFreeSlice(global.TIFR_PHYSICS_TS_2027_DATA, 'tifr-physics-2027', 'tifr-physics-free-2027', 'TIFR Physics 2027'), pkgSlug: 'tifr-physics-free-2027', defaultDur: 180, defaultMax: 150, defaultPos: 3, defaultNeg: 1 }
     ];
     const allQ = readJson(STORAGE_KEYS.questions, {});
     const allK = readJson(STORAGE_KEYS.keys, {});
