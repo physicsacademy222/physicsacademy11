@@ -399,7 +399,7 @@
         qMCQ(40, 'Part C', 'One mole of an ideal gas undergoes a reversible thermodynamic cycle consisting of three successive processes:\n\nAn isobaric expansion from state $A$ to state $B$, an isochoric cooling from state $B$ to state $C$, and an adiabatic compression from state $C$ back to state $A$.\n\nThe pressures and volumes at the three states are\n\n$ P_A=P,\\qquad V_A=V, $\n\n$ P_B=P,\\qquad V_B=2V, $\n\n$ P_C=\\frac P4,\\qquad V_C=2V. $\n\nThe temperature of the gas at state $A$ is $T$.\n\nAssume that the heat capacities of the gas are constant throughout the cycle.\n\nFind the thermal efficiency of this heat engine, expressed as a percentage.', ['$20$', '$25$', '$40$', '$50$'], 'B', 3, 0)
       ]
     },
-    'mock-09': {
+    'jest-physics-mock-2027__mock-09': {
       title: 'JEST Physics 2027 – Mock Test 09',
       duration: 180,
       maxMarks: 100,
@@ -446,7 +446,7 @@
         qMCQ(40, 'Part C', "One mole of a monatomic ideal gas undergoes a reversible thermodynamic cycle consisting of the following three processes.\n\nThe initial state $A$ has temperature $T$ and volume $V$.\n\nDuring the process $A\\rightarrow B$, the gas is heated at constant volume until its temperature becomes $4T$.\n\nDuring the process $B\\rightarrow C$, the gas expands adiabatically until its temperature returns to $T$.\n\nDuring the process $C\\rightarrow A$, the gas undergoes isothermal compression at temperature $T$ until it returns to its original state.\n\nFor the monatomic gas,\n\n$ C_V=\\frac32R $\n\nand\n\n$ \\gamma=\\frac53. $\n\nFind the thermal efficiency of this heat engine, expressed as a percentage and rounded to the nearest integer.", ["$46$", "$33$", "$67$", "$54$"], 'D', 3, 0),
       ]
     },
-    'mock-10': {
+    'jest-physics-mock-2027__mock-10': {
       title: 'JEST Physics 2027 – Mock Test 10',
       duration: 180,
       maxMarks: 100,
