@@ -233,7 +233,22 @@ function evaluateMockAttempt(dataset, payload) {
     topicMap[topic].marksThirds += deltaThirds;
     diffMap[diff].marksThirds += deltaThirds;
 
-    // Sanitized per-question summary: NO answer key, NO solution, NO per-question correctness!
+    const qType = String(q.type || 'MCQ').toUpperCase();
+    let correctDisplay = '—';
+    if (kEntry) {
+      if (qType === 'MCQ' && kEntry.correctIndex !== undefined && kEntry.correctIndex !== null) {
+        correctDisplay = '(' + String.fromCharCode(65 + Number(kEntry.correctIndex)) + ')';
+      } else if (qType === 'MSQ' && Array.isArray(kEntry.correctIndices)) {
+        correctDisplay = kEntry.correctIndices.map((ci) => '(' + String.fromCharCode(65 + Number(ci)) + ')').join(', ');
+      } else if (qType === 'NAT') {
+        if (kEntry.natMin !== undefined && kEntry.natMax !== undefined && Number(kEntry.natMin) !== Number(kEntry.natMax)) {
+          correctDisplay = `${kEntry.natMin} to ${kEntry.natMax}`;
+        } else if (kEntry.natAnswer !== undefined && kEntry.natAnswer !== null) {
+          correctDisplay = String(kEntry.natAnswer);
+        }
+      }
+    }
+
     perQuestion.push({
       number: q.number || idx + 1,
       id: q.id,
@@ -243,14 +258,22 @@ function evaluateMockAttempt(dataset, payload) {
       topic,
       subtopic: q.subtopic || 'General',
       difficulty: diff,
-      status: g.attempted ? 'attempted' : 'unattempted',
+      status: !g.attempted ? 'unattempted' : (g.correct ? 'correct' : 'incorrect'),
+      marksAwarded: round2(g.marksThirds / 3),
       maxMarks: maxQMarks,
       timeSpentSec: timeSec,
       question: q.question,
       options: Array.isArray(q.options) ? q.options : [],
       questionDiagramUrl: '',
       selectedResponse: g.attempted ? resp : null,
-      selectedDisplay: formatSelectedDisplay(q.type || 'MCQ', resp, g.attempted)
+      selectedDisplay: formatSelectedDisplay(q.type || 'MCQ', resp, g.attempted),
+      correctIndex: kEntry ? kEntry.correctIndex : undefined,
+      correctIndices: kEntry ? kEntry.correctIndices : undefined,
+      natAnswer: kEntry ? kEntry.natAnswer : undefined,
+      natMin: kEntry ? kEntry.natMin : undefined,
+      natMax: kEntry ? kEntry.natMax : undefined,
+      correctDisplay,
+      explanation: (kEntry && (kEntry.explanation || kEntry.solution)) || q.explanation || q.solution || ''
     });
   });
 
@@ -304,7 +327,7 @@ function evaluateMockAttempt(dataset, payload) {
   const weakTopics = topicBreakdown.filter((t) => t.attempted > 0 && t.accuracy < 50).map((t) => t.name);
 
   return {
-    hideAnswers: true,
+    hideAnswers: false,
     totalQuestions,
     attempted,
     correct,
