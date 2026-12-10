@@ -1379,7 +1379,7 @@
       attemptNumber: existingForSlot.length + 1,
       submittedAt: new Date().toISOString(),
       dateLabel: new Date().toLocaleDateString('en-IN'),
-      hideAnswers: true
+      hideAnswers: false
     }, graded);
     return persistAttemptRecord(attemptRecord, pkg, slot);
   }

@@ -1832,7 +1832,7 @@
             ${secListHtml || `<li><strong>Marking Rule:</strong> +${slot.positiveMarks} correct, &minus;${slot.negativeMarks} incorrect, 0 unanswered.</li>`}
             <li><strong>Question Formats Supported:</strong> MCQ (single-correct radio), MSQ (exact set match, checkbox), NAT (numerical input).</li>
             <li><strong>Attempt Limit:</strong> ${Number(slot.attemptLimit) > 0 ? `${userAttempts.length} of ${slot.attemptLimit} attempts used` : 'Unlimited'} &middot; <strong>Validity:</strong> ${mgr.escapeHtml(pkg.validity)}</li>
-            <li><strong>Answer Confidentiality:</strong> ${isJamPkg ? 'Answer keys remain securely on the server and are never revealed during or after submission. Only your scorecard and performance metrics are displayed.' : 'Correct answers and stepwise mathematical solutions remain hidden until submission.'}</li>
+            <li><strong>Answer Confidentiality:</strong> ${isJamPkg ? 'Correct answers and detailed solutions remain confidential throughout the examination. After successful final submission, students can access their scorecard, performance analysis, correct answer key and detailed Answer Review.' : 'Correct answers and stepwise mathematical solutions remain hidden until submission.'}</li>
           </ul>
           ${slot.instructions ? `<div style="margin-top:10px; padding:10px 12px; border-radius:8px; background:rgba(37,99,235,0.06); font-size:0.86rem;">${mgr.formatMathHtml(slot.instructions)}</div>` : ''}`;
         mgr.renderMathInContainer(instSchemeEl);
