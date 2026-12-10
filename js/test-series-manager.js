@@ -774,6 +774,8 @@
     ];
     const allQ = readJson(STORAGE_KEYS.questions, {});
     const allK = readJson(STORAGE_KEYS.keys, {});
+    const SEED_VERSION = '2026-12-10-v5';
+    const forceRefresh = localStorage.getItem('pa_ts_seed_version') !== SEED_VERSION;
     let changedSlots = false;
     let changedQ = false;
 
@@ -789,7 +791,7 @@
         const existingK = allK[testId] || {};
         const firstQ = entry.questions[0];
         const firstId = firstQ && (firstQ.id || ('q' + (firstQ.number !== undefined ? firstQ.number : (firstQ.questionNumber !== undefined ? firstQ.questionNumber : 1))));
-        const needsReseed = !Array.isArray(existingQ) || existingQ.length !== entry.questions.length || (firstId && (!existingK[firstId] || typeof existingK[firstId] === 'string')) || (existingQ[0] && (!existingQ[0].question || !existingQ[0].id));
+        const needsReseed = forceRefresh || !Array.isArray(existingQ) || existingQ.length !== entry.questions.length || (firstId && (!existingK[firstId] || typeof existingK[firstId] === 'string')) || (existingQ[0] && (!existingQ[0].question || !existingQ[0].id));
         if (needsReseed) {
           const cleanQs = [];
           const keyMap = {};
@@ -841,6 +843,9 @@
       });
     });
 
+    if (forceRefresh) {
+      try { localStorage.setItem('pa_ts_seed_version', SEED_VERSION); } catch (e) {}
+    }
     if (changedQ) {
       writeJson(STORAGE_KEYS.questions, allQ);
       writeJson(STORAGE_KEYS.keys, allK);
