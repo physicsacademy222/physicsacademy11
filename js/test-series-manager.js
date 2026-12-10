@@ -774,7 +774,7 @@
     ];
     const allQ = readJson(STORAGE_KEYS.questions, {});
     const allK = readJson(STORAGE_KEYS.keys, {});
-    const SEED_VERSION = '2026-12-10-v6';
+    const SEED_VERSION = '2026-12-10-v7';
     const forceRefresh = localStorage.getItem('pa_ts_seed_version') !== SEED_VERSION;
     let changedSlots = false;
     let changedQ = false;
