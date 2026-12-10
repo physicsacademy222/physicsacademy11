@@ -1,0 +1,341 @@
+{
+    "packageSlug":  "iit-jam-physics-mock-2027",
+    "title":  "IIT JAM Physics 2027 – Full Length Mock Test Series",
+    "examination":  "IIT JAM Physics 2027",
+    "durationMinutes":  180,
+    "maxMarks":  100,
+    "positiveMarks":  1,
+    "negativeMarks":  0.3333,
+    "tests":  [
+                  {
+                      "slotId":  "iit-jam-physics-mock-2027__mock-01",
+                      "slotNumber":  1,
+                      "title":  "Mock Test 01",
+                      "durationMinutes":  180,
+                      "maxMarks":  100,
+                      "questionCount":  60,
+                      "positiveMarks":  1,
+                      "negativeMarks":  0.3333,
+                      "sections":  [
+                                       {
+                                           "name":  "Section A – MCQ",
+                                           "questionCount":  30,
+                                           "attemptLimit":  30,
+                                           "maxMarks":  50
+                                       },
+                                       {
+                                           "name":  "Section B – MSQ",
+                                           "questionCount":  10,
+                                           "attemptLimit":  10,
+                                           "maxMarks":  20
+                                       },
+                                       {
+                                           "name":  "Section C – NAT",
+                                           "questionCount":  20,
+                                           "attemptLimit":  20,
+                                           "maxMarks":  30
+                                       }
+                                   ],
+                      "status":  "published",
+                      "publishedAt":  "2026-12-08",
+                      "file":  "data/iit-jam-physics-mock-01.json"
+                  },
+                  {
+                      "slotId":  "iit-jam-physics-mock-2027__mock-02",
+                      "slotNumber":  2,
+                      "title":  "Mock Test 02",
+                      "durationMinutes":  180,
+                      "maxMarks":  100,
+                      "questionCount":  60,
+                      "positiveMarks":  1,
+                      "negativeMarks":  0.3333,
+                      "sections":  [
+                                       {
+                                           "name":  "Section A – MCQ",
+                                           "questionCount":  30,
+                                           "attemptLimit":  30,
+                                           "maxMarks":  50
+                                       },
+                                       {
+                                           "name":  "Section B – MSQ",
+                                           "questionCount":  10,
+                                           "attemptLimit":  10,
+                                           "maxMarks":  20
+                                       },
+                                       {
+                                           "name":  "Section C – NAT",
+                                           "questionCount":  20,
+                                           "attemptLimit":  20,
+                                           "maxMarks":  30
+                                       }
+                                   ],
+                      "status":  "published",
+                      "publishedAt":  "2026-12-08",
+                      "file":  "data/iit-jam-physics-mock-02.json"
+                  },
+                  {
+                      "slotId":  "iit-jam-physics-mock-2027__mock-03",
+                      "slotNumber":  3,
+                      "title":  "Mock Test 03",
+                      "durationMinutes":  180,
+                      "maxMarks":  100,
+                      "questionCount":  60,
+                      "positiveMarks":  1,
+                      "negativeMarks":  0.3333,
+                      "sections":  [
+                                       {
+                                           "name":  "Section A – MCQ",
+                                           "questionCount":  30,
+                                           "attemptLimit":  30,
+                                           "maxMarks":  50
+                                       },
+                                       {
+                                           "name":  "Section B – MSQ",
+                                           "questionCount":  10,
+                                           "attemptLimit":  10,
+                                           "maxMarks":  20
+                                       },
+                                       {
+                                           "name":  "Section C – NAT",
+                                           "questionCount":  20,
+                                           "attemptLimit":  20,
+                                           "maxMarks":  30
+                                       }
+                                   ],
+                      "status":  "published",
+                      "publishedAt":  "2026-12-08",
+                      "file":  "data/iit-jam-physics-mock-03.json"
+                  },
+                  {
+                      "slotId":  "iit-jam-physics-mock-2027__mock-04",
+                      "slotNumber":  4,
+                      "title":  "Mock Test 04",
+                      "durationMinutes":  180,
+                      "maxMarks":  100,
+                      "questionCount":  60,
+                      "positiveMarks":  1,
+                      "negativeMarks":  0.3333,
+                      "sections":  [
+                                       {
+                                           "name":  "Section A – MCQ",
+                                           "questionCount":  30,
+                                           "attemptLimit":  30,
+                                           "maxMarks":  50
+                                       },
+                                       {
+                                           "name":  "Section B – MSQ",
+                                           "questionCount":  10,
+                                           "attemptLimit":  10,
+                                           "maxMarks":  20
+                                       },
+                                       {
+                                           "name":  "Section C – NAT",
+                                           "questionCount":  20,
+                                           "attemptLimit":  20,
+                                           "maxMarks":  30
+                                       }
+                                   ],
+                      "status":  "published",
+                      "publishedAt":  "2026-12-08",
+                      "file":  "data/iit-jam-physics-mock-04.json"
+                  },
+                  {
+                      "slotId":  "iit-jam-physics-mock-2027__mock-05",
+                      "slotNumber":  5,
+                      "title":  "Mock Test 05",
+                      "durationMinutes":  180,
+                      "maxMarks":  100,
+                      "questionCount":  60,
+                      "positiveMarks":  1,
+                      "negativeMarks":  0.3333,
+                      "sections":  [
+                                       {
+                                           "name":  "Section A – MCQ",
+                                           "questionCount":  30,
+                                           "attemptLimit":  30,
+                                           "maxMarks":  50
+                                       },
+                                       {
+                                           "name":  "Section B – MSQ",
+                                           "questionCount":  10,
+                                           "attemptLimit":  10,
+                                           "maxMarks":  20
+                                       },
+                                       {
+                                           "name":  "Section C – NAT",
+                                           "questionCount":  20,
+                                           "attemptLimit":  20,
+                                           "maxMarks":  30
+                                       }
+                                   ],
+                      "status":  "published",
+                      "publishedAt":  "2026-12-08",
+                      "file":  "data/iit-jam-physics-mock-05.json"
+                  },
+                  {
+                      "slotId":  "iit-jam-physics-mock-2027__mock-06",
+                      "slotNumber":  6,
+                      "title":  "Mock Test 06",
+                      "durationMinutes":  180,
+                      "maxMarks":  100,
+                      "questionCount":  60,
+                      "positiveMarks":  1,
+                      "negativeMarks":  0.3333,
+                      "sections":  [
+                                       {
+                                           "name":  "Section A – MCQ",
+                                           "questionCount":  30,
+                                           "attemptLimit":  30,
+                                           "maxMarks":  50
+                                       },
+                                       {
+                                           "name":  "Section B – MSQ",
+                                           "questionCount":  10,
+                                           "attemptLimit":  10,
+                                           "maxMarks":  20
+                                       },
+                                       {
+                                           "name":  "Section C – NAT",
+                                           "questionCount":  20,
+                                           "attemptLimit":  20,
+                                           "maxMarks":  30
+                                       }
+                                   ],
+                      "status":  "published",
+                      "publishedAt":  "2026-12-08",
+                      "file":  "data/iit-jam-physics-mock-06.json"
+                  },
+                  {
+                      "slotId":  "iit-jam-physics-mock-2027__mock-07",
+                      "slotNumber":  7,
+                      "title":  "Mock Test 07",
+                      "durationMinutes":  180,
+                      "maxMarks":  100,
+                      "questionCount":  60,
+                      "positiveMarks":  1,
+                      "negativeMarks":  0.3333,
+                      "sections":  [
+                                       {
+                                           "name":  "Section A – MCQ",
+                                           "questionCount":  30,
+                                           "attemptLimit":  30,
+                                           "maxMarks":  50
+                                       },
+                                       {
+                                           "name":  "Section B – MSQ",
+                                           "questionCount":  10,
+                                           "attemptLimit":  10,
+                                           "maxMarks":  20
+                                       },
+                                       {
+                                           "name":  "Section C – NAT",
+                                           "questionCount":  20,
+                                           "attemptLimit":  20,
+                                           "maxMarks":  30
+                                       }
+                                   ],
+                      "status":  "published",
+                      "publishedAt":  "2026-12-08",
+                      "file":  "data/iit-jam-physics-mock-07.json"
+                  },
+                  {
+                      "slotId":  "iit-jam-physics-mock-2027__mock-08",
+                      "slotNumber":  8,
+                      "title":  "Mock Test 08",
+                      "durationMinutes":  180,
+                      "maxMarks":  100,
+                      "questionCount":  60,
+                      "positiveMarks":  1,
+                      "negativeMarks":  0.3333,
+                      "sections":  [
+                                       {
+                                           "name":  "Section A – MCQ",
+                                           "questionCount":  30,
+                                           "attemptLimit":  30,
+                                           "maxMarks":  50
+                                       },
+                                       {
+                                           "name":  "Section B – MSQ",
+                                           "questionCount":  10,
+                                           "attemptLimit":  10,
+                                           "maxMarks":  20
+                                       },
+                                       {
+                                           "name":  "Section C – NAT",
+                                           "questionCount":  20,
+                                           "attemptLimit":  20,
+                                           "maxMarks":  30
+                                       }
+                                   ],
+                      "status":  "published",
+                      "publishedAt":  "2026-12-08",
+                      "file":  "data/iit-jam-physics-mock-08.json"
+                  },
+                  {
+                      "slotId":  "iit-jam-physics-mock-2027__mock-09",
+                      "slotNumber":  9,
+                      "title":  "Mock Test 09",
+                      "durationMinutes":  180,
+                      "maxMarks":  100,
+                      "questionCount":  60,
+                      "positiveMarks":  1,
+                      "negativeMarks":  0.3333,
+                      "sections":  [
+                                       {
+                                           "name":  "Section A – MCQ",
+                                           "questionCount":  30,
+                                           "attemptLimit":  30,
+                                           "maxMarks":  50
+                                       },
+                                       {
+                                           "name":  "Section B – MSQ",
+                                           "questionCount":  10,
+                                           "attemptLimit":  10,
+                                           "maxMarks":  20
+                                       },
+                                       {
+                                           "name":  "Section C – NAT",
+                                           "questionCount":  20,
+                                           "attemptLimit":  20,
+                                           "maxMarks":  30
+                                       }
+                                   ],
+                      "status":  "published",
+                      "publishedAt":  "2026-12-08",
+                      "file":  "data/iit-jam-physics-mock-09.json"
+                  },
+                  {
+                      "slotId":  "iit-jam-physics-mock-2027__mock-10",
+                      "slotNumber":  10,
+                      "title":  "Mock Test 10",
+                      "durationMinutes":  180,
+                      "maxMarks":  100,
+                      "questionCount":  60,
+                      "positiveMarks":  1,
+                      "negativeMarks":  0.3333,
+                      "sections":  [
+                                       {
+                                           "name":  "Section A – MCQ",
+                                           "questionCount":  30,
+                                           "attemptLimit":  30,
+                                           "maxMarks":  50
+                                       },
+                                       {
+                                           "name":  "Section B – MSQ",
+                                           "questionCount":  10,
+                                           "attemptLimit":  10,
+                                           "maxMarks":  20
+                                       },
+                                       {
+                                           "name":  "Section C – NAT",
+                                           "questionCount":  20,
+                                           "attemptLimit":  20,
+                                           "maxMarks":  30
+                                       }
+                                   ],
+                      "status":  "published",
+                      "publishedAt":  "2026-12-08",
+                      "file":  "data/iit-jam-physics-mock-10.json"
+                  }
+              ]
+}
