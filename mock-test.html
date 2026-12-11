@@ -326,7 +326,7 @@
         const enrolled = stats.enrolled;
         const primaryText = enrolled
           ? (stats.completedCount > 0 ? 'Continue Mock Tests' : 'Start Mock Tests')
-          : `Enroll Now &ndash; &#8377;${pkg.priceInr}`;
+          : `Enroll Now &ndash; &#8377;${pkg.priceInr} to Unlock`;
         const featHtml = (pkg.features || []).map((f) => `
           <li><span class="ts-hl-check" style="color:${pkg.accentColor};">&#10003;</span><span>${mgr.escapeHtml(f)}</span></li>
         `).join('');

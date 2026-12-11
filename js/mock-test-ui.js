@@ -134,8 +134,7 @@
       return;
     }
 
-    window.location.href = `mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}`;
-    return;
+    openCheckoutModal(pkg, user);
   }
 
   function openCheckoutModal(pkg, user) {
@@ -296,6 +295,9 @@
   }
 
   function renderMockSolutionReviewHtml(attempt, containerId) {
+    if (!attempt || attempt.hideAnswers || attempt.packageSlug === 'iit-jam-physics-mock-2027') {
+      return '<div class="ts-empty-state" style="padding:18px;">Answer keys and detailed solutions are kept confidential on the server for IIT JAM Physics 2027 Mock Tests.</div>';
+    }
     return global.TestSeriesUI
       ? global.TestSeriesUI.renderSolutionReviewHtml(attempt, containerId || 'mtSolutionReviewRoot')
       : '';
@@ -305,14 +307,15 @@
     const mgr = mtMgr();
     const attempt = mgr.getAttemptById(attemptId);
     if (!attempt) return;
+    const hideAns = Boolean(attempt.hideAnswers || attempt.packageSlug === 'iit-jam-physics-mock-2027');
     const allForUser = mgr.getUserAttempts(attempt.userEmail);
     const html = `
       <div class="ts-report-tabs">
         <button type="button" class="ts-filter-chip active" onclick="MockTestUI.switchReportTab(this, 'analytics')">Performance Report &amp; 7 Charts</button>
-        <button type="button" class="ts-filter-chip" onclick="MockTestUI.switchReportTab(this, 'solutions')">Detailed Solutions</button>
+        ${hideAns ? '' : `<button type="button" class="ts-filter-chip" onclick="MockTestUI.switchReportTab(this, 'solutions')">Detailed Solutions</button>`}
       </div>
       <div id="mtReportTabAnalytics">${renderMockAnalyticsHtml(attempt, allForUser)}</div>
-      <div id="mtReportTabSolutions" style="display:none;">${renderMockSolutionReviewHtml(attempt, 'mtModalSolReview')}</div>
+      ${hideAns ? '' : `<div id="mtReportTabSolutions" style="display:none;">${renderMockSolutionReviewHtml(attempt, 'mtModalSolReview')}</div>`}
       <div class="ts-modal-footer-actions" style="margin-top:18px;">
         <a href="online-exam.html?mtSlot=${encodeURIComponent(attempt.slotId)}" class="btn-primary">Reattempt Mock Test</a>
         <button type="button" class="btn-outline" onclick="MockTestUI.closeModal()">Close</button>

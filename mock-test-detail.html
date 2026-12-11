@@ -166,7 +166,7 @@
         if (!isPublished) {
           btns = `<button type="button" class="ts-btn-sec" disabled style="opacity:0.72; cursor:not-allowed;">${isScheduled ? 'Scheduled &ndash; Opening Soon' : 'Coming Soon'}</button>`;
         } else if (!enrolled) {
-          btns = `<button type="button" class="ts-btn-primary" style="background:${pkg.posterGradient};" onclick="MockTestUI.handleEnrollClick('${mgr.escapeHtml(pkg.slug)}')">Enroll Now &ndash; &#8377;${pkg.priceInr} to Unlock</button>`;
+          btns = `<button type="button" class="ts-btn-primary" disabled style="background:#94A3B8; color:#FFFFFF; cursor:not-allowed; opacity:0.85;">&#128274; Locked</button>`;
         } else {
           const hideAns = Boolean(pkg.slug === 'iit-jam-physics-mock-2027' || (attempt && attempt.hideAnswers));
           btns = `<div style="display:flex; gap:8px; flex-wrap:wrap;">
