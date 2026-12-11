@@ -1162,7 +1162,7 @@
           'Consider the integral $I = \\int_0^\\infty x^7 e^{-2x^2}\\,\\mathrm{d}x \\int_0^{\\pi/2} \\sin^5\\theta\\cos^3\\theta\\,\\mathrm{d}\\theta$. The exact value of $I$ is',
           ['$\\dfrac{1}{32}$', '$\\dfrac{1}{64}$', '$\\dfrac{1}{128}$', '$\\dfrac{3}{64}$'], 2),
         qSecA(2, 'Mathematical Physics', 'Linear Transformations',
-          'A linear transformation in three-dimensional space is represented by the matrix $A = \\begin{pmatrix} 2 & 1 & 0 \\\ 1 & 2 & 1 \\\ 0 & 1 & 2 \\end{pmatrix}$. A sphere of radius $R$, centred at the origin, is transformed into an ellipsoid by $\\vec{r}\\,\' = A\\vec{r}$. The volume of the resulting ellipsoid is',
+          'A linear transformation in three-dimensional space is represented by the matrix $$A = \\begin{pmatrix} 2 & 1 & 0 \\\\ 1 & 2 & 1 \\\\ 0 & 1 & 2 \\end{pmatrix}.$$ A sphere of radius $R$, centred at the origin, is transformed into an ellipsoid by $\\vec{r}^{\\prime} = A\\vec{r}$. The volume of the resulting ellipsoid is',
           ['$\\dfrac{8\\pi R^3}{3}$', '$\\dfrac{32\\pi R^3}{3}$', '$4\\pi R^3$', '$\\dfrac{16\\pi R^3}{3}$'], 3),
         qSecA(3, 'Mathematical Physics', 'Probability',
           'A continuous random variable $X$ has the probability density $p(x) = Cx^2(1 - x)$ for $0 \\le x \\le 1$, and $0$ otherwise, where $C$ is a normalization constant. The variance of $X$ is',
