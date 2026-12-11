@@ -152,15 +152,14 @@
         </div>`
       : `<div class="ts-gateway-ready">
           <div class="ts-gw-title" style="color:#065F46;">Secure Server-Verified Razorpay Checkout Ready</div>
-          <p>Supported methods: UPI, Debit/Credit Cards, NetBanking &amp; Wallets via Razorpay. Unlocks all 10 published mock tests in this package only.</p>
+          <p>Supported methods: UPI, Debit/Credit Cards, NetBanking &amp; Wallets via Razorpay. Unlocks all ${pkg.totalTests} published mock tests in this package only.</p>
         </div>`;
 
     const bodyHtml = `
       <div class="ts-checkout-summary">
         <div class="ts-cs-row"><span>Mock Test Package</span><strong>${mgr.escapeHtml(pkg.title)} (${mgr.escapeHtml(pkg.subtitle)})</strong></div>
         <div class="ts-cs-row"><span>Examination &amp; Pattern</span><strong>${mgr.escapeHtml(pkg.examination)} &middot; ${mgr.escapeHtml(pkg.sectionsLabel)}</strong></div>
-        <div class="ts-cs-row"><span>Included Mock Tests</span><strong>10 Full-Length Online CBT Mock Tests (Complete Package)</strong></div>
-        <div class="ts-cs-row"><span>Student Account</span><strong>${mgr.escapeHtml(user.name)} (${mgr.escapeHtml(user.email)})</strong></div>
+        <div class="ts-cs-row"><span>Included Mock Tests</span><strong>${pkg.totalTests} Online CBT Mock Tests (Complete Package)</strong></div>
         <div class="ts-cs-row"><span>Validity</span><strong>${mgr.escapeHtml(pkg.validity)}</strong></div>
         <div class="ts-cs-total"><span>Total Complete Package Price (One-Time)</span><strong>&#8377;${pkg.priceInr} INR</strong></div>
       </div>
@@ -180,7 +179,7 @@
   async function executeGatewayCheckout(packageSlug) {
     const mgr = mtMgr();
     const pkg = mgr.getPackageBySlug(packageSlug);
-    const user = mgr.getCurrentUser();
+    const user = mgr.getCurrentUser() || { name: 'Guest Student', email: 'guest@physicsacademy.online', role: 'guest' };
     const statusBox = document.getElementById('mtCheckoutStatusBox');
     if (!pkg || !user) return;
 
