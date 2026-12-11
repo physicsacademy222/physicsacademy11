@@ -172,9 +172,9 @@
   async function executeGatewayCheckout(packageSlug) {
     const mgr = tsMgr();
     const pkg = mgr.getPackageBySlug(packageSlug);
-    const user = mgr.getCurrentUser();
+    const user = mgr.getCurrentUser() || { name: 'Guest Student', email: 'guest@physicsacademy.online', role: 'guest' };
     const statusBox = document.getElementById('tsCheckoutStatusBox');
-    if (!pkg || !user) return;
+    if (!pkg) return;
 
     if (mgr.isUserEnrolled(pkg.slug, user.email)) {
       if (statusBox) statusBox.innerHTML = '<div class="ts-gateway-ready">Package already purchased. Duplicate payment blocked.</div>';
@@ -201,7 +201,7 @@
       const createRes = await fetch(`${cfg.paymentApiBaseUrl}${cfg.endpoints.createOrder}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ packageSlug: pkg.slug })
+        body: JSON.stringify({ packageSlug: pkg.slug, productType: 'test-series' })
       });
       const orderData = await createRes.json();
       if (!createRes.ok || !orderData.orderId) {
@@ -215,7 +215,6 @@
         name: 'Physics Academy',
         description: `${pkg.title} (${pkg.totalTests} Tests)`,
         order_id: orderData.orderId,
-        prefill: { name: user.name, email: user.email },
         handler: async function (response) {
           try {
             const verifyRes = await fetch(`${cfg.paymentApiBaseUrl}${cfg.endpoints.verifyPayment}`, {
@@ -238,7 +237,7 @@
               packageSlug: pkg.slug,
               userEmail: user.email,
               userName: user.name,
-              amountPaidInr: pkg.priceInr || 1,
+              amountPaidInr: pkg.priceInr || 69,
               paymentOrderId: response.razorpay_order_id,
               paymentId: response.razorpay_payment_id,
               verificationSource: 'server',

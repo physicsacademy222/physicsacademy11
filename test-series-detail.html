@@ -191,7 +191,7 @@
         if (!isPublished) {
           actionRow = `<button type="button" class="ts-btn-sec" disabled style="opacity:0.7; cursor:not-allowed;">${isScheduled ? 'Scheduled &ndash; Opening Soon' : 'Coming Soon &ndash; Questions Pending'}</button>`;
         } else if (!enrolled) {
-          actionRow = `<button type="button" class="ts-btn-primary" style="background:${pkg.gradient};" onclick="TestSeriesUI.handleEnrollClick('${mgr.escapeHtml(pkg.slug)}')">Enroll Now (&ndash; &#8377;${pkg.priceInr}) to Unlock</button>`;
+          actionRow = `<button type="button" class="ts-btn-locked" disabled aria-disabled="true" style="background:#FEE2E2; color:#991B1B; border:1px solid #FECACA; border-radius:10px; padding:10px 16px; font-weight:700; cursor:not-allowed; opacity:0.95; width:100%; display:inline-flex; align-items:center; justify-content:center; gap:6px;">&#128274; Locked</button>`;
         } else {
           actionRow = `
             <div style="display:flex; gap:8px; flex-wrap:wrap;">

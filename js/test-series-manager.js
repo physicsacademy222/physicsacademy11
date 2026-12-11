@@ -57,7 +57,7 @@
       subjectFilter: 'Physics',
       session: '2027',
       totalTests: 10,
-      priceInr: 0,
+      priceInr: 69,
       testPattern: 'Part A, Part B and Part C',
       difficulty: 'Examination-oriented, Conceptual and Advanced',
       mode: 'Online CBT',
@@ -143,7 +143,7 @@
       subjectFilter: 'General Aptitude',
       session: 'December 2026',
       totalTests: 20,
-      priceInr: 0,
+      priceInr: 69,
       testPattern: 'Part A General Aptitude (20 Qs Pattern)',
       difficulty: 'Examination-oriented',
       mode: 'Online CBT',
@@ -315,7 +315,7 @@
       subjectFilter: 'Physics',
       session: '2027',
       totalTests: 10,
-      priceInr: 0,
+      priceInr: 69,
       testPattern: 'TIFR GS Section A & Section B (Conceptual & Analytical)',
       difficulty: 'Conceptual and Advanced',
       mode: 'Online CBT',
@@ -384,7 +384,7 @@
       subjectFilter: 'General Aptitude',
       session: '2027',
       totalTests: 20,
-      priceInr: 0,
+      priceInr: 69,
       testPattern: 'Verbal, Quantitative, Analytical & Spatial Aptitude',
       difficulty: 'Examination-oriented',
       mode: 'Online CBT',
@@ -1186,12 +1186,15 @@
   }
 
   function getUserEnrollment(packageSlug, userEmail) {
+    if (!packageSlug) return null;
     const email = (userEmail || (getCurrentUser() || {}).email || '').toLowerCase();
-    if (!email || !packageSlug) return null;
     const list = loadEnrollments();
-    const rec = list.find(
-      (e) => e.packageSlug === packageSlug && String(e.userEmail || '').toLowerCase() === email && e.status === 'active'
-    );
+    const rec = list.find((e) => {
+      if (e.packageSlug !== packageSlug || e.status !== 'active') return false;
+      if (!email) return true;
+      const recEmail = String(e.userEmail || '').toLowerCase();
+      return recEmail === email || recEmail === 'guest@physicsacademy.online';
+    });
     if (!rec) return null;
     if (rec.expiresAt && new Date(rec.expiresAt).getTime() < Date.now()) {
       return null;
@@ -1200,7 +1203,11 @@
   }
 
   function isUserEnrolled(packageSlug, userEmail) {
-    return true;
+    if (!packageSlug) return false;
+    const pkg = getPackageBySlug(packageSlug);
+    if (pkg && (pkg.isFreeSeries === true || Number(pkg.priceInr) === 0 || pkg.slug === 'iit-jam-physics-2027')) {
+      return true;
+    }
     return Boolean(getUserEnrollment(packageSlug, userEmail));
   }
 

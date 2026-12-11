@@ -7,12 +7,12 @@
 const crypto = require('crypto');
 
 const PACKAGE_PRICES_INR = {
-  'csir-net-physics-dec-2026': 1,
-  'csir-net-ga-dec-2026': 1,
+  'csir-net-physics-dec-2026': 69,
+  'csir-net-ga-dec-2026': 69,
   'gate-physics-2027': 1,
-  'gate-ga-2027': 1,
+  'gate-ga-2027': 69,
   'iit-jam-physics-2027': 1,
-  'tifr-physics-2027': 1,
+  'tifr-physics-2027': 69,
   'barc-physics-2027': 49,
   'cuet-pg-physics-2027': 1,
   'csir-net-physics-mock-dec-2026': 69,

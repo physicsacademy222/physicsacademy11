@@ -1779,7 +1779,7 @@
       if (btnProceedEl) { btnProceedEl.disabled = false; btnProceedEl.style.opacity = '1'; }
 
       const user = mgr.getCurrentUser();
-      const enrolled = isMt ? mgr.isUserEnrolled(pkg.slug, user ? user.email : '') : (user ? mgr.isUserEnrolled(pkg.slug, user.email) : false);
+      const enrolled = mgr.isUserEnrolled(pkg.slug, user ? user.email : '');
       const questions = isMt ? mgr.getStudentMockQuestions(slotId) : mgr.getStudentTestQuestions(slotId);
       const userAttempts = user ? mgr.getSlotAttempts(slotId, user.email) : [];
       const limitReached = Number(slot.attemptLimit) > 0 && userAttempts.length >= Number(slot.attemptLimit);
