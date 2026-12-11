@@ -15,13 +15,15 @@ const PACKAGE_PRICES_INR = {
   'tifr-physics-2027': 1,
   'barc-physics-2027': 49,
   'cuet-pg-physics-2027': 1,
-  'csir-net-physics-mock-2027': 1,
-  'csir-net-ga-mock-2027': 1,
-  'tifr-physics-mock-2027': 1,
-  'jest-physics-mock-2027': 1,
-  'gate-ga-mock-2027': 1,
-  'gate-physics-mock-2027': 1,
-  'iit-jam-physics-mock-2027': 1,
+  'csir-net-physics-mock-dec-2026': 69,
+  'csir-net-ga-mock-dec-2026': 69,
+  'csir-net-physics-mock-2027': 69,
+  'csir-net-ga-mock-2027': 69,
+  'tifr-physics-mock-2027': 69,
+  'jest-physics-mock-2027': 69,
+  'gate-ga-mock-2027': 69,
+  'gate-physics-mock-2027': 69,
+  'iit-jam-physics-mock-2027': 69,
   'cuet-pg-physics-mock-2027': 1,
   'barc-physics-mock-2027': 1,
   'csir-net-2027-mock1': 49,
@@ -59,9 +61,9 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: 'packageSlug is required.' });
     }
 
-    const priceInr = PACKAGE_PRICES_INR[packageSlug] || 1;
-    const amountPaise = Math.round(priceInr * 100);
     const isMock = productType === 'mock-test';
+    const priceInr = PACKAGE_PRICES_INR[packageSlug] || (isMock ? 69 : 1);
+    const amountPaise = Math.round(priceInr * 100);
     const guestId = `guest_${crypto.randomUUID().slice(0, 12)}`;
     const basicAuth = Buffer.from(`${RAZORPAY_KEY_ID}:${RAZORPAY_KEY_SECRET}`).toString('base64');
 
