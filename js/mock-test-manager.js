@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Physics Academy — Full-Length Mock Test Series 2026-2027 Shared Platform Module
  * Completely isolated from Test Series (pa_ts_*) and Online Exam papers.
  * Manages 5 official FREE INR Mock Test packages (5 × 10 = 50 Full-Length Mock Tests),
@@ -90,7 +90,7 @@
       subject: 'Physical Sciences',
       session: 'December 2026',
       totalTests: 10,
-      priceInr: 0,
+      priceInr: 69,
       mode: 'Online CBT',
       sectionsLabel: 'Part A, Part B and Part C',
       coverage: 'Complete Physical Sciences syllabus',
@@ -141,7 +141,7 @@
       subject: 'General Aptitude (Part A)',
       session: 'December 2026',
       totalTests: 25,
-      priceInr: 0,
+      priceInr: 69,
       mode: 'Online CBT',
       sectionsLabel: 'Part A – General Aptitude',
       coverage: 'Complete General Aptitude Part A syllabus',
@@ -190,7 +190,7 @@
       subject: 'Physics',
       session: '2027',
       totalTests: 10,
-      priceInr: 0,
+      priceInr: 69,
       mode: 'Online CBT Simulation',
       sectionsLabel: 'Section A (25 Qs: +3/−1) & Section B (15 Qs: +5/0)',
       coverage: 'Complete relevant TIFR Physics syllabus',
@@ -239,7 +239,7 @@
       subject: 'Physics',
       session: '2027',
       totalTests: 10,
-      priceInr: 0,
+      priceInr: 69,
       mode: 'Online CBT Simulation',
       sectionsLabel: 'Section A (1-Mark MCQ), Section B (3-Mark MCQ) & Section C (3-Mark NAT)',
       coverage: 'Complete JEST Physics syllabus',
@@ -286,7 +286,7 @@
       subject: 'General Aptitude',
       session: '2027',
       totalTests: 20,
-      priceInr: 0,
+      priceInr: 69,
       mode: 'Online CBT',
       sectionsLabel: '1-Mark & 2-Mark General Aptitude Sections',
       coverage: 'Complete GATE General Aptitude syllabus',
@@ -336,7 +336,7 @@
       subject: 'Physics',
       session: '2027',
       totalTests: 10,
-      priceInr: 0,
+      priceInr: 69,
       mode: 'Online CBT',
       sectionsLabel: 'Section A (MCQ), Section B (MSQ) & Section C (NAT)',
       coverage: 'Complete relevant IIT JAM Physics syllabus',
@@ -487,7 +487,7 @@
       : Object.assign({
           subtitle: 'Full-Length Mock Test Series',
           totalTests: 10,
-          priceInr: 0,
+          priceInr: 69,
           mode: 'Online CBT',
           isAptitudePackage: false,
           combinedTestSeriesSlug: null,
@@ -1402,7 +1402,7 @@
       totalMocks,
       publishedMocks,
       upcomingMocks,
-      priceInr: 0
+      priceInr: 69
     };
   }
 
