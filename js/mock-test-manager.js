@@ -948,7 +948,6 @@
   }
 
   function isUserEnrolled(packageSlug, userEmail) {
-    return true;
     return Boolean(getUserEnrollment(packageSlug, userEmail));
   }
 
