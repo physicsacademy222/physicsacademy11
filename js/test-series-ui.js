@@ -114,8 +114,7 @@
       return;
     }
 
-    window.location.href = `test-series-detail.html?series=${encodeURIComponent(pkg.slug)}`;
-    return;
+    executeGatewayCheckout(pkg.slug);
   }
 
   function openCheckoutModal(pkg, user) {
