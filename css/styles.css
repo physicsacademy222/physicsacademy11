@@ -5222,11 +5222,12 @@ img, svg, canvas, video {
 .ts-rev-bad { background: #FEE2E2; color: #991B1B; }
 .ts-rev-skip { background: #F1F5F9; color: #475569; }
 .ts-sol-scores { display: flex; gap: 14px; font-size: 0.8rem; color: #475569; }
-.ts-sol-stem { font-size: 0.92rem; line-height: 1.65; color: #0F172A; margin-bottom: 10px; overflow-x: auto; }
+.ts-sol-stem { font-size: 0.92rem; line-height: 1.65; color: #0F172A; margin-bottom: 10px; overflow-x: auto; overflow-y: hidden; }
 .ts-rev-options { display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
 .ts-rev-opt {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   padding: 9px 12px;
   border-radius: 10px;
@@ -5237,11 +5238,15 @@ img, svg, canvas, video {
 .ts-rev-opt.is-correct { background: #ECFDF5; border-color: #10B981; color: #065F46; }
 .ts-rev-opt.is-wrong { background: #FEF2F2; border-color: #EF4444; color: #991B1B; }
 .ts-rev-opt-lbl { font-weight: 800; flex-shrink: 0; }
-.ts-rev-opt-body { flex: 1; min-width: 0; overflow-x: auto; }
+.ts-rev-opt-body { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.ts-rev-opt-body p { margin: 0; }
+.ts-rev-tags { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .ts-rev-tag { font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; flex-shrink: 0; }
 .ts-rev-tag.ok { background: #10B981; color: #FFFFFF; }
 .ts-rev-tag.bad { background: #EF4444; color: #FFFFFF; }
-.ts-sol-answer-strip { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 9px 12px; background: #F8FAFC; border-radius: 8px; font-size: 0.82rem; margin-bottom: 10px; }
+.ts-rev-tag.mine { background: #2563EB; color: #FFFFFF; }
+.ts-sol-answer-strip { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 9px 12px; background: #F8FAFC; border-radius: 8px; font-size: 0.82rem; margin-bottom: 10px; }
+.ts-sol-answer-strip p { display: inline; margin: 0; }
 .ts-sol-explanation { border-top: 1px dashed #CBD5E1; padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
 .ts-sol-block { font-size: 0.85rem; line-height: 1.6; color: #1E293B; overflow-x: auto; }
 .ts-sol-block > strong { display: block; color: #1E3A8A; font-size: 0.8rem; margin-bottom: 2px; }

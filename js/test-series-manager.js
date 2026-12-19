@@ -781,7 +781,7 @@
     ];
     const allQ = readJson(STORAGE_KEYS.questions, {});
     const allK = readJson(STORAGE_KEYS.keys, {});
-    const SEED_VERSION = '2026-12-19-v9';
+    const SEED_VERSION = '2026-12-19-v10';
     const forceRefresh = localStorage.getItem('pa_ts_seed_version') !== SEED_VERSION;
     let changedSlots = false;
     let changedQ = false;
@@ -798,11 +798,17 @@
         const existingK = allK[testId] || {};
         const firstQ = entry.questions[0];
         const firstId = firstQ && (firstQ.id || ('q' + (firstQ.number !== undefined ? firstQ.number : (firstQ.questionNumber !== undefined ? firstQ.questionNumber : 1))));
-        const needsReseed = forceRefresh || !Array.isArray(existingQ) || existingQ.length !== entry.questions.length || (firstId && (!existingK[firstId] || typeof existingK[firstId] === 'string')) || (existingQ[0] && (!existingQ[0].question || !existingQ[0].id));
+        const needsReseed = forceRefresh || !Array.isArray(existingQ) || existingQ.length !== entry.questions.length || (firstId && (!existingK[firstId] || typeof existingK[firstId] === 'string' || typeof existingK[firstId] === 'number')) || (existingQ[0] && (!existingQ[0].question || !existingQ[0].id));
         if (needsReseed) {
           const cleanQs = [];
           const keyMap = {};
           const letters = ['A', 'B', 'C', 'D'];
+          const normalizeOptIdx = (v) => {
+            if (typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < letters.length) return v;
+            const s = String(v === undefined || v === null ? '' : v).trim().toUpperCase();
+            if (/^[0-3]$/.test(s)) return Number(s);
+            return letters.indexOf(s);
+          };
           entry.questions.forEach((q, idx) => {
             const { correctOption, correctIndex, correctIndices, correctAnswer, ...rest } = q;
             rest.number = q.number !== undefined ? q.number : (q.questionNumber !== undefined ? q.questionNumber : (idx + 1));
@@ -813,20 +819,30 @@
             cleanQs.push(rest);
             if (correctOption !== undefined && correctOption !== null) {
               if (q.type === 'NAT') {
-                keyMap[rest.id] = { correctAnswer: String(correctOption) };
+                keyMap[rest.id] = { correctAnswer: String(correctOption).trim() };
               } else if (q.type === 'MSQ' && Array.isArray(correctOption)) {
-                keyMap[rest.id] = { correctIndices: correctOption.map((l) => letters.indexOf(String(l).toUpperCase())).filter((i) => i >= 0) };
-              } else if (typeof correctOption === 'string') {
-                keyMap[rest.id] = { correctIndex: letters.indexOf(correctOption.trim().toUpperCase()) };
+                keyMap[rest.id] = {
+                  correctIndices: Array.from(new Set(
+                    correctOption.map(normalizeOptIdx).filter((i) => i >= 0 && i < letters.length)
+                  )).sort((a, b) => a - b)
+                };
+              } else if (typeof correctOption === 'number' || typeof correctOption === 'string') {
+                const idxNorm = normalizeOptIdx(correctOption);
+                keyMap[rest.id] = idxNorm >= 0 ? { correctIndex: idxNorm } : correctOption;
               } else {
                 keyMap[rest.id] = correctOption;
               }
             } else if (correctIndex !== undefined && correctIndex !== null) {
-              keyMap[rest.id] = { correctIndex: Number(correctIndex) };
+              const idxNorm = normalizeOptIdx(correctIndex);
+              keyMap[rest.id] = { correctIndex: idxNorm >= 0 ? idxNorm : Number(correctIndex) };
             } else if (Array.isArray(correctIndices)) {
-              keyMap[rest.id] = { correctIndices: correctIndices };
+              keyMap[rest.id] = {
+                correctIndices: Array.from(new Set(
+                  correctIndices.map(normalizeOptIdx).filter((i) => i >= 0 && i < letters.length)
+                )).sort((a, b) => a - b)
+              };
             } else if (correctAnswer !== undefined && correctAnswer !== null) {
-              keyMap[rest.id] = { correctAnswer: String(correctAnswer) };
+              keyMap[rest.id] = { correctAnswer: String(correctAnswer).trim() };
             }
           });
           allQ[testId] = cleanQs;
@@ -1325,11 +1341,14 @@
     if (type === 'NAT') {
       const userNum = parseNumericValue(resp);
       if (!Number.isFinite(userNum)) return { attempted: true, isCorrect: false };
-      if (Number.isFinite(Number(k.rangeMin)) && Number.isFinite(Number(k.rangeMax))) {
+      const hasRange = k.rangeMin !== undefined && k.rangeMin !== null && k.rangeMin !== '' &&
+        k.rangeMax !== undefined && k.rangeMax !== null && k.rangeMax !== '' &&
+        Number.isFinite(Number(k.rangeMin)) && Number.isFinite(Number(k.rangeMax));
+      if (hasRange) {
         return { attempted: true, isCorrect: userNum >= Number(k.rangeMin) && userNum <= Number(k.rangeMax) };
       }
       const expected = parseNumericValue(k.correctAnswer);
-      const tol = Number.isFinite(Number(k.tolerance)) ? Number(k.tolerance) : 0.01;
+      const tol = (k.tolerance !== undefined && k.tolerance !== null && k.tolerance !== '' && Number.isFinite(Number(k.tolerance))) ? Number(k.tolerance) : 0.01;
       return { attempted: true, isCorrect: Number.isFinite(expected) && Math.abs(userNum - expected) <= tol };
     }
 
@@ -1340,7 +1359,8 @@
       return { attempted: sel.length > 0, isCorrect: exact };
     }
 
-    return { attempted: true, isCorrect: Number(resp) === Number(k.correctIndex) };
+    const cIdx = (k.correctIndex !== undefined && k.correctIndex !== null && k.correctIndex !== '') ? Number(k.correctIndex) : NaN;
+    return { attempted: true, isCorrect: Number.isInteger(cIdx) && Number(resp) === cIdx };
   }
 
   function evaluateAndSaveAttempt({ pkg, slot, questions, keysMap, responses, questionTimesSec, totalTimeSec, user }) {
@@ -1418,11 +1438,15 @@
       topicMap[topic].marksObtained += delta;
       diffMap[diff].marksObtained += delta;
 
+      const optsList = Array.isArray(q.options) ? q.options : [];
       let selectedDisplay = 'Not Answered';
-      let correctDisplay = '—';
+      let correctDisplay = 'Not Available';
       if (q.type === 'NAT') {
         selectedDisplay = g.attempted ? String(resp).trim() : 'Not Answered';
-        if (Number.isFinite(Number(qKey.rangeMin)) && Number.isFinite(Number(qKey.rangeMax))) {
+        const hasRange = qKey.rangeMin !== undefined && qKey.rangeMin !== null && qKey.rangeMin !== '' &&
+          qKey.rangeMax !== undefined && qKey.rangeMax !== null && qKey.rangeMax !== '' &&
+          Number.isFinite(Number(qKey.rangeMin)) && Number.isFinite(Number(qKey.rangeMax));
+        if (hasRange) {
           correctDisplay = `${qKey.rangeMin} to ${qKey.rangeMax}`;
         } else if (qKey.correctAnswer !== undefined && qKey.correctAnswer !== null && String(qKey.correctAnswer).trim() !== '') {
           correctDisplay = String(qKey.correctAnswer).trim();
@@ -1430,13 +1454,19 @@
           correctDisplay = 'Not Available';
         }
       } else if (q.type === 'MSQ') {
-        const sArr = Array.isArray(resp) ? [...resp].sort((a, b) => a - b) : [];
-        const cArr = Array.isArray(qKey.correctIndices) ? [...qKey.correctIndices].sort((a, b) => a - b) : [];
+        const sArr = Array.isArray(resp) ? Array.from(new Set(resp.map(Number))).filter((i) => Number.isInteger(i) && i >= 0 && i < letters.length).sort((a, b) => a - b) : [];
+        const cArr = Array.isArray(qKey.correctIndices) ? Array.from(new Set(qKey.correctIndices.map(Number))).filter((i) => Number.isInteger(i) && i >= 0 && i < letters.length).sort((a, b) => a - b) : [];
         selectedDisplay = sArr.length ? sArr.map((i) => `(${letters[i]})`).join(', ') : 'Not Answered';
-        correctDisplay = cArr.length ? cArr.map((i) => `(${letters[i]})`).join(', ') : '—';
+        correctDisplay = cArr.length ? cArr.map((i) => `(${letters[i]})`).join(', ') : 'Not Available';
       } else {
-        selectedDisplay = g.attempted ? `(${letters[Number(resp)]})` : 'Not Answered';
-        correctDisplay = Number.isInteger(Number(qKey.correctIndex)) ? `(${letters[Number(qKey.correctIndex)]})` : '—';
+        const sIdx = (g.attempted && resp !== undefined && resp !== null && resp !== '') ? Number(resp) : -1;
+        const cIdx = (qKey.correctIndex !== undefined && qKey.correctIndex !== null && qKey.correctIndex !== '') ? Number(qKey.correctIndex) : -1;
+        selectedDisplay = (Number.isInteger(sIdx) && sIdx >= 0 && sIdx < letters.length)
+          ? (optsList[sIdx] !== undefined ? `(${letters[sIdx]}) — ${String(optsList[sIdx]).trim()}` : `(${letters[sIdx]})`)
+          : 'Not Answered';
+        correctDisplay = (Number.isInteger(cIdx) && cIdx >= 0 && cIdx < letters.length)
+          ? (optsList[cIdx] !== undefined ? `(${letters[cIdx]}) — ${String(optsList[cIdx]).trim()}` : `(${letters[cIdx]})`)
+          : 'Not Available';
       }
 
       perQuestion.push({

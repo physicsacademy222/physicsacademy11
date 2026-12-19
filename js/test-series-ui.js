@@ -608,25 +608,36 @@
       const qImg = mgr.sanitizeAssetUrl(d.questionDiagramUrl);
       const sImg = mgr.sanitizeAssetUrl(d.solutionDiagramUrl);
 
+      const inlineMath = (txt) => mgr.formatMathHtml(txt === undefined || txt === null ? '' : String(txt)).replace(/^<p>([\s\S]*)<\/p>$/, '$1');
       let optionsHtml = '';
       if (d.type !== 'NAT' && Array.isArray(d.options) && d.options.length) {
         const letters = ['A', 'B', 'C', 'D'];
+        const hasValidCorrIdx = d.correctIndex !== undefined && d.correctIndex !== null && d.correctIndex !== '' && Number.isInteger(Number(d.correctIndex));
         optionsHtml = `<div class="ts-rev-options">${d.options.map((opt, oi) => {
           const isCorrOpt = d.type === 'MSQ'
-            ? (Array.isArray(d.correctIndices) && d.correctIndices.includes(oi))
-            : (Number(d.correctIndex) === oi);
+            ? (Array.isArray(d.correctIndices) && d.correctIndices.map(Number).includes(oi))
+            : (hasValidCorrIdx && Number(d.correctIndex) === oi);
           const isSelOpt = d.type === 'MSQ'
-            ? (Array.isArray(d.selectedResponse) && d.selectedResponse.includes(oi))
-            : (d.selectedResponse !== undefined && d.selectedResponse !== null && Number(d.selectedResponse) === oi);
+            ? (Array.isArray(d.selectedResponse) && d.selectedResponse.map(Number).includes(oi))
+            : (d.selectedResponse !== undefined && d.selectedResponse !== null && d.selectedResponse !== '' && Number(d.selectedResponse) === oi);
 
           let cls = 'ts-rev-opt';
           if (isCorrOpt) cls += ' is-correct';
           else if (isSelOpt) cls += ' is-wrong';
 
+          let tagsHtml = '';
+          if (isCorrOpt && isSelOpt) {
+            tagsHtml = '<span class="ts-rev-tag mine">Your Answer</span><span class="ts-rev-tag ok">Correct Answer</span>';
+          } else if (isCorrOpt) {
+            tagsHtml = '<span class="ts-rev-tag ok">Correct Answer</span>';
+          } else if (isSelOpt) {
+            tagsHtml = '<span class="ts-rev-tag bad">Your Answer</span>';
+          }
+
           return `<div class="${cls}">
             <span class="ts-rev-opt-lbl">(${letters[oi]})</span>
-            <div class="ts-rev-opt-body">${mgr.formatMathHtml(opt)}</div>
-            ${isCorrOpt ? '<span class="ts-rev-tag ok">Correct Answer</span>' : (isSelOpt ? '<span class="ts-rev-tag bad">Your Answer</span>' : '')}
+            <div class="ts-rev-opt-body">${inlineMath(opt)}</div>
+            <div class="ts-rev-tags">${tagsHtml}</div>
           </div>`;
         }).join('')}</div>`;
       }
@@ -651,8 +662,8 @@
           ${optionsHtml}
 
           <div class="ts-sol-answer-strip">
-            <div>Your Response: <strong>${mgr.escapeHtml(d.selectedDisplay)}</strong></div>
-            <div>Correct Answer: <strong style="color:#059669;">${mgr.escapeHtml(d.correctDisplay)}</strong></div>
+            <div>Your Response: <strong>${inlineMath(d.selectedDisplay)}</strong></div>
+            <div>Correct Answer: <strong style="color:#059669;">${inlineMath(d.correctDisplay)}</strong></div>
           </div>
 
           <div class="ts-sol-explanation">
