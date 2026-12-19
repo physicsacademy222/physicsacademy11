@@ -781,7 +781,7 @@
     ];
     const allQ = readJson(STORAGE_KEYS.questions, {});
     const allK = readJson(STORAGE_KEYS.keys, {});
-    const SEED_VERSION = '2026-12-11-v8';
+    const SEED_VERSION = '2026-12-19-v9';
     const forceRefresh = localStorage.getItem('pa_ts_seed_version') !== SEED_VERSION;
     let changedSlots = false;
     let changedQ = false;
@@ -808,6 +808,8 @@
             rest.number = q.number !== undefined ? q.number : (q.questionNumber !== undefined ? q.questionNumber : (idx + 1));
             rest.id = q.id || ('q' + rest.number);
             rest.question = q.question || q.questionText || '';
+            if (q.positiveMarks !== undefined) rest.marks = Number(q.positiveMarks);
+            if (q.negativeMarks !== undefined) rest.negMarks = Number(q.negativeMarks);
             cleanQs.push(rest);
             if (correctOption !== undefined && correctOption !== null) {
               if (q.type === 'NAT') {
@@ -921,6 +923,7 @@
     if (!q) return q;
     const copy = clone(q);
     delete copy.ans;
+    delete copy.correctOption;
     delete copy.correctIndex;
     delete copy.correctIndices;
     delete copy.correctAnswer;
@@ -1309,7 +1312,7 @@
   }
 
   function parseNumericValue(raw) {
-    const cleaned = String(raw == null ? '' : raw).trim().replace(/,/g, '');
+    const cleaned = String(raw == null ? '' : raw).trim().replace(/\u2212/g, '-').replace(/,/g, '');
     if (!cleaned || !/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(cleaned)) return NaN;
     return Number(cleaned);
   }
@@ -1359,8 +1362,8 @@
     questions.forEach((q, idx) => {
       const qKey = keysMap[q.id] || {};
       const resp = responses ? responses[idx] : undefined;
-      const posM = Number(q.marks !== undefined ? q.marks : (slot.positiveMarks || 4));
-      const negM = Number(q.negMarks !== undefined ? q.negMarks : (slot.negativeMarks || 0));
+      const posM = Number(q.positiveMarks !== undefined ? q.positiveMarks : (q.marks !== undefined ? q.marks : (slot.positiveMarks !== undefined ? slot.positiveMarks : 4)));
+      const negM = Number(q.negativeMarks !== undefined ? q.negativeMarks : (q.negMarks !== undefined ? q.negMarks : (slot.negativeMarks !== undefined ? slot.negativeMarks : 0)));
       maxMarks += posM;
 
       const sec = q.section || q.part || 'Physics';
@@ -1419,9 +1422,13 @@
       let correctDisplay = '—';
       if (q.type === 'NAT') {
         selectedDisplay = g.attempted ? String(resp).trim() : 'Not Answered';
-        correctDisplay = Number.isFinite(Number(qKey.rangeMin)) && Number.isFinite(Number(qKey.rangeMax))
-          ? `${qKey.rangeMin} to ${qKey.rangeMax}`
-          : String(qKey.correctAnswer !== undefined ? qKey.correctAnswer : '—');
+        if (Number.isFinite(Number(qKey.rangeMin)) && Number.isFinite(Number(qKey.rangeMax))) {
+          correctDisplay = `${qKey.rangeMin} to ${qKey.rangeMax}`;
+        } else if (qKey.correctAnswer !== undefined && qKey.correctAnswer !== null && String(qKey.correctAnswer).trim() !== '') {
+          correctDisplay = String(qKey.correctAnswer).trim();
+        } else {
+          correctDisplay = 'Not Available';
+        }
       } else if (q.type === 'MSQ') {
         const sArr = Array.isArray(resp) ? [...resp].sort((a, b) => a - b) : [];
         const cArr = Array.isArray(qKey.correctIndices) ? [...qKey.correctIndices].sort((a, b) => a - b) : [];

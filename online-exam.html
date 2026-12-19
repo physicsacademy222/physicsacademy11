@@ -1560,7 +1560,7 @@
   <script src="js/set-physics-2027.js"></script>
   <script src="js/set2027-manager.js"></script>
   <script src="js/platform-config.js?v=3"></script>
-  <script src="js/test-series-manager.js?v=6"></script>
+  <script src="js/test-series-manager.js?v=8"></script>
   <script src="js/test-series-ui.js?v=6"></script>
   <script src="js/gate-ga-mock-tests.js?v=20"></script>
   <script src="js/csir-ga-mock-tests.js?v=2"></script>
@@ -1569,7 +1569,7 @@
   <script src="js/jest-physics-mock-tests.js?v=6"></script>
   <script src="js/iit-jam-physics-mock-tests.js?v=4"></script>
   <script src="js/tifr-physics-ts-2027.js?v=4"></script>
-  <script src="js/iit-jam-physics-ts-2027.js?v=2"></script>
+  <script src="js/iit-jam-physics-ts-2027.js?v=3"></script>
   <script src="js/gate-ga-ts-2027.js?v=1"></script>
   <script src="js/csir-ga-ts-2027.js?v=2"></script>
   <script src="js/csir-physics-ts-2027.js?v=5"></script>
@@ -2704,19 +2704,10 @@
           } else {
             partBanner.innerHTML = '<strong>Part C &mdash; Q31 to Q40</strong> &middot; Marking Rule: <strong>+5</strong> for a correct answer, <strong>&minus;1.25</strong> for an incorrect answer, <strong>0</strong> if unanswered (50 raw marks).';
           }
-        } else if (isJam && (idx === 0 || idx === 10 || idx === 30 || idx === 40 || idx === 50)) {
-          partBanner.style.display = 'block';
-          if (idx === 0) {
-            partBanner.innerHTML = '<strong>Section A (MCQs) &mdash; Q1 to Q10</strong> &middot; Marking Rule: <strong>+1</strong> for a correct answer, <strong>&minus;1/3</strong> mark for an incorrect answer, <strong>0</strong> if unanswered.';
-          } else if (idx === 10) {
-            partBanner.innerHTML = '<strong>Section A (MCQs) &mdash; Q11 to Q30</strong> &middot; Marking Rule: <strong>+2</strong> for a correct answer, <strong>&minus;2/3</strong> mark for an incorrect answer, <strong>0</strong> if unanswered.';
-          } else if (idx === 30) {
-            partBanner.innerHTML = '<strong>Section B (MSQs) &mdash; Q31 to Q40</strong> &middot; Marking Rule: <strong>+2</strong> marks only when your selected set matches the exact answer key, <strong>0</strong> otherwise (no negative marking).';
-          } else if (idx === 40) {
-            partBanner.innerHTML = '<strong>Section C (NAT) &mdash; Q41 to Q50</strong> &middot; Marking Rule: <strong>+1</strong> for a correct numerical answer, <strong>0</strong> otherwise (no negative marking).';
-          } else {
-            partBanner.innerHTML = '<strong>Section C (NAT) &mdash; Q51 to Q60</strong> &middot; Marking Rule: <strong>+2</strong> for a correct numerical answer, <strong>0</strong> otherwise (no negative marking).';
-          }
+        } else if (isJam) {
+          // Marking rules are shown on the instructions page; keep only the compact marks badge per question card
+          partBanner.style.display = 'none';
+          partBanner.innerHTML = '';
         } else if (isSet && (idx === 0 || idx === 49 || idx === 50)) {
           partBanner.style.display = 'block';
           partBanner.innerHTML = (qNum <= 50)
