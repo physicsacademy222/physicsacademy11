@@ -92,7 +92,7 @@
         'General Aptitude'
       ],
       highlights: [
-        '10 Structured Online CBT Tests (FREE Complete Package)',
+        '10 Structured Online CBT Tests (₹69 Complete Package — Lifetime Access)',
         'Part A, Part B & Part C Real Exam Simulation',
         'Configurable Topic, Unit, Mixed & Full-Length Tests',
         'Complete Stepwise Mathematical Solutions',
@@ -178,7 +178,7 @@
         'Time, Speed and Distance'
       ],
       highlights: [
-        '20 Structured Part A Online CBT Tests (FREE)',
+        '20 Structured Part A Online CBT Tests (₹69 Complete Package — Lifetime Access)',
         'Fast Numerical & Quantitative Problem Drills',
         'Graphical Analysis & Data Interpretation Practice',
         'Complete Stepwise Mathematical & Logical Solutions',
@@ -349,7 +349,7 @@
         'Advanced Conceptual Problem-Solving'
       ],
       highlights: [
-        '10 Conceptual & Advanced Physics Tests (FREE)',
+        '10 Conceptual & Advanced Physics Tests (₹69 Complete Package — Lifetime Access)',
         'First-Principles & Analytical Derivation Focus',
         'Configurable Section A & Section B Marking Rules',
         'Detailed Stepwise Solutions & Formula Insights',
@@ -420,7 +420,7 @@
         'Probability and Statistics'
       ],
       highlights: [
-        '20 Structured GATE General Aptitude Tests (FREE)',
+        '20 Structured GATE General Aptitude Tests (₹69 Complete Package — Lifetime Access)',
         'Covers Verbal, Quantitative, Analytical & Spatial GA',
         'Exact 1-Mark (−1/3) & 2-Mark (−2/3) Negative Marking Support',
         'Detailed Step-by-Step Explanations & Solutions',

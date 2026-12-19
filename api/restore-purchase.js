@@ -93,9 +93,9 @@ module.exports = async function handler(req, res) {
         payment = items.find((p) => p.status === 'captured') || items.find((p) => p.status === 'authorized') || items[0] || null;
       }
     } catch (rzpErr) {
-      if (rzpErr && rzpErr.status === 404) {
+      if (rzpErr && (rzpErr.status === 404 || rzpErr.status === 400)) {
         return res.status(404).json({
-          error: 'No matching Razorpay payment or order found for that reference.'
+          error: 'No matching Razorpay payment or order found for that reference. Please double-check your Payment ID (pay_...) or Order ID (order_...).'
         });
       }
       return res.status(502).json({
