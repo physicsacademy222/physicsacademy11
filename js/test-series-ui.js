@@ -52,11 +52,14 @@
     const pkg = mgr.getPackageBySlug(packageSlug);
     if (!pkg) return;
 
-    const enrolled = mgr.isUserEnrolled(pkg.slug);
+    const isFreePkg = Boolean(pkg.isFreeSeries || Number(pkg.priceInr) === 0);
+    const enrolled = isFreePkg ? true : mgr.isUserEnrolled(pkg.slug);
     const stats = mgr.getPackageDynamicStats(pkg.slug);
-    const primaryCtaLabel = enrolled
-      ? (stats.completedCount > 0 ? 'Continue Test Series' : 'Start Test Series')
-      : `Enroll Now &ndash; &#8377;${pkg.priceInr}`;
+    const primaryCtaLabel = isFreePkg
+      ? 'Access Free Test Series'
+      : (enrolled
+        ? (stats.completedCount > 0 ? 'Continue Test Series' : 'Access Test Series')
+        : `Enroll Now &ndash; &#8377;${pkg.priceInr}`);
 
     const unitsHtml = (pkg.syllabus || []).map((u, idx) => `
       <div class="ts-syllabus-unit">
@@ -75,7 +78,7 @@
         <div><span>Examination</span><strong>${mgr.escapeHtml(pkg.examination)}</strong></div>
         <div><span>Pattern</span><strong>${mgr.escapeHtml(pkg.testPattern)}</strong></div>
         <div><span>Total Tests</span><strong>${pkg.totalTests} Tests</strong></div>
-        <div><span>Price</span><strong>&#8377;${pkg.priceInr} INR</strong></div>
+        <div><span>Price</span><strong>${isFreePkg ? 'FREE' : `&#8377;${pkg.priceInr} INR (Lifetime)`}</strong></div>
       </div>
       <div style="margin:14px 0;">
         <div class="ts-subhead">Topics Included (${(pkg.topics || []).length})</div>
@@ -274,10 +277,10 @@
             if (verifyRes.status === 202 && verifyData.pending) {
               setBtnsBusy(false);
               if (statusBox) {
-                statusBox.innerHTML = `<div class="ts-gateway-warning" style="margin-top:12px;"><strong>Payment Authorized — Capture Pending:</strong> ${mgr.escapeHtml(verifyData.error)}<br/>Payment ID: <code>${mgr.escapeHtml(response.razorpay_payment_id)}</code></div>`;
+                statusBox.innerHTML = `<div class="ts-gateway-warning" style="margin-top:12px;"><strong>Payment verification is pending.</strong> Please check your payment status or use Restore Purchase before making another payment.<br/>Payment ID: <code>${mgr.escapeHtml(response.razorpay_payment_id)}</code></div>`;
               }
               if (typeof global.showToast === 'function') {
-                global.showToast('Payment pending capture. Do not pay again — use Restore Purchase shortly.', 'info');
+                global.showToast('Payment verification is pending. Please check your payment status or use Restore Purchase before making another payment.', 'info');
               }
               return;
             }
@@ -313,13 +316,13 @@
             const destUrl = `test-series-detail.html?series=${encodeURIComponent(pkg.slug)}`;
             if (statusBox) {
               statusBox.innerHTML = `<div class="ts-gateway-ready" style="padding:14px;">
-                <div style="font-weight:800; color:#065F46; margin-bottom:6px;">Payment Successful! All Tests Unlocked Successfully.</div>
-                <p style="margin:0 0 8px;"><strong>${mgr.escapeHtml(pkg.title)}</strong> now has <strong>Permanent Lifetime Access</strong>.<br/>Payment ID: <code>${mgr.escapeHtml(response.razorpay_payment_id)}</code> &middot; Access Code: <code>${mgr.escapeHtml(verifyData.accessCode || response.razorpay_payment_id)}</code></p>
+                <div style="font-weight:800; color:#065F46; margin-bottom:6px;">Payment Successful!</div>
+                <p style="margin:0 0 8px;">Your <strong>${mgr.escapeHtml(pkg.title)}</strong> package has been unlocked successfully. You now have <strong>lifetime access</strong> to all ${pkg.totalTests} Test Series. No additional payment is required.<br/>Payment ID: <code>${mgr.escapeHtml(response.razorpay_payment_id)}</code> &middot; Access Code: <code>${mgr.escapeHtml(verifyData.accessCode || response.razorpay_payment_id)}</code></p>
                 <a href="${destUrl}" class="btn-primary" style="display:inline-block; padding:7px 14px; font-size:0.85rem; background:linear-gradient(135deg,#059669,#10B981); color:#FFFFFF;">Access Test Series &rarr;</a>
               </div>`;
             }
             if (typeof global.showToast === 'function') {
-              global.showToast('Payment Successful! All Tests Unlocked Successfully.', 'success');
+              global.showToast(`Payment Successful! Lifetime access unlocked for all ${pkg.totalTests} tests.`, 'success');
             }
             tsCheckoutInFlight = false;
             setTimeout(() => { window.location.href = destUrl; }, 1600);
@@ -340,10 +343,10 @@
         setBtnsBusy(false);
         const reason = (resp && resp.error && (resp.error.description || resp.error.reason)) || 'Transaction was declined.';
         if (statusBox) {
-          statusBox.innerHTML = `<div class="ts-gateway-warning" style="margin-top:12px;"><strong>Payment Failed. Please Try Again.</strong><br/>${mgr.escapeHtml(reason)}</div>`;
+          statusBox.innerHTML = `<div class="ts-gateway-warning" style="margin-top:12px;"><strong>Payment Unsuccessful. Your package remains locked. Please try again.</strong><br/>${mgr.escapeHtml(reason)}</div>`;
         }
         if (typeof global.showToast === 'function') {
-          global.showToast('Payment Failed. Please Try Again.', 'error');
+          global.showToast('Payment Unsuccessful. Your package remains locked. Please try again.', 'error');
         }
       });
 

@@ -1,7 +1,7 @@
 /**
  * Physics Academy — Direct Guest Razorpay Order Creation (/api/create-order)
  * Server-controlled pricing from api/_lib/purchase-auth.js official catalogue.
- * All 6 Mock Test packages & 4 paid Test Series packages are strictly INR 69 (6900 paise).
+ * All 6 Mock Test packages & 5 paid Test Series packages are strictly INR 69 (6900 paise).
  * Required environment variables: RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET
  */
 'use strict';
@@ -59,12 +59,14 @@ module.exports = async function handler(req, res) {
 
     const notes = {
       guestId,
-      packageId: cat.slug,
       packageSlug: cat.slug,
+      package_id: cat.slug,
       packageName: String(cat.name || cat.slug).slice(0, 120),
-      packageType: cat.productType,
+      package_name: String(cat.name || cat.slug).slice(0, 120),
       productType: cat.productType,
-      accessType: 'lifetime',
+      package_type: cat.productType,
+      total_tests: cat.totalTests ? String(cat.totalTests) : '',
+      access_type: 'lifetime',
       schemaVersion: String(SCHEMA_VERSION)
     };
     if (body.customerEmail && typeof body.customerEmail === 'string') {

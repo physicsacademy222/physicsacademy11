@@ -1,6 +1,6 @@
 /**
  * Physics Academy — Online Test Series 2026-2027 Shared Platform Module
- * Manages the 5 official FREE INR test series packages (70 configurable test slots),
+ * Manages the official Test Series packages (3 FREE + 5 paid ₹69 packages),
  * strict key separation, server-verified enrollment & Razorpay flow, KaTeX formatting,
  * MCQ/MSQ/NAT evaluation, post-test analytics, dashboard aggregation & Admin CRUD.
  *
@@ -46,7 +46,7 @@
     'Progress tracking across mobile, tablet & desktop'
   ];
 
-  // Five official FREE INR packages totalling 70 configurable online tests
+  // Official Test Series packages (3 FREE + 5 paid ₹69 packages with lifetime access)
   const DEFAULT_PACKAGES = [
     {
       slug: 'csir-net-physics-dec-2026',
@@ -63,7 +63,7 @@
       mode: 'Online CBT',
       questionTypes: 'MCQ (Part A, Part B & Part C)',
       coverage: 'Complete Physical Sciences syllabus',
-      validity: 'Until the applicable CSIR-NET Physical Science 2027 examination, subject to administrator configuration',
+      validity: 'Lifetime access after one-time ₹69 payment',
       description: 'Targeted 10-test online CBT test series engineered for CSIR-UGC NET Physical Sciences 2027, covering Part A aptitude alongside core and advanced Part B & Part C physics modules with stepwise mathematical solutions.',
       themeKey: 'royal-violet',
       gradient: 'linear-gradient(135deg, #2563EB 0%, #7C3AED 100%)',
@@ -149,7 +149,7 @@
       mode: 'Online CBT',
       questionTypes: 'MCQ (Single Correct)',
       coverage: 'Complete Part A syllabus',
-      validity: 'Until the December 2026 examination, subject to administrator configuration',
+      validity: 'Lifetime access after one-time ₹69 payment',
       description: 'Dedicated 20-test General Aptitude (Part A) online CBT series designed to maximize speed, numerical accuracy and reasoning precision for CSIR-UGC NET Physical Sciences and sister streams.',
       themeKey: 'cyan-teal',
       gradient: 'linear-gradient(135deg, #0891B2 0%, #0D9488 100%)',
@@ -321,7 +321,7 @@
       mode: 'Online CBT',
       questionTypes: 'MCQ & NAT (Configurable)',
       coverage: 'Complete relevant TIFR Physics syllabus',
-      validity: 'Until the TIFR GS 2027 examination, subject to administrator configuration',
+      validity: 'Lifetime access after one-time ₹69 payment',
       description: 'Concept-intensive 10-test CBT series modeled for TIFR GS Physics 2027, emphasizing first-principles derivations, asymptotic limits, physical intuition and multi-step analytical reasoning.',
       themeKey: 'deep-indigo',
       gradient: 'linear-gradient(135deg, #1E3A8A 0%, #4F46E5 100%)',
@@ -390,7 +390,7 @@
       mode: 'Online CBT',
       questionTypes: 'MCQ (1-Mark & 2-Mark Pattern)',
       coverage: 'Complete GATE General Aptitude syllabus',
-      validity: 'Until the GATE 2027 examination, subject to administrator configuration',
+      validity: 'Lifetime access after one-time ₹69 payment',
       description: 'Comprehensive 20-test GATE General Aptitude CBT training suite engineered to help aspirants secure consistent full marks across Verbal, Quantitative, Analytical and Spatial Aptitude.',
       themeKey: 'orange-amber',
       gradient: 'linear-gradient(135deg, #EA580C 0%, #F59E0B 100%)',
@@ -459,14 +459,14 @@
       subjectFilter: 'Physics',
       session: '2027',
       totalTests: 10,
-      priceInr: 0,
+      priceInr: 69,
       testPattern: 'Section A (MCQ), Section B (MSQ) and Section C (NAT)',
       difficulty: 'Examination-oriented',
       mode: 'Online CBT',
       questionTypes: 'MCQ, MSQ and NAT',
-      coverage: 'Complete relevant IIT JAM Physics syllabus',
-      validity: 'Until the IIT JAM 2027 examination, subject to administrator configuration',
-      description: 'Structured 10-test IIT JAM Physics 2027 CBT test series featuring native MCQ, MSQ (no partial marking) and NAT (virtual numeric keypad + unit display) question engines with complete derivations.',
+      coverage: 'Complete IIT JAM Physics syllabus',
+      validity: 'Lifetime access after one-time ₹69 payment',
+      description: 'Structured 10-test IIT JAM Physics 2027 CBT test series featuring 600 examination-oriented questions with native MCQ, MSQ (no partial marking) and NAT (virtual numeric keypad) engines, Performance Scorecard and post-submission Answer Review.',
       themeKey: 'emerald-teal',
       gradient: 'linear-gradient(135deg, #059669 0%, #0D9488 100%)',
       accentColor: '#10B981',
@@ -492,12 +492,12 @@
         'Devices and Electronics'
       ],
       highlights: [
-        '10 Structured IIT JAM CBT Tests (FREE)',
-        'Full Support for MCQ, MSQ & NAT Question Formats',
-        'Stepwise Mathematical Derivations & Conceptual Clarity',
-        'Section-Wise & Topic-Wise Strength Analysis',
-        'Accurate −1/3 & −2/3 Negative Marking Rules for Section A',
-        'Reattempt, Answer Review & Progress Tracking'
+        '10 Tests (10 Live) — ₹69 Complete Package',
+        'Complete IIT JAM Physics syllabus',
+        'Full-length examination-oriented tests (600 questions)',
+        'MCQ, MSQ and NAT examination pattern',
+        'Performance Scorecard & Answer Review after submission',
+        'Lifetime access after one-time payment'
       ],
       syllabus: [
         {
@@ -669,9 +669,20 @@
         const def = map[p.slug];
         const merged = Object.assign({}, def || {}, p);
         if (def) {
-          // Always keep authoritative official pricing & free/paid flags from DEFAULT_PACKAGES
+          // Always keep authoritative official pricing, free/paid flags & lifetime validity from DEFAULT_PACKAGES
           merged.priceInr = def.priceInr;
           merged.isFreeSeries = def.isFreeSeries;
+          if (!def.isFreeSeries && Number(def.priceInr) > 0) {
+            merged.validity = def.validity;
+            if (!Array.isArray(merged.highlights) || merged.highlights.some((h) => /\(FREE\)|FREE/i.test(String(h)))) {
+              merged.highlights = clone(def.highlights);
+            }
+          }
+          if (def.slug === 'iit-jam-physics-2027') {
+            merged.description = def.description;
+            merged.coverage = def.coverage;
+            merged.highlights = clone(def.highlights);
+          }
         }
         map[p.slug] = merged;
       }
@@ -788,10 +799,31 @@
     writeJson(ADMIN_EDITED_SLOTS_KEY, Array.from(set));
   }
 
+  // Lightweight metadata ONLY for server-protected paid Test Series (zero questions/keys exposed publicly)
+  const PROTECTED_SLOT_METADATA = (() => {
+    const out = {};
+    for (let i = 1; i <= 10; i++) {
+      const pad = String(i).padStart(2, '0');
+      const id = `iit-jam-physics-2027__test-${pad}`;
+      out[id] = {
+        pkgSlug: 'iit-jam-physics-2027',
+        title: `IIT JAM Physics 2027 – Test Series ${pad}`,
+        status: 'published',
+        questionCount: 60,
+        durationMinutes: 180,
+        maxMarks: 100,
+        positiveMarks: 1,
+        negativeMarks: 0.3333,
+        testCategory: 'full',
+        protected: true
+      };
+    }
+    return out;
+  })();
+
   function getPreloadedDatasetList() {
     return [
       { data: global.TIFR_PHYSICS_TS_2027_DATA, pkgSlug: 'tifr-physics-2027', defaultDur: 180, defaultMax: 150, defaultPos: 3, defaultNeg: 1 },
-      { data: global.IIT_JAM_PHYSICS_TS_2027_DATA, pkgSlug: 'iit-jam-physics-2027', defaultDur: 180, defaultMax: 100, defaultPos: 1, defaultNeg: 0.3333 },
       { data: global.GATE_GA_TS_2027_DATA, pkgSlug: 'gate-ga-2027', defaultDur: 25, defaultMax: 15, defaultPos: 1, defaultNeg: 0.3333 },
       { data: global.CSIR_GA_TS_2027_DATA, pkgSlug: 'csir-net-ga-dec-2026', defaultDur: 30, defaultMax: 40, defaultPos: 2, defaultNeg: 0.5 },
       { data: global.CSIR_PHYSICS_TS_2027_DATA, pkgSlug: 'csir-net-physics-dec-2026', defaultDur: 180, defaultMax: 200, defaultPos: 2, defaultNeg: 0.5 },
@@ -875,7 +907,54 @@
         count++;
       });
     });
+    // Always register metadata-only slots for server-protected paid Test Series
+    Object.keys(PROTECTED_SLOT_METADATA).forEach((slotId) => {
+      memorySeed.slots[slotId] = Object.assign({}, PROTECTED_SLOT_METADATA[slotId]);
+      count++;
+    });
     if (count > 0) memorySeed.built = true;
+  }
+
+  function isProtectedSlot(slotId) {
+    return Boolean(slotId && Object.prototype.hasOwnProperty.call(PROTECTED_SLOT_METADATA, slotId));
+  }
+
+  function buildAuthHeaders(extra) {
+    const headers = Object.assign({}, extra || {});
+    const tok = global.PurchaseStore && typeof global.PurchaseStore.getAccessToken === 'function'
+      ? global.PurchaseStore.getAccessToken()
+      : '';
+    if (tok) headers.Authorization = `Bearer ${tok}`;
+    return headers;
+  }
+
+  async function ensureSlotLoaded(slotId) {
+    if (!isProtectedSlot(slotId)) return true;
+    if (Array.isArray(memorySeed.questions[slotId]) && memorySeed.questions[slotId].length > 0) return true;
+    const cfg = global.PA_PLATFORM_CONFIG || {};
+    const apiBase = (cfg.paymentApiBaseUrl || (global.location ? global.location.origin : '')).replace(/\/$/, '');
+    const res = await fetch(`${apiBase}/api/test-series-content?slotId=${encodeURIComponent(slotId)}`, {
+      method: 'GET',
+      credentials: 'include',
+      cache: 'no-store',
+      headers: buildAuthHeaders()
+    });
+    if (!res.ok) {
+      let msg = res.status === 403 ? 'Purchase required to access this Test Series.' : `Failed to load test content (${res.status}).`;
+      try {
+        const errData = await res.json();
+        if (errData && errData.error) msg = errData.error;
+      } catch (e) {}
+      const err = new Error(msg);
+      err.status = res.status;
+      throw err;
+    }
+    const payload = await res.json();
+    if (!payload || !Array.isArray(payload.questions) || payload.questions.length === 0) {
+      throw new Error('Test content returned empty.');
+    }
+    memorySeed.questions[slotId] = payload.questions;
+    return true;
   }
 
   function seedPreloadedTestSeries(slotsMap) {
@@ -914,12 +993,12 @@
 
     // Reclaim redundant built-in question/key blobs from localStorage (never touches purchases,
     // attempts, history, live exam progress, or admin-edited/custom slots).
-    const SEED_VERSION = '2026-12-19-v11';
+    const SEED_VERSION = '2026-12-19-v12';
     if (memorySeed.built && localStorage.getItem('pa_ts_seed_version') !== SEED_VERSION) {
       const rawQ = readJson(STORAGE_KEYS.questions, {});
       const rawK = readJson(STORAGE_KEYS.keys, {});
       let pruned = false;
-      Object.keys(memorySeed.questions).forEach((testId) => {
+      Object.keys(memorySeed.questions).concat(Object.keys(PROTECTED_SLOT_METADATA)).forEach((testId) => {
         if (adminEdited.has(testId)) return;
         if (Object.prototype.hasOwnProperty.call(rawQ, testId)) {
           delete rawQ[testId];
@@ -987,6 +1066,10 @@
   }
 
   function getSlotQuestionCount(slotId) {
+    if (!memorySeed.built) buildMemorySeed();
+    if (isProtectedSlot(slotId) && memorySeed.slots[slotId]) {
+      return Number(memorySeed.slots[slotId].questionCount || 0);
+    }
     const allQ = loadAllQuestionsRaw();
     return Array.isArray(allQ[slotId]) ? allQ[slotId].length : 0;
   }
@@ -1020,6 +1103,11 @@
   }
 
   function getStudentTestQuestions(slotId) {
+    if (!memorySeed.built) buildMemorySeed();
+    if (isProtectedSlot(slotId)) {
+      const list = Array.isArray(memorySeed.questions[slotId]) ? memorySeed.questions[slotId] : [];
+      return list.map(stripKeyFields);
+    }
     const allQ = loadAllQuestionsRaw();
     const list = Array.isArray(allQ[slotId]) ? allQ[slotId] : [];
     return list.map(stripKeyFields);
@@ -1318,7 +1406,7 @@
   function isUserEnrolled(packageSlug, userEmail) {
     if (!packageSlug) return false;
     const pkg = getPackageBySlug(packageSlug);
-    if (pkg && (pkg.isFreeSeries === true || Number(pkg.priceInr) === 0 || pkg.slug === 'iit-jam-physics-2027')) {
+    if (pkg && (pkg.isFreeSeries === true || Number(pkg.priceInr) === 0)) {
       return true;
     }
     return Boolean(getUserEnrollment(packageSlug, userEmail));
@@ -1669,6 +1757,79 @@
     return attemptRecord;
   }
 
+  async function submitProtectedAttemptOnServer({ pkg, slot, responses, questionTimesSec, totalTimeSec, user }) {
+    const cfg = global.PA_PLATFORM_CONFIG || {};
+    const apiBase = (cfg.paymentApiBaseUrl || (global.location ? global.location.origin : '')).replace(/\/$/, '');
+    const res = await fetch(`${apiBase}/api/grade-test-series`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: buildAuthHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({
+        slotId: slot.id,
+        responses: responses || {},
+        questionTimesSec: questionTimesSec || {},
+        totalTimeSec: Math.max(0, Math.round(Number(totalTimeSec || 0)))
+      })
+    });
+    if (!res.ok) {
+      let msg = `Server grading failed (${res.status})`;
+      try {
+        const errData = await res.json();
+        if (errData && errData.error) msg = errData.error;
+      } catch (e) {}
+      const err = new Error(msg);
+      err.status = res.status;
+      throw err;
+    }
+    const graded = await res.json();
+    const activeUser = user || getCurrentUser() || { email: 'guest', name: 'Guest Student' };
+    const existingForSlot = getSlotAttempts(slot.id, activeUser.email);
+    const attemptRecord = Object.assign({
+      id: 'att_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      packageSlug: pkg.slug,
+      packageTitle: pkg.title,
+      examination: pkg.examination,
+      slotId: slot.id,
+      slotNumber: slot.slotNumber,
+      testTitle: `${pkg.title} – ${slot.title}`,
+      userEmail: String(activeUser.email || '').toLowerCase(),
+      userName: activeUser.name || 'Student',
+      attemptNumber: existingForSlot.length + 1,
+      submittedAt: new Date().toISOString(),
+      dateLabel: new Date().toLocaleDateString('en-IN')
+    }, graded);
+
+    const allAttempts = loadAttempts();
+    allAttempts.unshift(attemptRecord);
+    writeJson(STORAGE_KEYS.attempts, allAttempts.slice(0, 200));
+
+    try {
+      const histKey = 'physicsAcademy_examHistory';
+      const hist = JSON.parse(localStorage.getItem(histKey) || '[]');
+      hist.unshift({
+        id: attemptRecord.id,
+        examName: attemptRecord.testTitle,
+        paperKey: `ts__${slot.id}`,
+        packageSlug: pkg.slug,
+        slotId: slot.id,
+        attemptId: attemptRecord.id,
+        date: attemptRecord.dateLabel,
+        score: Number(attemptRecord.score || 0).toFixed(2),
+        maxMarks: Number(attemptRecord.maxMarks || 0).toFixed(2),
+        accuracy: Number(attemptRecord.accuracy || 0).toFixed(1),
+        attempted: attemptRecord.attempted,
+        total: attemptRecord.totalQuestions,
+        timeTaken: Math.max(1, Math.round(Number(attemptRecord.timeTakenSec || 0) / 60)),
+        correct: attemptRecord.correct,
+        incorrect: attemptRecord.incorrect,
+        unattempted: attemptRecord.unattempted
+      });
+      localStorage.setItem(histKey, JSON.stringify(hist.slice(0, 60)));
+    } catch (e) {}
+
+    return attemptRecord;
+  }
+
   function getAttemptById(attemptId) {
     return loadAttempts().find((a) => a.id === attemptId) || null;
   }
@@ -1837,6 +1998,9 @@
     getSlotQuestionCount,
     getSlotComputedMaxMarks,
     getStudentTestQuestions,
+    isProtectedSlot,
+    ensureSlotLoaded,
+    submitProtectedAttemptOnServer,
     getAdminSlotQuestionsWithKeys,
     addOrUpdateTestQuestion,
     deleteTestQuestion,

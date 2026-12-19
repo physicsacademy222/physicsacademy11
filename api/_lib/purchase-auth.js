@@ -87,7 +87,7 @@ const PACKAGE_CATALOG = {
     legacyCutoffUnix: LEGACY_PRICE_CUTOFF_MOCK_TEST
   },
 
-  // ── 4 Paid Test Series Packages (productType: 'test-series', ₹69 = 6900 paise) ──
+  // ── 5 Paid Test Series Packages (productType: 'test-series', ₹69 = 6900 paise) ──
   'test-series::csir-net-physics-dec-2026': {
     slug: 'csir-net-physics-dec-2026',
     name: 'CSIR-NET Physical Science 2027 Test Series',
@@ -129,7 +129,7 @@ const PACKAGE_CATALOG = {
     legacyCutoffUnix: LEGACY_PRICE_CUTOFF_TEST_SERIES
   },
 
-  // ── 4 Free Test Series Packages (never billed through Razorpay) ──
+  // ── 3 Free Test Series Packages (never billed through Razorpay) ──
   'test-series::csir-net-physics-free-2027': {
     slug: 'csir-net-physics-free-2027',
     name: 'Free Test Series – CSIR-NET Physical Science 2027',
@@ -161,10 +161,11 @@ const PACKAGE_CATALOG = {
     slug: 'iit-jam-physics-2027',
     name: 'IIT JAM Physics 2027 Test Series',
     productType: 'test-series',
-    priceInr: 0,
-    amountPaise: 0,
+    priceInr: 69,
+    amountPaise: 6900,
     totalTests: 10,
-    isFree: true
+    isFree: false,
+    legacyCutoffUnix: LEGACY_PRICE_CUTOFF_TEST_SERIES
   }
 };
 
@@ -196,7 +197,8 @@ const SLUG_ALIASES = {
   'test-series::series_csir_physics_2027': 'csir-net-physics-dec-2026',
   'test-series::series_csir_ga_2026': 'csir-net-ga-dec-2026',
   'test-series::series_tifr_2027': 'tifr-physics-2027',
-  'test-series::series_gate_ga_2027': 'gate-ga-2027'
+  'test-series::series_gate_ga_2027': 'gate-ga-2027',
+  'test-series::test-series-iit-jam-physics-2027': 'iit-jam-physics-2027'
 };
 
 function normalizeProductType(rawType) {

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Physics Academy Online Test Series 2026–2027 &ndash; CSIR NET, TIFR, GATE &amp; IIT JAM</title>
-  <meta name="description" content="Physics Academy Online Test Series 2026–2027 for CSIR NET Physics, CSIR NET General Aptitude, TIFR Physics 2027, GATE General Aptitude 2027, and IIT JAM Physics 2027 at FREE per package." />
+  <meta name="description" content="Physics Academy Online Test Series 2026–2027 for CSIR NET Physics, CSIR NET General Aptitude, TIFR Physics 2027, GATE General Aptitude 2027, and IIT JAM Physics 2027 — 3 free series plus 5 complete paid packages at ₹69 each with lifetime access." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -261,7 +261,7 @@
             Strengthen your examination preparation with structured online tests, quality questions, detailed mathematical solutions, real CBT examination simulation and advanced performance analysis.
           </p>
           <div class="ts-promo-highlights">
-            <div class="ts-promo-hl">&#10003; Complete Test Series at Just FREE</div>
+            <div class="ts-promo-hl">&#10003; Complete Paid Test Series at Just &#8377;69 (Lifetime Access)</div>
             <div class="ts-promo-hl">&#10003; 10 or 20 Structured Tests</div>
             <div class="ts-promo-hl">&#10003; High-Quality Exam-Oriented Questions</div>
             <div class="ts-promo-hl">&#10003; Detailed Mathematical Solutions</div>
@@ -348,14 +348,13 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-auth.js"></script>
   <script src="js/platform-config.js?v=3"></script>
-  <script src="js/purchase-store.js?v=1"></script>
+  <script src="js/purchase-store.js?v=2"></script>
   <script src="js/tifr-physics-ts-2027.js?v=4"></script>
-  <script src="js/iit-jam-physics-ts-2027.js?v=3"></script>
   <script src="js/gate-ga-ts-2027.js?v=1"></script>
   <script src="js/csir-ga-ts-2027.js?v=2"></script>
   <script src="js/csir-physics-ts-2027.js?v=5"></script>
-  <script src="js/test-series-manager.js?v=10"></script>
-  <script src="js/test-series-ui.js?v=7"></script>
+  <script src="js/test-series-manager.js?v=11"></script>
+  <script src="js/test-series-ui.js?v=8"></script>
   <script src="js/app.js"></script>
   <script>
     function setQuickExamChip(btn, val) {
@@ -426,7 +425,7 @@
 
       const renderCard = (pkg) => {
         const stats = mgr.getPackageDynamicStats(pkg.slug);
-        const isFreePkg = Boolean(pkg.isFreeSeries || Number(pkg.priceInr) === 0 || pkg.slug === 'iit-jam-physics-2027');
+        const isFreePkg = Boolean(pkg.isFreeSeries || Number(pkg.priceInr) === 0);
         const enrolled = isFreePkg ? true : stats.enrolled;
         const primaryBtnLabel = isFreePkg
           ? 'Access Free Test Series'
@@ -445,7 +444,7 @@
         const statusBadges = isFreePkg
           ? '<span class="pa-badge-purchased">FREE</span>'
           : (enrolled
-            ? '<span class="pa-purchased-badges"><span class="pa-badge-purchased">&#10003; Purchased</span><span class="pa-badge-lifetime">Lifetime Access</span></span>'
+            ? '<span class="pa-purchased-badges"><span class="pa-badge-purchased">&#128275; Unlocked</span><span class="pa-badge-lifetime">Lifetime Access</span></span>'
             : (isChecking
               ? '<span class="pa-badge-checking">Checking Access...</span>'
               : '<span class="pa-badge-locked">&#128274; Locked</span>'));
@@ -533,7 +532,7 @@
         ovGrid.innerHTML = `
           <div class="ts-overview-tile"><div class="ts-ov-num">${ov.totalPackages}</div><div class="ts-ov-lbl">Examination Test Series</div><div class="ts-ov-sub">CSIR NET, TIFR, GATE &amp; IIT JAM</div></div>
           <div class="ts-overview-tile"><div class="ts-ov-num">${ov.totalTests}</div><div class="ts-ov-lbl">Structured Online Tests</div><div class="ts-ov-sub">${ov.publishedTests} Published &middot; ${ov.upcomingTests} Scheduled/Upcoming</div></div>
-          <div class="ts-overview-tile"><div class="ts-ov-num">&#8377;69</div><div class="ts-ov-lbl">Per Paid Test Series</div><div class="ts-ov-sub">Lifetime access &middot; 3 Free Series + IIT JAM Free</div></div>
+          <div class="ts-overview-tile"><div class="ts-ov-num">&#8377;69</div><div class="ts-ov-lbl">Per Paid Test Series</div><div class="ts-ov-sub">Lifetime access &middot; 3 Free Series</div></div>
           <div class="ts-overview-tile"><div class="ts-ov-num">LaTeX</div><div class="ts-ov-lbl">Detailed Mathematical Solutions</div><div class="ts-ov-sub">Stepwise calculations &amp; concepts</div></div>
           <div class="ts-overview-tile"><div class="ts-ov-num">CBT</div><div class="ts-ov-lbl">Real CBT Examination Experience</div><div class="ts-ov-sub">MCQ, MSQ &amp; NAT engine</div></div>
         `;

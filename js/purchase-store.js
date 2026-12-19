@@ -22,8 +22,7 @@
   const FREE_TEST_SERIES_SLUGS = new Set([
     'csir-net-physics-free-2027',
     'csir-net-ga-free-2027',
-    'tifr-physics-free-2027',
-    'iit-jam-physics-2027'
+    'tifr-physics-free-2027'
   ]);
 
   const SLUG_ALIASES = {
@@ -36,7 +35,8 @@
     'test-series::series_csir_physics_2027': 'csir-net-physics-dec-2026',
     'test-series::series_csir_ga_2026': 'csir-net-ga-dec-2026',
     'test-series::series_tifr_2027': 'tifr-physics-2027',
-    'test-series::series_gate_ga_2027': 'gate-ga-2027'
+    'test-series::series_gate_ga_2027': 'gate-ga-2027',
+    'test-series::test-series-iit-jam-physics-2027': 'iit-jam-physics-2027'
   };
 
   // In-memory authoritative state populated strictly from server-verified responses
@@ -243,6 +243,11 @@
 
   function getSyncState() {
     return runtimeState.syncState;
+  }
+
+  function getAccessToken() {
+    const env = readCacheEnvelope();
+    return (env.access_token && env.access_token.startsWith('v1.')) ? env.access_token : '';
   }
 
   /**
@@ -601,6 +606,7 @@
     getVerifiedPurchase,
     getAllVerifiedPurchases,
     getSyncState,
+    getAccessToken,
     saveVerifiedPurchase,
     saveVerifiedPurchases,
     syncFromServer,

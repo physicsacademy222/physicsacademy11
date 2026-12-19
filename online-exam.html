@@ -677,7 +677,7 @@
     }  </style>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script src="js/platform-config.js?v=3"></script>
-  <script src="js/purchase-store.js?v=1"></script>
+  <script src="js/purchase-store.js?v=2"></script>
   <style>
     .exam-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
     @media (max-width: 1200px) { .exam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1560,8 +1560,8 @@
   <script src="js/set-physics-2027.js"></script>
   <script src="js/set2027-manager.js"></script>
   <script src="js/platform-config.js?v=3"></script>
-  <script src="js/test-series-manager.js?v=10"></script>
-  <script src="js/test-series-ui.js?v=7"></script>
+  <script src="js/test-series-manager.js?v=11"></script>
+  <script src="js/test-series-ui.js?v=8"></script>
   <script src="js/gate-ga-mock-tests.js?v=20"></script>
   <script src="js/csir-ga-mock-tests.js?v=2"></script>
   <script src="js/csir-physics-mock-tests.js?v=1"></script>
@@ -1569,11 +1569,10 @@
   <script src="js/jest-physics-mock-tests.js?v=6"></script>
   <script src="js/iit-jam-physics-mock-tests.js?v=4"></script>
   <script src="js/tifr-physics-ts-2027.js?v=4"></script>
-  <script src="js/iit-jam-physics-ts-2027.js?v=3"></script>
   <script src="js/gate-ga-ts-2027.js?v=1"></script>
   <script src="js/csir-ga-ts-2027.js?v=2"></script>
   <script src="js/csir-physics-ts-2027.js?v=5"></script>
-  <script src="js/mock-test-manager.js?v=7"></script>
+  <script src="js/mock-test-manager.js?v=8"></script>
   <script src="js/mock-test-ui.js?v=6"></script>
   <script src="js/calculator.js"></script>
   <script src="js/app.js"></script>
@@ -1776,7 +1775,7 @@
       if (btnProceedEl) { btnProceedEl.disabled = false; btnProceedEl.style.opacity = '1'; btnProceedEl.innerHTML = '<span>I am Ready to Begin</span><i data-lucide="play" width="16" height="16"></i>'; }
 
       const user = mgr.getCurrentUser();
-      const isFreeTs = !isMt && Boolean(pkg.isFreeSeries || Number(pkg.priceInr) === 0 || pkg.slug === 'iit-jam-physics-2027');
+      const isFreeTs = !isMt && Boolean(pkg.isFreeSeries || Number(pkg.priceInr) === 0);
       const enrolled = isFreeTs ? true : mgr.isUserEnrolled(pkg.slug, user ? user.email : '');
       const detailHref = isMt
         ? `mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}`
@@ -1822,6 +1821,29 @@
         } catch (err) {
           console.error('Mock test JSON load failed:', err);
         }
+      } else if (!isMt && typeof mgr.isProtectedSlot === 'function' && mgr.isProtectedSlot(slotId)) {
+        try {
+          await mgr.ensureSlotLoaded(slotId);
+        } catch (err) {
+          console.error('Protected test series load failed:', err);
+          if (instEmptyEl) {
+            instEmptyEl.style.display = 'block';
+            instEmptyEl.innerHTML = err && err.status === 403
+              ? `<div><strong>&#128274; Purchase Verification Required:</strong> ${mgr.escapeHtml(err.message || 'Please purchase or restore your purchase to unlock this test.')} <a href="${detailHref}" style="color:#1D4ED8; font-weight:700; text-decoration:underline;">Go to Package Page &rarr;</a></div>`
+              : `<div><strong>Unable to load test questions:</strong> ${mgr.escapeHtml((err && err.message) || 'Network error.')} <button type="button" class="pa-restore-link-btn" onclick="window.location.reload()">Retry</button></div>`;
+          }
+          if (btnProceedEl) {
+            btnProceedEl.disabled = true;
+            btnProceedEl.style.opacity = '0.5';
+            btnProceedEl.innerHTML = err && err.status === 403 ? '<span>&#128274; Locked &mdash; Purchase Required</span>' : '<span>Unable to Load Test</span>';
+          }
+          if (!isResume) {
+            document.getElementById('selectionView').style.display = 'none';
+            document.getElementById('instructionView').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+          return false;
+        }
       }
 
       const questions = isMt ? mgr.getStudentMockQuestions(slotId) : mgr.getStudentTestQuestions(slotId);
@@ -1852,7 +1874,7 @@
       document.getElementById('instDuration').textContent = examDurationMin + ' Minutes';
       document.getElementById('instMarks').textContent = maxExamMarks > 0 ? (maxExamMarks + ' Marks') : 'Pending Questions';
 
-      const isJamPkg = pkg.slug === 'iit-jam-physics-mock-2027';
+      const isJamPkg = pkg.slug === 'iit-jam-physics-mock-2027' || pkg.slug === 'iit-jam-physics-2027';
       const instSchemeEl = document.getElementById('instMarkingScheme');
       if (instSchemeEl) {
         instSchemeEl.style.display = 'block';
@@ -2445,7 +2467,7 @@
     function proceedToExam() {
       if (activeTsContext && activeTsContext.pkg) {
         const isMtCtx = activeTsContext.kind === 'mock-test';
-        const isFreeCtx = !isMtCtx && Boolean(activeTsContext.pkg.isFreeSeries || Number(activeTsContext.pkg.priceInr) === 0 || activeTsContext.pkg.slug === 'iit-jam-physics-2027');
+        const isFreeCtx = !isMtCtx && Boolean(activeTsContext.pkg.isFreeSeries || Number(activeTsContext.pkg.priceInr) === 0);
         const userCtx = activeTsContext.manager ? activeTsContext.manager.getCurrentUser() : null;
         const okCtx = isFreeCtx || (activeTsContext.manager && activeTsContext.manager.isUserEnrolled(activeTsContext.pkg.slug, userCtx ? userCtx.email : ''));
         if (activeTsContext.locked || !okCtx) {
@@ -3137,9 +3159,25 @@
         const { pkg, slot, questionTimesSec, startedAtMs } = activeTsContext;
         const totalTimeSec = Math.max(1, Math.round((Date.now() - (startedAtMs || Date.now())) / 1000));
         const useServerJam = isMt && ((mgr.isJamMockSlot && mgr.isJamMockSlot(slot.id)) || pkg.slug === 'iit-jam-physics-mock-2027');
+        const useServerProtectedTs = !isMt && typeof mgr.isProtectedSlot === 'function' && mgr.isProtectedSlot(slot.id) && typeof mgr.submitProtectedAttemptOnServer === 'function';
 
         let attempt;
-        if (useServerJam && typeof mgr.submitJamMockAttemptOnServer === 'function') {
+        if (useServerProtectedTs) {
+          window.__submittingTsExam = true;
+          try {
+            attempt = await mgr.submitProtectedAttemptOnServer({
+              pkg, slot, responses: studentResponses,
+              questionTimesSec, totalTimeSec, user: mgr.getCurrentUser()
+            });
+          } catch (err) {
+            window.__submittingTsExam = false;
+            showToast((err && err.message) || 'Could not submit test for server grading. Please retry.', 'error');
+            return;
+          }
+          window.__submittingTsExam = false;
+          clearInterval(examInterval);
+          clearLiveTsState(slot.id, activeTsContext.kind);
+        } else if (useServerJam && typeof mgr.submitJamMockAttemptOnServer === 'function') {
           window.__submittingTsExam = true;
           try {
             attempt = await mgr.submitJamMockAttemptOnServer({

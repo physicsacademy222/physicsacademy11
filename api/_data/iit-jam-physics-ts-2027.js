@@ -1629,4 +1629,5 @@
     }
 
   };
-})(window);
+})(globalThis);
+module.exports = globalThis.IIT_JAM_PHYSICS_TS_2027_DATA;

@@ -97,7 +97,7 @@
       difficulty: 'Actual examination-oriented',
       questionPattern: 'CSIR NET examination pattern',
       questionTypes: 'MCQ (Part A, Part B & Part C)',
-      validity: 'Until the December 2026 examination, subject to administrator configuration',
+      validity: 'Lifetime access after one-time ₹69 payment',
       isAptitudePackage: false,
       combinedTestSeriesSlug: null,
       themeKey: 'navy-royal-gold',
@@ -148,7 +148,7 @@
       difficulty: 'Actual examination-oriented',
       questionPattern: 'CSIR NET Part A examination simulation (Attempt all 20 questions)',
       questionTypes: 'Single-correct MCQ (20 Questions · 40 Marks)',
-      validity: 'Until the December 2026 examination, subject to administrator configuration',
+      validity: 'Lifetime access after one-time ₹69 payment',
       isAptitudePackage: true,
       combinedTestSeriesSlug: null,
       themeKey: 'cyan-teal-white',
@@ -197,7 +197,7 @@
       difficulty: 'Conceptual and Advanced',
       questionPattern: 'TIFR GS conceptual & analytical pattern',
       questionTypes: 'Single-correct MCQ (40 Questions · 150 Marks)',
-      validity: 'Until the TIFR GS 2027 examination, subject to administrator configuration',
+      validity: 'Lifetime access after one-time ₹69 payment',
       isAptitudePackage: false,
       combinedTestSeriesSlug: null,
       themeKey: 'indigo-violet-deep',
@@ -246,7 +246,7 @@
       difficulty: 'Conceptual and Advanced',
       questionPattern: 'JEST Physics MCQ & NAT pattern',
       questionTypes: 'MCQ & Numerical Answer Type (50 Questions · 100 Marks)',
-      validity: 'Until the JEST 2027 examination, subject to administrator configuration',
+      validity: 'Lifetime access after one-time ₹69 payment',
       isAptitudePackage: false,
       combinedTestSeriesSlug: null,
       themeKey: 'teal-emerald-deep',
@@ -293,7 +293,7 @@
       difficulty: 'Actual examination-oriented',
       questionPattern: 'GATE 1-mark & 2-mark pattern',
       questionTypes: 'MCQ (1-Mark & 2-Mark)',
-      validity: 'Until the GATE 2027 examination, subject to administrator configuration',
+      validity: 'Lifetime access after one-time ₹69 payment',
       isAptitudePackage: true,
       combinedTestSeriesSlug: null,
       themeKey: 'amber-orange-navy',
@@ -343,7 +343,7 @@
       difficulty: 'Actual examination-oriented',
       questionPattern: 'IIT JAM 3-section MCQ / MSQ / NAT pattern',
       questionTypes: 'MCQ, MSQ and NAT',
-      validity: 'Until the IIT JAM 2027 examination, subject to administrator configuration',
+      validity: 'Lifetime access after one-time ₹69 payment',
       isAptitudePackage: false,
       combinedTestSeriesSlug: null,
       themeKey: 'emerald-teal-blue',
@@ -475,6 +475,9 @@
           merged.questionTypes = def.questionTypes;
           merged.defaultSections = clone(def.defaultSections);
           merged.features = clone(def.features);
+        }
+        if (def && Number(def.priceInr) > 0) {
+          merged.validity = def.validity;
         }
         map[p.slug] = merged;
       }
