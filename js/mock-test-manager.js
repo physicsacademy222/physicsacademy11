@@ -643,7 +643,27 @@
     }
   }
 
-  function seedPreloadedMockTests(slotsMap) {
+  const MT_ADMIN_EDITED_KEY = 'pa_mt_admin_edited_slots_v1';
+  const mtMemorySeed = {
+    built: false,
+    questions: {},
+    keys: {},
+    slots: {}
+  };
+
+  function getMtAdminEditedSet() {
+    const arr = readJson(MT_ADMIN_EDITED_KEY, []);
+    return new Set(Array.isArray(arr) ? arr : []);
+  }
+
+  function markMtSlotAdminEdited(slotId) {
+    if (!slotId) return;
+    const set = getMtAdminEditedSet();
+    set.add(slotId);
+    writeJson(MT_ADMIN_EDITED_KEY, Array.from(set));
+  }
+
+  function buildMtMemorySeed() {
     const datasets = [
       { data: global.GATE_GA_MOCK_TESTS_DATA, pkgSlug: 'gate-ga-mock-2027', defaultDur: 25, defaultMax: 15, defaultPos: 1, defaultNeg: 0.3333 },
       { data: global.CSIR_GA_MOCK_TESTS_DATA, pkgSlug: 'csir-net-ga-mock-dec-2026', defaultDur: 30, defaultMax: 40, defaultPos: 2, defaultNeg: 0.5 },
@@ -651,34 +671,13 @@
       { data: global.TIFR_PHYSICS_MOCK_TESTS_DATA, pkgSlug: 'tifr-physics-mock-2027', defaultDur: 180, defaultMax: 150, defaultPos: 3, defaultNeg: 1 },
       { data: global.JEST_PHYSICS_MOCK_TESTS_DATA, pkgSlug: 'jest-physics-mock-2027', defaultDur: 180, defaultMax: 100, defaultPos: 1, defaultNeg: 0.3333 }
     ];
-    const allQ = readJson(STORAGE_KEYS.questions, {});
-    const allK = readJson(STORAGE_KEYS.keys, {});
-    let changedSlots = false;
-    let changedQ = false;
-
+    let count = 0;
     datasets.forEach((ds) => {
       const pre = ds.data;
       if (!pre || typeof pre !== 'object') return;
       Object.keys(pre).forEach((slotId) => {
         const def = pre[slotId];
-        if (!def || !Array.isArray(def.questions)) return;
-        const existingQ = Array.isArray(allQ[slotId]) ? allQ[slotId] : [];
-        if (existingQ.length === 0) {
-          const slotList = slotsMap[ds.pkgSlug] || [];
-          const sIdx = slotList.findIndex((s) => s.id === slotId);
-          if (sIdx >= 0) {
-            slotList[sIdx] = Object.assign({}, slotList[sIdx], {
-              title: def.title || slotList[sIdx].title,
-              durationMinutes: def.durationMinutes || ds.defaultDur,
-              maxMarks: def.maxMarks || ds.defaultMax,
-              positiveMarks: def.positiveMarks !== undefined ? def.positiveMarks : ds.defaultPos,
-              negativeMarks: def.negativeMarks !== undefined ? def.negativeMarks : ds.defaultNeg,
-              sections: def.sections || slotList[sIdx].sections,
-              status: def.status || 'published',
-              publishedAt: def.publishedAt || '2026-12-02'
-            });
-            changedSlots = true;
-          }
+        if (!def || !Array.isArray(def.questions) || def.questions.length === 0) return;
         const qArr = [];
         const kObj = {};
         def.questions.forEach((item) => {
@@ -715,18 +714,84 @@
             solutionDiagramUrl: ''
           };
         });
-        allQ[slotId] = qArr;
-        allK[slotId] = kObj;
-        changedQ = true;
-      }
+        mtMemorySeed.questions[slotId] = qArr;
+        mtMemorySeed.keys[slotId] = kObj;
+        mtMemorySeed.slots[slotId] = {
+          pkgSlug: ds.pkgSlug,
+          title: def.title,
+          durationMinutes: def.durationMinutes || ds.defaultDur,
+          maxMarks: def.maxMarks || ds.defaultMax,
+          positiveMarks: def.positiveMarks !== undefined ? def.positiveMarks : ds.defaultPos,
+          negativeMarks: def.negativeMarks !== undefined ? def.negativeMarks : ds.defaultNeg,
+          sections: def.sections,
+          status: def.status || 'published',
+          publishedAt: def.publishedAt || '2026-12-02'
+        };
+        count++;
       });
     });
+    if (count > 0) mtMemorySeed.built = true;
+  }
+
+  function loadAllMtQuestionsMerged() {
+    if (!mtMemorySeed.built) buildMtMemorySeed();
+    const local = readJson(STORAGE_KEYS.questions, {});
+    return Object.assign({}, mtMemorySeed.questions, local);
+  }
+
+  function loadAllMtKeysMerged() {
+    if (!mtMemorySeed.built) buildMtMemorySeed();
+    const local = readJson(STORAGE_KEYS.keys, {});
+    return Object.assign({}, mtMemorySeed.keys, local);
+  }
+
+  function seedPreloadedMockTests(slotsMap) {
+    if (!mtMemorySeed.built) buildMtMemorySeed();
+    const adminEdited = getMtAdminEditedSet();
+    let changedSlots = false;
+
+    Object.keys(mtMemorySeed.slots).forEach((slotId) => {
+      if (adminEdited.has(slotId)) return;
+      const meta = mtMemorySeed.slots[slotId];
+      const slotList = slotsMap[meta.pkgSlug] || [];
+      const sIdx = slotList.findIndex((s) => s.id === slotId);
+      if (sIdx >= 0) {
+        const cur = slotList[sIdx];
+        if (cur.status !== meta.status || cur.maxMarks !== meta.maxMarks || cur.title !== (meta.title || cur.title)) {
+          slotList[sIdx] = Object.assign({}, cur, {
+            title: meta.title || cur.title,
+            durationMinutes: meta.durationMinutes,
+            maxMarks: meta.maxMarks,
+            positiveMarks: meta.positiveMarks,
+            negativeMarks: meta.negativeMarks,
+            sections: meta.sections || cur.sections,
+            status: meta.status,
+            publishedAt: meta.publishedAt
+          });
+          changedSlots = true;
+        }
+      }
+    });
+
+    // Free redundant built-in mock test blobs from localStorage (preserves purchases, attempts, & admin edits)
+    const MT_SEED_VER = '2026-12-19-mt-v2';
+    if (mtMemorySeed.built && localStorage.getItem('pa_mt_seed_version') !== MT_SEED_VER) {
+      const rawQ = readJson(STORAGE_KEYS.questions, {});
+      const rawK = readJson(STORAGE_KEYS.keys, {});
+      let pruned = false;
+      Object.keys(mtMemorySeed.questions).forEach((slotId) => {
+        if (adminEdited.has(slotId)) return;
+        if (Object.prototype.hasOwnProperty.call(rawQ, slotId)) { delete rawQ[slotId]; pruned = true; }
+        if (Object.prototype.hasOwnProperty.call(rawK, slotId)) { delete rawK[slotId]; pruned = true; }
+      });
+      if (pruned) {
+        writeJson(STORAGE_KEYS.questions, rawQ);
+        writeJson(STORAGE_KEYS.keys, rawK);
+      }
+      try { localStorage.setItem('pa_mt_seed_version', MT_SEED_VER); } catch (e) {}
+    }
 
     if (changedSlots) writeJson(STORAGE_KEYS.slots, slotsMap);
-    if (changedQ) {
-      writeJson(STORAGE_KEYS.questions, allQ);
-      writeJson(STORAGE_KEYS.keys, allK);
-    }
   }
 
   function getSlotsForPackage(slug) {
@@ -772,7 +837,7 @@
       const meta = jamMemoryState.slotsMeta[slotId];
       return meta ? Number(meta.questionCount || 60) : 60;
     }
-    const qMap = readJson(STORAGE_KEYS.questions, {});
+    const qMap = loadAllMtQuestionsMerged();
     return Array.isArray(qMap[slotId]) ? qMap[slotId].length : 0;
   }
 
@@ -780,7 +845,7 @@
   function getSlotComputedMaxMarks(slot) {
     if (!slot) return 0;
     if (Number(slot.maxMarks) > 0) return Number(slot.maxMarks);
-    const qMap = readJson(STORAGE_KEYS.questions, {});
+    const qMap = loadAllMtQuestionsMerged();
     const qs = Array.isArray(qMap[slot.id]) ? qMap[slot.id] : [];
     if (!qs.length) return 0;
 
@@ -824,7 +889,7 @@
       const qs = jamMemoryState.questionsBySlot[slotId];
       return (Array.isArray(qs) ? qs : []).map(stripKeyFields);
     }
-    const allQ = readJson(STORAGE_KEYS.questions, {});
+    const allQ = loadAllMtQuestionsMerged();
     return (Array.isArray(allQ[slotId]) ? allQ[slotId] : []).map(stripKeyFields);
   }
 
@@ -832,8 +897,8 @@
     if (isJamMockSlot(slotId)) {
       return getStudentMockQuestions(slotId);
     }
-    const allQ = readJson(STORAGE_KEYS.questions, {});
-    const allK = readJson(STORAGE_KEYS.keys, {});
+    const allQ = loadAllMtQuestionsMerged();
+    const allK = loadAllMtKeysMerged();
     const list = Array.isArray(allQ[slotId]) ? allQ[slotId] : [];
     const kMap = allK[slotId] || {};
     return list.map((q) => Object.assign({}, q, kMap[q.id] || {}));
@@ -841,8 +906,8 @@
 
   function addOrUpdateMockQuestion(slotId, item) {
     if (!slotId || !item) return null;
-    const allQ = readJson(STORAGE_KEYS.questions, {});
-    const allK = readJson(STORAGE_KEYS.keys, {});
+    const allQ = loadAllMtQuestionsMerged();
+    const allK = loadAllMtKeysMerged();
     const qArr = Array.isArray(allQ[slotId]) ? allQ[slotId] : [];
     const kObj = allK[slotId] || {};
 
@@ -888,28 +953,35 @@
     qArr.sort((a, b) => Number(a.number) - Number(b.number));
 
     kObj[qId] = cleanK;
-    allQ[slotId] = qArr;
-    allK[slotId] = kObj;
-    writeJson(STORAGE_KEYS.questions, allQ);
-    writeJson(STORAGE_KEYS.keys, allK);
+    const localQ = readJson(STORAGE_KEYS.questions, {});
+    const localK = readJson(STORAGE_KEYS.keys, {});
+    localQ[slotId] = qArr;
+    localK[slotId] = kObj;
+    markMtSlotAdminEdited(slotId);
+    writeJson(STORAGE_KEYS.questions, localQ);
+    writeJson(STORAGE_KEYS.keys, localK);
     return { question: cleanQ, key: cleanK };
   }
 
   function deleteMockQuestion(slotId, qId) {
-    const allQ = readJson(STORAGE_KEYS.questions, {});
-    const allK = readJson(STORAGE_KEYS.keys, {});
-    if (Array.isArray(allQ[slotId])) {
-      allQ[slotId] = allQ[slotId].filter((q) => q.id !== qId);
-      allQ[slotId].forEach((q, idx) => { q.number = idx + 1; });
-    }
-    if (allK[slotId]) delete allK[slotId][qId];
-    writeJson(STORAGE_KEYS.questions, allQ);
-    writeJson(STORAGE_KEYS.keys, allK);
+    const allQ = loadAllMtQuestionsMerged();
+    const allK = loadAllMtKeysMerged();
+    const qArr = Array.isArray(allQ[slotId]) ? allQ[slotId].filter((q) => q.id !== qId) : [];
+    qArr.forEach((q, idx) => { q.number = idx + 1; });
+    const kObj = Object.assign({}, allK[slotId] || {});
+    delete kObj[qId];
+    const localQ = readJson(STORAGE_KEYS.questions, {});
+    const localK = readJson(STORAGE_KEYS.keys, {});
+    localQ[slotId] = qArr;
+    localK[slotId] = kObj;
+    markMtSlotAdminEdited(slotId);
+    writeJson(STORAGE_KEYS.questions, localQ);
+    writeJson(STORAGE_KEYS.keys, localK);
   }
 
   function resolveMockKeysAfterSubmit(slotId) {
     if (isJamMockSlot(slotId)) return {};
-    const allK = readJson(STORAGE_KEYS.keys, {});
+    const allK = loadAllMtKeysMerged();
     return clone(allK[slotId] || {});
   }
 

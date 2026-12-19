@@ -768,8 +768,28 @@
     return out;
   }
 
-  function seedPreloadedTestSeries(slotsMap) {
-    const datasets = [
+  const ADMIN_EDITED_SLOTS_KEY = 'pa_ts_admin_edited_slots_v1';
+  const memorySeed = {
+    built: false,
+    questions: {},
+    keys: {},
+    slots: {}
+  };
+
+  function getAdminEditedSlotSet() {
+    const arr = readJson(ADMIN_EDITED_SLOTS_KEY, []);
+    return new Set(Array.isArray(arr) ? arr : []);
+  }
+
+  function markSlotAdminEdited(slotId) {
+    if (!slotId) return;
+    const set = getAdminEditedSlotSet();
+    set.add(slotId);
+    writeJson(ADMIN_EDITED_SLOTS_KEY, Array.from(set));
+  }
+
+  function getPreloadedDatasetList() {
+    return [
       { data: global.TIFR_PHYSICS_TS_2027_DATA, pkgSlug: 'tifr-physics-2027', defaultDur: 180, defaultMax: 150, defaultPos: 3, defaultNeg: 1 },
       { data: global.IIT_JAM_PHYSICS_TS_2027_DATA, pkgSlug: 'iit-jam-physics-2027', defaultDur: 180, defaultMax: 100, defaultPos: 1, defaultNeg: 0.3333 },
       { data: global.GATE_GA_TS_2027_DATA, pkgSlug: 'gate-ga-2027', defaultDur: 25, defaultMax: 15, defaultPos: 1, defaultNeg: 0.3333 },
@@ -779,102 +799,144 @@
       { data: buildFreeSlice(global.CSIR_GA_TS_2027_DATA, 'csir-net-ga-dec-2026', 'csir-net-ga-free-2027', 'CSIR-NET General Aptitude 2027', 3), pkgSlug: 'csir-net-ga-free-2027', defaultDur: 30, defaultMax: 40, defaultPos: 2, defaultNeg: 0.5 },
       { data: buildFreeSlice(global.TIFR_PHYSICS_TS_2027_DATA, 'tifr-physics-2027', 'tifr-physics-free-2027', 'TIFR Physics 2027', 2), pkgSlug: 'tifr-physics-free-2027', defaultDur: 180, defaultMax: 150, defaultPos: 3, defaultNeg: 1 }
     ];
-    const allQ = readJson(STORAGE_KEYS.questions, {});
-    const allK = readJson(STORAGE_KEYS.keys, {});
-    const SEED_VERSION = '2026-12-19-v10';
-    const forceRefresh = localStorage.getItem('pa_ts_seed_version') !== SEED_VERSION;
-    let changedSlots = false;
-    let changedQ = false;
+  }
 
+  // Build authoritative in-memory store directly from loaded JS globals so mobile browsers
+  // NEVER fail with QuotaExceededError or falsely display "Coming Soon".
+  function buildMemorySeed() {
+    const letters = ['A', 'B', 'C', 'D'];
+    const normalizeOptIdx = (v) => {
+      if (typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < letters.length) return v;
+      const s = String(v === undefined || v === null ? '' : v).trim().toUpperCase();
+      if (/^[0-3]$/.test(s)) return Number(s);
+      return letters.indexOf(s);
+    };
+
+    const datasets = getPreloadedDatasetList();
+    let count = 0;
     datasets.forEach((ds) => {
       if (!ds.data) return;
-      const pkgSlots = slotsMap[ds.pkgSlug];
-      if (!Array.isArray(pkgSlots)) return;
       Object.keys(ds.data).forEach((testId) => {
         const entry = ds.data[testId];
         if (!entry || !Array.isArray(entry.questions) || entry.questions.length === 0) return;
 
-        const existingQ = allQ[testId];
-        const existingK = allK[testId] || {};
-        const firstQ = entry.questions[0];
-        const firstId = firstQ && (firstQ.id || ('q' + (firstQ.number !== undefined ? firstQ.number : (firstQ.questionNumber !== undefined ? firstQ.questionNumber : 1))));
-        const needsReseed = forceRefresh || !Array.isArray(existingQ) || existingQ.length !== entry.questions.length || (firstId && (!existingK[firstId] || typeof existingK[firstId] === 'string' || typeof existingK[firstId] === 'number')) || (existingQ[0] && (!existingQ[0].question || !existingQ[0].id));
-        if (needsReseed) {
-          const cleanQs = [];
-          const keyMap = {};
-          const letters = ['A', 'B', 'C', 'D'];
-          const normalizeOptIdx = (v) => {
-            if (typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < letters.length) return v;
-            const s = String(v === undefined || v === null ? '' : v).trim().toUpperCase();
-            if (/^[0-3]$/.test(s)) return Number(s);
-            return letters.indexOf(s);
-          };
-          entry.questions.forEach((q, idx) => {
-            const { correctOption, correctIndex, correctIndices, correctAnswer, ...rest } = q;
-            rest.number = q.number !== undefined ? q.number : (q.questionNumber !== undefined ? q.questionNumber : (idx + 1));
-            rest.id = q.id || ('q' + rest.number);
-            rest.question = q.question || q.questionText || '';
-            if (q.positiveMarks !== undefined) rest.marks = Number(q.positiveMarks);
-            if (q.negativeMarks !== undefined) rest.negMarks = Number(q.negativeMarks);
-            cleanQs.push(rest);
-            if (correctOption !== undefined && correctOption !== null) {
-              if (q.type === 'NAT') {
-                keyMap[rest.id] = { correctAnswer: String(correctOption).trim() };
-              } else if (q.type === 'MSQ' && Array.isArray(correctOption)) {
-                keyMap[rest.id] = {
-                  correctIndices: Array.from(new Set(
-                    correctOption.map(normalizeOptIdx).filter((i) => i >= 0 && i < letters.length)
-                  )).sort((a, b) => a - b)
-                };
-              } else if (typeof correctOption === 'number' || typeof correctOption === 'string') {
-                const idxNorm = normalizeOptIdx(correctOption);
-                keyMap[rest.id] = idxNorm >= 0 ? { correctIndex: idxNorm } : correctOption;
-              } else {
-                keyMap[rest.id] = correctOption;
-              }
-            } else if (correctIndex !== undefined && correctIndex !== null) {
-              const idxNorm = normalizeOptIdx(correctIndex);
-              keyMap[rest.id] = { correctIndex: idxNorm >= 0 ? idxNorm : Number(correctIndex) };
-            } else if (Array.isArray(correctIndices)) {
+        const cleanQs = [];
+        const keyMap = {};
+        entry.questions.forEach((q, idx) => {
+          const { correctOption, correctIndex, correctIndices, correctAnswer, ...rest } = q;
+          rest.number = q.number !== undefined ? q.number : (q.questionNumber !== undefined ? q.questionNumber : (idx + 1));
+          rest.id = q.id || ('q' + rest.number);
+          rest.question = q.question || q.questionText || '';
+          if (q.positiveMarks !== undefined) rest.marks = Number(q.positiveMarks);
+          if (q.negativeMarks !== undefined) rest.negMarks = Number(q.negativeMarks);
+          cleanQs.push(rest);
+          if (correctOption !== undefined && correctOption !== null) {
+            if (q.type === 'NAT') {
+              keyMap[rest.id] = { correctAnswer: String(correctOption).trim() };
+            } else if (q.type === 'MSQ' && Array.isArray(correctOption)) {
               keyMap[rest.id] = {
                 correctIndices: Array.from(new Set(
-                  correctIndices.map(normalizeOptIdx).filter((i) => i >= 0 && i < letters.length)
+                  correctOption.map(normalizeOptIdx).filter((i) => i >= 0 && i < letters.length)
                 )).sort((a, b) => a - b)
               };
-            } else if (correctAnswer !== undefined && correctAnswer !== null) {
-              keyMap[rest.id] = { correctAnswer: String(correctAnswer).trim() };
+            } else if (typeof correctOption === 'number' || typeof correctOption === 'string') {
+              const idxNorm = normalizeOptIdx(correctOption);
+              keyMap[rest.id] = idxNorm >= 0 ? { correctIndex: idxNorm } : correctOption;
+            } else {
+              keyMap[rest.id] = correctOption;
             }
-          });
-          allQ[testId] = cleanQs;
-          allK[testId] = keyMap;
-          changedQ = true;
-        }
-
-        const slot = pkgSlots.find((s) => s.id === testId);
-        if (slot) {
-          const computedMax = entry.questions.reduce((sum, q) => sum + Number(q.positiveMarks || ds.defaultPos), 0);
-          if (slot.status !== 'published' || slot.maxMarks !== computedMax || slot.title !== entry.title) {
-            slot.title = entry.title || slot.title;
-            slot.status = 'published';
-            slot.durationMinutes = ds.defaultDur;
-            slot.maxMarks = computedMax || ds.defaultMax;
-            slot.positiveMarks = ds.defaultPos;
-            slot.negativeMarks = ds.defaultNeg;
-            slot.testCategory = 'full';
-            slot.updatedAt = slot.updatedAt || new Date().toISOString();
-            changedSlots = true;
+          } else if (correctIndex !== undefined && correctIndex !== null) {
+            const idxNorm = normalizeOptIdx(correctIndex);
+            keyMap[rest.id] = { correctIndex: idxNorm >= 0 ? idxNorm : Number(correctIndex) };
+          } else if (Array.isArray(correctIndices)) {
+            keyMap[rest.id] = {
+              correctIndices: Array.from(new Set(
+                correctIndices.map(normalizeOptIdx).filter((i) => i >= 0 && i < letters.length)
+              )).sort((a, b) => a - b)
+            };
+          } else if (correctAnswer !== undefined && correctAnswer !== null) {
+            keyMap[rest.id] = { correctAnswer: String(correctAnswer).trim() };
           }
-        }
+        });
+
+        const computedMax = entry.questions.reduce((sum, q) => sum + Number(q.positiveMarks !== undefined ? q.positiveMarks : ds.defaultPos), 0);
+        memorySeed.questions[testId] = cleanQs;
+        memorySeed.keys[testId] = keyMap;
+        memorySeed.slots[testId] = {
+          pkgSlug: ds.pkgSlug,
+          title: entry.title || testId,
+          status: 'published',
+          durationMinutes: Number(entry.durationMinutes || ds.defaultDur),
+          maxMarks: Number(entry.totalMarks || computedMax || ds.defaultMax),
+          positiveMarks: ds.defaultPos,
+          negativeMarks: ds.defaultNeg,
+          testCategory: 'full'
+        };
+        count++;
       });
     });
+    if (count > 0) memorySeed.built = true;
+  }
 
-    if (forceRefresh) {
+  function seedPreloadedTestSeries(slotsMap) {
+    if (!memorySeed.built) buildMemorySeed();
+
+    const adminEdited = getAdminEditedSlotSet();
+    let changedSlots = false;
+
+    // Apply authoritative published metadata directly onto slotsMap in memory
+    Object.keys(memorySeed.slots).forEach((testId) => {
+      const meta = memorySeed.slots[testId];
+      const pkgSlots = slotsMap[meta.pkgSlug];
+      if (!Array.isArray(pkgSlots)) return;
+      const slot = pkgSlots.find((s) => s.id === testId);
+      if (!slot) return;
+      if (!adminEdited.has(testId)) {
+        if (
+          slot.status !== 'published' ||
+          slot.maxMarks !== meta.maxMarks ||
+          slot.durationMinutes !== meta.durationMinutes ||
+          slot.testCategory !== 'full' ||
+          slot.title !== meta.title
+        ) {
+          slot.title = meta.title;
+          slot.status = 'published';
+          slot.durationMinutes = meta.durationMinutes;
+          slot.maxMarks = meta.maxMarks;
+          slot.positiveMarks = meta.positiveMarks;
+          slot.negativeMarks = meta.negativeMarks;
+          slot.testCategory = 'full';
+          slot.updatedAt = slot.updatedAt || new Date().toISOString();
+          changedSlots = true;
+        }
+      }
+    });
+
+    // Reclaim redundant built-in question/key blobs from localStorage (never touches purchases,
+    // attempts, history, live exam progress, or admin-edited/custom slots).
+    const SEED_VERSION = '2026-12-19-v11';
+    if (memorySeed.built && localStorage.getItem('pa_ts_seed_version') !== SEED_VERSION) {
+      const rawQ = readJson(STORAGE_KEYS.questions, {});
+      const rawK = readJson(STORAGE_KEYS.keys, {});
+      let pruned = false;
+      Object.keys(memorySeed.questions).forEach((testId) => {
+        if (adminEdited.has(testId)) return;
+        if (Object.prototype.hasOwnProperty.call(rawQ, testId)) {
+          delete rawQ[testId];
+          pruned = true;
+        }
+        if (Object.prototype.hasOwnProperty.call(rawK, testId)) {
+          delete rawK[testId];
+          pruned = true;
+        }
+      });
+      if (pruned) {
+        writeJson(STORAGE_KEYS.questions, rawQ);
+        writeJson(STORAGE_KEYS.keys, rawK);
+      }
       try { localStorage.setItem('pa_ts_seed_version', SEED_VERSION); } catch (e) {}
     }
-    if (changedQ) {
-      writeJson(STORAGE_KEYS.questions, allQ);
-      writeJson(STORAGE_KEYS.keys, allK);
-    }
+
     if (changedSlots) writeJson(STORAGE_KEYS.slots, slotsMap);
   }
 
@@ -913,11 +975,15 @@
   }
 
   function loadAllQuestionsRaw() {
-    return readJson(STORAGE_KEYS.questions, {});
+    if (!memorySeed.built) buildMemorySeed();
+    const local = readJson(STORAGE_KEYS.questions, {});
+    return Object.assign({}, memorySeed.questions, local);
   }
 
   function loadAllKeysRaw() {
-    return readJson(STORAGE_KEYS.keys, {});
+    if (!memorySeed.built) buildMemorySeed();
+    const local = readJson(STORAGE_KEYS.keys, {});
+    return Object.assign({}, memorySeed.keys, local);
   }
 
   function getSlotQuestionCount(slotId) {
@@ -1017,25 +1083,30 @@
     qArr.sort((a, b) => Number(a.number) - Number(b.number));
 
     kObj[qId] = cleanK;
-    allQ[slotId] = qArr;
-    allK[slotId] = kObj;
-    writeJson(STORAGE_KEYS.questions, allQ);
-    writeJson(STORAGE_KEYS.keys, allK);
+    const localQ = readJson(STORAGE_KEYS.questions, {});
+    const localK = readJson(STORAGE_KEYS.keys, {});
+    localQ[slotId] = qArr;
+    localK[slotId] = kObj;
+    markSlotAdminEdited(slotId);
+    writeJson(STORAGE_KEYS.questions, localQ);
+    writeJson(STORAGE_KEYS.keys, localK);
     return { question: cleanQ, key: cleanK };
   }
 
   function deleteTestQuestion(slotId, qId) {
     const allQ = loadAllQuestionsRaw();
     const allK = loadAllKeysRaw();
-    if (Array.isArray(allQ[slotId])) {
-      allQ[slotId] = allQ[slotId].filter((q) => q.id !== qId);
-      allQ[slotId].forEach((q, idx) => { q.number = idx + 1; });
-    }
-    if (allK[slotId]) {
-      delete allK[slotId][qId];
-    }
-    writeJson(STORAGE_KEYS.questions, allQ);
-    writeJson(STORAGE_KEYS.keys, allK);
+    const qArr = Array.isArray(allQ[slotId]) ? allQ[slotId].filter((q) => q.id !== qId) : [];
+    qArr.forEach((q, idx) => { q.number = idx + 1; });
+    const kObj = Object.assign({}, allK[slotId] || {});
+    delete kObj[qId];
+    const localQ = readJson(STORAGE_KEYS.questions, {});
+    const localK = readJson(STORAGE_KEYS.keys, {});
+    localQ[slotId] = qArr;
+    localK[slotId] = kObj;
+    markSlotAdminEdited(slotId);
+    writeJson(STORAGE_KEYS.questions, localQ);
+    writeJson(STORAGE_KEYS.keys, localK);
   }
 
   // Parse bulk Markdown or JSON into question items for Admin Test Series importer

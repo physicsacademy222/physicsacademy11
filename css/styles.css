@@ -5222,7 +5222,9 @@ img, svg, canvas, video {
 .ts-rev-bad { background: #FEE2E2; color: #991B1B; }
 .ts-rev-skip { background: #F1F5F9; color: #475569; }
 .ts-sol-scores { display: flex; gap: 14px; font-size: 0.8rem; color: #475569; }
-.ts-sol-stem { font-size: 0.92rem; line-height: 1.65; color: #0F172A; margin-bottom: 10px; overflow-x: auto; overflow-y: hidden; }
+.ts-sol-stem { font-size: 0.92rem; line-height: 1.72; color: #0F172A; margin-bottom: 10px; overflow-x: auto; overflow-y: hidden; text-align: justify; text-justify: inter-word; }
+@media (max-width: 768px) { .ts-sol-stem { text-align: left; } }
+.ts-sol-stem .katex-display, .ts-sol-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 6px 2px; margin: 10px 0; text-align: center !important; }
 .ts-rev-options { display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px; }
 .ts-rev-opt {
   display: flex;
