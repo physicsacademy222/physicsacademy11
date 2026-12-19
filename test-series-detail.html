@@ -106,14 +106,15 @@
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-auth.js"></script>
-  <script src="js/platform-config.js?v=2"></script>
+  <script src="js/platform-config.js?v=3"></script>
+  <script src="js/purchase-store.js?v=1"></script>
   <script src="js/tifr-physics-ts-2027.js?v=4"></script>
   <script src="js/iit-jam-physics-ts-2027.js?v=2"></script>
   <script src="js/gate-ga-ts-2027.js?v=1"></script>
   <script src="js/csir-ga-ts-2027.js?v=2"></script>
   <script src="js/csir-physics-ts-2027.js?v=5"></script>
-  <script src="js/test-series-manager.js?v=5"></script>
-  <script src="js/test-series-ui.js?v=3"></script>
+  <script src="js/test-series-manager.js?v=6"></script>
+  <script src="js/test-series-ui.js?v=6"></script>
   <script src="js/app.js"></script>
   <script>
     let activeSlug = 'csir-net-physics-dec-2026';
@@ -161,10 +162,17 @@
       if (!pkg || !root) return;
 
       document.title = `${pkg.title} – Schedule & Syllabus | Physics Academy`;
-      const enrolled = stats.enrolled;
+      const isFreePkg = Boolean(pkg.isFreeSeries || Number(pkg.priceInr) === 0 || pkg.slug === 'iit-jam-physics-2027');
+      const enrolled = isFreePkg ? true : stats.enrolled;
+      const syncState = window.PurchaseStore ? window.PurchaseStore.getSyncState() : 'ready';
+      const isChecking = !isFreePkg && (syncState === 'idle' || syncState === 'syncing');
+      const legacyBanner = (!isFreePkg && window.PurchaseStore) ? window.PurchaseStore.renderLegacyNoticeHtml('test-series') : '';
+      const offlineBanner = (!isFreePkg && syncState === 'offline')
+        ? `<div class="pa-offline-banner" role="status"><span>Unable to verify online purchase status right now. Your saved verified purchases remain preserved.</span><button type="button" class="pa-restore-link-btn" onclick="window.TestSeriesManager.syncEnrollmentsFromServer(true)">Retry Sync</button></div>`
+        : '';
       const primaryActionHtml = enrolled
-        ? `<a href="#tsSlotsGridWrap" class="ts-promo-cta" style="background:#FFFFFF; color:#0F172A;">${stats.completedCount > 0 ? 'Continue Test Series' : 'Start Test Series'}</a>`
-        : `<button type="button" class="ts-promo-cta" style="border:none; cursor:pointer;" onclick="TestSeriesUI.handleEnrollClick('${mgr.escapeHtml(pkg.slug)}')">Enroll Now &ndash; &#8377;${pkg.priceInr}</button>`;
+        ? `<a href="#tsSlotsGridWrap" class="ts-promo-cta" style="background:#FFFFFF; color:#065F46;">${stats.completedCount > 0 ? 'Continue Test Series' : (isFreePkg ? 'Start Free Test Series' : 'View Tests')} &rarr;</a>`
+        : `<button type="button" data-ts-enroll="${mgr.escapeHtml(pkg.slug)}" class="ts-promo-cta" style="border:none; cursor:pointer; ${isChecking ? 'opacity:0.75;' : ''}" ${isChecking ? 'disabled' : ''} onclick="TestSeriesUI.handleEnrollClick('${mgr.escapeHtml(pkg.slug)}')">${isChecking ? 'Checking Access...' : `Enroll Now &ndash; &#8377;${pkg.priceInr}`}</button>`;
 
       const slots = stats.slots.filter((s) => {
         const qCount = mgr.getSlotQuestionCount(s.id);
@@ -190,6 +198,8 @@
         let actionRow = '';
         if (!isPublished) {
           actionRow = `<button type="button" class="ts-btn-sec" disabled style="opacity:0.7; cursor:not-allowed;">${isScheduled ? 'Scheduled &ndash; Opening Soon' : 'Coming Soon &ndash; Questions Pending'}</button>`;
+        } else if (!enrolled && isChecking) {
+          actionRow = `<button type="button" class="ts-btn-sec" disabled style="opacity:0.8; cursor:wait; width:100%;">Checking Purchase Access...</button>`;
         } else if (!enrolled) {
           actionRow = `<button type="button" class="ts-btn-locked" disabled aria-disabled="true" style="background:#FEE2E2; color:#991B1B; border:1px solid #FECACA; border-radius:10px; padding:10px 16px; font-weight:700; cursor:not-allowed; opacity:0.95; width:100%; display:inline-flex; align-items:center; justify-content:center; gap:6px;">&#128274; Locked</button>`;
         } else {
@@ -254,28 +264,30 @@
       `).join('');
 
       root.innerHTML = `
+        ${legacyBanner}${offlineBanner}
         <div class="ts-detail-hero" style="background:${pkg.gradient};">
           ${mgr.getPackageIllustrationSvg(pkg)}
           <div style="position:relative; z-index:1;">
             <div class="ts-pkg-badges" style="justify-content:flex-start; margin-bottom:10px;">
               <span class="ts-brand-pill">${mgr.escapeHtml(pkg.examination)}</span>
               <span class="ts-cbt-pill">${mgr.escapeHtml(pkg.mode)}</span>
-              <span class="ts-cbt-pill">${enrolled ? 'Enrollment Active' : 'Not Enrolled'}</span>
+              <span class="ts-cbt-pill">${isFreePkg ? 'FREE' : (enrolled ? '&#10003; Purchased &middot; Lifetime Access' : (isChecking ? 'Checking Access...' : '&#128274; Locked'))}</span>
             </div>
             <h1 style="font-size:clamp(1.6rem,3vw,2.25rem); font-weight:900; color:#FFFFFF; margin:0 0 8px;">${mgr.escapeHtml(pkg.title)}</h1>
             <p style="max-width:780px; color:rgba(255,255,255,0.94); font-size:0.94rem; line-height:1.65; margin:0 0 18px;">${mgr.escapeHtml(pkg.description)}</p>
             <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
               ${primaryActionHtml}
+              ${!isFreePkg && !enrolled ? `<button type="button" class="ts-btn-sec" style="background:rgba(255,255,255,0.16); color:#FFFFFF; border-color:rgba(255,255,255,0.45);" onclick="PurchaseStore.openRestorePurchaseModal({ packageTitle: '${mgr.escapeHtml(pkg.title).replace(/'/g, "\\'")}' })">&#8635; Restore Purchase</button>` : ''}
               <button type="button" class="ts-btn-sec" style="background:rgba(255,255,255,0.16); color:#FFFFFF; border-color:rgba(255,255,255,0.4);" onclick="TestSeriesUI.openSyllabusModal('${mgr.escapeHtml(pkg.slug)}')">View Complete Syllabus Modal</button>
             </div>
           </div>
         </div>
 
         <div class="ts-detail-meta-grid">
-          <div class="ts-kpi-box"><span>Total Package Price</span><strong>&#8377;${pkg.priceInr} INR (One-Time)</strong></div>
+          <div class="ts-kpi-box"><span>Total Package Price</span><strong>${isFreePkg ? 'FREE' : `&#8377;${pkg.priceInr} INR (One-Time)`}</strong></div>
           <div class="ts-kpi-box"><span>Total Configured Tests</span><strong>${stats.totalTests} Tests</strong></div>
           <div class="ts-kpi-box"><span>Available / Upcoming / Done</span><strong>${stats.availableCount} / ${stats.upcomingCount} / ${stats.completedCount}</strong></div>
-          <div class="ts-kpi-box"><span>Enrollment Status &amp; Validity</span><strong>${enrolled ? 'Enrolled (Active)' : 'Not Enrolled'} &middot; ${mgr.escapeHtml(pkg.session)}</strong></div>
+          <div class="ts-kpi-box"><span>Access &amp; Validity</span><strong>${isFreePkg ? 'FREE &middot; Open Access' : (enrolled ? 'Purchased &middot; Lifetime Access' : (isChecking ? 'Checking...' : 'Locked'))}</strong></div>
         </div>
 
         <div class="glass-card" style="padding:20px; margin-bottom:22px;">
@@ -315,12 +327,17 @@
       mgr.renderMathInContainer(root);
     }
 
+    window.addEventListener('pa:purchases-updated', () => {
+      renderDetailPage();
+    });
+
     document.addEventListener('DOMContentLoaded', async () => {
       const params = new URLSearchParams(window.location.search);
       const reqSlug = params.get('series');
       if (reqSlug && window.TestSeriesManager.getPackageBySlug(reqSlug)) {
         activeSlug = reqSlug;
       }
+      renderDetailPage();
       await window.TestSeriesManager.syncEnrollmentsFromServer();
       renderDetailPage();
       if (params.get('enroll') === '1') {

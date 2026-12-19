@@ -464,6 +464,10 @@
       if (p && p.slug) {
         const def = map[p.slug];
         const merged = Object.assign({}, def || {}, p);
+        if (def) {
+          // Always preserve authoritative server-aligned pricing from DEFAULT_MOCK_PACKAGES
+          merged.priceInr = def.priceInr;
+        }
         if (def && Number(def.totalTests || 0) > Number(p.totalTests || 0)) {
           merged.totalTests = def.totalTests;
           merged.subtitle = def.subtitle;
@@ -928,17 +932,43 @@
   }
 
   function getUserEnrollment(packageSlug, userEmail) {
-    const email = (userEmail || (getCurrentUser() || {}).email || '').toLowerCase();
-    if (!email || !packageSlug) return null;
-    const list = loadEnrollments();
-    const rec = list.find(
-      (e) => e.packageSlug === packageSlug && String(e.userEmail || '').toLowerCase() === email && e.status === 'active'
-    );
-    if (rec) {
-      if (rec.expiresAt && new Date(rec.expiresAt).getTime() < Date.now()) return null;
-      return rec;
+    if (!packageSlug) return null;
+    if (global.PurchaseStore) {
+      const rec = global.PurchaseStore.getVerifiedPurchase(packageSlug, 'mock-test');
+      if (rec) {
+        return {
+          id: rec.access_code || rec.razorpay_payment_id,
+          packageSlug: rec.package_id,
+          packageTitle: rec.package_name,
+          userEmail: (userEmail || (getCurrentUser() || {}).email || 'guest@physicsacademy.online').toLowerCase(),
+          userName: (getCurrentUser() || {}).name || 'Verified Student',
+          amountPaidInr: rec.amountInr,
+          paymentOrderId: rec.razorpay_order_id,
+          paymentId: rec.razorpay_payment_id,
+          verificationSource: 'server',
+          accessType: 'lifetime',
+          status: 'active',
+          enrolledAt: rec.purchased_at,
+          expiresAt: null
+        };
+      }
+      // Check explicit admin-configured combined Test Series bundle ONLY if set on this Mock Package
+      const pkg = getPackageBySlug(packageSlug);
+      if (pkg && pkg.combinedTestSeriesSlug && global.TestSeriesManager) {
+        const tsEnr = global.TestSeriesManager.getUserEnrollment(pkg.combinedTestSeriesSlug, userEmail);
+        if (tsEnr) return Object.assign({}, tsEnr, { combinedBundle: true });
+      }
+      return null;
     }
-    // Check explicit admin-configured combined Test Series bundle ONLY if combinedTestSeriesSlug is explicitly set on this Mock Package
+    const email = (userEmail || (getCurrentUser() || {}).email || '').toLowerCase();
+    const list = loadEnrollments();
+    const rec = list.find((e) => {
+      if (e.packageSlug !== packageSlug || e.status !== 'active') return false;
+      if (!email) return true;
+      const recEmail = String(e.userEmail || '').toLowerCase();
+      return recEmail === email || recEmail === 'guest@physicsacademy.online';
+    });
+    if (rec) return rec;
     const pkg = getPackageBySlug(packageSlug);
     if (pkg && pkg.combinedTestSeriesSlug && global.TestSeriesManager) {
       const tsEnr = global.TestSeriesManager.getUserEnrollment(pkg.combinedTestSeriesSlug, email);
@@ -963,7 +993,7 @@
     if (existing) return existing;
 
     const pkg = getPackageBySlug(payload.packageSlug);
-    const amount = Number(payload.amountPaidInr !== undefined ? payload.amountPaidInr : (pkg ? pkg.priceInr : 99));
+    const amount = Number(payload.amountPaidInr !== undefined ? payload.amountPaidInr : (pkg ? pkg.priceInr : 69));
     const rec = {
       id: payload.id || ('mtenr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
       packageSlug: payload.packageSlug,
@@ -971,12 +1001,13 @@
       userEmail: email,
       userName: payload.userName || 'Student',
       amountPaidInr: amount,
-      paymentOrderId: payload.paymentOrderId || '',
+      paymentOrderId: payload.paymentOrderId || payload.orderId || '',
       paymentId: payload.paymentId || '',
       verificationSource: payload.verificationSource || 'server',
+      accessType: 'lifetime',
       status: 'active',
       enrolledAt: payload.enrolledAt || new Date().toISOString(),
-      expiresAt: payload.expiresAt || null
+      expiresAt: null
     };
     list.unshift(rec);
     writeJson(STORAGE_KEYS.enrollments, list);
@@ -1010,38 +1041,11 @@
     return list[idx];
   }
 
-  async function syncEnrollmentsFromServer() {
+  async function syncEnrollmentsFromServer(force) {
     await ensureJamMockTestsLoaded();
-    const cfg = global.PA_PLATFORM_CONFIG || {};
-    const diag = typeof global.getGatewayDiagnostics === 'function' ? global.getGatewayDiagnostics() : { isPaymentConfigured: false };
-    const user = getCurrentUser();
-    if (!diag.isPaymentConfigured || !user || !cfg.paymentApiBaseUrl) return loadEnrollments();
-    try {
-      const res = await fetch(`${cfg.paymentApiBaseUrl}${cfg.endpoints.enrollments}?productType=mock-test`, {
-        headers: user.accessToken ? { Authorization: `Bearer ${user.accessToken}` } : {}
-      });
-      if (!res.ok) return loadEnrollments();
-      const rows = await res.json();
-      if (Array.isArray(rows)) {
-        rows.forEach((r) => {
-          if (r && r.packageSlug && r.status === 'active') {
-            recordVerifiedEnrollment({
-              id: r.id,
-              packageSlug: r.packageSlug,
-              userEmail: user.email,
-              userName: user.name,
-              amountPaidInr: r.amountPaidInr || 99,
-              paymentOrderId: r.paymentOrderId || '',
-              paymentId: r.paymentId || '',
-              verificationSource: 'server',
-              enrolledAt: r.enrolledAt,
-              expiresAt: r.expiresAt || null,
-              verifiedByServerOrAdmin: true
-            });
-          }
-        });
-      }
-    } catch (e) {}
+    if (global.PurchaseStore) {
+      await global.PurchaseStore.syncFromServer(Boolean(force));
+    }
     return loadEnrollments();
   }
 

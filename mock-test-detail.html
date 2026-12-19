@@ -93,17 +93,18 @@
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-auth.js"></script>
-  <script src="js/platform-config.js?v=2"></script>
-  <script src="js/test-series-manager.js?v=4"></script>
-  <script src="js/test-series-ui.js?v=3"></script>
+  <script src="js/platform-config.js?v=3"></script>
+  <script src="js/purchase-store.js?v=1"></script>
+  <script src="js/test-series-manager.js?v=6"></script>
+  <script src="js/test-series-ui.js?v=6"></script>
   <script src="js/gate-ga-mock-tests.js?v=20"></script>
   <script src="js/csir-ga-mock-tests.js?v=2"></script>
   <script src="js/csir-physics-mock-tests.js?v=1"></script>
   <script src="js/tifr-physics-mock-tests.js?v=4"></script>
   <script src="js/jest-physics-mock-tests.js?v=6"></script>
   <script src="js/iit-jam-physics-mock-tests.js?v=4"></script>
-  <script src="js/mock-test-manager.js?v=4"></script>
-  <script src="js/mock-test-ui.js?v=4"></script>
+  <script src="js/mock-test-manager.js?v=6"></script>
+  <script src="js/mock-test-ui.js?v=6"></script>
   <script src="js/app.js"></script>
   <script>
     let activeMtSlug = 'csir-net-physics-mock-dec-2026';
@@ -140,6 +141,12 @@
 
       document.title = `${pkg.title} – Full-Length Mock Tests | Physics Academy`;
       const enrolled = stats.enrolled;
+      const syncState = window.PurchaseStore ? window.PurchaseStore.getSyncState() : 'ready';
+      const isChecking = syncState === 'idle' || syncState === 'syncing';
+      const legacyBanner = window.PurchaseStore ? window.PurchaseStore.renderLegacyNoticeHtml('mock-test') : '';
+      const offlineBanner = syncState === 'offline'
+        ? `<div class="pa-offline-banner" role="status"><span>Unable to verify online purchase status right now. Your saved verified purchases remain preserved.</span><button type="button" class="pa-restore-link-btn" onclick="window.MockTestManager.syncEnrollmentsFromServer(true)">Retry Sync</button></div>`
+        : '';
       const progressPct = stats.availableCount > 0 ? Math.round((stats.completedCount / stats.availableCount) * 100) : 0;
 
       const slots = stats.slots.filter((s) => {
@@ -165,6 +172,8 @@
         let btns = '';
         if (!isPublished) {
           btns = `<button type="button" class="ts-btn-sec" disabled style="opacity:0.72; cursor:not-allowed;">${isScheduled ? 'Scheduled &ndash; Opening Soon' : 'Coming Soon'}</button>`;
+        } else if (!enrolled && isChecking) {
+          btns = `<button type="button" class="ts-btn-sec" disabled style="opacity:0.8; cursor:wait; width:100%;">Checking Purchase Access...</button>`;
         } else if (!enrolled) {
           btns = `<button type="button" class="ts-btn-locked" disabled aria-disabled="true" style="background:#FEE2E2; color:#991B1B; border:1px solid #FECACA; border-radius:10px; padding:10px 16px; font-weight:700; cursor:not-allowed; opacity:0.95; width:100%; display:inline-flex; align-items:center; justify-content:center; gap:6px;">&#128274; Locked</button>`;
         } else {
@@ -225,20 +234,22 @@
         </div>`).join('');
 
       root.innerHTML = `
+        ${legacyBanner}${offlineBanner}
         <div class="ts-detail-hero" style="background:${pkg.posterGradient};">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; position:relative; z-index:2;">
             <div style="max-width:680px;">
               <div class="ts-pkg-badges" style="justify-content:flex-start; margin-bottom:10px;">
                 <span class="ts-brand-pill">${mgr.escapeHtml(pkg.examination)}</span>
                 <span class="ts-cbt-pill">${mgr.escapeHtml(pkg.session)}</span>
-                <span class="ts-cbt-pill">${enrolled ? 'Enrolled (Active)' : 'Not Enrolled'}</span>
+                <span class="ts-cbt-pill">${enrolled ? '&#10003; Purchased &middot; Lifetime Access' : (isChecking ? 'Checking Access...' : '&#128274; Locked')}</span>
               </div>
               <h1 style="font-size:clamp(1.6rem,3vw,2.25rem); font-weight:900; color:#FFFFFF; margin:0 0 6px;">${mgr.escapeHtml(pkg.title)}</h1>
               <div style="font-size:0.95rem; font-weight:700; color:rgba(255,255,255,0.92); margin-bottom:14px;">${mgr.escapeHtml(pkg.subtitle)}</div>
               <div style="display:flex; gap:10px; flex-wrap:wrap;">
                 ${enrolled
-                  ? `<a href="#mtSlotsContainer" class="ts-promo-cta">${stats.completedCount > 0 ? 'Continue Mock Tests' : 'Start Mock Tests'} &rarr;</a>`
-                  : `<button type="button" class="ts-promo-cta" style="border:none; cursor:pointer;" onclick="MockTestUI.handleEnrollClick('${mgr.escapeHtml(pkg.slug)}')">Enroll Now &ndash; &#8377;${pkg.priceInr}</button>`}
+                  ? `<a href="#mtSlotsContainer" class="ts-promo-cta" style="background:#FFFFFF; color:#065F46;">${stats.completedCount > 0 ? 'Continue Mock Tests' : 'View Tests'} &rarr;</a>`
+                  : `<button type="button" class="ts-promo-cta" style="border:none; cursor:pointer; ${isChecking ? 'opacity:0.75;' : ''}" ${isChecking ? 'disabled' : ''} onclick="MockTestUI.handleEnrollClick('${mgr.escapeHtml(pkg.slug)}')">${isChecking ? 'Checking Access...' : `Pay &#8377;${pkg.priceInr}`}</button>`}
+                ${!enrolled ? `<button type="button" class="ts-btn-sec" style="background:rgba(255,255,255,0.16); color:#FFFFFF; border-color:rgba(255,255,255,0.45);" onclick="PurchaseStore.openRestorePurchaseModal({ packageTitle: '${mgr.escapeHtml(pkg.title).replace(/'/g, "\\'")}' })">&#8635; Restore Purchase</button>` : ''}
                 <button type="button" class="ts-btn-sec" style="background:rgba(255,255,255,0.16); color:#FFFFFF; border-color:rgba(255,255,255,0.4);" onclick="MockTestUI.openPatternSyllabusModal('${mgr.escapeHtml(pkg.slug)}')">Exam Pattern &amp; Syllabus</button>
               </div>
             </div>
@@ -250,7 +261,7 @@
           <div class="ts-kpi-box"><span>Complete Package Price</span><strong>&#8377;${pkg.priceInr} INR (${pkg.totalTests || slots.length} Mock Tests)</strong></div>
           <div class="ts-kpi-box"><span>Test Availability</span><strong>${stats.availableCount} Published &middot; ${stats.upcomingCount} Coming Soon</strong></div>
           <div class="ts-kpi-box"><span>Student Progress</span><strong>${stats.completedCount} / ${stats.availableCount} Completed (${progressPct}%)</strong></div>
-          <div class="ts-kpi-box"><span>Enrollment &amp; Validity</span><strong>${enrolled ? 'Enrolled' : 'Locked'} &middot; ${mgr.escapeHtml(pkg.session)}</strong></div>
+          <div class="ts-kpi-box"><span>Access &amp; Validity</span><strong>${enrolled ? 'Purchased &middot; Lifetime Access' : (isChecking ? 'Checking...' : 'Locked')}</strong></div>
         </div>
 
         <div class="glass-card" style="padding:18px 20px; margin-bottom:20px;">
@@ -288,12 +299,17 @@
       mgr.renderMathInContainer(root);
     }
 
+    window.addEventListener('pa:purchases-updated', () => {
+      renderMtDetailPage();
+    });
+
     document.addEventListener('DOMContentLoaded', async () => {
       const params = new URLSearchParams(window.location.search);
       const slug = params.get('package');
       if (slug && window.MockTestManager.getPackageBySlug(slug)) {
         activeMtSlug = slug;
       }
+      renderMtDetailPage();
       await window.MockTestManager.syncEnrollmentsFromServer();
       renderMtDetailPage();
       if (params.get('enroll') === '1') {

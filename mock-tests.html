@@ -261,16 +261,19 @@
     <div class="footer-bottom"><div class="container"><p>&copy; 2027 Physics Academy. All Rights Reserved.</p></div></div>
   </footer>
 
-  <script src="js/platform-config.js"></script>
-  <script src="js/test-series-manager.js?v=4"></script>
-  <script src="js/test-series-ui.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="js/platform-config.js?v=3"></script>
+  <script src="js/purchase-store.js?v=1"></script>
+  <script src="js/test-series-manager.js?v=6"></script>
+  <script src="js/test-series-ui.js?v=6"></script>
   <script src="js/gate-ga-mock-tests.js?v=20"></script>
   <script src="js/csir-ga-mock-tests.js?v=2"></script>
+  <script src="js/csir-physics-mock-tests.js?v=1"></script>
   <script src="js/tifr-physics-mock-tests.js?v=4"></script>
   <script src="js/jest-physics-mock-tests.js?v=6"></script>
   <script src="js/iit-jam-physics-mock-tests.js?v=4"></script>
-  <script src="js/mock-test-manager.js?v=4"></script>
-  <script src="js/mock-test-ui.js?v=4"></script>
+  <script src="js/mock-test-manager.js?v=6"></script>
+  <script src="js/mock-test-ui.js?v=6"></script>
   <script src="js/app.js"></script>
   <script>
     function setMockQuickChip(btn, type, val) {
@@ -317,12 +320,24 @@
         return;
       }
 
-      grid.innerHTML = list.map((pkg) => {
+      const syncState = window.PurchaseStore ? window.PurchaseStore.getSyncState() : 'ready';
+      const isChecking = syncState === 'idle' || syncState === 'syncing';
+      const legacyBanner = window.PurchaseStore ? window.PurchaseStore.renderLegacyNoticeHtml('mock-test') : '';
+      const offlineBanner = syncState === 'offline'
+        ? `<div class="pa-offline-banner" role="status"><span>Unable to verify online purchase status right now. Your saved verified purchases remain preserved.</span><button type="button" class="pa-restore-link-btn" onclick="window.MockTestManager.syncEnrollmentsFromServer(true)">Retry Sync</button></div>`
+        : '';
+
+      grid.innerHTML = (legacyBanner || offlineBanner ? `<div style="grid-column:1/-1;">${legacyBanner}${offlineBanner}</div>` : '') + list.map((pkg) => {
         const stats = mgr.getPackageDynamicStats(pkg.slug);
         const enrolled = stats.enrolled;
+        const statusBadges = enrolled
+          ? '<span class="pa-purchased-badges"><span class="pa-badge-purchased">&#10003; Purchased</span><span class="pa-badge-lifetime">Lifetime Access</span></span>'
+          : (isChecking
+            ? '<span class="pa-badge-checking">Checking Access...</span>'
+            : '<span class="pa-badge-locked">&#128274; Locked</span>');
         const primaryText = enrolled
-          ? (stats.completedCount > 0 ? 'Continue Mock Tests' : 'Start Mock Tests')
-          : `Enroll Now &ndash; &#8377;${pkg.priceInr}`;
+          ? (stats.completedCount > 0 ? 'Continue Mock Tests' : 'Access Mock Tests')
+          : (isChecking ? 'Checking Access...' : `Enroll Now &ndash; &#8377;${pkg.priceInr}`);
         const featHtml = (pkg.features || []).map((f) => `
           <li><span class="ts-hl-check" style="color:${pkg.accentColor};">&#10003;</span><span>${mgr.escapeHtml(f)}</span></li>
         `).join('');
@@ -369,18 +384,19 @@
                     <span class="ts-price-tag">&#8377;${pkg.priceInr}</span>
                     <span class="ts-price-note"> Complete ${pkg.totalTests}-Mock Package</span>
                   </div>
-                  ${enrolled ? '<span class="ts-enrolled-pill">Enrolled</span>' : ''}
+                  ${statusBadges}
                 </div>
 
                 ${enrolled
-                  ? `<a href="mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}" class="ts-btn-primary" style="background:${pkg.posterGradient};">${primaryText} &rarr;</a>`
-                  : `<button type="button" class="ts-btn-primary" style="background:${pkg.posterGradient};" onclick="MockTestUI.handleEnrollClick('${mgr.escapeHtml(pkg.slug)}')">${primaryText}</button>`
+                  ? `<a href="mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}" class="ts-btn-primary" style="background:linear-gradient(135deg,#059669,#10B981);">${primaryText} &rarr;</a>`
+                  : `<button type="button" class="ts-btn-primary" style="background:${pkg.posterGradient}; ${isChecking ? 'opacity:0.7;' : ''}" ${isChecking ? 'disabled' : ''} onclick="MockTestUI.handleEnrollClick('${mgr.escapeHtml(pkg.slug)}')">${primaryText}</button>`
                 }
 
                 <div class="ts-btn-secondary-row">
                   <a href="mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}" class="ts-btn-sec">View Mock Tests</a>
                   <button type="button" class="ts-btn-sec" onclick="MockTestUI.openPatternSyllabusModal('${mgr.escapeHtml(pkg.slug)}')">Exam Pattern &amp; Syllabus</button>
                 </div>
+                ${!enrolled ? `<div style="margin-top:6px; text-align:center;"><button type="button" class="pa-restore-text-btn" onclick="PurchaseStore.openRestorePurchaseModal({ packageTitle: '${mgr.escapeHtml(pkg.title).replace(/'/g, "\\'")}' })">Already paid? Restore Purchase</button></div>` : ''}
               </div>
             </div>
           </article>`;
@@ -410,6 +426,7 @@
               <div class="ts-kpi-box" style="padding:8px 14px;"><span>Your Mock Attempts</span><strong>${attempts.length}</strong></div>
               <div class="ts-kpi-box" style="padding:8px 14px;"><span>Your Avg Score</span><strong>${attempts.length ? avgPct + '%' : '—'}</strong></div>
               <div class="ts-kpi-box" style="padding:8px 14px;"><span>Your Avg Accuracy</span><strong>${attempts.length ? avgAcc + '%' : '—'}</strong></div>
+              <button type="button" class="pa-restore-link-btn" onclick="PurchaseStore.openRestorePurchaseModal()">&#8635; Restore Purchase</button>
             </div>
           </div>`;
       }
@@ -421,7 +438,14 @@
       }
     }
 
+    window.addEventListener('pa:purchases-updated', () => {
+      renderStudentLiveStatus();
+      applyMockFilters();
+    });
+
     document.addEventListener('DOMContentLoaded', async () => {
+      renderStudentLiveStatus();
+      applyMockFilters();
       await window.MockTestManager.syncEnrollmentsFromServer();
       renderStudentLiveStatus();
       applyMockFilters();

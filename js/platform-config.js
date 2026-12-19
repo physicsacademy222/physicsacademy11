@@ -1,9 +1,6 @@
 /**
  * Physics Academy — Platform Backend & Payment Gateway Configuration
- * Configure supabaseUrl, supabaseAnonKey, razorpayKeyId, and server endpoints
- * in deployment before enabling live ₹99 INR Test Series payments.
- *
- * Security rule: Never set RAZORPAY_KEY_SECRET or SUPABASE_SERVICE_KEY in client JS.
+ * Security rule: Never set RAZORPAY_KEY_SECRET or PURCHASE_ACCESS_SIGNING_SECRET in client JS.
  */
 (function () {
   'use strict';
@@ -14,7 +11,9 @@
     endpoints: {
       createOrder: '/api/create-order',
       verifyPayment: '/api/verify-payment',
-      enrollments: '/api/test-series/enrollments'
+      purchases: '/api/purchases',
+      restorePurchase: '/api/restore-purchase',
+      enrollments: '/api/purchases'
     }
   };
 
@@ -29,6 +28,10 @@
   const merged = Object.assign({}, DEFAULT_CONFIG, stored, envConfig, {
     endpoints: Object.assign({}, DEFAULT_CONFIG.endpoints, stored.endpoints || {}, envConfig.endpoints || {})
   });
+  // Ensure paymentApiBaseUrl stays bound to current origin so HttpOnly cookies always work
+  if (typeof window !== 'undefined' && window.location && window.location.origin && !envConfig.paymentApiBaseUrl) {
+    merged.paymentApiBaseUrl = window.location.origin;
+  }
 
   window.PA_PLATFORM_CONFIG = merged;
 

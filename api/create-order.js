@@ -1,45 +1,23 @@
 /**
  * Physics Academy — Direct Guest Razorpay Order Creation (/api/create-order)
+ * Server-controlled pricing from api/_lib/purchase-auth.js official catalogue.
+ * All 6 Mock Test packages & 4 paid Test Series packages are strictly INR 69 (6900 paise).
  * Required environment variables: RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET
  */
 'use strict';
 
 const crypto = require('crypto');
-
-const PACKAGE_PRICES_INR = {
-  'csir-net-physics-dec-2026': 69,
-  'csir-net-ga-dec-2026': 69,
-  'gate-physics-2027': 1,
-  'gate-ga-2027': 69,
-  'iit-jam-physics-2027': 1,
-  'tifr-physics-2027': 69,
-  'barc-physics-2027': 49,
-  'cuet-pg-physics-2027': 1,
-  'csir-net-physics-mock-dec-2026': 69,
-  'csir-net-ga-mock-dec-2026': 69,
-  'csir-net-physics-mock-2027': 69,
-  'csir-net-ga-mock-2027': 69,
-  'tifr-physics-mock-2027': 69,
-  'jest-physics-mock-2027': 69,
-  'gate-ga-mock-2027': 69,
-  'gate-physics-mock-2027': 69,
-  'iit-jam-physics-mock-2027': 69,
-  'cuet-pg-physics-mock-2027': 1,
-  'barc-physics-mock-2027': 1,
-  'csir-net-2027-mock1': 49,
-  'gate-physics-2027-paper1': 49,
-  'jest-physics-2027-paper1': 49,
-  'iit-jam-2027-paper1': 49,
-  'tifr-physics-2027-paper1': 49,
-  'barc-physics-2027': 49,
-  'cuet-pg-2027-mock1': 49,
-  'set-physics-2027': 49
-};
+const {
+  SCHEMA_VERSION,
+  lookupCatalogEntry,
+  normalizeProductType,
+  setCorsHeaders,
+  parseJsonBody,
+  makeRazorpayAuthHeader
+} = require('./_lib/purchase-auth');
 
 module.exports = async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  setCorsHeaders(req, res, 'POST, OPTIONS');
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
   }
@@ -56,32 +34,57 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const { packageSlug, productType = 'test-series' } = req.body || {};
-    if (!packageSlug || typeof packageSlug !== 'string') {
+    const body = parseJsonBody(req);
+    const rawSlug = body.packageSlug || body.packageId || body.package_id;
+    const productType = normalizeProductType(body.productType || body.packageType || 'test-series');
+
+    if (!rawSlug || typeof rawSlug !== 'string') {
       return res.status(400).json({ error: 'packageSlug is required.' });
     }
 
-    const isMock = productType === 'mock-test';
-    const priceInr = PACKAGE_PRICES_INR[packageSlug] || (isMock ? 69 : 1);
-    const amountPaise = Math.round(priceInr * 100);
-    const guestId = `guest_${crypto.randomUUID().slice(0, 12)}`;
-    const basicAuth = Buffer.from(`${RAZORPAY_KEY_ID}:${RAZORPAY_KEY_SECRET}`).toString('base64');
+    const cat = lookupCatalogEntry(rawSlug, productType);
+    if (!cat) {
+      return res.status(400).json({ error: 'Unknown examination package.' });
+    }
+
+    if (cat.isFree || cat.amountPaise <= 0) {
+      return res.status(400).json({ error: 'This package is FREE — no payment is required.' });
+    }
+
+    const guestId = body.customerId && typeof body.customerId === 'string'
+      ? String(body.customerId).slice(0, 64)
+      : `guest_${crypto.randomUUID().slice(0, 12)}`;
+    const prefix = cat.productType === 'mock-test' ? 'mt' : (cat.productType === 'online-exam' ? 'oe' : 'ts');
+    const receipt = `pa_${prefix}_${crypto.randomUUID().slice(0, 12)}`;
+
+    const notes = {
+      guestId,
+      packageId: cat.slug,
+      packageSlug: cat.slug,
+      packageName: String(cat.name || cat.slug).slice(0, 120),
+      packageType: cat.productType,
+      productType: cat.productType,
+      accessType: 'lifetime',
+      schemaVersion: String(SCHEMA_VERSION)
+    };
+    if (body.customerEmail && typeof body.customerEmail === 'string') {
+      notes.customerEmail = body.customerEmail.trim().toLowerCase().slice(0, 120);
+    }
+    if (body.customerPhone && typeof body.customerPhone === 'string') {
+      notes.customerPhone = body.customerPhone.replace(/[^\d+]/g, '').slice(0, 20);
+    }
 
     const rzpRes = await fetch('https://api.razorpay.com/v1/orders', {
       method: 'POST',
       headers: {
-        Authorization: `Basic ${basicAuth}`,
+        Authorization: makeRazorpayAuthHeader(RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET),
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        amount: amountPaise,
+        amount: cat.amountPaise,
         currency: 'INR',
-        receipt: `pa_${isMock ? 'mt' : 'ts'}_${crypto.randomUUID().slice(0, 12)}`,
-        notes: {
-          guestId,
-          packageSlug,
-          productType: isMock ? 'mock-test' : 'test-series'
-        }
+        receipt,
+        notes
       })
     });
 
@@ -96,7 +99,11 @@ module.exports = async function handler(req, res) {
       amount: order.amount,
       currency: order.currency || 'INR',
       keyId: RAZORPAY_KEY_ID,
-      guestId
+      guestId,
+      packageSlug: cat.slug,
+      packageId: cat.slug,
+      packageName: cat.name,
+      productType: cat.productType
     });
   } catch (err) {
     return res.status(500).json({ error: err.message || 'Internal server error' });

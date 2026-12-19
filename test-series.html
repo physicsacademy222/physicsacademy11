@@ -347,14 +347,15 @@
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-auth.js"></script>
-  <script src="js/platform-config.js?v=2"></script>
+  <script src="js/platform-config.js?v=3"></script>
+  <script src="js/purchase-store.js?v=1"></script>
   <script src="js/tifr-physics-ts-2027.js?v=4"></script>
   <script src="js/iit-jam-physics-ts-2027.js?v=2"></script>
   <script src="js/gate-ga-ts-2027.js?v=1"></script>
   <script src="js/csir-ga-ts-2027.js?v=2"></script>
   <script src="js/csir-physics-ts-2027.js?v=5"></script>
-  <script src="js/test-series-manager.js?v=5"></script>
-  <script src="js/test-series-ui.js?v=3"></script>
+  <script src="js/test-series-manager.js?v=6"></script>
+  <script src="js/test-series-ui.js?v=6"></script>
   <script src="js/app.js"></script>
   <script>
     function setQuickExamChip(btn, val) {
@@ -416,23 +417,38 @@
       const freePkgs = packages.filter((p) => p.isFreeSeries);
       const regularPkgs = packages.filter((p) => !p.isFreeSeries);
 
+      const syncState = window.PurchaseStore ? window.PurchaseStore.getSyncState() : 'ready';
+      const isChecking = syncState === 'idle' || syncState === 'syncing';
+      const legacyBanner = window.PurchaseStore ? window.PurchaseStore.renderLegacyNoticeHtml('test-series') : '';
+      const offlineBanner = syncState === 'offline'
+        ? `<div class="pa-offline-banner" role="status"><span>Unable to verify online purchase status right now. Your saved verified purchases remain preserved.</span><button type="button" class="pa-restore-link-btn" onclick="window.TestSeriesManager.syncEnrollmentsFromServer(true)">Retry Sync</button></div>`
+        : '';
+
       const renderCard = (pkg) => {
         const stats = mgr.getPackageDynamicStats(pkg.slug);
-        const enrolled = stats.enrolled;
-        const primaryBtnLabel = pkg.isFreeSeries
+        const isFreePkg = Boolean(pkg.isFreeSeries || Number(pkg.priceInr) === 0 || pkg.slug === 'iit-jam-physics-2027');
+        const enrolled = isFreePkg ? true : stats.enrolled;
+        const primaryBtnLabel = isFreePkg
           ? 'Access Free Test Series'
           : (enrolled
-            ? (stats.completedCount > 0 ? 'Continue Test Series' : 'Start Test Series')
-            : `Enroll Now &ndash; &#8377;${pkg.priceInr}`);
+            ? (stats.completedCount > 0 ? 'Continue Test Series' : 'Access Test Series')
+            : (isChecking ? 'Checking Access...' : `Enroll Now &ndash; &#8377;${pkg.priceInr}`));
 
         const topicChips = (pkg.topics || []).slice(0, 6).map((t) => `<span class="ts-topic-chip">${mgr.escapeHtml(t)}</span>`).join('');
         const extraTopics = (pkg.topics || []).length > 6 ? `<span class="ts-topic-chip">+${pkg.topics.length - 6} more</span>` : '';
         const highlightsHtml = (pkg.highlights || []).slice(0, 6).map((h) => `
           <li><span class="ts-hl-check" style="color:${pkg.accentColor};">&#10003;</span><span>${mgr.escapeHtml(h)}</span></li>
         `).join('');
-        const freeBadgeHtml = pkg.isFreeSeries
+        const freeBadgeHtml = isFreePkg
           ? `<span class="ts-free-badge" style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:#10B981;color:#FFFFFF;font-size:0.72rem;font-weight:800;letter-spacing:0.05em;box-shadow:0 0 10px rgba(16,185,129,0.55);">&#127873; FREE</span>`
           : '';
+        const statusBadges = isFreePkg
+          ? '<span class="pa-badge-purchased">FREE</span>'
+          : (enrolled
+            ? '<span class="pa-purchased-badges"><span class="pa-badge-purchased">&#10003; Purchased</span><span class="pa-badge-lifetime">Lifetime Access</span></span>'
+            : (isChecking
+              ? '<span class="pa-badge-checking">Checking Access...</span>'
+              : '<span class="pa-badge-locked">&#128274; Locked</span>'));
 
         return `
           <article class="ts-pkg-card">
@@ -469,21 +485,24 @@
               <div class="ts-pkg-footer">
                 <div class="ts-price-row">
                   <div>
-                    <span class="ts-price-tag">&#8377;${pkg.priceInr}</span>
-                    <span class="ts-price-note"> Complete ${pkg.totalTests}-Test Package</span>
+                    ${isFreePkg
+                      ? `<span class="ts-price-tag" style="color:#059669;">FREE</span><span class="ts-price-note"> Open ${pkg.totalTests}-Test Series</span>`
+                      : `<span class="ts-price-tag">&#8377;${pkg.priceInr}</span><span class="ts-price-note"> Complete ${pkg.totalTests}-Test Package</span>`
+                    }
                   </div>
-                  ${enrolled ? '<span class="ts-enrolled-pill">Enrolled</span>' : ''}
+                  ${statusBadges}
                 </div>
 
                 ${enrolled
-                  ? `<a href="test-series-detail.html?series=${encodeURIComponent(pkg.slug)}" class="ts-btn-primary" style="background:${pkg.gradient};">${primaryBtnLabel} &rarr;</a>`
-                  : `<button type="button" class="ts-btn-primary" style="background:${pkg.gradient};" onclick="TestSeriesUI.handleEnrollClick('${mgr.escapeHtml(pkg.slug)}')">${primaryBtnLabel}</button>`
+                  ? `<a href="test-series-detail.html?series=${encodeURIComponent(pkg.slug)}" class="ts-btn-primary" style="background:${isFreePkg ? pkg.gradient : 'linear-gradient(135deg,#059669,#10B981)'};">${primaryBtnLabel} &rarr;</a>`
+                  : `<button type="button" data-ts-enroll="${mgr.escapeHtml(pkg.slug)}" class="ts-btn-primary" style="background:${pkg.gradient}; ${isChecking ? 'opacity:0.7;' : ''}" ${isChecking ? 'disabled' : ''} onclick="TestSeriesUI.handleEnrollClick('${mgr.escapeHtml(pkg.slug)}')">${primaryBtnLabel}</button>`
                 }
 
                 <div class="ts-btn-secondary-row">
                   <a href="test-series-detail.html?series=${encodeURIComponent(pkg.slug)}" class="ts-btn-sec">View Test Schedule</a>
                   <button type="button" class="ts-btn-sec" onclick="TestSeriesUI.openSyllabusModal('${mgr.escapeHtml(pkg.slug)}')">View Syllabus</button>
                 </div>
+                ${!isFreePkg && !enrolled ? `<div style="margin-top:6px; text-align:center;"><button type="button" class="pa-restore-text-btn" onclick="PurchaseStore.openRestorePurchaseModal({ packageTitle: '${mgr.escapeHtml(pkg.title).replace(/'/g, "\\'")}' })">Already paid? Restore Purchase</button></div>` : ''}
               </div>
             </div>
           </article>`;
@@ -498,7 +517,11 @@
           No test series packages matched your selected filters. Try resetting filters or searching another examination.
         </div>`;
       } else {
-        grid.innerHTML = regularPkgs.map(renderCard).join('');
+        const restoreBar = `<div style="grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:10px 14px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px;">
+          <span style="font-size:0.84rem; color:#334155;"><strong>Already purchased a Test Series?</strong> One-time &#8377;69 grants permanent lifetime access across sessions and devices.</span>
+          <button type="button" class="pa-restore-link-btn" onclick="PurchaseStore.openRestorePurchaseModal()">&#8635; Restore Purchase</button>
+        </div>`;
+        grid.innerHTML = (legacyBanner || offlineBanner ? `<div style="grid-column:1/-1;">${legacyBanner}${offlineBanner}</div>` : '') + restoreBar + regularPkgs.map(renderCard).join('');
       }
     }
 
@@ -527,7 +550,14 @@
       }
     }
 
+    window.addEventListener('pa:purchases-updated', () => {
+      renderOverviewAndFeatures();
+      applyTestSeriesFilters();
+    });
+
     document.addEventListener('DOMContentLoaded', async () => {
+      renderOverviewAndFeatures();
+      applyTestSeriesFilters();
       await window.TestSeriesManager.syncEnrollmentsFromServer();
       renderOverviewAndFeatures();
       applyTestSeriesFilters();

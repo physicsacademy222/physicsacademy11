@@ -168,15 +168,19 @@
     renderModalShell(`Complete Enrollment — ₹${pkg.priceInr}`, pkg.title, bodyHtml, pkg.gradient);
   }
 
+  let tsCheckoutInFlight = false;
+
   async function executeGatewayCheckout(packageSlug) {
     const mgr = tsMgr();
     const pkg = mgr.getPackageBySlug(packageSlug);
     const user = mgr.getCurrentUser() || { name: 'Guest Student', email: 'guest@physicsacademy.online', role: 'guest' };
     const statusBox = document.getElementById('tsCheckoutStatusBox');
-    if (!pkg) return;
+    if (!pkg || tsCheckoutInFlight) return;
 
     if (mgr.isUserEnrolled(pkg.slug, user.email)) {
       if (statusBox) statusBox.innerHTML = '<div class="ts-gateway-ready">Package already purchased. Duplicate payment blocked.</div>';
+      if (typeof global.showToast === 'function') global.showToast('You already have lifetime access to this package.', 'info');
+      window.location.href = `test-series-detail.html?series=${encodeURIComponent(pkg.slug)}`;
       return;
     }
 
@@ -185,26 +189,48 @@
     if (!diag.isPaymentConfigured || typeof global.Razorpay !== 'function') {
       const reason = !diag.isPaymentConfigured
         ? `Cannot initiate checkout: ${diag.missing.join(', ')} missing.`
-        : 'Razorpay Checkout SDK script (checkout.razorpay.com/v1/checkout.js) is not loaded.';
+        : 'Razorpay Checkout SDK script (checkout.razorpay.com/v1/checkout.js) failed to load. Please refresh and retry.';
       if (statusBox) {
         statusBox.innerHTML = `<div class="ts-gateway-warning" style="margin-top:12px;"><strong>Checkout Blocked:</strong> ${mgr.escapeHtml(reason)}</div>`;
       }
       if (typeof global.showToast === 'function') {
-        global.showToast('Payment gateway is not configured yet.', 'error');
+        global.showToast(reason, 'error');
       }
       return;
     }
 
+    const triggerBtns = Array.from(document.querySelectorAll(`button[data-ts-enroll="${pkg.slug}"]`));
+    const savedLabels = triggerBtns.map((b) => b.innerHTML);
+    const setBtnsBusy = (busy, label) => {
+      tsCheckoutInFlight = busy;
+      triggerBtns.forEach((b, i) => {
+        b.disabled = busy;
+        b.innerHTML = busy ? label : savedLabels[i];
+      });
+    };
+
+    setBtnsBusy(true, 'Opening Razorpay...');
+    if (typeof global.showToast === 'function') {
+      global.showToast(`Opening secure ₹${pkg.priceInr} Razorpay Checkout for ${pkg.title}...`, 'info');
+    }
+
+    let paymentCompleted = false;
     try {
       if (statusBox) statusBox.innerHTML = '<div class="ts-gateway-ready">Creating verified payment order...</div>';
-      const createRes = await fetch(`${cfg.paymentApiBaseUrl}${cfg.endpoints.createOrder}`, {
+      const apiBase = cfg.paymentApiBaseUrl || global.location.origin;
+      const createRes = await fetch(`${apiBase}${cfg.endpoints.createOrder}`, {
         method: 'POST',
+        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ packageSlug: pkg.slug, productType: 'test-series' })
       });
-      const orderData = await createRes.json();
+      const orderData = await createRes.json().catch(() => ({}));
       if (!createRes.ok || !orderData.orderId) {
         throw new Error(orderData.error || 'Could not create order on server.');
+      }
+      const expectedPaise = Math.round(Number(pkg.priceInr || 69) * 100);
+      if (Number(orderData.amount) !== expectedPaise || String(orderData.currency || 'INR').toUpperCase() !== 'INR') {
+        throw new Error(`Order amount mismatch (expected ₹${pkg.priceInr}, got ₹${(Number(orderData.amount || 0) / 100).toFixed(2)}).`);
       }
 
       const rzp = new global.Razorpay({
@@ -214,10 +240,27 @@
         name: 'Physics Academy',
         description: `${pkg.title} (${pkg.totalTests} Tests)`,
         order_id: orderData.orderId,
+        modal: {
+          ondismiss: function () {
+            if (paymentCompleted) return;
+            setBtnsBusy(false);
+            if (statusBox) {
+              statusBox.innerHTML = '<div class="ts-gateway-warning" style="margin-top:12px;"><strong>Payment Cancelled.</strong> Your Test Series remains locked.</div>';
+            }
+            if (typeof global.showToast === 'function') {
+              global.showToast('Payment Cancelled. Your Test Series Remains Locked.', 'info');
+            }
+          }
+        },
         handler: async function (response) {
+          paymentCompleted = true;
+          if (typeof global.showToast === 'function') {
+            global.showToast('Verifying payment securely with server...', 'info');
+          }
           try {
-            const verifyRes = await fetch(`${cfg.paymentApiBaseUrl}${cfg.endpoints.verifyPayment}`, {
+            const verifyRes = await fetch(`${apiBase}${cfg.endpoints.verifyPayment}`, {
               method: 'POST',
+              credentials: 'include',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 razorpay_order_id: response.razorpay_order_id,
@@ -227,41 +270,91 @@
                 productType: 'test-series'
               })
             });
-            const verifyData = await verifyRes.json();
+            const verifyData = await verifyRes.json().catch(() => ({}));
+            if (verifyRes.status === 202 && verifyData.pending) {
+              setBtnsBusy(false);
+              if (statusBox) {
+                statusBox.innerHTML = `<div class="ts-gateway-warning" style="margin-top:12px;"><strong>Payment Authorized — Capture Pending:</strong> ${mgr.escapeHtml(verifyData.error)}<br/>Payment ID: <code>${mgr.escapeHtml(response.razorpay_payment_id)}</code></div>`;
+              }
+              if (typeof global.showToast === 'function') {
+                global.showToast('Payment pending capture. Do not pay again — use Restore Purchase shortly.', 'info');
+              }
+              return;
+            }
             if (!verifyRes.ok || !verifyData.verified) {
-              throw new Error(verifyData.error || 'Server payment signature verification failed.');
+              throw new Error(verifyData.error || 'Server payment verification failed.');
+            }
+            if (global.PurchaseStore) {
+              const list = Array.isArray(verifyData.purchases) && verifyData.purchases.length ? verifyData.purchases : (verifyData.purchase ? [verifyData.purchase] : [{
+                package_id: pkg.slug,
+                package_name: pkg.title,
+                package_type: 'test-series',
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_order_id: response.razorpay_order_id,
+                amount: expectedPaise,
+                currency: 'INR',
+                access_code: verifyData.accessCode,
+                server_verified: true
+              }]);
+              global.PurchaseStore.saveVerifiedPurchases(list, verifyData.accessToken);
             }
             mgr.recordVerifiedEnrollment({
               id: verifyData.accessCode || response.razorpay_payment_id,
               packageSlug: pkg.slug,
               userEmail: user.email,
               userName: user.name,
-              amountPaidInr: pkg.priceInr || 69,
+              amountPaidInr: Number(pkg.priceInr || 69),
               paymentOrderId: response.razorpay_order_id,
               paymentId: response.razorpay_payment_id,
               verificationSource: 'server',
-              verifiedByServerOrAdmin: true
+              verifiedByServerOrAdmin: true,
+              expiresAt: null
             });
             const destUrl = `test-series-detail.html?series=${encodeURIComponent(pkg.slug)}`;
             if (statusBox) {
               statusBox.innerHTML = `<div class="ts-gateway-ready" style="padding:14px;">
-                <div style="font-weight:700; color:#065F46; margin-bottom:6px;">Payment Successful!</div>
-                <p style="margin:0 0 8px;"><strong>${mgr.escapeHtml(pkg.title)}</strong> is now unlocked. Access Code: <code>${mgr.escapeHtml(verifyData.accessCode || response.razorpay_payment_id)}</code></p>
-                <a href="${destUrl}" class="btn-primary" style="display:inline-block; padding:6px 14px; font-size:0.85rem;">Access My Test Series</a>
+                <div style="font-weight:800; color:#065F46; margin-bottom:6px;">Payment Successful! All Tests Unlocked Successfully.</div>
+                <p style="margin:0 0 8px;"><strong>${mgr.escapeHtml(pkg.title)}</strong> now has <strong>Permanent Lifetime Access</strong>.<br/>Payment ID: <code>${mgr.escapeHtml(response.razorpay_payment_id)}</code> &middot; Access Code: <code>${mgr.escapeHtml(verifyData.accessCode || response.razorpay_payment_id)}</code></p>
+                <a href="${destUrl}" class="btn-primary" style="display:inline-block; padding:7px 14px; font-size:0.85rem; background:linear-gradient(135deg,#059669,#10B981); color:#FFFFFF;">Access Test Series &rarr;</a>
               </div>`;
             }
-            setTimeout(() => { window.location.href = destUrl; }, 1800);
+            if (typeof global.showToast === 'function') {
+              global.showToast('Payment Successful! All Tests Unlocked Successfully.', 'success');
+            }
+            tsCheckoutInFlight = false;
+            setTimeout(() => { window.location.href = destUrl; }, 1600);
           } catch (vErr) {
+            setBtnsBusy(false);
             if (statusBox) {
-              statusBox.innerHTML = `<div class="ts-gateway-warning"><strong>Verification Error:</strong> ${mgr.escapeHtml(vErr.message)}</div>`;
+              statusBox.innerHTML = `<div class="ts-gateway-warning"><strong>Verification Error:</strong> ${mgr.escapeHtml(vErr.message)}<br/>Save Payment ID: <code>${mgr.escapeHtml(response.razorpay_payment_id || '')}</code> — do not pay again. Use Restore Purchase if debited.</div>`;
+            }
+            if (typeof global.showToast === 'function') {
+              global.showToast(vErr.message || 'Payment verification failed.', 'error');
             }
           }
         }
       });
+
+      rzp.on('payment.failed', function (resp) {
+        if (paymentCompleted) return;
+        setBtnsBusy(false);
+        const reason = (resp && resp.error && (resp.error.description || resp.error.reason)) || 'Transaction was declined.';
+        if (statusBox) {
+          statusBox.innerHTML = `<div class="ts-gateway-warning" style="margin-top:12px;"><strong>Payment Failed. Please Try Again.</strong><br/>${mgr.escapeHtml(reason)}</div>`;
+        }
+        if (typeof global.showToast === 'function') {
+          global.showToast('Payment Failed. Please Try Again.', 'error');
+        }
+      });
+
       rzp.open();
     } catch (err) {
+      setBtnsBusy(false);
       if (statusBox) {
         statusBox.innerHTML = `<div class="ts-gateway-warning" style="margin-top:12px;"><strong>Order Failed:</strong> ${mgr.escapeHtml(err.message)}</div>`;
+      }
+      if (typeof global.showToast === 'function') {
+        global.showToast(err.message || 'Could not open Razorpay Checkout.', 'error');
       }
     }
   }

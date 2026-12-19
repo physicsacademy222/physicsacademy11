@@ -676,7 +676,8 @@
       .q-text-set, .q-text-jam, #activeQText.q-text-jam, .q-text { text-align: left !important; overflow-wrap: break-word !important; }
     }  </style>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-  <script src="js/platform-config.js"></script>
+  <script src="js/platform-config.js?v=3"></script>
+  <script src="js/purchase-store.js?v=1"></script>
   <style>
     .exam-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
     @media (max-width: 1200px) { .exam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -1558,9 +1559,9 @@
   <script src="js/cuet2027-manager.js"></script>
   <script src="js/set-physics-2027.js"></script>
   <script src="js/set2027-manager.js"></script>
-  <script src="js/platform-config.js"></script>
-  <script src="js/test-series-manager.js?v=5"></script>
-  <script src="js/test-series-ui.js?v=3"></script>
+  <script src="js/platform-config.js?v=3"></script>
+  <script src="js/test-series-manager.js?v=6"></script>
+  <script src="js/test-series-ui.js?v=6"></script>
   <script src="js/gate-ga-mock-tests.js?v=20"></script>
   <script src="js/csir-ga-mock-tests.js?v=2"></script>
   <script src="js/csir-physics-mock-tests.js?v=1"></script>
@@ -1572,8 +1573,8 @@
   <script src="js/gate-ga-ts-2027.js?v=1"></script>
   <script src="js/csir-ga-ts-2027.js?v=2"></script>
   <script src="js/csir-physics-ts-2027.js?v=5"></script>
-  <script src="js/mock-test-manager.js?v=4"></script>
-  <script src="js/mock-test-ui.js?v=4"></script>
+  <script src="js/mock-test-manager.js?v=6"></script>
+  <script src="js/mock-test-ui.js?v=6"></script>
   <script src="js/calculator.js"></script>
   <script src="js/app.js"></script>
   <script>
@@ -1759,12 +1760,8 @@
       const isMt = slotKind === 'mock-test';
       const mgr = isMt ? window.MockTestManager : window.TestSeriesManager;
       if (!mgr) return false;
-      if (isMt && typeof mgr.ensureSlotLoaded === 'function') {
-        try {
-          await mgr.ensureSlotLoaded(slotId);
-        } catch (err) {
-          console.error('Mock test JSON load failed:', err);
-        }
+      if (window.PurchaseStore && window.PurchaseStore.getSyncState() !== 'ready') {
+        await window.PurchaseStore.syncFromServer();
       }
       const slot = mgr.getSlotById(slotId);
       const pkg = slot ? mgr.getPackageBySlug(slot.packageSlug) : null;
@@ -1776,10 +1773,57 @@
       const instEmptyEl = document.getElementById('instEmptyAlert');
       const btnProceedEl = document.getElementById('btnProceedExam');
       if (instEmptyEl) { instEmptyEl.style.display = 'none'; instEmptyEl.innerHTML = ''; }
-      if (btnProceedEl) { btnProceedEl.disabled = false; btnProceedEl.style.opacity = '1'; }
+      if (btnProceedEl) { btnProceedEl.disabled = false; btnProceedEl.style.opacity = '1'; btnProceedEl.innerHTML = '<span>I am Ready to Begin</span><i data-lucide="play" width="16" height="16"></i>'; }
 
       const user = mgr.getCurrentUser();
-      const enrolled = mgr.isUserEnrolled(pkg.slug, user ? user.email : '');
+      const isFreeTs = !isMt && Boolean(pkg.isFreeSeries || Number(pkg.priceInr) === 0 || pkg.slug === 'iit-jam-physics-2027');
+      const enrolled = isFreeTs ? true : mgr.isUserEnrolled(pkg.slug, user ? user.email : '');
+      const detailHref = isMt
+        ? `mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}`
+        : `test-series-detail.html?series=${encodeURIComponent(pkg.slug)}`;
+
+      if (!enrolled) {
+        activeTsContext = { kind: isMt ? 'mock-test' : 'test-series', manager: mgr, pkg, slot, locked: true };
+        activeQuestionsList = [];
+        totalQuestionsCount = 0;
+        document.getElementById('instExamBadge').textContent = `${pkg.examination} · ${isMt ? 'Full-Length Mock Test' : 'Test Series'}`;
+        document.getElementById('instExamTitle').textContent = `${pkg.title} — ${slot.title}`;
+        document.getElementById('instDuration').textContent = `${slot.durationMinutes || pkg.defaultDurationMin || 90} Minutes`;
+        document.getElementById('instMarks').textContent = 'Locked';
+        const instSchemeEl = document.getElementById('instMarkingScheme');
+        if (instSchemeEl) { instSchemeEl.style.display = 'none'; instSchemeEl.innerHTML = ''; }
+        if (instEmptyEl) {
+          instEmptyEl.style.display = 'block';
+          instEmptyEl.innerHTML = `
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div><strong>&#128274; ${isMt ? 'This Mock Test Is Locked' : 'This Test Is Locked'}:</strong> Purchase the complete <strong>${mgr.escapeHtml(pkg.title)}</strong> package (&#8377;${pkg.priceInr} one-time &middot; permanent lifetime access) to unlock all published tests in this package.</div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a href="${detailHref}" class="btn-primary" style="padding:8px 14px; font-size:0.86rem; text-decoration:none;">&larr; Go to Package Page</a>
+                <button type="button" class="pa-restore-link-btn" onclick="if(window.PurchaseStore) PurchaseStore.openRestorePurchaseModal({ packageTitle: '${mgr.escapeHtml(pkg.title).replace(/'/g, "\\'")}', onRestored: function(){ window.location.reload(); } })">&#8635; Already Paid? Restore Purchase</button>
+              </div>
+            </div>`;
+        }
+        if (btnProceedEl) {
+          btnProceedEl.disabled = true;
+          btnProceedEl.style.opacity = '0.5';
+          btnProceedEl.innerHTML = '<span>&#128274; Locked &mdash; Purchase Required</span>';
+        }
+        if (!isResume) {
+          document.getElementById('selectionView').style.display = 'none';
+          document.getElementById('instructionView').style.display = 'block';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return false;
+      }
+
+      if (isMt && typeof mgr.ensureSlotLoaded === 'function') {
+        try {
+          await mgr.ensureSlotLoaded(slotId);
+        } catch (err) {
+          console.error('Mock test JSON load failed:', err);
+        }
+      }
+
       const questions = isMt ? mgr.getStudentMockQuestions(slotId) : mgr.getStudentTestQuestions(slotId);
       const userAttempts = user ? mgr.getSlotAttempts(slotId, user.email) : [];
       const limitReached = Number(slot.attemptLimit) > 0 && userAttempts.length >= Number(slot.attemptLimit);
@@ -1802,10 +1846,6 @@
       totalQuestionsCount = questions.length;
       maxExamMarks = mgr.getSlotComputedMaxMarks(slot);
       activeQuestionsList = questions;
-
-      const detailHref = isMt
-        ? `mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}`
-        : `test-series-detail.html?series=${encodeURIComponent(pkg.slug)}`;
 
       document.getElementById('instExamBadge').textContent = `${pkg.examination} · ${isMt ? 'Full-Length Mock Test' : 'Test Series'}`;
       document.getElementById('instExamTitle').textContent = selectedExamName;
@@ -2403,6 +2443,16 @@
     }
 
     function proceedToExam() {
+      if (activeTsContext && activeTsContext.pkg) {
+        const isMtCtx = activeTsContext.kind === 'mock-test';
+        const isFreeCtx = !isMtCtx && Boolean(activeTsContext.pkg.isFreeSeries || Number(activeTsContext.pkg.priceInr) === 0 || activeTsContext.pkg.slug === 'iit-jam-physics-2027');
+        const userCtx = activeTsContext.manager ? activeTsContext.manager.getCurrentUser() : null;
+        const okCtx = isFreeCtx || (activeTsContext.manager && activeTsContext.manager.isUserEnrolled(activeTsContext.pkg.slug, userCtx ? userCtx.email : ''));
+        if (activeTsContext.locked || !okCtx) {
+          showToast(isMtCtx ? 'This Mock Test is locked. Please purchase or restore your purchase.' : 'This Test is locked. Please purchase or restore your purchase.', 'error');
+          return;
+        }
+      }
       if ((isGatePaperActive() || isCuetPaperActive() || isSetPaperActive()) && totalQuestionsCount === 0) {
         showToast(isSetPaperActive()
           ? 'No questions in SET Physics 2027 draft yet. Add questions in Admin -> SET Physics 2027.'

@@ -109,10 +109,10 @@
       <div class="ts-subhead">Complete Examination Syllabus</div>
       <div class="ts-syllabus-list">${unitsHtml}</div>
       <div class="ts-modal-footer-actions">
-        <a href="mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}" class="btn-outline">View Mock Tests (01&ndash;10)</a>
+        <a href="mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}" class="btn-outline">View Mock Tests (01&ndash;${String(pkg.totalTests).padStart(2, '0')})</a>
         <button type="button" class="btn-primary" style="background:${pkg.posterGradient};"
           onclick="${enrolled ? `window.location.href='mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}'` : `MockTestUI.handleEnrollClick('${mgr.escapeHtml(pkg.slug)}')`}">
-          ${enrolled ? (stats.completedCount > 0 ? 'Continue Mock Tests' : 'Start Mock Tests') : `Enroll Now &ndash; &#8377;${pkg.priceInr}`}
+          ${enrolled ? (stats.completedCount > 0 ? 'Continue Mock Tests' : 'Access Mock Tests') : `Enroll Now &ndash; &#8377;${pkg.priceInr}`}
         </button>
       </div>`;
 
@@ -160,14 +160,19 @@
         <div class="ts-cs-row"><span>Mock Test Package</span><strong>${mgr.escapeHtml(pkg.title)} (${mgr.escapeHtml(pkg.subtitle)})</strong></div>
         <div class="ts-cs-row"><span>Examination &amp; Pattern</span><strong>${mgr.escapeHtml(pkg.examination)} &middot; ${mgr.escapeHtml(pkg.sectionsLabel)}</strong></div>
         <div class="ts-cs-row"><span>Included Mock Tests</span><strong>${pkg.totalTests} Online CBT Mock Tests (Complete Package)</strong></div>
-        <div class="ts-cs-row"><span>Validity</span><strong>${mgr.escapeHtml(pkg.validity)}</strong></div>
+        <div class="ts-cs-row"><span>Access Validity</span><strong>Permanent Lifetime Access (No Expiration)</strong></div>
         <div class="ts-cs-total"><span>Total Complete Package Price (One-Time)</span><strong>&#8377;${pkg.priceInr} INR</strong></div>
       </div>
       ${noticeHtml}
       <div id="mtCheckoutStatusBox"></div>
+      <div style="margin:8px 0 4px; text-align:right;">
+        <button type="button" class="pa-restore-text-btn" onclick="MockTestUI.closeModal(); if(window.PurchaseStore) PurchaseStore.openRestorePurchaseModal({ packageTitle: '${mgr.escapeHtml(pkg.title).replace(/'/g, "\\'")}' });">
+          Already paid? Restore Purchase
+        </button>
+      </div>
       <div class="ts-modal-footer-actions">
         <button type="button" class="btn-outline" onclick="MockTestUI.closeModal()">Cancel</button>
-        <button type="button" class="btn-primary" style="background:${pkg.posterGradient}; ${!diag.isPaymentConfigured ? 'opacity:0.65;' : ''}"
+        <button type="button" id="mtPayNowBtn" class="btn-primary" style="background:${pkg.posterGradient}; ${!diag.isPaymentConfigured ? 'opacity:0.65;' : ''}"
           onclick="MockTestUI.executeGatewayCheckout('${mgr.escapeHtml(pkg.slug)}')">
           ${diag.isPaymentConfigured ? `Pay &#8377;${pkg.priceInr} via Razorpay` : 'Payment Gateway Configuration Required'}
         </button>
@@ -176,15 +181,26 @@
     renderModalShell(`Mock Test Checkout — ₹${pkg.priceInr}`, pkg.title, bodyHtml, pkg.posterGradient);
   }
 
+  let mtCheckoutInFlight = false;
+
   async function executeGatewayCheckout(packageSlug) {
     const mgr = mtMgr();
     const pkg = mgr.getPackageBySlug(packageSlug);
     const user = mgr.getCurrentUser() || { name: 'Guest Student', email: 'guest@physicsacademy.online', role: 'guest' };
     const statusBox = document.getElementById('mtCheckoutStatusBox');
-    if (!pkg || !user) return;
+    const payBtn = document.getElementById('mtPayNowBtn');
+    if (!pkg || mtCheckoutInFlight) return;
+
+    const restorePayBtn = () => {
+      mtCheckoutInFlight = false;
+      if (payBtn) {
+        payBtn.disabled = false;
+        payBtn.innerHTML = `Pay &#8377;${pkg.priceInr} via Razorpay`;
+      }
+    };
 
     if (mgr.isUserEnrolled(pkg.slug, user.email)) {
-      if (statusBox) statusBox.innerHTML = '<div class="ts-gateway-ready">Duplicate purchase prevented: you already own this Mock Test package.</div>';
+      if (statusBox) statusBox.innerHTML = '<div class="ts-gateway-ready">Duplicate purchase prevented: you already own permanent lifetime access to this Mock Test package.</div>';
       return;
     }
 
@@ -192,70 +208,145 @@
     const cfg = global.PA_PLATFORM_CONFIG || {};
     if (!diag.isPaymentConfigured || typeof global.Razorpay !== 'function') {
       if (statusBox) {
-        statusBox.innerHTML = `<div class="ts-gateway-warning" style="margin-top:12px;"><strong>Checkout Blocked:</strong> Live payment gateway &amp; server signature verification are not configured. Paid Mock Tests remain locked.</div>`;
+        statusBox.innerHTML = `<div class="ts-gateway-warning" style="margin-top:12px;"><strong>Checkout Blocked:</strong> ${typeof global.Razorpay !== 'function' ? 'Razorpay Checkout SDK failed to load. Please refresh and try again.' : 'Live payment gateway & server signature verification are not configured. Paid Mock Tests remain locked.'}</div>`;
       }
-      if (typeof global.showToast === 'function') global.showToast('Payment gateway is not configured.', 'error');
+      if (typeof global.showToast === 'function') global.showToast('Razorpay Checkout could not be initialized.', 'error');
       return;
     }
 
+    mtCheckoutInFlight = true;
+    if (payBtn) {
+      payBtn.disabled = true;
+      payBtn.textContent = 'Opening Razorpay...';
+    }
+    if (statusBox) {
+      statusBox.innerHTML = '<div class="ts-gateway-ready">Creating secure &#8377;69 payment order...</div>';
+    }
+
+    let paymentCompleted = false;
     try {
-      const createRes = await fetch(`${cfg.paymentApiBaseUrl}${cfg.endpoints.createOrder}`, {
+      const apiBase = cfg.paymentApiBaseUrl || global.location.origin;
+      const createRes = await fetch(`${apiBase}${cfg.endpoints.createOrder}`, {
         method: 'POST',
+        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ packageSlug: pkg.slug, productType: 'mock-test' })
       });
-      const orderData = await createRes.json();
-      if (!createRes.ok || !orderData.orderId) throw new Error(orderData.error || 'Could not create order.');
+      const orderData = await createRes.json().catch(() => ({}));
+      if (!createRes.ok || !orderData.orderId) throw new Error(orderData.error || 'Could not create Razorpay order.');
+      const expectedPaise = Math.round(Number(pkg.priceInr || 69) * 100);
+      if (Number(orderData.amount) !== expectedPaise || String(orderData.currency || 'INR').toUpperCase() !== 'INR') {
+        throw new Error(`Order amount mismatch (expected ₹${pkg.priceInr}, got ₹${(Number(orderData.amount || 0) / 100).toFixed(2)}). Please try again.`);
+      }
 
       const rzp = new global.Razorpay({
         key: orderData.keyId || cfg.razorpayKeyId,
         amount: orderData.amount,
-        currency: 'INR',
-        name: 'Physics Academy Mock Tests',
-        description: `${pkg.title} (10 Full-Length Mock Tests)`,
+        currency: orderData.currency || 'INR',
+        name: 'Physics Academy',
+        description: `${pkg.title} (${pkg.totalTests} Full-Length Mock Tests)`,
         order_id: orderData.orderId,
+        modal: {
+          ondismiss: function () {
+            if (paymentCompleted) return;
+            restorePayBtn();
+            if (statusBox) {
+              statusBox.innerHTML = '<div class="ts-gateway-warning" style="margin-top:12px;"><strong>Payment Cancelled.</strong> Your Mock Test package remains locked.</div>';
+            }
+            if (typeof global.showToast === 'function') global.showToast('Payment Cancelled. Your Mock Test Package Remains Locked.', 'info');
+          }
+        },
         handler: async function (resp) {
-          const vRes = await fetch(`${cfg.paymentApiBaseUrl}${cfg.endpoints.verifyPayment}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              razorpay_order_id: resp.razorpay_order_id,
-              razorpay_payment_id: resp.razorpay_payment_id,
-              razorpay_signature: resp.razorpay_signature,
-              packageSlug: pkg.slug,
-              productType: 'mock-test'
-            })
-          });
-          const vData = await vRes.json().catch(() => ({}));
-          if (!vRes.ok || !vData.verified) {
-            if (typeof global.showToast === 'function') global.showToast(vData.error || 'Payment verification failed.', 'error');
-            return;
-          }
-          mgr.recordVerifiedEnrollment({
-            id: vData.accessCode || resp.razorpay_payment_id,
-            packageSlug: pkg.slug,
-            paymentId: resp.razorpay_payment_id,
-            orderId: resp.razorpay_order_id,
-            userEmail: user.email,
-            userName: user.name,
-            amountPaidInr: pkg.priceInr || 1,
-            verificationSource: 'server',
-            verifiedByServerOrAdmin: true
-          });
-          const destUrl = `mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}`;
+          paymentCompleted = true;
           if (statusBox) {
-            statusBox.innerHTML = `<div class="ts-gateway-ready" style="padding:14px;">
-              <div style="font-weight:700; color:#065F46; margin-bottom:6px;">Payment Successful!</div>
-              <p style="margin:0 0 8px;"><strong>${mgr.escapeHtml(pkg.title)}</strong> is now unlocked. Access Code: <code>${mgr.escapeHtml(vData.accessCode || resp.razorpay_payment_id)}</code></p>
-              <a href="${destUrl}" class="btn-primary" style="display:inline-block; padding:6px 14px; font-size:0.85rem;">Access My Mock Tests</a>
-            </div>`;
+            statusBox.innerHTML = '<div class="ts-gateway-ready">Verifying payment securely with server... Please do not close this window.</div>';
           }
-          setTimeout(() => { window.location.href = destUrl; }, 1800);
+          try {
+            const vRes = await fetch(`${apiBase}${cfg.endpoints.verifyPayment}`, {
+              method: 'POST',
+              credentials: 'include',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                razorpay_order_id: resp.razorpay_order_id,
+                razorpay_payment_id: resp.razorpay_payment_id,
+                razorpay_signature: resp.razorpay_signature,
+                packageSlug: pkg.slug,
+                productType: 'mock-test'
+              })
+            });
+            const vData = await vRes.json().catch(() => ({}));
+            if (vRes.status === 202 && vData.pending) {
+              restorePayBtn();
+              if (statusBox) {
+                statusBox.innerHTML = `<div class="ts-gateway-warning" style="margin-top:12px;"><strong>Payment Authorized — Capture Pending:</strong> ${mgr.escapeHtml(vData.error)}<br/>Payment ID: <code>${mgr.escapeHtml(resp.razorpay_payment_id)}</code></div>`;
+              }
+              return;
+            }
+            if (!vRes.ok || !vData.verified) {
+              throw new Error(vData.error || 'Server payment verification failed.');
+            }
+            if (global.PurchaseStore) {
+              const list = Array.isArray(vData.purchases) && vData.purchases.length ? vData.purchases : (vData.purchase ? [vData.purchase] : [{
+                package_id: pkg.slug,
+                package_name: pkg.title,
+                package_type: 'mock-test',
+                razorpay_payment_id: resp.razorpay_payment_id,
+                razorpay_order_id: resp.razorpay_order_id,
+                amount: expectedPaise,
+                currency: 'INR',
+                access_code: vData.accessCode,
+                server_verified: true
+              }]);
+              global.PurchaseStore.saveVerifiedPurchases(list, vData.accessToken);
+            }
+            mgr.recordVerifiedEnrollment({
+              id: vData.accessCode || resp.razorpay_payment_id,
+              packageSlug: pkg.slug,
+              paymentId: resp.razorpay_payment_id,
+              paymentOrderId: resp.razorpay_order_id,
+              userEmail: user.email,
+              userName: user.name,
+              amountPaidInr: Number(pkg.priceInr || 69),
+              verificationSource: 'server',
+              verifiedByServerOrAdmin: true,
+              expiresAt: null
+            });
+            const destUrl = `mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}`;
+            if (statusBox) {
+              statusBox.innerHTML = `<div class="ts-gateway-ready" style="padding:14px;">
+                <div style="font-weight:800; color:#065F46; margin-bottom:6px;">Payment Successful! All Mock Tests Unlocked Successfully.</div>
+                <p style="margin:0 0 8px;"><strong>${mgr.escapeHtml(pkg.title)}</strong> now has <strong>Permanent Lifetime Access</strong>.<br/>Payment ID: <code>${mgr.escapeHtml(resp.razorpay_payment_id)}</code> &middot; Access Code: <code>${mgr.escapeHtml(vData.accessCode || resp.razorpay_payment_id)}</code></p>
+                <a href="${destUrl}" class="btn-primary" style="display:inline-block; padding:7px 14px; font-size:0.85rem; background:linear-gradient(135deg,#059669,#10B981); color:#FFFFFF;">Access Mock Tests &rarr;</a>
+              </div>`;
+            }
+            if (typeof global.showToast === 'function') global.showToast('Payment Successful! All Mock Tests Unlocked Successfully.', 'success');
+            mtCheckoutInFlight = false;
+            setTimeout(() => { window.location.href = destUrl; }, 1600);
+          } catch (vErr) {
+            restorePayBtn();
+            if (statusBox) {
+              statusBox.innerHTML = `<div class="ts-gateway-warning" style="margin-top:12px;"><strong>Verification Error:</strong> ${mgr.escapeHtml(vErr.message)}<br/>Save Payment ID: <code>${mgr.escapeHtml(resp.razorpay_payment_id || '')}</code> — do not pay again. Use <strong>Restore Purchase</strong> if debited.</div>`;
+            }
+            if (typeof global.showToast === 'function') global.showToast(vErr.message || 'Payment verification failed.', 'error');
+          }
         }
       });
+
+      rzp.on('payment.failed', function (resp) {
+        if (paymentCompleted) return;
+        restorePayBtn();
+        const reason = (resp && resp.error && (resp.error.description || resp.error.reason)) || 'Transaction was declined.';
+        if (statusBox) {
+          statusBox.innerHTML = `<div class="ts-gateway-warning" style="margin-top:12px;"><strong>Payment Failed. Please Try Again.</strong><br/>${mgr.escapeHtml(reason)}</div>`;
+        }
+        if (typeof global.showToast === 'function') global.showToast('Payment Failed. Please Try Again.', 'error');
+      });
+
       rzp.open();
     } catch (err) {
-      if (statusBox) statusBox.innerHTML = `<div class="ts-gateway-warning" style="margin-top:12px;">${mgr.escapeHtml(err.message)}</div>`;
+      restorePayBtn();
+      if (statusBox) statusBox.innerHTML = `<div class="ts-gateway-warning" style="margin-top:12px;"><strong>Payment Error:</strong> ${mgr.escapeHtml(err.message)}</div>`;
+      if (typeof global.showToast === 'function') global.showToast(err.message || 'Could not open Razorpay Checkout.', 'error');
     }
   }
 

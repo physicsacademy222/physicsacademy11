@@ -666,7 +666,14 @@
     DEFAULT_PACKAGES.forEach((p) => { map[p.slug] = clone(p); });
     stored.forEach((p) => {
       if (p && p.slug) {
-        map[p.slug] = Object.assign({}, map[p.slug] || {}, p);
+        const def = map[p.slug];
+        const merged = Object.assign({}, def || {}, p);
+        if (def) {
+          // Always keep authoritative official pricing & free/paid flags from DEFAULT_PACKAGES
+          merged.priceInr = def.priceInr;
+          merged.isFreeSeries = def.isFreeSeries;
+        }
+        map[p.slug] = merged;
       }
     });
     return Object.values(map);
@@ -1187,6 +1194,26 @@
 
   function getUserEnrollment(packageSlug, userEmail) {
     if (!packageSlug) return null;
+    if (global.PurchaseStore) {
+      const rec = global.PurchaseStore.getVerifiedPurchase(packageSlug, 'test-series');
+      if (rec) {
+        return {
+          id: rec.access_code || rec.razorpay_payment_id,
+          packageSlug: rec.package_id,
+          userEmail: (userEmail || (getCurrentUser() || {}).email || 'guest@physicsacademy.online').toLowerCase(),
+          userName: (getCurrentUser() || {}).name || 'Verified Student',
+          amountPaidInr: rec.amountInr,
+          paymentOrderId: rec.razorpay_order_id,
+          paymentId: rec.razorpay_payment_id,
+          verificationSource: 'server',
+          accessType: 'lifetime',
+          status: 'active',
+          enrolledAt: rec.purchased_at,
+          expiresAt: null
+        };
+      }
+      return null;
+    }
     const email = (userEmail || (getCurrentUser() || {}).email || '').toLowerCase();
     const list = loadEnrollments();
     const rec = list.find((e) => {
@@ -1195,11 +1222,7 @@
       const recEmail = String(e.userEmail || '').toLowerCase();
       return recEmail === email || recEmail === 'guest@physicsacademy.online';
     });
-    if (!rec) return null;
-    if (rec.expiresAt && new Date(rec.expiresAt).getTime() < Date.now()) {
-      return null;
-    }
-    return rec;
+    return rec || null;
   }
 
   function isUserEnrolled(packageSlug, userEmail) {
@@ -1228,13 +1251,14 @@
       packageSlug: payload.packageSlug,
       userEmail: email,
       userName: payload.userName || 'Student',
-      amountPaidInr: Number(payload.amountPaidInr !== undefined ? payload.amountPaidInr : 99),
-      paymentOrderId: payload.paymentOrderId || '',
+      amountPaidInr: Number(payload.amountPaidInr !== undefined ? payload.amountPaidInr : 69),
+      paymentOrderId: payload.paymentOrderId || payload.orderId || '',
       paymentId: payload.paymentId || '',
       verificationSource: payload.verificationSource || 'server',
+      accessType: 'lifetime',
       status: 'active',
       enrolledAt: payload.enrolledAt || new Date().toISOString(),
-      expiresAt: payload.expiresAt || null
+      expiresAt: null
     };
     list.unshift(record);
     writeJson(STORAGE_KEYS.enrollments, list);
@@ -1251,39 +1275,11 @@
     return list[idx];
   }
 
-  // Sync enrollments from configured backend API when available
-  async function syncEnrollmentsFromServer() {
-    const cfg = global.PA_PLATFORM_CONFIG || {};
-    const diag = typeof global.getGatewayDiagnostics === 'function' ? global.getGatewayDiagnostics() : { isPaymentConfigured: false };
-    const user = getCurrentUser();
-    if (!diag.isPaymentConfigured || !user || !cfg.paymentApiBaseUrl) return loadEnrollments();
-    try {
-      const token = user.accessToken || '';
-      const res = await fetch(`${cfg.paymentApiBaseUrl}${cfg.endpoints.enrollments}`, {
-        headers: token ? { Authorization: `Bearer ${token}` } : {}
-      });
-      if (!res.ok) return loadEnrollments();
-      const rows = await res.json();
-      if (Array.isArray(rows)) {
-        rows.forEach((r) => {
-          if (r && r.packageSlug && r.status === 'active') {
-            recordVerifiedEnrollment({
-              id: r.id,
-              packageSlug: r.packageSlug,
-              userEmail: user.email,
-              userName: user.name,
-              amountPaidInr: r.amountPaidInr || 99,
-              paymentOrderId: r.paymentOrderId || '',
-              paymentId: r.paymentId || '',
-              verificationSource: 'server',
-              enrolledAt: r.enrolledAt,
-              expiresAt: r.expiresAt || null,
-              verifiedByServerOrAdmin: true
-            });
-          }
-        });
-      }
-    } catch (e) { /* keep local verified cache if offline */ }
+  // Sync verified lifetime purchases from signed HttpOnly cookie / API (works for guests & logged-in users)
+  async function syncEnrollmentsFromServer(force) {
+    if (global.PurchaseStore) {
+      await global.PurchaseStore.syncFromServer(Boolean(force));
+    }
     return loadEnrollments();
   }
 
