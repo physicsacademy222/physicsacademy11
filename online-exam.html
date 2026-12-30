@@ -661,14 +661,10 @@
     .pa-seat-bar { height: 7px; border-radius: 999px; background: #E2E8F0; overflow: hidden; }
     .pa-seat-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #10B981, #059669); transition: width 0.6s ease; }
     .pa-date-box { display: flex; flex-direction: column; gap: 3px; font-size: 0.76rem; color: #1E3A8A; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 10px; padding: 8px 10px; font-weight: 600; }
-    .pa-prize-grid { display: flex; flex-direction: column; gap: 6px; }
-    .pa-prize-item { display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; }
-    .pa-prize-gold { background: linear-gradient(135deg, #FEF3C7, #FDE68A); border: 1px solid #F59E0B; color: #92400E; }
-    .pa-prize-silver { background: linear-gradient(135deg, #F1F5F9, #E2E8F0); border: 1px solid #CBD5E1; color: #334155; }
-    .pa-prize-bronze { background: linear-gradient(135deg, #FFEDD5, #FED7AA); border: 1px solid #FDBA74; color: #9A3412; }
-    .pa-benefit-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.78rem; color: #334155; }
-    .pa-benefit-list li { display: flex; align-items: flex-start; gap: 8px; line-height: 1.35; }
-    .pa-benefit-ico { width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .pa-benefit-list { list-style: none; padding: 0; margin: 2px 0 4px; display: flex; flex-direction: column; gap: 7px; font-size: 0.77rem; color: #334155; }
+    .pa-benefit-list li { display: flex; align-items: flex-start; gap: 8px; line-height: 1.38; }
+    .pa-benefit-ico { width: 24px; height: 24px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .pa-reg-body .btn-exam { margin-top: auto; }
     .pa-fee-row { font-weight: 800; color: #0F172A; font-size: 1rem; text-align: center; padding-top: 4px; margin-top: auto; }
     @media (max-width: 640px) {
       .section-tabs, .exam-section-tabs { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; overflow-x: visible !important; }
@@ -693,10 +689,10 @@
     .pa-seat-row { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: #0F172A; margin-bottom: 6px; }
     .pa-seat-bar { height: 7px; border-radius: 999px; background: #E2E8F0; overflow: hidden; }
     .pa-seat-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #10B981, #059669); transition: width 0.6s ease; }
-    .pa-date-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.76rem; color: #334155; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 10px; padding: 8px 10px; font-weight: 600; }
-    .pa-prize-box { background: linear-gradient(135deg, #FEF3C7, #FDE68A); border: 1px solid #F59E0B; border-radius: 12px; padding: 10px 12px; }
-    .pa-benefit-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 7px; font-size: 0.78rem; color: #334155; }
-    .pa-benefit-list li { display: flex; align-items: flex-start; gap: 7px; line-height: 1.35; }
+    .pa-date-box { display: flex; flex-direction: column; gap: 3px; font-size: 0.76rem; color: #334155; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 10px; padding: 8px 10px; font-weight: 600; }
+    .pa-benefit-list { list-style: none; padding: 0; margin: 2px 0 4px; display: flex; flex-direction: column; gap: 7px; font-size: 0.77rem; color: #334155; }
+    .pa-benefit-list li { display: flex; align-items: flex-start; gap: 8px; line-height: 1.38; }
+    .pa-reg-body .btn-exam { margin-top: auto; }
     .pa-fee-row { font-weight: 800; color: #0F172A; font-size: 0.95rem; text-align: center; padding-top: 4px; }
   </style>
   <!-- Favicon & Google Search Branding -->
@@ -841,9 +837,11 @@
   <!-- SECTION 1: SELECTION VIEW -->
   <div id="selectionView" class="page-hero">
     <div class="page-hero-container">
-      <div class="section-badge">Computer-Based Examination System</div>
+      <div class="section-badge">Computer-Based Mock Examination System</div>
       <h1>Physics Online <span class="gradient-text">Examinations</span></h1>
-      <p>Simulate India's toughest Physics competitive exams with real-time countdown timer, multi-subject palettes, MSQ/NAT questions, and server-side score calculation.</p>
+      <p style="font-size:1.08rem; font-weight:700; color:#0F172A; margin-bottom:8px;">Experience the Real Examination Before the Actual Exam</p>
+      <p>Prepare for national-level competitive physics examinations through realistic online mock examinations. Experience exam-pattern question papers, a computer-based examination interface, time-bound assessments, national-level rankings and detailed performance analysis.</p>
+      <p style="font-size:0.78rem; color:#64748B; margin-top:8px;">Independent realistic mock examinations for preparation and practice &mdash; not official examinations conducted by the respective examination authorities.</p>
     </div>
 
     <div class="container" style="margin-top: 40px;">
@@ -868,15 +866,13 @@
               <span>📅 Registration Period: 04 Dec 2026 – 30 Dec 2026</span>
               <span class="pa-reg-countdown" style="font-size:0.72rem; color:#2563EB;"></span>
             </div>
-            <div class="pa-prize-grid">
-              <div class="pa-prize-item pa-prize-gold"><span>🥇 First Prize</span><span>₹5,000</span></div>
-              <div class="pa-prize-item pa-prize-silver"><span>🥈 Second Prize</span><span>₹3,000</span></div>
-              <div class="pa-prize-item pa-prize-bronze"><span>🥉 Third Prize</span><span>₹1,000</span></div>
-            </div>
             <ul class="pa-benefit-list">
-              <li><span class="pa-benefit-ico" style="background:#EFF6FF; color:#2563EB;"><i data-lucide="monitor" width="14" height="14"></i></span><span><strong>Real Examination Experience:</strong> Realistic CBT environment.</span></li>
-              <li><span class="pa-benefit-ico" style="background:#ECFDF5; color:#059669;"><i data-lucide="award" width="14" height="14"></i></span><span><strong>National-Level Ranking:</strong> Compare at the national level.</span></li>
-              <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports:</strong> Scores, accuracy &amp; insights.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#EFF6FF; color:#2563EB;"><i data-lucide="monitor" width="14" height="14"></i></span><span><strong>Real Examination Experience</strong> &ndash; Actual exam-like CBT environment.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#EEF2FF; color:#4F46E5;"><i data-lucide="file-text" width="14" height="14"></i></span><span><strong>Exam-Oriented Question Papers</strong> &ndash; Based on the respective examination pattern and syllabus.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#ECFDF5; color:#059669;"><i data-lucide="trending-up" width="14" height="14"></i></span><span><strong>National-Level Ranking</strong> &ndash; Compare your performance with other participating aspirants.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#FFFBEB; color:#D97706;"><i data-lucide="clock" width="14" height="14"></i></span><span><strong>Time-Bound Examination</strong> &ndash; Experience actual examination time limits.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports</strong> &ndash; Analyse scores, accuracy and performance.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#ECFEFF; color:#0891B2;"><i data-lucide="target" width="14" height="14"></i></span><span><strong>Examination Readiness</strong> &ndash; Improve confidence, speed and problem-solving skills.</span></li>
             </ul>
             <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('CSIR NET Physical Sciences 2027 – Advanced Mock Test 01', 180, 75, 277.5, 0.25, 'csir-net-2027-mock1', 'CSIR NET Physical Science 2027')" style="background:linear-gradient(135deg,#059669,#2563EB,#1E3A8A); width:100%;">
               Enroll Now – ₹49 &rarr;
@@ -902,15 +898,13 @@
               <span>📅 Registration Period: 04 Dec 2026 – 30 Dec 2026</span>
               <span class="pa-reg-countdown" style="font-size:0.72rem; color:#2563EB;"></span>
             </div>
-            <div class="pa-prize-grid">
-              <div class="pa-prize-item pa-prize-gold"><span>🥇 First Prize</span><span>₹3,000</span></div>
-              <div class="pa-prize-item pa-prize-silver"><span>🥈 Second Prize</span><span>₹2,000</span></div>
-              <div class="pa-prize-item pa-prize-bronze"><span>🥉 Third Prize</span><span>₹1,000</span></div>
-            </div>
             <ul class="pa-benefit-list">
-              <li><span class="pa-benefit-ico" style="background:#EFF6FF; color:#2563EB;"><i data-lucide="monitor" width="14" height="14"></i></span><span><strong>Real Examination Experience:</strong> Realistic CBT environment.</span></li>
-              <li><span class="pa-benefit-ico" style="background:#ECFDF5; color:#059669;"><i data-lucide="award" width="14" height="14"></i></span><span><strong>National-Level Ranking:</strong> Compare at the national level.</span></li>
-              <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports:</strong> Scores, accuracy &amp; insights.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#EFF6FF; color:#2563EB;"><i data-lucide="monitor" width="14" height="14"></i></span><span><strong>Real Examination Experience</strong> &ndash; Actual exam-like CBT environment.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#EEF2FF; color:#4F46E5;"><i data-lucide="file-text" width="14" height="14"></i></span><span><strong>Exam-Oriented Question Papers</strong> &ndash; Based on the respective examination pattern and syllabus.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#ECFDF5; color:#059669;"><i data-lucide="trending-up" width="14" height="14"></i></span><span><strong>National-Level Ranking</strong> &ndash; Compare your performance with other participating aspirants.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#FFFBEB; color:#D97706;"><i data-lucide="clock" width="14" height="14"></i></span><span><strong>Time-Bound Examination</strong> &ndash; Experience actual examination time limits.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports</strong> &ndash; Analyse scores, accuracy and performance.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#ECFEFF; color:#0891B2;"><i data-lucide="target" width="14" height="14"></i></span><span><strong>Examination Readiness</strong> &ndash; Improve confidence, speed and problem-solving skills.</span></li>
             </ul>
             <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('IIT JAM Physics 2027 – Model Paper 1', 180, 60, 100, 0.333333, 'iit-jam-2027-paper1', 'IIT JAM Physics 2027')" style="background:linear-gradient(135deg,#2563EB,#06B6D4); width:100%;">
               Enroll Now – ₹49 &rarr;
@@ -936,15 +930,13 @@
               <span>📅 Registration Period: 04 Dec 2026 – 30 Dec 2026</span>
               <span class="pa-reg-countdown" style="font-size:0.72rem; color:#2563EB;"></span>
             </div>
-            <div class="pa-prize-grid">
-              <div class="pa-prize-item pa-prize-gold"><span>🥇 First Prize</span><span>₹2,000</span></div>
-              <div class="pa-prize-item pa-prize-silver"><span>🥈 Second Prize</span><span>₹1,000</span></div>
-              <div class="pa-prize-item pa-prize-bronze"><span>🥉 Third Prize</span><span>₹500</span></div>
-            </div>
             <ul class="pa-benefit-list">
-              <li><span class="pa-benefit-ico" style="background:#EFF6FF; color:#2563EB;"><i data-lucide="monitor" width="14" height="14"></i></span><span><strong>Real Examination Experience:</strong> Realistic CBT environment.</span></li>
-              <li><span class="pa-benefit-ico" style="background:#ECFDF5; color:#059669;"><i data-lucide="award" width="14" height="14"></i></span><span><strong>National-Level Ranking:</strong> Compare at the national level.</span></li>
-              <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports:</strong> Scores, accuracy &amp; insights.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#EFF6FF; color:#2563EB;"><i data-lucide="monitor" width="14" height="14"></i></span><span><strong>Real Examination Experience</strong> &ndash; Actual exam-like CBT environment.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#EEF2FF; color:#4F46E5;"><i data-lucide="file-text" width="14" height="14"></i></span><span><strong>Exam-Oriented Question Papers</strong> &ndash; Based on the respective examination pattern and syllabus.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#ECFDF5; color:#059669;"><i data-lucide="trending-up" width="14" height="14"></i></span><span><strong>National-Level Ranking</strong> &ndash; Compare your performance with other participating aspirants.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#FFFBEB; color:#D97706;"><i data-lucide="clock" width="14" height="14"></i></span><span><strong>Time-Bound Examination</strong> &ndash; Experience actual examination time limits.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports</strong> &ndash; Analyse scores, accuracy and performance.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#ECFEFF; color:#0891B2;"><i data-lucide="target" width="14" height="14"></i></span><span><strong>Examination Readiness</strong> &ndash; Improve confidence, speed and problem-solving skills.</span></li>
             </ul>
             <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('GATE Physics 2027 — Original Practice Paper', 180, 65, 100, 0.333333, 'gate-physics-2027-paper1', 'GATE Physics 2027')" style="background:linear-gradient(135deg,#EA580C,#F59E0B); width:100%;">
               Enroll Now – ₹49 &rarr;
@@ -970,15 +962,13 @@
               <span>📅 Registration Period: 04 Dec 2026 – 30 Dec 2026</span>
               <span class="pa-reg-countdown" style="font-size:0.72rem; color:#2563EB;"></span>
             </div>
-            <div class="pa-prize-grid">
-              <div class="pa-prize-item pa-prize-gold"><span>🥇 First Prize</span><span>₹2,000</span></div>
-              <div class="pa-prize-item pa-prize-silver"><span>🥈 Second Prize</span><span>₹1,000</span></div>
-              <div class="pa-prize-item pa-prize-bronze"><span>🥉 Third Prize</span><span>₹500</span></div>
-            </div>
             <ul class="pa-benefit-list">
-              <li><span class="pa-benefit-ico" style="background:#EFF6FF; color:#2563EB;"><i data-lucide="monitor" width="14" height="14"></i></span><span><strong>Real Examination Experience:</strong> Realistic CBT environment.</span></li>
-              <li><span class="pa-benefit-ico" style="background:#ECFDF5; color:#059669;"><i data-lucide="award" width="14" height="14"></i></span><span><strong>National-Level Ranking:</strong> Compare at the national level.</span></li>
-              <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports:</strong> Scores, accuracy &amp; insights.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#EFF6FF; color:#2563EB;"><i data-lucide="monitor" width="14" height="14"></i></span><span><strong>Real Examination Experience</strong> &ndash; Actual exam-like CBT environment.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#EEF2FF; color:#4F46E5;"><i data-lucide="file-text" width="14" height="14"></i></span><span><strong>Exam-Oriented Question Papers</strong> &ndash; Based on the respective examination pattern and syllabus.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#ECFDF5; color:#059669;"><i data-lucide="trending-up" width="14" height="14"></i></span><span><strong>National-Level Ranking</strong> &ndash; Compare your performance with other participating aspirants.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#FFFBEB; color:#D97706;"><i data-lucide="clock" width="14" height="14"></i></span><span><strong>Time-Bound Examination</strong> &ndash; Experience actual examination time limits.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports</strong> &ndash; Analyse scores, accuracy and performance.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#ECFEFF; color:#0891B2;"><i data-lucide="target" width="14" height="14"></i></span><span><strong>Examination Readiness</strong> &ndash; Improve confidence, speed and problem-solving skills.</span></li>
             </ul>
             <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('TIFR Physics 2027 – Expected Model Question Paper 1', 180, 40, 150, 1, 'tifr-physics-2027-paper1', 'TIFR Physics 2027')" style="background:linear-gradient(135deg,#0D9488,#06B6D4); width:100%;">
               Enroll Now – ₹49 &rarr;
@@ -1004,15 +994,13 @@
               <span>📅 Registration Period: 04 Dec 2026 – 30 Dec 2026</span>
               <span class="pa-reg-countdown" style="font-size:0.72rem; color:#2563EB;"></span>
             </div>
-            <div class="pa-prize-grid">
-              <div class="pa-prize-item pa-prize-gold"><span>🥇 First Prize</span><span>₹2,000</span></div>
-              <div class="pa-prize-item pa-prize-silver"><span>🥈 Second Prize</span><span>₹1,000</span></div>
-              <div class="pa-prize-item pa-prize-bronze"><span>🥉 Third Prize</span><span>₹500</span></div>
-            </div>
             <ul class="pa-benefit-list">
-              <li><span class="pa-benefit-ico" style="background:#EFF6FF; color:#2563EB;"><i data-lucide="monitor" width="14" height="14"></i></span><span><strong>Real Examination Experience:</strong> Realistic CBT environment.</span></li>
-              <li><span class="pa-benefit-ico" style="background:#ECFDF5; color:#059669;"><i data-lucide="award" width="14" height="14"></i></span><span><strong>National-Level Ranking:</strong> Compare at the national level.</span></li>
-              <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports:</strong> Scores, accuracy &amp; insights.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#EFF6FF; color:#2563EB;"><i data-lucide="monitor" width="14" height="14"></i></span><span><strong>Real Examination Experience</strong> &ndash; Actual exam-like CBT environment.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#EEF2FF; color:#4F46E5;"><i data-lucide="file-text" width="14" height="14"></i></span><span><strong>Exam-Oriented Question Papers</strong> &ndash; Based on the respective examination pattern and syllabus.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#ECFDF5; color:#059669;"><i data-lucide="trending-up" width="14" height="14"></i></span><span><strong>National-Level Ranking</strong> &ndash; Compare your performance with other participating aspirants.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#FFFBEB; color:#D97706;"><i data-lucide="clock" width="14" height="14"></i></span><span><strong>Time-Bound Examination</strong> &ndash; Experience actual examination time limits.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports</strong> &ndash; Analyse scores, accuracy and performance.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#ECFEFF; color:#0891B2;"><i data-lucide="target" width="14" height="14"></i></span><span><strong>Examination Readiness</strong> &ndash; Improve confidence, speed and problem-solving skills.</span></li>
             </ul>
             <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('JEST Physics 2027 — Original Practice Paper', 180, 40, 100, 0.25, 'jest-physics-2027-paper1', 'JEST Physics 2027')" style="background:linear-gradient(135deg,#7C3AED,#EC4899); width:100%;">
               Enroll Now – ₹49 &rarr;
@@ -1038,15 +1026,13 @@
               <span>📅 Registration Period: 04 Dec 2026 – 30 Dec 2026</span>
               <span class="pa-reg-countdown" style="font-size:0.72rem; color:#2563EB;"></span>
             </div>
-            <div class="pa-prize-grid">
-              <div class="pa-prize-item pa-prize-gold"><span>🥇 First Prize</span><span>₹2,000</span></div>
-              <div class="pa-prize-item pa-prize-silver"><span>🥈 Second Prize</span><span>₹1,000</span></div>
-              <div class="pa-prize-item pa-prize-bronze"><span>🥉 Third Prize</span><span>₹500</span></div>
-            </div>
             <ul class="pa-benefit-list">
-              <li><span class="pa-benefit-ico" style="background:#EFF6FF; color:#2563EB;"><i data-lucide="monitor" width="14" height="14"></i></span><span><strong>Real Examination Experience:</strong> Realistic CBT environment.</span></li>
-              <li><span class="pa-benefit-ico" style="background:#ECFDF5; color:#059669;"><i data-lucide="award" width="14" height="14"></i></span><span><strong>National-Level Ranking:</strong> Compare at the national level.</span></li>
-              <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports:</strong> Scores, accuracy &amp; insights.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#EFF6FF; color:#2563EB;"><i data-lucide="monitor" width="14" height="14"></i></span><span><strong>Real Examination Experience</strong> &ndash; Actual exam-like CBT environment.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#EEF2FF; color:#4F46E5;"><i data-lucide="file-text" width="14" height="14"></i></span><span><strong>Exam-Oriented Question Papers</strong> &ndash; Based on the respective examination pattern and syllabus.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#ECFDF5; color:#059669;"><i data-lucide="trending-up" width="14" height="14"></i></span><span><strong>National-Level Ranking</strong> &ndash; Compare your performance with other participating aspirants.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#FFFBEB; color:#D97706;"><i data-lucide="clock" width="14" height="14"></i></span><span><strong>Time-Bound Examination</strong> &ndash; Experience actual examination time limits.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports</strong> &ndash; Analyse scores, accuracy and performance.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#ECFEFF; color:#0891B2;"><i data-lucide="target" width="14" height="14"></i></span><span><strong>Examination Readiness</strong> &ndash; Improve confidence, speed and problem-solving skills.</span></li>
             </ul>
             <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('CUET PG Physics 2027 — Mock Test 1', 90, 75, 300, 0.25, 'cuet-pg-2027-mock1', 'CUET PG Physics 2027')" style="background:linear-gradient(135deg,#059669,#14B8A6); width:100%;">
               Enroll Now – ₹49 &rarr;
@@ -1072,15 +1058,13 @@
               <span>📅 Registration Period: 04 Dec 2026 – 30 Dec 2026</span>
               <span class="pa-reg-countdown" style="font-size:0.72rem; color:#2563EB;"></span>
             </div>
-            <div class="pa-prize-grid">
-              <div class="pa-prize-item pa-prize-gold"><span>🥇 First Prize</span><span>₹2,000</span></div>
-              <div class="pa-prize-item pa-prize-silver"><span>🥈 Second Prize</span><span>₹1,000</span></div>
-              <div class="pa-prize-item pa-prize-bronze"><span>🥉 Third Prize</span><span>₹500</span></div>
-            </div>
             <ul class="pa-benefit-list">
-              <li><span class="pa-benefit-ico" style="background:#EFF6FF; color:#2563EB;"><i data-lucide="monitor" width="14" height="14"></i></span><span><strong>Real Examination Experience:</strong> Realistic CBT environment.</span></li>
-              <li><span class="pa-benefit-ico" style="background:#ECFDF5; color:#059669;"><i data-lucide="award" width="14" height="14"></i></span><span><strong>National-Level Ranking:</strong> Compare at the national level.</span></li>
-              <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports:</strong> Scores, accuracy &amp; insights.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#EFF6FF; color:#2563EB;"><i data-lucide="monitor" width="14" height="14"></i></span><span><strong>Real Examination Experience</strong> &ndash; Actual exam-like CBT environment.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#EEF2FF; color:#4F46E5;"><i data-lucide="file-text" width="14" height="14"></i></span><span><strong>Exam-Oriented Question Papers</strong> &ndash; Based on the respective examination pattern and syllabus.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#ECFDF5; color:#059669;"><i data-lucide="trending-up" width="14" height="14"></i></span><span><strong>National-Level Ranking</strong> &ndash; Compare your performance with other participating aspirants.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#FFFBEB; color:#D97706;"><i data-lucide="clock" width="14" height="14"></i></span><span><strong>Time-Bound Examination</strong> &ndash; Experience actual examination time limits.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports</strong> &ndash; Analyse scores, accuracy and performance.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#ECFEFF; color:#0891B2;"><i data-lucide="target" width="14" height="14"></i></span><span><strong>Examination Readiness</strong> &ndash; Improve confidence, speed and problem-solving skills.</span></li>
             </ul>
             <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('BARC Physics 2027 – Full-Length Model Examination', 120, 100, 300, 0.333333, 'barc-physics-2027', 'BARC Physics 2027')" style="background:linear-gradient(135deg,#EF4444,#F97316); width:100%;">
               Enroll Now – ₹49 &rarr;
@@ -1106,42 +1090,15 @@
               <span>📅 Registration Period: 04 Dec 2026 – 30 Dec 2026</span>
               <span class="pa-reg-countdown" style="font-size:0.72rem; color:#2563EB;"></span>
             </div>
-            <div class="pa-prize-grid">
-              <div class="pa-prize-item pa-prize-gold"><span>🥇 First Prize</span><span>₹2,000</span></div>
-              <div class="pa-prize-item pa-prize-silver"><span>🥈 Second Prize</span><span>₹1,000</span></div>
-              <div class="pa-prize-item pa-prize-bronze"><span>🥉 Third Prize</span><span>₹500</span></div>
-            </div>
             <ul class="pa-benefit-list">
-              <li><span class="pa-benefit-ico" style="background:#EFF6FF; color:#2563EB;"><i data-lucide="monitor" width="14" height="14"></i></span><span><strong>Real Examination Experience:</strong> Realistic CBT environment.</span></li>
-              <li><span class="pa-benefit-ico" style="background:#ECFDF5; color:#059669;"><i data-lucide="award" width="14" height="14"></i></span><span><strong>National-Level Ranking:</strong> Compare at the national level.</span></li>
-              <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports:</strong> Scores, accuracy &amp; insights.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#EFF6FF; color:#2563EB;"><i data-lucide="monitor" width="14" height="14"></i></span><span><strong>Real Examination Experience</strong> &ndash; Actual exam-like CBT environment.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#EEF2FF; color:#4F46E5;"><i data-lucide="file-text" width="14" height="14"></i></span><span><strong>Exam-Oriented Question Papers</strong> &ndash; Based on the respective examination pattern and syllabus.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#ECFDF5; color:#059669;"><i data-lucide="trending-up" width="14" height="14"></i></span><span><strong>National-Level Ranking</strong> &ndash; Compare your performance with other participating aspirants.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#FFFBEB; color:#D97706;"><i data-lucide="clock" width="14" height="14"></i></span><span><strong>Time-Bound Examination</strong> &ndash; Experience actual examination time limits.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports</strong> &ndash; Analyse scores, accuracy and performance.</span></li>
+              <li><span class="pa-benefit-ico" style="background:#ECFEFF; color:#0891B2;"><i data-lucide="target" width="14" height="14"></i></span><span><strong>Examination Readiness</strong> &ndash; Improve confidence, speed and problem-solving skills.</span></li>
             </ul>
             <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('SET Physics 2027', 120, 100, 400, 0.25, 'set-physics-2027', 'SET Physics 2027')" style="background:linear-gradient(135deg,#6D28D9,#4F46E5); width:100%;">
-              Enroll Now – ₹49 &rarr;
-            </button>
-          </div>
-        </div>
-      </div>
-          <div class="pa-reg-body">
-            <div class="pa-seat-box">
-              <div class="pa-seat-row"><span>27 / 1,000 Filled</span><span style="color:#059669;">973 Available</span></div>
-              <div class="pa-seat-bar"><div class="pa-seat-fill" style="width:2.7%"></div></div>
-            </div>
-            <div class="pa-date-box">
-              <span>📅 04 Dec 2026 – 30 Dec 2026</span>
-              
-            </div>
-            <div class="pa-prize-box">
-              <div style="font-size:0.9rem; font-weight:800; color:#92400E; margin-bottom:2px;">🥇 First Prize: ₹2,000</div>
-              <div style="font-size:0.8rem; font-weight:600; color:#475569;">🥈 Second Prize: ₹1,000</div>
-              <div style="font-size:0.8rem; font-weight:600; color:#78350F;">🥉 Third Prize: ₹500</div>
-            </div>
-            <ul class="pa-benefit-list">
-              <li><i data-lucide="target" width="14" height="14" style="flex-shrink:0; color:#2563EB;"></i><span><strong>Real Examination Experience:</strong> Realistic CBT environment.</span></li>
-              <li><i data-lucide="award" width="14" height="14" style="flex-shrink:0; color:#059669;"></i><span><strong>National-Level Ranking:</strong> Compare at the national level.</span></li>
-              <li><i data-lucide="bar-chart-2" width="14" height="14" style="flex-shrink:0; color:#7C3AED;"></i><span><strong>Detailed Performance Reports:</strong> Scores, accuracy &amp; insights.</span></li>
-            </ul>
-            <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('SET Physics 2027', 120, 100, 400, 0.25, 'set-physics-2027', 'SET Physics')" style="background:linear-gradient(135deg,#6D28D9,#4F46E5); width:100%;">
               Enroll Now – ₹49 &rarr;
             </button>
           </div>
