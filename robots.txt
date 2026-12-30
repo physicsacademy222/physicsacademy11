@@ -1,7 +1,33 @@
+User-agent: Googlebot
+Allow: /
+Allow: /favicon.ico
+Allow: /favicon-48x48.png
+Allow: /favicon-96x96.png
+Allow: /favicon-192x192.png
+Allow: /favicon-512x512.png
+Allow: /apple-touch-icon.png
+Allow: /site.webmanifest
+Allow: /images/physics-academy-logo.jpg
+Disallow: /admin.html
+Disallow: /dashboard.html
+Disallow: /login.html
+Disallow: /register.html
+
+User-agent: Googlebot-Image
+Allow: /
+Allow: /favicon.ico
+Allow: /favicon-48x48.png
+Allow: /favicon-96x96.png
+Allow: /favicon-192x192.png
+Allow: /favicon-512x512.png
+Allow: /apple-touch-icon.png
+Allow: /images/
+
 User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /dashboard.html
 Disallow: /login.html
 Disallow: /register.html
-Sitemap: https://physicsacademy.in/sitemap.xml
+
+Sitemap: https://www.physicsacademy.online/sitemap.xml
