@@ -1,6 +1,6 @@
 /**
  * Physics Academy — Unified New Year Physics Quiz 2027 Serverless Router
- * Endpoint: /api/quiz-2027?route=register|verify|session|exam|submit|admin
+ * Endpoint: /api/quiz-2027?route=register|verify|session|exam|submit|review|certificate|admin
  *
  * Consolidates all 6 Quiz 2027 backend endpoints into ONE Vercel Serverless Function
  * so the project stays comfortably under the Vercel Hobby 12-function limit (total: 9).
@@ -16,6 +16,8 @@ const HANDLERS = {
   session: require('./_lib/quiz-2027-handlers/session.js'),
   exam: require('./_lib/quiz-2027-handlers/exam.js'),
   submit: require('./_lib/quiz-2027-handlers/submit.js'),
+  review: require('./_lib/quiz-2027-handlers/review.js'),
+  certificate: require('./_lib/quiz-2027-handlers/certificate.js'),
   admin: require('./_lib/quiz-2027-handlers/admin.js')
 };
 
@@ -39,7 +41,7 @@ module.exports = async function handler(req, res) {
     setCorsHeaders(req, res, 'GET, POST, PATCH, OPTIONS');
     if (req.method === 'OPTIONS') return res.status(200).end();
     return res.status(404).json({
-      error: 'Unknown Quiz 2027 route. Valid routes: register, verify, session, exam, submit, admin.'
+      error: 'Unknown Quiz 2027 route. Valid routes: register, verify, session, exam, submit, review, certificate, admin.'
     });
   }
   return HANDLERS[route](req, res);

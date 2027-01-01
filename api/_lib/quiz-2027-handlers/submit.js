@@ -1,10 +1,13 @@
 /**
  * Physics Academy — New Year Physics Quiz 2027
- * POST /api/quiz-2027-submit
+ * POST /api/quiz-2027?route=submit
  * Authoritatively grades all 40 MCQs on the server (+3 correct, 0 wrong, 0 unattempted),
- * enforces single completed attempt per paid registration, determines Certificate of
- * Excellence eligibility (Score >= 30 / 120), persists result/certificate/scorecard
- * records in Supabase, and NEVER returns answer keys or per-question solutions.
+ * enforces single completed attempt per paid registration, records both Participation
+ * (all submitted candidates) and Excellence (Score >= 30 / 120) eligibility, persists
+ * result/certificate/scorecard records in Supabase, and stores a compact 40-char answer
+ * vector in the HttpOnly cookie so Answer Review works even if Supabase is unreachable.
+ *
+ * SECURITY: Never returns answer keys or raw access tokens in this response.
  */
 'use strict';
 
@@ -15,7 +18,9 @@ const {
   supabaseRest,
   gradeQuiz2027Responses,
   computeCertificateId,
+  computeParticipationCertId,
   computeScorecardId,
+  encodeAnswersCompact,
   formatDateIst,
   setCorsHeaders,
   parseJsonBody
@@ -41,28 +46,39 @@ module.exports = async function handler(req, res) {
         supabaseRest(`/quiz_2027_certificates?registration_id=eq.${encodeURIComponent(session.regId)}&select=certificate_id,issue_date`),
         supabaseRest(`/quiz_2027_scorecards?registration_id=eq.${encodeURIComponent(session.regId)}&select=scorecard_id,issued_at`)
       ]);
+      const totalMarks = Number(r.total_marks || 0);
+      const eligible = Boolean(r.certificate_eligible && totalMarks >= QUIZ_2027_META.certificateMinMarks);
+      const participationCertId = computeParticipationCertId(session.regId);
       const resultObj = {
         totalQuestions: r.total_questions,
         attempted: r.attempted_questions,
         unattempted: r.unattempted_questions,
         correct: r.correct_answers,
         incorrect: r.incorrect_answers,
-        totalMarks: r.total_marks,
+        totalMarks,
         maxMarks: r.max_marks,
         percentage: Number(r.percentage),
         timeTakenSec: r.time_taken_sec,
-        certificateEligible: Boolean(r.certificate_eligible),
+        certificateEligible: eligible,
+        participationEligible: true,
+        participationCertId,
         examDate: r.exam_date,
-        certificateId: (certDb.ok && certDb.data && certDb.data[0]) ? certDb.data[0].certificate_id : null,
+        certificateId: eligible && (certDb.ok && certDb.data && certDb.data[0]) ? certDb.data[0].certificate_id : (eligible ? computeCertificateId(session.regId, totalMarks) : null),
         issueDate: (certDb.ok && certDb.data && certDb.data[0]) ? certDb.data[0].issue_date : r.exam_date,
-        scorecardId: (scDb.ok && scDb.data && scDb.data[0]) ? scDb.data[0].scorecard_id : null
+        scorecardId: (scDb.ok && scDb.data && scDb.data[0]) ? scDb.data[0].scorecard_id : computeScorecardId(session.regId, totalMarks)
       };
-      const accessToken = setSessionCookie(req, res, Object.assign({}, session, { res: resultObj }));
-      return res.status(200).json({ ok: true, alreadySubmitted: true, result: resultObj, accessToken });
+      const cookieRes = Object.assign({}, resultObj, { ans: session.res && session.res.ans ? session.res.ans : undefined });
+      setSessionCookie(req, res, Object.assign({}, session, { res: cookieRes }));
+      return res.status(200).json({ ok: true, alreadySubmitted: true, result: resultObj });
     }
 
     if (session.res) {
-      return res.status(200).json({ ok: true, alreadySubmitted: true, result: session.res, accessToken: auth.token });
+      const publicRes = Object.assign({}, session.res, {
+        participationEligible: true,
+        participationCertId: session.res.participationCertId || computeParticipationCertId(session.regId),
+        ans: undefined
+      });
+      return res.status(200).json({ ok: true, alreadySubmitted: true, result: publicRes });
     }
 
     const body = parseJsonBody(req);
@@ -93,19 +109,22 @@ module.exports = async function handler(req, res) {
     const graded = gradeQuiz2027Responses(mergedResponses);
 
     const scorecardId = computeScorecardId(session.regId, graded.totalMarks);
+    const participationCertId = computeParticipationCertId(session.regId);
     const certificateId = graded.certificateEligible
       ? computeCertificateId(session.regId, graded.totalMarks)
       : null;
 
-    const resultObj = Object.assign({}, graded, {
+    const publicResult = Object.assign({}, graded, {
       timeTakenSec,
       examDate,
       issueDate: examDate,
       certificateId,
+      participationEligible: true,
+      participationCertId,
       scorecardId
     });
 
-    // Persist in Supabase when configured
+    // Persist in Supabase when configured and reachable
     let supabaseSynced = false;
     if (att && att.attempt_id) {
       await supabaseRest(`/quiz_2027_attempts?attempt_id=eq.${encodeURIComponent(att.attempt_id)}`, {
@@ -190,17 +209,19 @@ module.exports = async function handler(req, res) {
       }
     }
 
-    const updatedSession = Object.assign({}, session, { res: resultObj });
-    const accessToken = setSessionCookie(req, res, updatedSession);
+    const cookieResult = Object.assign({}, publicResult, {
+      ans: encodeAnswersCompact(mergedResponses)
+    });
+    const updatedSession = Object.assign({}, session, { res: cookieResult });
+    setSessionCookie(req, res, updatedSession);
 
     return res.status(200).json({
       ok: true,
-      result: resultObj,
-      accessToken,
+      result: publicResult,
       supabaseSynced
     });
   } catch (err) {
     console.error('quiz-2027-submit error:', err);
-    return res.status(500).json({ error: err.message || 'Submission failed.' });
+    return res.status(500).json({ error: 'Submission could not be processed right now. Please try again.' });
   }
 };

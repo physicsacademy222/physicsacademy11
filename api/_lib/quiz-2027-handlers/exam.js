@@ -51,10 +51,11 @@ module.exports = async function handler(req, res) {
 
     // Enforce single completed attempt per paid registration
     if ((att && att.status !== 'in_progress') || session.res) {
+      const safeRes = session.res ? Object.assign({}, session.res, { ans: undefined }) : null;
       return res.status(409).json({
         alreadySubmitted: true,
         error: 'You have already completed New Year Physics Quiz 2027. Only one attempt is permitted per paid registration.',
-        result: session.res || null
+        result: safeRes
       });
     }
 
@@ -100,12 +101,11 @@ module.exports = async function handler(req, res) {
       }
 
       const updatedSession = Object.assign({}, session, { startedAt, expiresAt });
-      const accessToken = setSessionCookie(req, res, updatedSession);
+      setSessionCookie(req, res, updatedSession);
 
       return res.status(200).json({
         ok: true,
         started: true,
-        accessToken,
         startedAt,
         expiresAt,
         serverNowMs: Date.now(),

@@ -29,7 +29,7 @@
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/quiz-2027.css?v=1" />
+  <link rel="stylesheet" href="css/quiz-2027.css?v=2" />
 
   <!-- Favicon & Google Search Branding -->
   <meta name="application-name" content="Physics Academy" />
@@ -247,17 +247,15 @@
             Registration Successful &ndash; You Are Ready to Begin Your Examination!
           </div>
 
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:14px;">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:14px;">
             <div class="q27-info-card"><div><small>Candidate Name</small><strong id="q27InstName">&mdash;</strong></div></div>
             <div class="q27-info-card"><div><small>Registration ID</small><strong id="q27InstRegId">&mdash;</strong></div></div>
             <div class="q27-info-card"><div><small>Qualification</small><strong id="q27InstQual">&mdash;</strong></div></div>
             <div class="q27-info-card"><div><small>Institution</small><strong id="q27InstCollege">&mdash;</strong></div></div>
           </div>
 
-          <div class="q27-token-box">
-            <strong>Save Your Registration Access Token</strong> (recommended, especially if you did not enter an email address): allows you to resume your paid registration on any browser without paying again.
-            <code class="q27-token-code" id="q27InstTokenCode"></code>
-            <button type="button" class="q27-btn" style="margin-top:8px; padding:6px 12px; font-size:0.78rem;" onclick="Quiz2027.copyAccessToken()">Copy Access Token</button>
+          <div class="q27-alert" style="background:#EFF6FF; border:1px solid #BFDBFE; color:#1E3A8A; margin:12px 0; font-size:0.84rem;">
+            Your registration session is securely saved in this browser. Note down your <strong>Registration ID</strong> above in case you need to resume on another device using your Razorpay Payment ID or email address.
           </div>
 
           <h2 style="font-family:'Poppins',sans-serif; font-size:1.12rem; color:#1E3A8A; margin:20px 0 8px;">Examination Pattern</h2>
@@ -325,7 +323,80 @@
           </div>
           <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <span style="font-size:0.8rem; color:#64748B; font-weight:600;" id="q27SaveStatus">Saved</span>
+            <button type="button" id="q27CalcToggleBtn" class="q27-calc-trigger" onclick="Quiz2027.toggleCalculator()" aria-controls="q27CalcPopup" aria-expanded="false">
+              <i data-lucide="calculator" width="15" height="15"></i> Scientific Calculator
+            </button>
             <div class="q27-timer" id="q27Timer">60:00</div>
+          </div>
+        </div>
+
+        <!-- Movable & Collapsible Client-Side Scientific Calculator Popup -->
+        <div id="q27CalcPopup" class="q27-calc-popup" role="dialog" aria-label="Scientific Calculator">
+          <div id="q27CalcHeader" class="q27-calc-head">
+            <span class="q27-calc-title"><i data-lucide="calculator" width="14" height="14"></i> Scientific Calculator</span>
+            <div class="q27-calc-hbtns">
+              <button type="button" id="q27CalcModeBtn" class="q27-calc-hbtn" onclick="Quiz2027.calcToggleMode()" title="Toggle Degrees / Radians">DEG</button>
+              <button type="button" id="q27CalcMinBtn" class="q27-calc-hbtn" onclick="Quiz2027.calcToggleCollapse()" title="Minimize / Expand">&minus;</button>
+              <button type="button" class="q27-calc-hbtn" onclick="Quiz2027.toggleCalculator()" title="Close Calculator">&times;</button>
+            </div>
+          </div>
+          <div class="q27-calc-body">
+            <div class="q27-calc-disp-wrap">
+              <div id="q27CalcExpr" class="q27-calc-expr"></div>
+              <input type="text" id="q27CalcDisplay" class="q27-calc-display" value="0" readonly aria-label="Calculator display" />
+            </div>
+            <div class="q27-calc-grid">
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('sin')">sin</button>
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('cos')">cos</button>
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('tan')">tan</button>
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('pi')">&pi;</button>
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('e')">e</button>
+
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('asin')">sin&#8315;&sup1;</button>
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('acos')">cos&#8315;&sup1;</button>
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('atan')">tan&#8315;&sup1;</button>
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('ln')">ln</button>
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('log')">log</button>
+
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('sq')">x&sup2;</button>
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('cube')">x&sup3;</button>
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('pow')">x&#696;</button>
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('exp')">e&#739;</button>
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('pow10')">10&#739;</button>
+
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('sqrt')">&radic;</button>
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('cbrt')">&#8731;</button>
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('(')">(</button>
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey(')')">)</button>
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('%')">%</button>
+
+              <button type="button" class="q27-calc-key clr" onclick="Quiz2027.calcKey('C')">C</button>
+              <button type="button" class="q27-calc-key clr" onclick="Quiz2027.calcKey('DEL')">DEL</button>
+              <button type="button" class="q27-calc-key clr" onclick="Quiz2027.calcKey('RESET')">RESET</button>
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('E')">EXP</button>
+              <button type="button" class="q27-calc-key op" onclick="Quiz2027.calcKey('÷')">&divide;</button>
+
+              <button type="button" class="q27-calc-key" onclick="Quiz2027.calcKey('7')">7</button>
+              <button type="button" class="q27-calc-key" onclick="Quiz2027.calcKey('8')">8</button>
+              <button type="button" class="q27-calc-key" onclick="Quiz2027.calcKey('9')">9</button>
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('neg')">&plusmn;</button>
+              <button type="button" class="q27-calc-key op" onclick="Quiz2027.calcKey('×')">&times;</button>
+
+              <button type="button" class="q27-calc-key" onclick="Quiz2027.calcKey('4')">4</button>
+              <button type="button" class="q27-calc-key" onclick="Quiz2027.calcKey('5')">5</button>
+              <button type="button" class="q27-calc-key" onclick="Quiz2027.calcKey('6')">6</button>
+              <button type="button" class="q27-calc-key fn" onclick="Quiz2027.calcKey('ans')">ANS</button>
+              <button type="button" class="q27-calc-key op" onclick="Quiz2027.calcKey('-')">&minus;</button>
+
+              <button type="button" class="q27-calc-key" onclick="Quiz2027.calcKey('1')">1</button>
+              <button type="button" class="q27-calc-key" onclick="Quiz2027.calcKey('2')">2</button>
+              <button type="button" class="q27-calc-key" onclick="Quiz2027.calcKey('3')">3</button>
+              <button type="button" class="q27-calc-key op span2" onclick="Quiz2027.calcKey('+')">+</button>
+
+              <button type="button" class="q27-calc-key span2" onclick="Quiz2027.calcKey('0')">0</button>
+              <button type="button" class="q27-calc-key" onclick="Quiz2027.calcKey('.')">.</button>
+              <button type="button" class="q27-calc-key eq span2" onclick="Quiz2027.calcKey('=')">=</button>
+            </div>
           </div>
         </div>
 
@@ -379,7 +450,7 @@
           </div>
 
           <div class="q27-result-body">
-            <div id="q27ResEligBanner" style="margin-bottom:18px;"></div>
+            <div id="q27ResEligBanner" class="q27-elig-grid"></div>
 
             <div class="q27-res-grid">
               <div class="q27-res-kpi"><small>Percentage</small><strong id="q27ResPct">0%</strong></div>
@@ -389,7 +460,7 @@
               <div class="q27-res-kpi"><small>Unattempted</small><strong id="q27ResUnatt">0</strong></div>
               <div class="q27-res-kpi"><small>Time Taken</small><strong id="q27ResTime">00:00</strong></div>
               <div class="q27-res-kpi"><small>Examination Date</small><strong id="q27ResDate" style="font-size:0.95rem;">&mdash;</strong></div>
-              <div class="q27-res-kpi"><small>Certificate Status</small><strong id="q27ResCertStatus" style="font-size:0.92rem;">&mdash;</strong></div>
+              <div class="q27-res-kpi"><small>Participation Cert.</small><strong id="q27ResPartStatus" style="font-size:0.92rem; color:#059669;">Eligible &#10003;</strong></div>
             </div>
 
             <table class="q27-pattern-table">
@@ -398,19 +469,43 @@
               <tr><th>Educational Qualification</th><td id="q27ResQual">&mdash;</td></tr>
               <tr><th>College / University / School</th><td id="q27ResInst">&mdash;</td></tr>
               <tr><th>Examination Name</th><td>New Year Physics Quiz 2027</td></tr>
+              <tr><th>Participation Certificate</th><td id="q27ResPartId">&mdash;</td></tr>
+              <tr><th>Certificate of Excellence</th><td id="q27ResExcStatus">&mdash;</td></tr>
               <tr><th>Scorecard ID</th><td id="q27ResScorecardId">&mdash;</td></tr>
-              <tr id="q27ResCertIdRow" style="display:none;"><th>Certificate ID</th><td id="q27ResCertId">&mdash;</td></tr>
+              <tr id="q27ResCertIdRow" style="display:none;"><th>Excellence Certificate ID</th><td id="q27ResCertId">&mdash;</td></tr>
             </table>
 
-            <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:22px;">
-              <button type="button" id="q27DownloadCertBtn" class="q27-btn-cert" style="display:none;" onclick="Quiz2027.downloadCertificatePdf()">
-                <i data-lucide="award" width="18" height="18"></i> DOWNLOAD CERTIFICATE
+            <div class="q27-res-actions">
+              <button type="button" id="q27DownloadPartBtn" class="q27-btn-part" onclick="Quiz2027.downloadParticipationCertificatePdf()">
+                <i data-lucide="award" width="18" height="18"></i> Download Certificate of Participation
               </button>
+              <div>
+                <button type="button" id="q27DownloadCertBtn" class="q27-btn-cert" onclick="Quiz2027.downloadCertificatePdf()">
+                  <i data-lucide="trophy" width="18" height="18"></i> Download Certificate of Excellence
+                </button>
+                <div id="q27ExcNote" class="q27-exc-note" style="display:none;">Minimum 30 marks required to receive the Certificate of Excellence.</div>
+              </div>
               <button type="button" id="q27DownloadScBtn" class="q27-btn-sc" onclick="Quiz2027.downloadScorecardPdf()">
-                <i data-lucide="download" width="18" height="18"></i> DOWNLOAD SCORECARD
+                <i data-lucide="download" width="18" height="18"></i> Download Scorecard
+              </button>
+              <button type="button" id="q27ReviewBtn" class="q27-btn-review" onclick="Quiz2027.toggleAnswerReview()">
+                <i data-lucide="check-circle-2" width="18" height="18"></i> Review Answers
               </button>
             </div>
           </div>
+        </div>
+
+        <!-- Post-Submission Answer Review Panel (Locked until submission) -->
+        <div id="q27ReviewSection" class="q27-review-section" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h2 style="font-family:'Poppins',sans-serif; font-size:1.3rem; color:#4C1D95; margin:0;">Answer Review &amp; Detailed Solutions</h2>
+              <p style="margin:4px 0 0; font-size:0.84rem; color:#64748B;">Read-only review of all 40 questions. Answers cannot be changed after submission.</p>
+            </div>
+            <button type="button" class="q27-btn" onclick="Quiz2027.closeAnswerReview()">Hide Review</button>
+          </div>
+          <div id="q27RevFilters" class="q27-rev-filters"></div>
+          <div id="q27RevList"></div>
         </div>
       </section>
 
@@ -469,23 +564,31 @@
     </div>
   </div>
 
-  <!-- ════════════════ MODAL: RESUME WITH ACCESS TOKEN ════════════════ -->
+  <!-- ════════════════ MODAL: SECURE REGISTRATION RECOVERY ════════════════ -->
   <div id="q27ResumeModal" class="q27-backdrop" role="dialog" aria-modal="true" aria-label="Resume Paid Registration" onclick="if(event.target===this)Quiz2027.closeResumeModal()">
     <div class="q27-modal">
       <div class="q27-modal-head">
         <div>
           <div style="font-size:0.74rem; opacity:0.88; font-weight:700; text-transform:uppercase;">Paid Candidate Access</div>
-          <h3>Resume With Registration Token</h3>
+          <h3>Resume Paid Registration</h3>
         </div>
         <button type="button" class="q27-modal-close" aria-label="Close" onclick="Quiz2027.closeResumeModal()">&times;</button>
       </div>
       <form id="q27ResumeForm" class="q27-modal-body">
         <p style="margin:0; font-size:0.86rem; color:#475569; line-height:1.5;">
-          Paste the Registration Access Token provided after payment to resume your exam instructions, saved progress, result, certificate or scorecard without paying again.
+          Enter your <strong>Registration ID</strong> together with your <strong>Razorpay Payment ID</strong> (recommended) or the email address used during registration to restore your exam, results, certificates and scorecard without paying again.
         </p>
         <div class="q27-field">
-          <label for="q27TokenInput">Registration Access Token</label>
-          <textarea id="q27TokenInput" rows="3" required placeholder="q27...."></textarea>
+          <label for="q27RecRegId">Registration ID *</label>
+          <input type="text" id="q27RecRegId" required maxlength="24" placeholder="e.g. PA-NYQ27-A1B2C3D4" autocomplete="off" />
+        </div>
+        <div class="q27-field">
+          <label for="q27RecPayId">Razorpay Payment ID <span style="font-weight:500; color:#64748B;">(from Razorpay receipt)</span></label>
+          <input type="text" id="q27RecPayId" maxlength="40" placeholder="e.g. pay_XXXXXXXXXXXXXX" autocomplete="off" />
+        </div>
+        <div class="q27-field">
+          <label for="q27RecEmail">Registered Email Address <span style="font-weight:500; color:#64748B;">(if Payment ID unavailable)</span></label>
+          <input type="email" id="q27RecEmail" maxlength="160" placeholder="e.g. yourname@gmail.com" autocomplete="email" />
         </div>
         <div id="q27ResumeMsg"></div>
         <button type="submit" class="q27-btn-register" style="width:100%;">Verify &amp; Resume</button>
@@ -571,6 +674,6 @@
 
   <script src="js/platform-config.js?v=3"></script>
   <script src="js/app.js"></script>
-  <script src="js/physics-quiz-2027.js?v=4"></script>
+  <script src="js/physics-quiz-2027.js?v=5"></script>
 </body>
 </html>

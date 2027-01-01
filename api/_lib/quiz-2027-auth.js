@@ -125,24 +125,33 @@ function fromBase64Url(b64) {
   return Buffer.from(padded + '='.repeat((4 - (padded.length % 4)) % 4), 'base64').toString('utf8');
 }
 
+function getSessionSigningKey() {
+  const base = getSigningSecret();
+  if (!base) return '';
+  // Distinct v2 signing key revokes all previously exposed v1 (`q27.*`) access tokens
+  // without deleting any paid registrations in Razorpay or Supabase.
+  return crypto.createHmac('sha256', base).update('pa-quiz2027-httponly-session-v2').digest();
+}
+
 function signSessionToken(payloadObj) {
-  const secret = getSigningSecret();
-  if (!secret || !payloadObj) return '';
-  const payloadB64 = toBase64Url(JSON.stringify(Object.assign({ v: 1 }, payloadObj)));
-  const sig = crypto.createHmac('sha256', secret).update(`q27.${payloadB64}`).digest('base64url');
-  return `q27.${payloadB64}.${sig}`;
+  const key = getSessionSigningKey();
+  if (!key || !payloadObj) return '';
+  const payloadB64 = toBase64Url(JSON.stringify(Object.assign({ v: 2 }, payloadObj)));
+  const sig = crypto.createHmac('sha256', key).update(`q27v2.${payloadB64}`).digest('base64url');
+  return `q27v2.${payloadB64}.${sig}`;
 }
 
 function verifySessionToken(token) {
-  const secret = getSigningSecret();
-  if (!token || !secret) return null;
+  const key = getSessionSigningKey();
+  if (!token || !key) return null;
   const parts = String(token).trim().split('.');
-  if (parts.length !== 3 || parts[0] !== 'q27') return null;
-  const expected = crypto.createHmac('sha256', secret).update(`q27.${parts[1]}`).digest('base64url');
+  // Rejects all legacy exposed `q27.*` tokens strictly
+  if (parts.length !== 3 || parts[0] !== 'q27v2') return null;
+  const expected = crypto.createHmac('sha256', key).update(`q27v2.${parts[1]}`).digest('base64url');
   if (!timingSafeEqualStr(expected, parts[2])) return null;
   try {
     const parsed = JSON.parse(fromBase64Url(parts[1]));
-    if (!parsed || !parsed.regId) return null;
+    if (!parsed || parsed.v !== 2 || !parsed.regId) return null;
     return parsed;
   } catch (e) {
     return null;
@@ -150,12 +159,7 @@ function verifySessionToken(token) {
 }
 
 function readTokenFromRequest(req) {
-  const authHeader = (req.headers && (req.headers.authorization || req.headers.Authorization)) || '';
-  if (authHeader.startsWith('Bearer ')) {
-    const tok = authHeader.slice(7).trim();
-    const verified = verifySessionToken(tok);
-    if (verified) return { session: verified, token: tok };
-  }
+  // Strictly authenticate via HttpOnly cookie only — never accept raw exposed Bearer tokens
   const cookieHeader = (req.headers && req.headers.cookie) || '';
   if (cookieHeader && typeof cookieHeader === 'string') {
     const parts = cookieHeader.split(';');
@@ -211,10 +215,37 @@ function computeCertificateId(regId, score) {
   return `PA-CERT-NYQ27-${digest}`;
 }
 
+function computeParticipationCertId(regId) {
+  const secret = getSigningSecret() || 'pa-nyq27-fallback';
+  const digest = crypto.createHmac('sha256', secret).update(`part:${regId}`).digest('hex').slice(0, 10).toUpperCase();
+  return `PA-PART-NYQ27-${digest}`;
+}
+
 function computeScorecardId(regId, score) {
   const secret = getSigningSecret() || 'pa-nyq27-fallback';
   const digest = crypto.createHmac('sha256', secret).update(`sc:${regId}:${score}`).digest('hex').slice(0, 10).toUpperCase();
   return `PA-SC-NYQ27-${digest}`;
+}
+
+function encodeAnswersCompact(responsesObj) {
+  const map = responsesObj && typeof responsesObj === 'object' ? responsesObj : {};
+  let s = '';
+  for (let n = 1; n <= QUIZ_2027_META.totalQuestions; n++) {
+    const raw = map[n] !== undefined ? map[n] : map[String(n)];
+    const sel = String(raw || '').trim().toUpperCase();
+    s += ['A', 'B', 'C', 'D'].includes(sel) ? sel : '-';
+  }
+  return s;
+}
+
+function decodeAnswersCompact(compactStr) {
+  const out = {};
+  const s = String(compactStr || '');
+  for (let n = 1; n <= Math.min(QUIZ_2027_META.totalQuestions, s.length); n++) {
+    const ch = s[n - 1].toUpperCase();
+    if (['A', 'B', 'C', 'D'].includes(ch)) out[n] = ch;
+  }
+  return out;
 }
 
 function isValidEmail(email) {
@@ -292,7 +323,10 @@ module.exports = {
   hashToken,
   generateRegistrationId,
   computeCertificateId,
+  computeParticipationCertId,
   computeScorecardId,
+  encodeAnswersCompact,
+  decodeAnswersCompact,
   isValidEmail,
   gradeQuiz2027Responses,
   formatDateIst,

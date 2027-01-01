@@ -2,8 +2,8 @@
  * Physics Academy — New Year Physics Quiz 2027
  * POST /api/quiz-2027-verify
  * Verifies Razorpay HMAC-SHA256 signature + live captured payment (500 paise, INR),
- * updates Supabase registration/payment rows, and issues a signed HttpOnly cookie
- * + backup Registration Access Token (so candidates without email can resume safely).
+ * updates Supabase registration/payment rows, and issues an HttpOnly signed
+ * session cookie (never exposing raw access tokens to client JS or localStorage).
  */
 'use strict';
 
@@ -148,7 +148,6 @@ module.exports = async function handler(req, res) {
 
     return res.status(200).json({
       verified: true,
-      accessToken,
       supabaseSynced: Boolean(regUp.ok),
       registration: {
         registrationId: orderRegId,
