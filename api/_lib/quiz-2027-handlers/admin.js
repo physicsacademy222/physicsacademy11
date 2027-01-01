@@ -109,7 +109,7 @@ module.exports = async function handler(req, res) {
         qualification: reg.qualification,
         institution: reg.institution,
         paymentStatus: reg.payment_status,
-        amountInr: Math.round(Number(reg.amount_paise || 500) / 100),
+        amountInr: Math.round(Number(reg.amount_paise || 4900) / 100),
         razorpayOrderId: p ? p.razorpay_order_id : '',
         razorpayPaymentId: p ? (p.razorpay_payment_id || '') : '',
         paidAt: p ? (p.paid_at || '') : '',
@@ -137,7 +137,7 @@ module.exports = async function handler(req, res) {
       failedPayments: regRows.filter((r) => r.payment_status === 'failed' || r.payment_status === 'cancelled').length,
       totalRevenueInr: records
         .filter((r) => r.paymentStatus === 'payment_successful')
-        .reduce((sum, r) => sum + Number(r.amountInr || 5), 0),
+        .reduce((sum, r) => sum + Number(r.amountInr || 49), 0),
       startedCount: Object.keys(attMap).length,
       completedCount: Object.keys(resMap).length,
       certificateQualifiedCount: Object.values(resMap).filter((r) => r.certificate_eligible).length,

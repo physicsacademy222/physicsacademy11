@@ -2,7 +2,7 @@
  * Physics Academy — New Year Physics Quiz 2027
  * POST /api/quiz-2027-register
  * Validates candidate details + IST registration window (01 Jan – 10 Jan 2027),
- * creates a Razorpay order for strictly ₹5 (500 paise), and stores a pending
+ * creates a Razorpay order for strictly ₹49 (4900 paise), and stores a pending
  * registration record in Supabase when configured.
  */
 'use strict';
@@ -99,7 +99,7 @@ module.exports = async function handler(req, res) {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          amount: QUIZ_2027_META.feePaise, // Strictly ₹5 = 500 paise
+          amount: QUIZ_2027_META.feePaise, // Strictly ₹49 = 4900 paise
           currency: 'INR',
           receipt,
           notes: {

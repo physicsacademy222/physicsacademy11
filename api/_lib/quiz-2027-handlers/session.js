@@ -4,7 +4,7 @@
  * POST /api/quiz-2027?route=session -> Secure registration recovery (NO exposed access tokens!)
  *   Supports:
  *     1) { registrationId, paymentId } verified LIVE against Razorpay Payments + Orders API
- *        (works even if Supabase is offline; accepts both ₹5 / 500 paise and legacy ₹49 / 4900 paise
+ *        (works even if Supabase is offline; accepts both ₹49 / 4900 paise and legacy ₹5 / 500 paise
  *         so existing paid candidates never have to pay again!)
  *     2) { registrationId, email } verified against Supabase when reachable
  *

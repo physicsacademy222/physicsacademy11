@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS public.quiz_2027_registrations (
     'Others'
   )),
   institution       TEXT NOT NULL DEFAULT 'Not Applicable',
-  amount_paise      INTEGER NOT NULL DEFAULT 500 CHECK (amount_paise = 500),
+  amount_paise      INTEGER NOT NULL DEFAULT 4900 CHECK (amount_paise IN (500, 4900)),
   currency          TEXT NOT NULL DEFAULT 'INR' CHECK (currency = 'INR'),
   payment_status    TEXT NOT NULL DEFAULT 'pending' CHECK (payment_status IN ('pending', 'payment_successful', 'failed', 'cancelled')),
   access_token_hash TEXT,
@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS public.quiz_2027_payments (
   razorpay_order_id   TEXT UNIQUE NOT NULL,
   razorpay_payment_id TEXT UNIQUE,
   razorpay_signature  TEXT,
-  amount_paise        INTEGER NOT NULL DEFAULT 500,
+  amount_paise        INTEGER NOT NULL DEFAULT 4900,
   currency            TEXT NOT NULL DEFAULT 'INR',
   status              TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'payment_successful', 'failed', 'cancelled')),
   raw_status          TEXT,
