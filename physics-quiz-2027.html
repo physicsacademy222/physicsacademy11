@@ -29,7 +29,7 @@
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/quiz-2027.css?v=2" />
+  <link rel="stylesheet" href="css/quiz-2027.css?v=3" />
 
   <!-- Favicon & Google Search Branding -->
   <meta name="application-name" content="Physics Academy" />
@@ -217,6 +217,47 @@
             <span class="q27-chip">Electronics, Experimental &amp; Solid State Physics (4 Qs)</span>
           </div>
         </div>
+
+        <!-- Sample Certificates & Scorecard (Before Registration CTA) -->
+        <section class="q27-samples-panel" aria-labelledby="q27SamplesHeading">
+          <h2 id="q27SamplesHeading" class="q27-section-title">Sample Certificates &amp; Scorecard</h2>
+          <p class="q27-samples-sub">Preview the exact official documents generated automatically after examination submission, featuring the Physics Academy logo and authorized Manoj TM signature. Tap any preview to view it in full size.</p>
+
+          <div class="q27-samples-grid">
+            <article class="q27-sample-card part">
+              <button type="button" class="q27-sample-btn" onclick="Quiz2027.openSamplePreview('images/quiz-2027-sample-participation.png','Certificate of Participation (Sample)','Available to all candidates after examination submission.')" aria-label="View sample Certificate of Participation in full size">
+                <img src="images/quiz-2027-sample-participation.png" alt="Sample Certificate of Participation - New Year Physics Quiz 2027" width="1485" height="1050" loading="lazy" decoding="async" />
+                <span class="q27-sample-zoom"><i data-lucide="zoom-in" width="12" height="12"></i> Tap to Enlarge</span>
+              </button>
+              <div class="q27-sample-meta">
+                <h3>Certificate of Participation</h3>
+                <p><strong>Certificate of Participation:</strong> Available to all candidates after examination submission.</p>
+              </div>
+            </article>
+
+            <article class="q27-sample-card exc">
+              <button type="button" class="q27-sample-btn" onclick="Quiz2027.openSamplePreview('images/quiz-2027-sample-excellence.png','Certificate of Excellence (Sample)','Available to candidates scoring 30 marks or above out of 120.')" aria-label="View sample Certificate of Excellence in full size">
+                <img src="images/quiz-2027-sample-excellence.png" alt="Sample Certificate of Excellence - New Year Physics Quiz 2027" width="1485" height="1050" loading="lazy" decoding="async" />
+                <span class="q27-sample-zoom"><i data-lucide="zoom-in" width="12" height="12"></i> Tap to Enlarge</span>
+              </button>
+              <div class="q27-sample-meta">
+                <h3>Certificate of Excellence</h3>
+                <p><strong>Certificate of Excellence:</strong> Available to candidates scoring 30 marks or above out of 120.</p>
+              </div>
+            </article>
+
+            <article class="q27-sample-card sc">
+              <button type="button" class="q27-sample-btn" onclick="Quiz2027.openSamplePreview('images/quiz-2027-sample-scorecard.png','Official Scorecard (Sample)','Available to all candidates.')" aria-label="View sample Official Scorecard in full size">
+                <img src="images/quiz-2027-sample-scorecard.png" alt="Sample Official Scorecard - New Year Physics Quiz 2027" width="1050" height="1485" loading="lazy" decoding="async" />
+                <span class="q27-sample-zoom"><i data-lucide="zoom-in" width="12" height="12"></i> Tap to Enlarge</span>
+              </button>
+              <div class="q27-sample-meta">
+                <h3>Official Scorecard</h3>
+                <p><strong>Official Scorecard:</strong> Available to all candidates.</p>
+              </div>
+            </article>
+          </div>
+        </section>
 
         <!-- Promotional Highlights -->
         <div class="q27-promo">
@@ -622,6 +663,22 @@
     </div>
   </div>
 
+  <!-- ════════════════ MODAL: SAMPLE PREVIEW LIGHTBOX ════════════════ -->
+  <div id="q27SampleModal" class="q27-lightbox" role="dialog" aria-modal="true" aria-label="Sample Document Preview" onclick="if(event.target===this)Quiz2027.closeSamplePreview()">
+    <div class="q27-lightbox-inner">
+      <div class="q27-lightbox-head">
+        <div>
+          <strong id="q27SampleTitle">Sample Preview</strong>
+          <small id="q27SampleSub"></small>
+        </div>
+        <button type="button" class="q27-modal-close" aria-label="Close Preview" onclick="Quiz2027.closeSamplePreview()">&times;</button>
+      </div>
+      <div class="q27-lightbox-body">
+        <img id="q27SampleImg" src="" alt="Sample preview" />
+      </div>
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <footer class="footer">
     <div class="footer-top">
@@ -674,6 +731,6 @@
 
   <script src="js/platform-config.js?v=3"></script>
   <script src="js/app.js"></script>
-  <script src="js/physics-quiz-2027.js?v=6"></script>
+  <script src="js/physics-quiz-2027.js?v=7"></script>
 </body>
 </html>

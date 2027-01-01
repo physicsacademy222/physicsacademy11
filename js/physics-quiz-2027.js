@@ -1783,8 +1783,30 @@
     doc.save(`Physics-Academy-Scorecard-${reg.registrationId || 'NYQ2027'}.pdf`);
   }
 
+  function openSamplePreview(src, title, subtitle) {
+    const modal = el('q27SampleModal');
+    const img = el('q27SampleImg');
+    if (!modal || !img) return;
+    img.src = src;
+    img.alt = title || 'Sample preview';
+    if (el('q27SampleTitle')) el('q27SampleTitle').textContent = title || 'Sample Preview';
+    if (el('q27SampleSub')) el('q27SampleSub').textContent = subtitle || '';
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSamplePreview() {
+    const modal = el('q27SampleModal');
+    if (!modal) return;
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
   // ── Init ──
   document.addEventListener('DOMContentLoaded', async () => {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeSamplePreview();
+    });
     purgeLegacyExposedToken();
     applyRegistrationWindowUI(getLocalIstWindow());
 
@@ -1827,6 +1849,8 @@
     setReviewFilter,
     downloadParticipationCertificatePdf,
     downloadCertificatePdf,
-    downloadScorecardPdf
+    downloadScorecardPdf,
+    openSamplePreview,
+    closeSamplePreview
   };
 })(window);
