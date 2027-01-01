@@ -18,7 +18,7 @@ const {
   setCorsHeaders,
   parseJsonBody,
   makeRazorpayAuthHeader
-} = require('./_lib/quiz-2027-auth.js');
+} = require('../quiz-2027-auth.js');
 
 // Lightweight in-instance dedupe map against rapid double-clicks (15s TTL)
 const recentOrderGuard = new Map();

@@ -13,7 +13,7 @@ const {
   supabaseRest,
   timingSafeEqualStr,
   setCorsHeaders
-} = require('./_lib/quiz-2027-auth.js');
+} = require('../quiz-2027-auth.js');
 
 async function verifyAdmin(req) {
   const envKey = String(process.env.QUIZ_2027_ADMIN_KEY || '').trim();

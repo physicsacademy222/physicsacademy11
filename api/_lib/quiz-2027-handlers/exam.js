@@ -8,14 +8,14 @@
  */
 'use strict';
 
-const { QUIZ_2027_META, getStrippedQuestions } = require('./_data/quiz-2027-bank.js');
+const { QUIZ_2027_META, getStrippedQuestions } = require('../../_data/quiz-2027-bank.js');
 const {
   readTokenFromRequest,
   setSessionCookie,
   supabaseRest,
   setCorsHeaders,
   parseJsonBody
-} = require('./_lib/quiz-2027-auth.js');
+} = require('../quiz-2027-auth.js');
 
 async function getSavedAttemptAndResponses(regId) {
   const attDb = await supabaseRest(`/quiz_2027_attempts?registration_id=eq.${encodeURIComponent(regId)}&select=*`);

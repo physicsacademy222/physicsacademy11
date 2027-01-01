@@ -1,4 +1,12 @@
 {
+  "rewrites": [
+    { "source": "/api/quiz-2027-register", "destination": "/api/quiz-2027?route=register" },
+    { "source": "/api/quiz-2027-verify", "destination": "/api/quiz-2027?route=verify" },
+    { "source": "/api/quiz-2027-session", "destination": "/api/quiz-2027?route=session" },
+    { "source": "/api/quiz-2027-exam", "destination": "/api/quiz-2027?route=exam" },
+    { "source": "/api/quiz-2027-submit", "destination": "/api/quiz-2027?route=submit" },
+    { "source": "/api/quiz-2027-admin", "destination": "/api/quiz-2027?route=admin" }
+  ],
   "headers": [
     {
       "source": "/",

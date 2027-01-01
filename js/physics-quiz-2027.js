@@ -312,7 +312,7 @@
 
     let paymentCompleted = false;
     try {
-      const regRes = await fetch(`${apiBase()}/api/quiz-2027-register`, {
+      const regRes = await fetch(`${apiBase()}/api/quiz-2027?route=register`, {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -365,7 +365,7 @@
           paymentCompleted = true;
           msgBox.innerHTML = '<div class="q27-alert q27-alert-warn">Verifying your payment securely with the server...</div>';
           try {
-            const vRes = await fetch(`${apiBase()}/api/quiz-2027-verify`, {
+            const vRes = await fetch(`${apiBase()}/api/quiz-2027?route=verify`, {
               method: 'POST',
               credentials: 'include',
               headers: { 'Content-Type': 'application/json' },
@@ -439,7 +439,7 @@
     if (!raw) return;
     msg.innerHTML = '<div class="q27-alert q27-alert-warn">Verifying token...</div>';
     try {
-      const res = await fetch(`${apiBase()}/api/quiz-2027-session`, {
+      const res = await fetch(`${apiBase()}/api/quiz-2027?route=session`, {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -463,7 +463,7 @@
   // ── Session Loading & Routing ──
   async function loadSession() {
     try {
-      const res = await fetch(`${apiBase()}/api/quiz-2027-session`, {
+      const res = await fetch(`${apiBase()}/api/quiz-2027?route=session`, {
         method: 'GET',
         credentials: 'include',
         cache: 'no-store',
@@ -533,7 +533,7 @@
     clearTimeout(state.saveTimerHandle);
     state.saveTimerHandle = setTimeout(async () => {
       try {
-        const res = await fetch(`${apiBase()}/api/quiz-2027-exam`, {
+        const res = await fetch(`${apiBase()}/api/quiz-2027?route=exam`, {
           method: 'PATCH',
           credentials: 'include',
           headers: authHeaders({ 'Content-Type': 'application/json' }),
@@ -562,7 +562,7 @@
     if (btn) { btn.disabled = true; btn.textContent = 'Starting Examination...'; }
 
     try {
-      const res = await fetch(`${apiBase()}/api/quiz-2027-exam`, {
+      const res = await fetch(`${apiBase()}/api/quiz-2027?route=exam`, {
         method: 'POST',
         credentials: 'include',
         headers: authHeaders({ 'Content-Type': 'application/json' }),
@@ -589,7 +589,7 @@
 
   async function loadActiveExamState() {
     try {
-      const res = await fetch(`${apiBase()}/api/quiz-2027-exam`, {
+      const res = await fetch(`${apiBase()}/api/quiz-2027?route=exam`, {
         method: 'GET',
         credentials: 'include',
         cache: 'no-store',
@@ -784,7 +784,7 @@
     if (errEl) errEl.innerHTML = '';
 
     try {
-      const res = await fetch(`${apiBase()}/api/quiz-2027-submit`, {
+      const res = await fetch(`${apiBase()}/api/quiz-2027?route=submit`, {
         method: 'POST',
         credentials: 'include',
         headers: authHeaders({ 'Content-Type': 'application/json' }),

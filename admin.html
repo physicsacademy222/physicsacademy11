@@ -3644,7 +3644,7 @@
       const wrap = document.getElementById('q27AdminTableWrap');
       if (st) st.innerHTML = '<div style="padding:10px; background:#FFFBEB; border:1px solid #FCD34D; border-radius:8px; color:#92400E; font-size:0.84rem;">Loading Quiz 2027 records...</div>';
       try {
-        const res = await fetch('/api/quiz-2027-admin?format=json', { headers: q27AdminHeaders(), cache: 'no-store' });
+        const res = await fetch('/api/quiz-2027?route=admin&format=json', { headers: q27AdminHeaders(), cache: 'no-store' });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
         const s = data.summary || {};
@@ -3705,7 +3705,7 @@
 
     async function exportQuiz2027Csv(type) {
       try {
-        const res = await fetch('/api/quiz-2027-admin?format=csv&type=' + encodeURIComponent(type), { headers: q27AdminHeaders() });
+        const res = await fetch('/api/quiz-2027?route=admin&format=csv&type=' + encodeURIComponent(type), { headers: q27AdminHeaders() });
         if (!res.ok) {
           const err = await res.json().catch(() => ({}));
           throw new Error(err.error || ('Export failed (' + res.status + ')'));

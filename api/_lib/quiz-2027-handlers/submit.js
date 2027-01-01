@@ -8,7 +8,7 @@
  */
 'use strict';
 
-const { QUIZ_2027_META } = require('./_data/quiz-2027-bank.js');
+const { QUIZ_2027_META } = require('../../_data/quiz-2027-bank.js');
 const {
   readTokenFromRequest,
   setSessionCookie,
@@ -19,7 +19,7 @@ const {
   formatDateIst,
   setCorsHeaders,
   parseJsonBody
-} = require('./_lib/quiz-2027-auth.js');
+} = require('../quiz-2027-auth.js');
 
 module.exports = async function handler(req, res) {
   setCorsHeaders(req, res, 'POST, OPTIONS');

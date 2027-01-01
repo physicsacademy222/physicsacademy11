@@ -15,7 +15,7 @@ const {
   supabaseRest,
   setCorsHeaders,
   parseJsonBody
-} = require('./_lib/quiz-2027-auth.js');
+} = require('../quiz-2027-auth.js');
 
 async function hydrateFromSupabase(session) {
   const out = {
