@@ -27,9 +27,12 @@ async function verifyAdmin(req) {
     const jwt = authHeader.slice(7).trim();
     const cfg = getSupabaseConfig();
     if (jwt && cfg.configured) {
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 4000) : null;
       const uRes = await fetch(`${cfg.url}/auth/v1/user`, {
-        headers: { apikey: cfg.serviceKey, Authorization: `Bearer ${jwt}` }
-      }).catch(() => null);
+        headers: { apikey: cfg.serviceKey, Authorization: `Bearer ${jwt}` },
+        signal: controller ? controller.signal : undefined
+      }).catch(() => null).finally(() => { if (timer) clearTimeout(timer); });
       if (uRes && uRes.ok) {
         const user = await uRes.json().catch(() => null);
         if (user && user.id) {
@@ -79,6 +82,12 @@ module.exports = async function handler(req, res) {
       supabaseRest('/quiz_2027_certificates?select=*'),
       supabaseRest('/quiz_2027_scorecards?select=*')
     ]);
+
+    if (regs.unreachable) {
+      return res.status(503).json({
+        error: 'Supabase database host is currently unreachable (verify SUPABASE_URL points to an active Supabase project and is not paused or deleted).'
+      });
+    }
 
     const regRows = (regs.ok && Array.isArray(regs.data)) ? regs.data : [];
     const payMap = {}; ((pays.ok && Array.isArray(pays.data)) ? pays.data : []).forEach((p) => { payMap[p.registration_id] = p; });

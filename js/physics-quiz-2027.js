@@ -46,6 +46,14 @@
       .replace(/'/g, '&#39;');
   }
 
+  function friendlyError(errOrMsg, fallback) {
+    const raw = String((errOrMsg && errOrMsg.message) || errOrMsg || '').trim();
+    if (!raw || /fetch failed|failed to fetch|load failed|networkerror|enotfound|econn|etimedout/i.test(raw)) {
+      return fallback || 'Unable to connect to the payment server right now. Please check your internet connection and try again.';
+    }
+    return raw;
+  }
+
   function apiBase() {
     const cfg = global.PA_PLATFORM_CONFIG || {};
     return String(cfg.paymentApiBaseUrl || (global.location ? global.location.origin : '')).replace(/\/+$/, '');
@@ -408,7 +416,8 @@
             payBtn.disabled = false;
             payBtn.innerHTML = 'PAY &#8377;49 &amp; REGISTER';
             retryBtn.style.display = 'block';
-            msgBox.innerHTML = `<div class="q27-alert q27-alert-err"><strong>Verification Error:</strong> ${escapeHtml(vErr.message)}<br/>If amount was deducted, save Payment ID: <code>${escapeHtml(response.razorpay_payment_id || '')}</code> before retrying.</div>`;
+            const niceErr = friendlyError(vErr, 'We could not confirm payment right now. If money was debited, do not pay again — save your Payment ID and retry verification shortly.');
+            msgBox.innerHTML = `<div class="q27-alert q27-alert-err"><strong>Verification Error:</strong> ${escapeHtml(niceErr)}<br/>If amount was deducted, save Payment ID: <code>${escapeHtml(response.razorpay_payment_id || '')}</code> before retrying.</div>`;
           }
         }
       });
@@ -428,7 +437,8 @@
       payBtn.disabled = false;
       payBtn.innerHTML = 'PAY &#8377;49 &amp; REGISTER';
       retryBtn.style.display = 'block';
-      msgBox.innerHTML = `<div class="q27-alert q27-alert-err"><strong>Payment was not completed.</strong> ${escapeHtml(err.message || 'Please try again to confirm your registration.')}</div>`;
+      const niceErr = friendlyError(err, 'Could not connect to the payment gateway right now. Please check your internet connection and click Retry Payment.');
+      msgBox.innerHTML = `<div class="q27-alert q27-alert-err"><strong>Payment was not completed.</strong> ${escapeHtml(niceErr)}</div>`;
     }
   }
 
@@ -456,7 +466,7 @@
       closeResumeModal();
       routeAuthenticatedUser();
     } catch (err) {
-      msg.innerHTML = `<div class="q27-alert q27-alert-err">${escapeHtml(err.message)}</div>`;
+      msg.innerHTML = `<div class="q27-alert q27-alert-err">${escapeHtml(friendlyError(err, 'Unable to verify your Registration Access Token right now. Please try again.'))}</div>`;
     }
   }
 
@@ -583,7 +593,7 @@
       initCbtFromServerPayload(data);
     } catch (err) {
       if (btn) { btn.disabled = false; btn.textContent = 'START EXAMINATION'; }
-      if (msgBox) msgBox.innerHTML = `<div class="q27-alert q27-alert-err" style="margin-bottom:14px;">${escapeHtml(err.message)}</div>`;
+      if (msgBox) msgBox.innerHTML = `<div class="q27-alert q27-alert-err" style="margin-bottom:14px;">${escapeHtml(friendlyError(err, 'Unable to start the examination right now. Please check your connection and try again.'))}</div>`;
     }
   }
 
@@ -806,7 +816,7 @@
     } catch (err) {
       state.submitting = false;
       if (btn) { btn.disabled = false; btn.textContent = 'Confirm Submission'; }
-      if (errEl) errEl.innerHTML = `<div class="q27-alert q27-alert-err">${escapeHtml(err.message)}</div>`;
+      if (errEl) errEl.innerHTML = `<div class="q27-alert q27-alert-err">${escapeHtml(friendlyError(err, 'Could not submit your answers right now. Your progress is saved — please retry.'))}</div>`;
       if (autoSubmitted && typeof global.showToast === 'function') {
         global.showToast('Auto-submission encountered a network issue. Click Submit Examination to retry.', 'error');
       }

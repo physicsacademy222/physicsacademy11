@@ -132,7 +132,7 @@ module.exports = async function handler(req, res) {
         updated_at: new Date().toISOString()
       }
     });
-    if (!regUp.skipped) {
+    if (!regUp.skipped && !regUp.unreachable) {
       await supabaseRest(`/quiz_2027_payments?razorpay_order_id=eq.${encodeURIComponent(razorpay_order_id)}`, {
         method: 'PATCH',
         headers: { Prefer: 'return=minimal' },
@@ -165,6 +165,10 @@ module.exports = async function handler(req, res) {
     });
   } catch (err) {
     console.error('quiz-2027-verify error:', err);
-    return res.status(500).json({ error: err.message || 'Verification failed.' });
+    const rawMsg = String((err && err.message) || '');
+    const friendly = /fetch failed|ECONN|ENOTFOUND|ETIMEDOUT|abort/i.test(rawMsg)
+      ? 'Could not confirm payment with the server right now. Please do not pay again — wait a moment and retry verification.'
+      : (rawMsg || 'Payment verification failed. Please do not pay again if amount was deducted.');
+    return res.status(500).json({ error: friendly });
   }
 };

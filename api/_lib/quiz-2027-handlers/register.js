@@ -90,28 +90,36 @@ module.exports = async function handler(req, res) {
     const registrationId = generateRegistrationId();
     const receipt = `pa_nyq27_${registrationId.slice(-8).toLowerCase()}`;
 
-    const rzpRes = await fetch('https://api.razorpay.com/v1/orders', {
-      method: 'POST',
-      headers: {
-        Authorization: makeRazorpayAuthHeader(RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET),
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        amount: QUIZ_2027_META.feePaise, // Strictly ₹49 = 4900 paise
-        currency: 'INR',
-        receipt,
-        notes: {
-          product_type: 'quiz-2027',
-          productType: 'quiz-2027',
-          quiz_id: QUIZ_2027_META.id,
-          registration_id: registrationId,
-          full_name: fullName.slice(0, 120),
-          qualification: qualification.slice(0, 80),
-          institution: institution.slice(0, 120),
-          email: email.slice(0, 120)
-        }
-      })
-    });
+    let rzpRes;
+    try {
+      rzpRes = await fetch('https://api.razorpay.com/v1/orders', {
+        method: 'POST',
+        headers: {
+          Authorization: makeRazorpayAuthHeader(RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET),
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          amount: QUIZ_2027_META.feePaise, // Strictly ₹49 = 4900 paise
+          currency: 'INR',
+          receipt,
+          notes: {
+            product_type: 'quiz-2027',
+            productType: 'quiz-2027',
+            quiz_id: QUIZ_2027_META.id,
+            registration_id: registrationId,
+            full_name: fullName.slice(0, 120),
+            qualification: qualification.slice(0, 80),
+            institution: institution.slice(0, 120),
+            email: email.slice(0, 120)
+          }
+        })
+      });
+    } catch (netErr) {
+      console.error('quiz-2027-register Razorpay network error:', netErr);
+      return res.status(502).json({
+        error: 'Unable to reach Razorpay payment gateway right now. Please try again in a moment.'
+      });
+    }
 
     if (!rzpRes.ok) {
       const errText = await rzpRes.text().catch(() => '');
@@ -161,7 +169,8 @@ module.exports = async function handler(req, res) {
       email,
       qualification,
       institution,
-      supabaseSynced: Boolean(regDb.ok)
+      supabaseSynced: Boolean(regDb.ok),
+      supabaseStatus: regDb.ok ? 'synced' : (regDb.unreachable ? 'unreachable' : (regDb.skipped ? 'not_configured' : `http_${regDb.status}`))
     };
     if (body.idempotencyKey) {
       recentOrderGuard.set(guardKey, { ts: nowMs, payload });
@@ -169,6 +178,10 @@ module.exports = async function handler(req, res) {
     return res.status(200).json(payload);
   } catch (err) {
     console.error('quiz-2027-register error:', err);
-    return res.status(500).json({ error: err.message || 'Registration failed.' });
+    const rawMsg = String((err && err.message) || '');
+    const friendly = /fetch failed|ECONN|ENOTFOUND|ETIMEDOUT|abort/i.test(rawMsg)
+      ? 'Could not connect to the payment server right now. Please try again in a moment.'
+      : (rawMsg || 'Registration could not be initiated. Please try again.');
+    return res.status(500).json({ error: friendly });
   }
 };

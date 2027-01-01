@@ -43,34 +43,53 @@ function getSupabaseConfig() {
   const url = String(process.env.SUPABASE_URL || DEFAULT_SUPABASE_URL).trim().replace(/\/+$/, '');
   const serviceKey = String(process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
   const anonKey = String(process.env.SUPABASE_ANON_KEY || '').trim();
+  const validUrl = /^https?:\/\/[A-Za-z0-9.-]+(?::\d+)?(?:\/.*)?$/i.test(url);
   return {
-    url,
+    url: validUrl ? url : '',
     serviceKey,
     anonKey,
-    configured: Boolean(url && serviceKey)
+    configured: Boolean(validUrl && serviceKey)
   };
 }
 
 async function supabaseRest(path, options) {
   const cfg = getSupabaseConfig();
-  if (!cfg.configured) return { ok: false, skipped: true, status: 0, data: null };
+  if (!cfg.configured) return { ok: false, skipped: true, unreachable: false, status: 0, data: null };
   const opts = options || {};
   const headers = Object.assign({
     apikey: cfg.serviceKey,
     Authorization: `Bearer ${cfg.serviceKey}`,
     'Content-Type': 'application/json'
   }, opts.headers || {});
-  const res = await fetch(`${cfg.url}/rest/v1${path}`, {
-    method: opts.method || 'GET',
-    headers,
-    body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined
-  });
-  const text = await res.text().catch(() => '');
-  let data = null;
-  if (text) {
-    try { data = JSON.parse(text); } catch (e) { data = text; }
+  const controller = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), 4000) : null;
+  try {
+    const res = await fetch(`${cfg.url}/rest/v1${path}`, {
+      method: opts.method || 'GET',
+      headers,
+      body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+      signal: controller ? controller.signal : undefined
+    });
+    const text = await res.text().catch(() => '');
+    let data = null;
+    if (text) {
+      try { data = JSON.parse(text); } catch (e) { data = text; }
+    }
+    return { ok: res.ok, skipped: false, unreachable: false, status: res.status, data };
+  } catch (err) {
+    const causeMsg = (err && err.cause && (err.cause.code || err.cause.message)) || '';
+    console.error('quiz-2027 supabaseRest unreachable:', path, (err && err.message) || err, causeMsg);
+    return {
+      ok: false,
+      skipped: false,
+      unreachable: true,
+      status: 0,
+      error: causeMsg || (err && err.message) || 'Database unreachable',
+      data: null
+    };
+  } finally {
+    if (timer) clearTimeout(timer);
   }
-  return { ok: res.ok, skipped: false, status: res.status, data };
 }
 
 function getRegistrationWindowStatus(nowMs) {
