@@ -219,6 +219,7 @@
         <a href="javascript:void(0)" class="sidebar-link" id="navSetAdminLink" onclick="showAdminSection('secSetAdmin', this)"><i data-lucide="target" width="18" height="18" style="color:#4F46E5;"></i><span class="sl-label">SET Physics 2027</span></a>
         <a href="javascript:void(0)" class="sidebar-link" id="navTestSeriesAdminLink" onclick="showAdminSection('secTestSeriesAdmin', this)"><i data-lucide="layers" width="18" height="18" style="color:#10B981;"></i><span class="sl-label">Test Series 2026-27</span></a>
         <a href="javascript:void(0)" class="sidebar-link" id="navMockTestAdminLink" onclick="showAdminSection('secMockTestAdmin', this)"><i data-lucide="clock" width="18" height="18" style="color:#F59E0B;"></i><span class="sl-label">Mock Tests 2026-27</span></a>
+      <a href="javascript:void(0)" class="sidebar-link" id="navQuiz2027AdminLink" onclick="showAdminSection('secQuiz2027Admin', this)"><i data-lucide="sparkles" width="18" height="18" style="color:#DC2626;"></i><span class="sl-label">Physics Quiz 2027</span></a>
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secBulk', this)"><i data-lucide="upload" width="18" height="18"></i><span class="sl-label">Bulk Import (JSON/CSV)</span></a>
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secNotifs', this)"><i data-lucide="bell" width="18" height="18"></i><span class="sl-label">Official Notifications</span></a>
         <a href="javascript:void(0)" class="sidebar-link" onclick="showAdminSection('secSettings', this)"><i data-lucide="settings" width="18" height="18"></i><span class="sl-label">Site Configuration</span></a>
@@ -1715,6 +1716,36 @@
             </div>
             <div id="mtAdmPerformanceList"></div>
           </div>
+        </div>
+      </section>
+
+      <!-- PHYSICS QUIZ 2027 ADMIN MANAGEMENT -->
+      <section id="secQuiz2027Admin" class="admin-tab-content">
+        <div class="glass-card" style="padding:22px; margin-bottom:18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+            <div>
+              <h2 style="margin:0; font-size:1.35rem; color:#0F172A;">New Year Physics Quiz 2027 &ndash; Admin Manager</h2>
+              <p style="margin:4px 0 0; font-size:0.84rem; color:#64748B;">Authoritative Supabase records: registrations, payments, attempts, results, certificates &amp; scorecards.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-outline" onclick="exportQuiz2027Csv('registrations')">Export Registrations CSV</button>
+              <button type="button" class="btn-outline" onclick="exportQuiz2027Csv('results')">Export Results CSV</button>
+              <button type="button" class="btn-primary" onclick="loadQuiz2027AdminData()">Refresh Data</button>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:end; margin-bottom:14px;">
+            <div class="form-group" style="margin:0; min-width:260px; flex:1;">
+              <label class="form-label" for="q27AdminKeyInput">Admin Key (<code>QUIZ_2027_ADMIN_KEY</code>) &mdash; optional if signed in as Supabase Admin</label>
+              <input id="q27AdminKeyInput" type="password" class="form-input" placeholder="Enter admin key to load records" autocomplete="off" />
+            </div>
+            <button type="button" class="btn-primary" onclick="loadQuiz2027AdminData()">Load Live Records</button>
+          </div>
+          <div id="q27AdminStatus"></div>
+          <div id="q27AdminSummaryGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin-top:14px;"></div>
+        </div>
+        <div class="glass-card" style="padding:20px; overflow-x:auto;">
+          <h3 style="margin:0 0 12px; font-size:1.05rem;">Candidate Registrations &amp; Results</h3>
+          <div id="q27AdminTableWrap"><p style="color:#64748B; font-size:0.88rem; margin:0;">Click &ldquo;Load Live Records&rdquo; to fetch Quiz 2027 data from Supabase.</p></div>
         </div>
       </section>
     </main>
@@ -3589,6 +3620,109 @@
           <button type="button" class="action-btn btn-edit" onclick="MockTestUI.openAttemptReportModal('${mgr.escapeHtml(a.id)}')">View Report</button>
         </div>`).join('')}
       </div>` : '<p class="ts-muted">No student Mock Test attempts recorded yet.</p>';
+    }
+
+    function q27Esc(s) {
+      return String(s === undefined || s === null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function q27AdminHeaders() {
+      const h = {};
+      const key = (document.getElementById('q27AdminKeyInput')?.value || '').trim();
+      if (key) h['X-Admin-Key'] = key;
+      try {
+        const u = JSON.parse(localStorage.getItem('pa-user') || localStorage.getItem('pa_user') || 'null');
+        if (u && u.accessToken) h.Authorization = 'Bearer ' + u.accessToken;
+      } catch (e) {}
+      return h;
+    }
+
+    async function loadQuiz2027AdminData() {
+      const st = document.getElementById('q27AdminStatus');
+      const sumGrid = document.getElementById('q27AdminSummaryGrid');
+      const wrap = document.getElementById('q27AdminTableWrap');
+      if (st) st.innerHTML = '<div style="padding:10px; background:#FFFBEB; border:1px solid #FCD34D; border-radius:8px; color:#92400E; font-size:0.84rem;">Loading Quiz 2027 records...</div>';
+      try {
+        const res = await fetch('/api/quiz-2027-admin?format=json', { headers: q27AdminHeaders(), cache: 'no-store' });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+        const s = data.summary || {};
+        if (st) st.innerHTML = '<div style="padding:10px; background:#ECFDF5; border:1px solid #6EE7B7; border-radius:8px; color:#065F46; font-size:0.84rem;">Loaded ' + (data.records || []).length + ' record(s) securely from Supabase.</div>';
+        if (sumGrid) {
+          const cards = [
+            ['Total Registrations', s.totalRegistrations || 0, '#1D4ED8'],
+            ['Successful Payments', s.successfulPayments || 0, '#059669'],
+            ['Pending Payments', s.pendingPayments || 0, '#D97706'],
+            ['Failed Payments', s.failedPayments || 0, '#DC2626'],
+            ['Revenue (INR)', '₹' + (s.totalRevenueInr || 0), '#047857'],
+            ['Started Exam', s.startedCount || 0, '#7C3AED'],
+            ['Completed Exam', s.completedCount || 0, '#1E3A8A'],
+            ['Cert. Qualified (≥30)', s.certificateQualifiedCount || 0, '#B45309'],
+            ['Certificates Issued', s.certificatesCount || 0, '#B45309'],
+            ['Scorecards Issued', s.scorecardsCount || 0, '#4F46E5']
+          ];
+          sumGrid.innerHTML = cards.map(([lbl, val, col]) =>
+            `<div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:12px;">
+              <div style="font-size:0.72rem; font-weight:700; color:#64748B; text-transform:uppercase;">${q27Esc(lbl)}</div>
+              <div style="font-size:1.35rem; font-weight:900; color:${col}; margin-top:2px;">${q27Esc(val)}</div>
+            </div>`
+          ).join('');
+        }
+        const rows = data.records || [];
+        if (wrap) {
+          wrap.innerHTML = rows.length ? `<table style="width:100%; border-collapse:collapse; font-size:0.8rem;">
+            <thead><tr style="background:#F8FAFC; text-align:left;">
+              <th style="padding:8px; border:1px solid #E2E8F0;">Reg ID</th>
+              <th style="padding:8px; border:1px solid #E2E8F0;">Name</th>
+              <th style="padding:8px; border:1px solid #E2E8F0;">Email</th>
+              <th style="padding:8px; border:1px solid #E2E8F0;">Qualification</th>
+              <th style="padding:8px; border:1px solid #E2E8F0;">Institution</th>
+              <th style="padding:8px; border:1px solid #E2E8F0;">Payment</th>
+              <th style="padding:8px; border:1px solid #E2E8F0;">Attempt</th>
+              <th style="padding:8px; border:1px solid #E2E8F0;">Score</th>
+              <th style="padding:8px; border:1px solid #E2E8F0;">Cert ID</th>
+              <th style="padding:8px; border:1px solid #E2E8F0;">Scorecard ID</th>
+            </tr></thead>
+            <tbody>${rows.map((r) => `<tr>
+              <td style="padding:7px 8px; border:1px solid #E2E8F0;"><code>${q27Esc(r.registrationId)}</code></td>
+              <td style="padding:7px 8px; border:1px solid #E2E8F0; font-weight:600;">${q27Esc(r.fullName)}</td>
+              <td style="padding:7px 8px; border:1px solid #E2E8F0;">${q27Esc(r.email || '—')}</td>
+              <td style="padding:7px 8px; border:1px solid #E2E8F0;">${q27Esc(r.qualification)}</td>
+              <td style="padding:7px 8px; border:1px solid #E2E8F0;">${q27Esc(r.institution)}</td>
+              <td style="padding:7px 8px; border:1px solid #E2E8F0;">${q27Esc(r.paymentStatus)} (₹${q27Esc(r.amountInr)})</td>
+              <td style="padding:7px 8px; border:1px solid #E2E8F0;">${q27Esc(r.attemptStatus)}</td>
+              <td style="padding:7px 8px; border:1px solid #E2E8F0; font-weight:700;">${r.score !== '' ? q27Esc(r.score + '/120 (' + r.percentage + '%)') : '—'}</td>
+              <td style="padding:7px 8px; border:1px solid #E2E8F0;">${r.certificateId ? '<code>' + q27Esc(r.certificateId) + '</code>' : '—'}</td>
+              <td style="padding:7px 8px; border:1px solid #E2E8F0;">${r.scorecardId ? '<code>' + q27Esc(r.scorecardId) + '</code>' : '—'}</td>
+            </tr>`).join('')}</tbody>
+          </table>` : '<p style="color:#64748B; font-size:0.86rem; margin:0;">No Quiz 2027 registrations recorded yet.</p>';
+        }
+      } catch (err) {
+        if (st) st.innerHTML = '<div style="padding:10px; background:#FEF2F2; border:1px solid #FECACA; border-radius:8px; color:#991B1B; font-size:0.84rem;">' + q27Esc(err.message) + '</div>';
+      }
+    }
+
+    async function exportQuiz2027Csv(type) {
+      try {
+        const res = await fetch('/api/quiz-2027-admin?format=csv&type=' + encodeURIComponent(type), { headers: q27AdminHeaders() });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.error || ('Export failed (' + res.status + ')'));
+        }
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'physics-quiz-2027-' + type + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        const st = document.getElementById('q27AdminStatus');
+        if (st) st.innerHTML = '<div style="padding:10px; background:#FEF2F2; border:1px solid #FECACA; border-radius:8px; color:#991B1B; font-size:0.84rem;">' + q27Esc(err.message) + '</div>';
+      }
     }
   </script>
 </body>
