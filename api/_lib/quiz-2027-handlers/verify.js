@@ -1,7 +1,7 @@
 /**
  * Physics Academy — New Year Physics Quiz 2027
  * POST /api/quiz-2027-verify
- * Verifies Razorpay HMAC-SHA256 signature + live captured payment (4900 paise, INR),
+ * Verifies Razorpay HMAC-SHA256 signature + live captured payment (500 paise, INR),
  * updates Supabase registration/payment rows, and issues a signed HttpOnly cookie
  * + backup Registration Access Token (so candidates without email can resume safely).
  */

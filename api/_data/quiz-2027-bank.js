@@ -20,8 +20,8 @@ const QUIZ_2027_META = {
   maxMarks: 120,
   durationMinutes: 60,
   certificateMinMarks: 30,
-  feeInr: 49,
-  feePaise: 4900,
+  feeInr: 5,
+  feePaise: 500,
   currency: 'INR',
   // IST registration window: 01 Jan 2027 00:00:00 IST to 10 Jan 2027 23:59:59 IST
   registrationOpenIso: '2027-01-01T00:00:00+05:30',

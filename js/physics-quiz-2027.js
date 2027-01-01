@@ -1,6 +1,6 @@
 /**
  * Physics Academy — New Year Physics Quiz 2027 Client Engine
- * Handles IST registration window, Razorpay ₹49 registration & verification,
+ * Handles IST registration window, Razorpay ₹5 registration & verification,
  * token-based resume (works with optional empty email), 60-min CBT examination
  * with auto-save & refresh persistence, server-side evaluation (ZERO answer keys
  * exposed), Result view, A4 Landscape Certificate PDF & A4 Portrait Scorecard PDF.
@@ -162,8 +162,8 @@
         badge.className = 'q27-live-badge';
         badge.innerHTML = '<span class="q27-dot"></span> LIVE &ndash; REGISTRATION OPEN';
       }
-      if (topBtn) { topBtn.disabled = false; topBtn.innerHTML = 'REGISTER NOW &ndash; &#8377;49'; }
-      if (botBtn) { botBtn.disabled = false; botBtn.innerHTML = 'REGISTER NOW &ndash; &#8377;49'; }
+      if (topBtn) { topBtn.disabled = false; topBtn.innerHTML = 'REGISTER NOW &ndash; &#8377;5'; }
+      if (botBtn) { botBtn.disabled = false; botBtn.innerHTML = 'REGISTER NOW &ndash; &#8377;5'; }
       if (note) note.textContent = 'REGISTRATION OPEN — 01 January 2027 (12:00 AM IST) to 10 January 2027 (11:59 PM IST)';
     } else if (win.state === 'closed') {
       if (badge) {
@@ -316,7 +316,7 @@
     payBtn.disabled = true;
     payBtn.textContent = 'Opening Secure Payment...';
     retryBtn.style.display = 'none';
-    msgBox.innerHTML = '<div class="q27-alert q27-alert-warn">Creating secure ₹49 Razorpay order...</div>';
+    msgBox.innerHTML = '<div class="q27-alert q27-alert-warn">Creating secure ₹5 Razorpay order...</div>';
 
     let paymentCompleted = false;
     try {
@@ -343,7 +343,7 @@
       if (!regRes.ok || !orderData.orderId) {
         throw new Error(orderData.error || 'Could not create registration order.');
       }
-      if (Number(orderData.amount) !== 4900 || String(orderData.currency || 'INR').toUpperCase() !== 'INR') {
+      if (Number(orderData.amount) !== 500 || String(orderData.currency || 'INR').toUpperCase() !== 'INR') {
         throw new Error('Payment amount verification failed.');
       }
 
@@ -364,7 +364,7 @@
             if (paymentCompleted) return;
             state.payInFlight = false;
             payBtn.disabled = false;
-            payBtn.innerHTML = 'PAY &#8377;49 &amp; REGISTER';
+            payBtn.innerHTML = 'PAY &#8377;5 &amp; REGISTER';
             retryBtn.style.display = 'block';
             msgBox.innerHTML = '<div class="q27-alert q27-alert-err"><strong>Payment was not completed.</strong> Please try again to confirm your registration.</div>';
           }
@@ -392,7 +392,7 @@
             if (vRes.status === 202 && vData.pending) {
               state.payInFlight = false;
               payBtn.disabled = false;
-              payBtn.innerHTML = 'PAY &#8377;49 &amp; REGISTER';
+              payBtn.innerHTML = 'PAY &#8377;5 &amp; REGISTER';
               msgBox.innerHTML = `<div class="q27-alert q27-alert-warn"><strong>Payment Authorized &ndash; Capture Pending:</strong> ${escapeHtml(vData.error)}<br/>Registration ID: <strong>${escapeHtml(orderData.registrationId)}</strong></div>`;
               return;
             }
@@ -414,7 +414,7 @@
           } catch (vErr) {
             state.payInFlight = false;
             payBtn.disabled = false;
-            payBtn.innerHTML = 'PAY &#8377;49 &amp; REGISTER';
+            payBtn.innerHTML = 'PAY &#8377;5 &amp; REGISTER';
             retryBtn.style.display = 'block';
             const niceErr = friendlyError(vErr, 'We could not confirm payment right now. If money was debited, do not pay again — save your Payment ID and retry verification shortly.');
             msgBox.innerHTML = `<div class="q27-alert q27-alert-err"><strong>Verification Error:</strong> ${escapeHtml(niceErr)}<br/>If amount was deducted, save Payment ID: <code>${escapeHtml(response.razorpay_payment_id || '')}</code> before retrying.</div>`;
@@ -426,7 +426,7 @@
         if (paymentCompleted) return;
         state.payInFlight = false;
         payBtn.disabled = false;
-        payBtn.innerHTML = 'PAY &#8377;49 &amp; REGISTER';
+        payBtn.innerHTML = 'PAY &#8377;5 &amp; REGISTER';
         retryBtn.style.display = 'block';
         msgBox.innerHTML = '<div class="q27-alert q27-alert-err"><strong>Payment was not completed.</strong> Please try again to confirm your registration.</div>';
       });
@@ -435,7 +435,7 @@
     } catch (err) {
       state.payInFlight = false;
       payBtn.disabled = false;
-      payBtn.innerHTML = 'PAY &#8377;49 &amp; REGISTER';
+      payBtn.innerHTML = 'PAY &#8377;5 &amp; REGISTER';
       retryBtn.style.display = 'block';
       const niceErr = friendlyError(err, 'Could not connect to the payment gateway right now. Please check your internet connection and click Retry Payment.');
       msgBox.innerHTML = `<div class="q27-alert q27-alert-err"><strong>Payment was not completed.</strong> ${escapeHtml(niceErr)}</div>`;
