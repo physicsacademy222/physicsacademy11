@@ -7,7 +7,7 @@
  *   2. Open-access `barc-physics-2027` slots (all 10 test series 01–10 uploaded):
  *      lazy-loaded per slot from `api/_data/barc-physics-ts-2027/test-XX.js`
  *      so all 1,000 questions are NEVER bundled into the frontend.
- *   3. Open-access `gate-physics-2027` slots (01–03 uploaded; 04–10 pending):
+ *   3. Open-access `gate-physics-2027` slots (01–05 uploaded; 06–10 pending):
  *      lazy-loaded per slot from `api/_data/gate-physics-ts-2027/test-XX.js`.
  *
  * SECURITY: Answer keys and solutions are ALWAYS stripped before returning.

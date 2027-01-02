@@ -601,7 +601,7 @@
       mode: 'Online CBT',
       questionTypes: 'MCQ, MSQ and NAT',
       coverage: 'Part A – General Aptitude (15 Marks) + Part B – Physics (85 Marks)',
-      validity: 'Open access — Live tests unlock per uploaded schedule (Tests 1–3 Live, 4–10 Coming Soon)',
+      validity: 'Open access — Live tests unlock per uploaded schedule (Tests 1–5 Live, 6–10 Coming Soon)',
       description: 'Dedicated GATE Physics 2027 Full-Length Live Mock Test Series featuring 10 structured CBT examinations strictly matching the GATE PH pattern: 65 text-based & LaTeX questions (10 General Aptitude = 15 marks + 55 Physics = 85 marks = 100 marks), 180-minute persistent deadline timer, virtual scientific calculator, MCQ (−1/3, −2/3), MSQ (exact set match, 0 negative), NAT (range/tolerance, 0 negative), full-precision scoring, and detailed post-submission analysis.',
       themeKey: 'royal-violet',
       gradient: 'linear-gradient(135deg, #1E3A8A 0%, #7C3AED 100%)',
@@ -979,8 +979,8 @@
         protected: true
       };
     }
-    // GATE Physics 2027 – Test Series 1–3 published & server-backed; 4–10 remain empty & coming_soon
-    for (let i = 1; i <= 3; i++) {
+    // GATE Physics 2027 – Test Series 1–5 published & server-backed; 6–10 remain empty & coming_soon
+    for (let i = 1; i <= 5; i++) {
       const pad = String(i).padStart(2, '0');
       const id = `gate-physics-2027__test-${pad}`;
       out[id] = {
@@ -1171,7 +1171,7 @@
 
     // Reclaim redundant built-in question/key blobs from localStorage (never touches purchases,
     // attempts, history, live exam progress, or admin-edited/custom slots).
-    const SEED_VERSION = '2027-01-02-v17';
+    const SEED_VERSION = '2027-01-02-v18';
     if (memorySeed.built && localStorage.getItem('pa_ts_seed_version') !== SEED_VERSION) {
       const rawQ = readJson(STORAGE_KEYS.questions, {});
       const rawK = readJson(STORAGE_KEYS.keys, {});
