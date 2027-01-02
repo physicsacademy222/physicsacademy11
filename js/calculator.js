@@ -14,12 +14,22 @@
   function safeEvaluate(expr) {
     if (!expr || expr.trim() === '') return 0;
     
+    // Factorial helper (safe integer/gamma-free up to 170!)
+    function factorial(n) {
+      if (!Number.isFinite(n) || n < 0 || Math.floor(n) !== n || n > 170) {
+        throw new Error('Invalid factorial');
+      }
+      let r = 1;
+      for (let k = 2; k <= n; k++) r *= k;
+      return r;
+    }
+
     // Replace visual symbols
     let sanitized = expr
       .replace(/×/g, '*')
       .replace(/÷/g, '/')
-      .replace(/π/g, Math.PI.toString())
-      .replace(/\be\b/g, Math.E.toString());
+      .replace(/−/g, '-')
+      .replace(/π/g, '(' + Math.PI.toString() + ')');
 
     // Tokenizer
     const tokens = [];
@@ -33,6 +43,19 @@
         while (i < sanitized.length && /[0-9.]/.test(sanitized[i])) {
           numStr += sanitized[i++];
         }
+        // Scientific notation (e.g., 1.5E-3, 6.626E-34)
+        if (i < sanitized.length && sanitized[i] === 'E') {
+          numStr += sanitized[i++];
+          if (i < sanitized.length && (sanitized[i] === '+' || sanitized[i] === '-')) {
+            numStr += sanitized[i++];
+          }
+          let expDigits = '';
+          while (i < sanitized.length && /[0-9]/.test(sanitized[i])) {
+            expDigits += sanitized[i++];
+          }
+          if (!expDigits) throw new Error('Invalid exponent');
+          numStr += expDigits;
+        }
         tokens.push({ type: 'NUM', value: parseFloat(numStr) });
         continue;
       }
@@ -42,11 +65,15 @@
         while (i < sanitized.length && /[a-zA-Z0-9]/.test(sanitized[i])) {
           fnName += sanitized[i++];
         }
-        tokens.push({ type: 'FN', value: fnName });
+        if (fnName === 'e') {
+          tokens.push({ type: 'NUM', value: Math.E });
+        } else {
+          tokens.push({ type: 'FN', value: fnName });
+        }
         continue;
       }
 
-      if ('+-*/^()'.indexOf(ch) !== -1) {
+      if ('+-*/^()!'.indexOf(ch) !== -1) {
         tokens.push({ type: 'OP', value: ch });
         i++;
         continue;
@@ -86,11 +113,20 @@
     }
 
     function parseFactor() {
-      let node = parsePower();
-      while (peek() && peek().value === '^') {
+      let node = parsePostfix();
+      if (peek() && peek().value === '^') {
         consume();
-        const right = parsePower();
+        const right = parseFactor();
         node = Math.pow(node, right);
+      }
+      return node;
+    }
+
+    function parsePostfix() {
+      let node = parsePower();
+      while (peek() && peek().value === '!') {
+        consume();
+        node = factorial(node);
       }
       return node;
     }
@@ -194,7 +230,11 @@
     if (val === '=') {
       try {
         const res = safeEvaluate(currentExpression);
-        const formatted = Number.isInteger(res) ? res.toString() : parseFloat(res.toFixed(8)).toString();
+        const formatted = Number.isInteger(res) && Math.abs(res) < 1e12
+          ? res.toString()
+          : ((Math.abs(res) >= 1e10 || (Math.abs(res) > 0 && Math.abs(res) < 1e-5))
+            ? res.toExponential(6).replace(/\.?0+e/, 'e').replace('e', 'E')
+            : parseFloat(res.toFixed(8)).toString());
         disp.value = formatted;
         lastResult = res;
         currentExpression = formatted;
@@ -208,6 +248,23 @@
     // Functions with open parenthesis
     if (['sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'sqrt', 'cbrt', 'log', 'ln', 'exp'].includes(val)) {
       currentExpression += val + '(';
+      disp.value = currentExpression;
+      return;
+    }
+
+    // Quick power/factorial shortcuts
+    if (val === 'sq') {
+      currentExpression = (currentExpression || '0') + '^2';
+      disp.value = currentExpression;
+      return;
+    }
+    if (val === 'cube') {
+      currentExpression = (currentExpression || '0') + '^3';
+      disp.value = currentExpression;
+      return;
+    }
+    if (val === 'fact') {
+      currentExpression = (currentExpression || '0') + '!';
       disp.value = currentExpression;
       return;
     }

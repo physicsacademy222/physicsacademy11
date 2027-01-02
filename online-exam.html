@@ -1205,30 +1205,34 @@
       <button class="c-key c-fn" onclick="calcInput('ln')">ln</button>
       <button class="c-key c-fn" onclick="calcInput('exp')">eˣ</button>
       <button class="c-key c-fn" onclick="calcInput('^')">xʸ</button>
-      <!-- Row 4: Digits + ops -->
+      <!-- Row 4: Powers, Factorial, Sci Notation, Brackets -->
+      <button class="c-key c-fn" onclick="calcInput('sq')">x²</button>
+      <button class="c-key c-fn" onclick="calcInput('cube')">x³</button>
+      <button class="c-key c-fn" onclick="calcInput('fact')">n!</button>
+      <button class="c-key c-fn" onclick="calcInput('E')">EXP</button>
+      <button class="c-key c-op" onclick="calcInput('(')">(</button>
+      <button class="c-key c-op" onclick="calcInput(')')">)</button>
+      <!-- Row 5: Digits + ops -->
       <button class="c-key c-num" onclick="calcInput('7')">7</button>
       <button class="c-key c-num" onclick="calcInput('8')">8</button>
       <button class="c-key c-num" onclick="calcInput('9')">9</button>
       <button class="c-key c-op" onclick="calcInput('/')">÷</button>
-      <button class="c-key c-op" onclick="calcInput('(')">(</button>
-      <button class="c-key c-op" onclick="calcInput(')')">)</button>
-      <!-- Row 5 -->
+      <button class="c-key c-danger" onclick="calcInput('DEL')" style="color:#F87171;">⌫</button>
+      <button class="c-key c-danger" onclick="calcInput('C')" style="color:#F87171; font-weight:700;">C</button>
+      <!-- Row 6 -->
       <button class="c-key c-num" onclick="calcInput('4')">4</button>
       <button class="c-key c-num" onclick="calcInput('5')">5</button>
       <button class="c-key c-num" onclick="calcInput('6')">6</button>
       <button class="c-key c-op" onclick="calcInput('*')">×</button>
-      <button class="c-key c-danger" onclick="calcInput('DEL')" style="color:#F87171;">⌫</button>
-      <button class="c-key c-danger" onclick="calcInput('C')" style="color:#F87171; font-weight:700;">C</button>
-      <!-- Row 6 -->
+      <button class="c-key c-op" onclick="calcInput('-')">−</button>
+      <button class="c-key c-op" onclick="calcInput('+')">+</button>
+      <!-- Row 7 -->
       <button class="c-key c-num" onclick="calcInput('1')">1</button>
       <button class="c-key c-num" onclick="calcInput('2')">2</button>
       <button class="c-key c-num" onclick="calcInput('3')">3</button>
-      <button class="c-key c-op" onclick="calcInput('-')">−</button>
-      <!-- Row 7 -->
-      <button class="c-key c-num" style="grid-column:span 2;" onclick="calcInput('0')">0</button>
+      <button class="c-key c-num" onclick="calcInput('0')">0</button>
       <button class="c-key c-num" onclick="calcInput('.')">.</button>
-      <button class="c-key c-op" onclick="calcInput('+')">+</button>
-      <button class="c-key c-op" style="grid-column:span 2; background:#2563EB; color:#FFF; font-weight:700; font-size:1rem;" onclick="calcInput('=')">=</button>
+      <button class="c-key c-op" style="background:#2563EB; color:#FFF; font-weight:700; font-size:1rem;" onclick="calcInput('=')">=</button>
     </div>
   </div>
 
@@ -1527,7 +1531,7 @@
   <script src="js/set-physics-2027.js"></script>
   <script src="js/set2027-manager.js"></script>
   <script src="js/platform-config.js?v=3"></script>
-  <script src="js/test-series-manager.js?v=11"></script>
+  <script src="js/test-series-manager.js?v=12"></script>
   <script src="js/test-series-ui.js?v=8"></script>
   <script src="js/gate-ga-mock-tests.js?v=20"></script>
   <script src="js/csir-ga-mock-tests.js?v=2"></script>
@@ -1541,7 +1545,7 @@
   <script src="js/csir-physics-ts-2027.js?v=5"></script>
   <script src="js/mock-test-manager.js?v=8"></script>
   <script src="js/mock-test-ui.js?v=6"></script>
-  <script src="js/calculator.js"></script>
+  <script src="js/calculator.js?v=2"></script>
   <script src="js/app.js"></script>
   <script>
     // Idempotent paper registry so re-importing the same paperKey updates the single entry

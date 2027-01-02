@@ -521,6 +521,67 @@
           details: 'Special relativity, Bohr atom, de Broglie waves, Schrödinger equation $\\hat{H}\\psi=E\\psi$, nuclear stability, crystal structure, X-ray diffraction, diodes, Zener regulator, BJT biasing, op-amps & Boolean algebra.'
         }
       ]
+    },
+    {
+      slug: 'barc-physics-2027',
+      title: 'BARC Physics 2027',
+      subtitle: 'OCES/DGFS Online Test Series',
+      isLiveBadge: true,
+      examination: 'BARC OCES/DGFS',
+      examFilter: 'BARC',
+      subject: 'Physics',
+      subjectFilter: 'Physics',
+      session: '2027',
+      totalTests: 10,
+      priceInr: 0,
+      isFreeSeries: false,
+      testPattern: '100 Physics MCQs (+3 / −1 / 0)',
+      difficulty: 'M.Sc. Physics',
+      mode: 'Online CBT',
+      questionTypes: '100 MCQs · 300 Marks · 120 Min',
+      coverage: 'Physics only — M.Sc. Physics level (no General Aptitude/English/GK)',
+      validity: 'Open access — Start Test enabled once each test is uploaded & validated',
+      description: 'Dedicated BARC OCES/DGFS Physics 2027 Online Computer-Based Test Series featuring 10 modular full-length tests of 100 Physics-only MCQs each (300 marks, 120 minutes, +3 correct, −1 incorrect, 0 unattempted), built-in virtual scientific calculator, KaTeX equations, performance analysis, and post-submission answer review. Practice pattern subject to the official BARC 2027 examination notification.',
+      themeKey: 'orange-amber',
+      gradient: 'linear-gradient(135deg, #DC2626 0%, #EA580C 100%)',
+      accentColor: '#DC2626',
+      secondaryColor: '#EA580C',
+      softBg: 'rgba(220, 38, 38, 0.09)',
+      defaultDurationMin: 120,
+      defaultMaxMarks: 300,
+      defaultPositiveMarks: 3,
+      defaultNegativeMarks: 1,
+      defaultSections: [
+        { name: 'Physics (M.Sc. Level MCQ)', positiveMarks: 3, negativeMarks: 1 }
+      ],
+      topics: [
+        'Mathematical Physics',
+        'Classical Mechanics & Relativity',
+        'Quantum Mechanics',
+        'Electromagnetic Theory & Optics',
+        'Thermodynamics & Stat. Mech.',
+        'Atomic, Molecular & Nuclear Physics',
+        'Solid State Physics',
+        'Electronics & Digital Electronics'
+      ],
+      highlights: [
+        '10 Structured Tests (100 MCQs each · 300 Marks)',
+        '120 Minutes CBT Timer with Auto-Save & Palette (1–100)',
+        'BARC Marking: +3 Correct, −1 Incorrect, 0 Unattempted',
+        'Built-in Scientific Calculator (DEG/RAD, n!, EXP, Memory)',
+        'Standard KaTeX Physics Equations & Answer Review',
+        'Modular Lazy Loading — Only Selected Test Is Loaded'
+      ],
+      syllabus: [
+        { unit: 'Mathematical Physics', details: 'Vector calculus, matrices & eigenvalues, Cayley–Hamilton theorem, complex analysis & residues, Fourier/Laplace transforms, differential equations, special functions & Dirac delta.' },
+        { unit: 'Classical Mechanics & Special Relativity', details: 'Lagrangian & Hamiltonian mechanics, Poisson brackets, central forces, small oscillations, rigid body dynamics, Lorentz transformations & relativistic energy-momentum.' },
+        { unit: 'Quantum Mechanics', details: 'Operators & commutators, Schrödinger equation, harmonic oscillator, angular momentum, perturbation theory, spin & Pauli matrices, scattering.' },
+        { unit: 'Thermodynamics & Statistical Mechanics', details: 'Laws of thermodynamics, free energies, Maxwell relations, ensembles, partition functions, Maxwell–Boltzmann, Bose–Einstein & Fermi–Dirac statistics.' },
+        { unit: 'Electromagnetic Theory & Optics', details: 'Electrostatics, magnetostatics, Maxwell equations, Poynting vector, skin depth, EM waves, interference, diffraction, lasers & radiation pressure.' },
+        { unit: 'Atomic, Molecular & Nuclear Physics', details: 'Hydrogen spectrum, fine & hyperfine structure, nuclear models, radioactivity, beta decay, selection rules, nuclear forces & doubly magic nuclei.' },
+        { unit: 'Solid State Physics', details: 'Crystal structures, Bravais lattices, Miller indices, Bragg diffraction, Debye model, free electron gas, semiconductors & superconductivity.' },
+        { unit: 'Electronics & Digital Electronics', details: 'Diodes, Zener regulators, rectifiers, BJT/FET amplifiers, operational amplifiers, modulation, number systems, Boolean algebra, logic gates & ADC.' }
+      ]
     }
   ];
 
@@ -678,10 +739,17 @@
               merged.highlights = clone(def.highlights);
             }
           }
-          if (def.slug === 'iit-jam-physics-2027') {
+          if (def.slug === 'iit-jam-physics-2027' || def.slug === 'barc-physics-2027') {
+            merged.title = def.title;
+            merged.subtitle = def.subtitle;
+            merged.isLiveBadge = def.isLiveBadge;
             merged.description = def.description;
             merged.coverage = def.coverage;
             merged.highlights = clone(def.highlights);
+            merged.defaultDurationMin = def.defaultDurationMin;
+            merged.defaultMaxMarks = def.defaultMaxMarks;
+            merged.defaultPositiveMarks = def.defaultPositiveMarks;
+            merged.defaultNegativeMarks = def.defaultNegativeMarks;
           }
         }
         map[p.slug] = merged;
@@ -739,15 +807,15 @@
             id: `${pkg.slug}__test-${numStr}`,
             packageSlug: pkg.slug,
             slotNumber: i,
-            title: `Test ${numStr}`,
-            testCategory: 'topic',
+            title: pkg.slug === 'barc-physics-2027' ? `BARC Physics 2027 – Test Series ${numStr}` : `Test ${numStr}`,
+            testCategory: pkg.slug === 'barc-physics-2027' ? 'full' : 'topic',
             sections: clone(pkg.defaultSections || [{ name: 'Physics', positiveMarks: 4, negativeMarks: 1 }]),
             durationMinutes: pkg.defaultDurationMin || 90,
-            maxMarks: 0,
+            maxMarks: pkg.slug === 'barc-physics-2027' ? 300 : 0,
             positiveMarks: pkg.defaultPositiveMarks !== undefined ? pkg.defaultPositiveMarks : 4,
             negativeMarks: pkg.defaultNegativeMarks !== undefined ? pkg.defaultNegativeMarks : 1,
             difficulty: pkg.difficulty || 'Examination-oriented',
-            attemptLimit: 3,
+            attemptLimit: pkg.slug === 'barc-physics-2027' ? 'Unlimited' : 3,
             status: 'coming_soon',
             scheduledAt: '',
             instructions: '',
@@ -799,7 +867,7 @@
     writeJson(ADMIN_EDITED_SLOTS_KEY, Array.from(set));
   }
 
-  // Lightweight metadata ONLY for server-protected paid Test Series (zero questions/keys exposed publicly)
+  // Lightweight metadata ONLY for server-backed lazy Test Series (zero questions/keys exposed publicly)
   const PROTECTED_SLOT_METADATA = (() => {
     const out = {};
     for (let i = 1; i <= 10; i++) {
@@ -814,6 +882,23 @@
         maxMarks: 100,
         positiveMarks: 1,
         negativeMarks: 0.3333,
+        testCategory: 'full',
+        protected: true
+      };
+    }
+    // BARC Physics 2027 – Test Series 01–03 published & server-backed; 04–10 remain coming_soon until uploaded
+    for (let i = 1; i <= 3; i++) {
+      const pad = String(i).padStart(2, '0');
+      const id = `barc-physics-2027__test-${pad}`;
+      out[id] = {
+        pkgSlug: 'barc-physics-2027',
+        title: `BARC Physics 2027 – Test Series ${pad}`,
+        status: 'published',
+        questionCount: 100,
+        durationMinutes: 120,
+        maxMarks: 300,
+        positiveMarks: 3,
+        negativeMarks: 1,
         testCategory: 'full',
         protected: true
       };
@@ -993,7 +1078,7 @@
 
     // Reclaim redundant built-in question/key blobs from localStorage (never touches purchases,
     // attempts, history, live exam progress, or admin-edited/custom slots).
-    const SEED_VERSION = '2026-12-19-v12';
+    const SEED_VERSION = '2027-01-02-v13';
     if (memorySeed.built && localStorage.getItem('pa_ts_seed_version') !== SEED_VERSION) {
       const rawQ = readJson(STORAGE_KEYS.questions, {});
       const rawK = readJson(STORAGE_KEYS.keys, {});

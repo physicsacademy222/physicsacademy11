@@ -179,6 +179,7 @@
           <button type="button" class="ts-filter-chip" data-quick="TIFR" onclick="setQuickExamChip(this, 'TIFR')">TIFR</button>
           <button type="button" class="ts-filter-chip" data-quick="GATE" onclick="setQuickExamChip(this, 'GATE')">GATE</button>
           <button type="button" class="ts-filter-chip" data-quick="IIT JAM" onclick="setQuickExamChip(this, 'IIT JAM')">IIT JAM</button>
+          <button type="button" class="ts-filter-chip" data-quick="BARC" onclick="setQuickExamChip(this, 'BARC')">BARC</button>
           <button type="button" class="ts-filter-chip" data-quick="subj:Physics" onclick="setQuickSubjectChip(this, 'Physics')">Physics</button>
           <button type="button" class="ts-filter-chip" data-quick="subj:General Aptitude" onclick="setQuickSubjectChip(this, 'General Aptitude')">General Aptitude</button>
         </div>
@@ -190,6 +191,7 @@
             <option value="TIFR">TIFR</option>
             <option value="GATE">GATE</option>
             <option value="IIT JAM">IIT JAM</option>
+            <option value="BARC">BARC</option>
           </select>
 
           <select class="filter-select" id="tsSubjectFilter" aria-label="Filter by subject" onchange="applyTestSeriesFilters()">
@@ -363,7 +365,7 @@
   <script src="js/gate-ga-ts-2027.js?v=1"></script>
   <script src="js/csir-ga-ts-2027.js?v=2"></script>
   <script src="js/csir-physics-ts-2027.js?v=5"></script>
-  <script src="js/test-series-manager.js?v=11"></script>
+  <script src="js/test-series-manager.js?v=12"></script>
   <script src="js/test-series-ui.js?v=8"></script>
   <script src="js/app.js"></script>
   <script>
@@ -436,28 +438,36 @@
       const renderCard = (pkg) => {
         const stats = mgr.getPackageDynamicStats(pkg.slug);
         const isFreePkg = Boolean(pkg.isFreeSeries || Number(pkg.priceInr) === 0);
+        const isBarc = pkg.slug === 'barc-physics-2027';
         const enrolled = isFreePkg ? true : stats.enrolled;
-        const primaryBtnLabel = isFreePkg
-          ? 'Access Free Test Series'
-          : (enrolled
-            ? (stats.completedCount > 0 ? 'Continue Test Series' : 'Access Test Series')
-            : (isChecking ? 'Checking Access...' : `Enroll Now &ndash; &#8377;${pkg.priceInr}`));
+        const primaryBtnLabel = isBarc
+          ? 'View Test Series'
+          : (isFreePkg
+            ? 'Access Free Test Series'
+            : (enrolled
+              ? (stats.completedCount > 0 ? 'Continue Test Series' : 'Access Test Series')
+              : (isChecking ? 'Checking Access...' : `Enroll Now &ndash; &#8377;${pkg.priceInr}`)));
 
         const topicChips = (pkg.topics || []).slice(0, 6).map((t) => `<span class="ts-topic-chip">${mgr.escapeHtml(t)}</span>`).join('');
         const extraTopics = (pkg.topics || []).length > 6 ? `<span class="ts-topic-chip">+${pkg.topics.length - 6} more</span>` : '';
         const highlightsHtml = (pkg.highlights || []).slice(0, 6).map((h) => `
           <li><span class="ts-hl-check" style="color:${pkg.accentColor};">&#10003;</span><span>${mgr.escapeHtml(h)}</span></li>
         `).join('');
-        const freeBadgeHtml = isFreePkg
+        const liveCardBadgeHtml = pkg.isLiveBadge
+          ? `<span class="live-pill" style="position:static; transform:none; margin:0; display:inline-flex;"><span class="live-dot"></span>LIVE</span>`
+          : '';
+        const freeBadgeHtml = pkg.isFreeSeries
           ? `<span class="ts-free-badge" style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:#10B981;color:#FFFFFF;font-size:0.72rem;font-weight:800;letter-spacing:0.05em;box-shadow:0 0 10px rgba(16,185,129,0.55);">&#127873; FREE</span>`
           : '';
-        const statusBadges = isFreePkg
-          ? '<span class="pa-badge-purchased">FREE</span>'
-          : (enrolled
-            ? '<span class="pa-purchased-badges"><span class="pa-badge-purchased">&#128275; Unlocked</span><span class="pa-badge-lifetime">Lifetime Access</span></span>'
-            : (isChecking
-              ? '<span class="pa-badge-checking">Checking Access...</span>'
-              : '<span class="pa-badge-locked">&#128274; Locked</span>'));
+        const statusBadges = isBarc
+          ? '<span class="pa-badge-purchased">Open Access</span>'
+          : (isFreePkg
+            ? '<span class="pa-badge-purchased">FREE</span>'
+            : (enrolled
+              ? '<span class="pa-purchased-badges"><span class="pa-badge-purchased">&#128275; Unlocked</span><span class="pa-badge-lifetime">Lifetime Access</span></span>'
+              : (isChecking
+                ? '<span class="pa-badge-checking">Checking Access...</span>'
+                : '<span class="pa-badge-locked">&#128274; Locked</span>')));
 
         return `
           <article class="ts-pkg-card">
@@ -466,21 +476,29 @@
               <div class="ts-pkg-top-row">
                 <div class="ts-pkg-icon-box">${mgr.getPackageIconSvg(pkg)}</div>
                 <div class="ts-pkg-badges">
+                  ${liveCardBadgeHtml}
                   ${freeBadgeHtml}
                   <span class="ts-brand-pill">Physics Academy</span>
                   <span class="ts-cbt-pill">${mgr.escapeHtml(pkg.mode)}</span>
                 </div>
               </div>
               <h2 class="ts-pkg-title">${mgr.escapeHtml(pkg.title)}</h2>
-              <div class="ts-pkg-exam-line">${mgr.escapeHtml(pkg.examination)} &middot; ${mgr.escapeHtml(pkg.subject)}</div>
+              <div class="ts-pkg-exam-line">${pkg.subtitle ? mgr.escapeHtml(pkg.subtitle) : `${mgr.escapeHtml(pkg.examination)} &middot; ${mgr.escapeHtml(pkg.subject)}`}</div>
             </div>
 
             <div class="ts-pkg-body">
               <div class="ts-pkg-specs">
+                ${isBarc ? `
+                <div class="ts-spec-cell"><span>Total Test Series</span><strong>${pkg.totalTests} (${stats.availableCount} Live)</strong></div>
+                <div class="ts-spec-cell"><span>Questions / Marks</span><strong>100 Qs &middot; 300 Marks</strong></div>
+                <div class="ts-spec-cell"><span>Duration</span><strong>120 Minutes</strong></div>
+                <div class="ts-spec-cell"><span>Level</span><strong>M.Sc. Physics</strong></div>
+                ` : `
                 <div class="ts-spec-cell"><span>Session / Year</span><strong>${mgr.escapeHtml(pkg.session)}</strong></div>
                 <div class="ts-spec-cell"><span>Total Tests</span><strong>${pkg.totalTests} Tests (${stats.availableCount} Live)</strong></div>
                 <div class="ts-spec-cell"><span>Pattern / Types</span><strong>${mgr.escapeHtml(pkg.questionTypes || pkg.testPattern)}</strong></div>
                 <div class="ts-spec-cell"><span>Difficulty</span><strong>${mgr.escapeHtml(pkg.difficulty)}</strong></div>
+                `}
               </div>
 
               <div class="ts-pkg-coverage">
@@ -494,9 +512,11 @@
               <div class="ts-pkg-footer">
                 <div class="ts-price-row">
                   <div>
-                    ${isFreePkg
-                      ? `<span class="ts-price-tag" style="color:#059669;">FREE</span><span class="ts-price-note"> Open ${pkg.totalTests}-Test Series</span>`
-                      : `<span class="ts-price-tag">&#8377;${pkg.priceInr}</span><span class="ts-price-note"> Complete ${pkg.totalTests}-Test Package</span>`
+                    ${isBarc
+                      ? `<span class="ts-price-tag" style="color:#DC2626;">+3 / &minus;1</span><span class="ts-price-note"> Open ${pkg.totalTests}-Test Series</span>`
+                      : (isFreePkg
+                        ? `<span class="ts-price-tag" style="color:#059669;">FREE</span><span class="ts-price-note"> Open ${pkg.totalTests}-Test Series</span>`
+                        : `<span class="ts-price-tag">&#8377;${pkg.priceInr}</span><span class="ts-price-note"> Complete ${pkg.totalTests}-Test Package</span>`)
                     }
                   </div>
                   ${statusBadges}
@@ -540,7 +560,7 @@
       const ovGrid = document.getElementById('tsOverviewGrid');
       if (ovGrid) {
         ovGrid.innerHTML = `
-          <div class="ts-overview-tile"><div class="ts-ov-num">${ov.totalPackages}</div><div class="ts-ov-lbl">Examination Test Series</div><div class="ts-ov-sub">CSIR NET, TIFR, GATE &amp; IIT JAM</div></div>
+          <div class="ts-overview-tile"><div class="ts-ov-num">${ov.totalPackages}</div><div class="ts-ov-lbl">Examination Test Series</div><div class="ts-ov-sub">CSIR NET, TIFR, GATE, IIT JAM &amp; BARC</div></div>
           <div class="ts-overview-tile"><div class="ts-ov-num">${ov.totalTests}</div><div class="ts-ov-lbl">Structured Online Tests</div><div class="ts-ov-sub">${ov.publishedTests} Published &middot; ${ov.upcomingTests} Scheduled/Upcoming</div></div>
           <div class="ts-overview-tile"><div class="ts-ov-num">&#8377;69</div><div class="ts-ov-lbl">Per Paid Test Series</div><div class="ts-ov-sub">Lifetime access &middot; 3 Free Series</div></div>
           <div class="ts-overview-tile"><div class="ts-ov-num">LaTeX</div><div class="ts-ov-lbl">Detailed Mathematical Solutions</div><div class="ts-ov-sub">Stepwise calculations &amp; concepts</div></div>

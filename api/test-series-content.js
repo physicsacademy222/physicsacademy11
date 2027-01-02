@@ -1,12 +1,14 @@
 /**
- * Physics Academy — Protected Test Series Content Endpoint (/api/test-series-content)
+ * Physics Academy — Test Series Content Endpoint (/api/test-series-content)
  *
- * Serves stripped question payloads (ZERO answer keys, ZERO solutions) for paid
- * IIT JAM Physics 2027 Test Series slots ONLY after verifying the HMAC-SHA256 signed
- * `pa_purchases` HttpOnly cookie (or Bearer access token).
+ * Reused unified endpoint (zero extra Vercel Serverless Functions):
+ *   1. Paid `iit-jam-physics-2027` slots (01–10): strictly gated behind HMAC-SHA256
+ *      signed `pa_purchases` HttpOnly cookie (403 Forbidden if unpaid).
+ *   2. Open-access `barc-physics-2027` slots (01–03 uploaded; 04–10 pending):
+ *      lazy-loaded per slot from `api/_data/barc-physics-ts-2027/test-XX.js`
+ *      so all 1,000 questions are NEVER bundled into the frontend.
  *
- * Unauthorized requests receive 403 Forbidden so paid datasets cannot be scraped
- * or bypassed via direct URLs / modified localStorage.
+ * SECURITY: Answer keys and solutions are ALWAYS stripped before returning.
  */
 'use strict';
 
@@ -14,6 +16,7 @@ const {
   readPurchasesFromRequest,
   setCorsHeaders
 } = require('./_lib/purchase-auth');
+const { hasBarcSlot, getBarcSlot } = require('./_data/barc-physics-ts-2027/index.js');
 
 const PROTECTED_PACKAGE_SLUG = 'iit-jam-physics-2027';
 const PROTECTED_PACKAGE_TYPE = 'test-series';
@@ -73,18 +76,41 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  if (!hasValidPackageAccess(req)) {
-    return res.status(403).json({
-      error: 'Purchase required to access IIT JAM Physics 2027 Test Series.',
-      locked: true,
-      packageSlug: PROTECTED_PACKAGE_SLUG
-    });
-  }
-
   try {
     const slotId = String((req.query && req.query.slotId) || '').trim();
     if (!slotId) {
       return res.status(400).json({ error: 'slotId query parameter is required.' });
+    }
+
+    // ── Branch A: BARC Physics 2027 (OCES/DGFS) — open access, lazy per-test file ──
+    if (slotId.startsWith('barc-physics-2027__')) {
+      if (!hasBarcSlot(slotId)) {
+        return res.status(404).json({
+          error: 'This BARC Physics 2027 test series is coming soon — questions are not yet uploaded.',
+          comingSoon: true,
+          packageSlug: 'barc-physics-2027'
+        });
+      }
+      const entry = getBarcSlot(slotId);
+      const questions = entry.questions.map((q, idx) => stripQuestionForExam(q, idx));
+      return res.status(200).json({
+        ok: true,
+        slotId,
+        packageSlug: 'barc-physics-2027',
+        title: entry.title || slotId,
+        durationMinutes: Number(entry.durationMinutes || 120),
+        totalMarks: Number(entry.totalMarks || 300),
+        questions
+      });
+    }
+
+    // ── Branch B: Paid IIT JAM Physics 2027 — strictly purchase-gated ──
+    if (!hasValidPackageAccess(req)) {
+      return res.status(403).json({
+        error: 'Purchase required to access IIT JAM Physics 2027 Test Series.',
+        locked: true,
+        packageSlug: PROTECTED_PACKAGE_SLUG
+      });
     }
 
     const data = loadDataset();

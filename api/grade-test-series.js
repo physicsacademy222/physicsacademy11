@@ -17,6 +17,7 @@ const {
   parseJsonBody
 } = require('./_lib/purchase-auth');
 
+const { hasBarcSlot, getBarcSlot } = require('./_data/barc-physics-ts-2027/index.js');
 const PROTECTED_PACKAGE_SLUG = 'iit-jam-physics-2027';
 const PROTECTED_PACKAGE_TYPE = 'test-series';
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -333,17 +334,29 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  if (!hasValidPackageAccess(req)) {
-    return res.status(403).json({
-      error: 'Purchase required to submit and grade IIT JAM Physics 2027 Test Series.',
-      locked: true,
-      packageSlug: PROTECTED_PACKAGE_SLUG
-    });
-  }
-
   try {
     const body = parseJsonBody(req);
     const slotId = String(body.slotId || '').trim();
+
+    // ── Branch A: BARC Physics 2027 (OCES/DGFS) — server-side grading (+3 / -1 / 0, 300 max) ──
+    if (slotId.startsWith('barc-physics-2027__')) {
+      if (!hasBarcSlot(slotId)) {
+        return res.status(404).json({ error: 'BARC Physics 2027 test series slot not yet uploaded.' });
+      }
+      const barcEntry = getBarcSlot(slotId);
+      const evaluation = evaluateProtectedTest(barcEntry, body);
+      return res.status(200).json(evaluation);
+    }
+
+    // ── Branch B: Paid IIT JAM Physics 2027 — strictly purchase-gated ──
+    if (!hasValidPackageAccess(req)) {
+      return res.status(403).json({
+        error: 'Purchase required to submit and grade IIT JAM Physics 2027 Test Series.',
+        locked: true,
+        packageSlug: PROTECTED_PACKAGE_SLUG
+      });
+    }
+
     const data = loadDataset();
     const entry = data && Object.prototype.hasOwnProperty.call(data, slotId) ? data[slotId] : null;
     if (!entry) {

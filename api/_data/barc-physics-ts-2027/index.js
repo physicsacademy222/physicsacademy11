@@ -1,0 +1,41 @@
+/**
+ * Physics Academy — BARC Physics 2027 (OCES/DGFS) Lazy Test Series Registry
+ *
+ * Each test series (01–10) lives in its own separate server-only file so:
+ *   1. Answer keys are NEVER shipped to the frontend before submission.
+ *   2. Only the requested test series file is loaded into memory (lazy require).
+ *   3. Future test series 04–10 can be added cleanly without bloating bundles
+ *      or creating new Vercel Serverless Functions.
+ */
+'use strict';
+
+const LOADERS = {
+  'barc-physics-2027__test-01': () => require('./test-01.js'),
+  'barc-physics-2027__test-02': () => require('./test-02.js'),
+  'barc-physics-2027__test-03': () => require('./test-03.js')
+  // Add test-04.js .. test-10.js here once uploaded & validated.
+};
+
+const cache = {};
+
+function hasBarcSlot(slotId) {
+  return Boolean(slotId && Object.prototype.hasOwnProperty.call(LOADERS, slotId));
+}
+
+function getBarcSlot(slotId) {
+  if (!hasBarcSlot(slotId)) return null;
+  if (!cache[slotId]) {
+    cache[slotId] = LOADERS[slotId]();
+  }
+  return cache[slotId];
+}
+
+function listAvailableBarcSlots() {
+  return Object.keys(LOADERS);
+}
+
+module.exports = {
+  hasBarcSlot,
+  getBarcSlot,
+  listAvailableBarcSlots
+};
