@@ -554,6 +554,7 @@
       <div class="ts-analytics-wrap">
         <div class="ts-kpi-grid-ext">
           <div class="ts-kpi-box"><span>Total Score</span><strong>${attempt.score} / ${attempt.maxMarks}</strong></div>
+          <div class="ts-kpi-box"><span>Marks Percentage</span><strong style="color:#1D4ED8;">${Number(attempt.maxMarks > 0 ? (attempt.score / attempt.maxMarks) * 100 : 0).toFixed(2)}%</strong></div>
           <div class="ts-kpi-box"><span>Positive Marks</span><strong style="color:#059669;">+${attempt.positiveMarks}</strong></div>
           <div class="ts-kpi-box"><span>Negative Marks</span><strong style="color:#DC2626;">&minus;${attempt.negativeMarks}</strong></div>
           <div class="ts-kpi-box"><span>Accuracy</span><strong>${attempt.accuracy}%</strong></div>

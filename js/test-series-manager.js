@@ -697,15 +697,15 @@
         id: `${pkg.slug}__test-${numStr}`,
         packageSlug: pkg.slug,
         slotNumber: i,
-        title: `Test ${numStr}`,
-        testCategory: 'topic',
+        title: pkg.slug === 'barc-physics-2027' ? `BARC Physics 2027 – Test Series ${numStr}` : `Test ${numStr}`,
+        testCategory: pkg.slug === 'barc-physics-2027' ? 'full' : 'topic',
         sections: clone(pkg.defaultSections || [{ name: 'Physics', positiveMarks: 4, negativeMarks: 1 }]),
         durationMinutes: pkg.defaultDurationMin || 90,
-        maxMarks: 0,
+        maxMarks: pkg.slug === 'barc-physics-2027' ? 300 : 0,
         positiveMarks: pkg.defaultPositiveMarks !== undefined ? pkg.defaultPositiveMarks : 4,
         negativeMarks: pkg.defaultNegativeMarks !== undefined ? pkg.defaultNegativeMarks : 1,
         difficulty: pkg.difficulty || 'Examination-oriented',
-        attemptLimit: 3,
+        attemptLimit: pkg.slug === 'barc-physics-2027' ? 'Unlimited' : 3,
         status: 'coming_soon', // 'coming_soon' | 'scheduled' | 'draft' | 'published'
         scheduledAt: '',
         instructions: '',
@@ -1078,7 +1078,7 @@
 
     // Reclaim redundant built-in question/key blobs from localStorage (never touches purchases,
     // attempts, history, live exam progress, or admin-edited/custom slots).
-    const SEED_VERSION = '2027-01-02-v13';
+    const SEED_VERSION = '2027-01-02-v14';
     if (memorySeed.built && localStorage.getItem('pa_ts_seed_version') !== SEED_VERSION) {
       const rawQ = readJson(STORAGE_KEYS.questions, {});
       const rawK = readJson(STORAGE_KEYS.keys, {});
