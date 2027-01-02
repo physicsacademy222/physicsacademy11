@@ -4,7 +4,7 @@
  * Each test series (01–10) lives in its own separate server-only file so:
  *   1. Answer keys & solutions are NEVER shipped to the frontend before submission.
  *   2. Only the requested test series file is loaded into memory (lazy require).
- *   3. Test Series 06–10 remain empty & coming_soon until manually uploaded.
+ *   3. Test Series 08–10 remain empty & coming_soon until manually uploaded.
  */
 'use strict';
 
@@ -13,8 +13,10 @@ const LOADERS = {
   'gate-physics-2027__test-02': () => require('./test-02.js'),
   'gate-physics-2027__test-03': () => require('./test-03.js'),
   'gate-physics-2027__test-04': () => require('./test-04.js'),
-  'gate-physics-2027__test-05': () => require('./test-05.js')
-  // Add test-06.js .. test-10.js here once manually pasted & validated.
+  'gate-physics-2027__test-05': () => require('./test-05.js'),
+  'gate-physics-2027__test-06': () => require('./test-06.js'),
+  'gate-physics-2027__test-07': () => require('./test-07.js')
+  // Add test-08.js .. test-10.js here once manually pasted & validated.
 };
 
 const cache = {};
