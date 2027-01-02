@@ -53,7 +53,7 @@ ALTER TABLE public.barc_ts_2027_answer_keys ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "Public read BARC test metadata"
   ON public.barc_ts_2027_tests FOR SELECT USING (true);
 
--- Seed 10 test slots (01–07 live, 08–10 coming soon until manually uploaded)
+-- Seed 10 test slots (all 10 test series 01–10 published)
 INSERT INTO public.barc_ts_2027_tests (slot_id, test_number, title, status) VALUES
   ('barc-physics-2027__test-01', 1,  'BARC Physics 2027 – Test Series 01', 'published'),
   ('barc-physics-2027__test-02', 2,  'BARC Physics 2027 – Test Series 02', 'published'),
@@ -62,7 +62,7 @@ INSERT INTO public.barc_ts_2027_tests (slot_id, test_number, title, status) VALU
   ('barc-physics-2027__test-05', 5,  'BARC Physics 2027 – Test Series 05', 'published'),
   ('barc-physics-2027__test-06', 6,  'BARC Physics 2027 – Test Series 06', 'published'),
   ('barc-physics-2027__test-07', 7,  'BARC Physics 2027 – Test Series 07', 'published'),
-  ('barc-physics-2027__test-08', 8,  'BARC Physics 2027 – Test Series 08', 'coming_soon'),
-  ('barc-physics-2027__test-09', 9,  'BARC Physics 2027 – Test Series 09', 'coming_soon'),
-  ('barc-physics-2027__test-10', 10, 'BARC Physics 2027 – Test Series 10', 'coming_soon')
+  ('barc-physics-2027__test-08', 8,  'BARC Physics 2027 – Test Series 08', 'published'),
+  ('barc-physics-2027__test-09', 9,  'BARC Physics 2027 – Test Series 09', 'published'),
+  ('barc-physics-2027__test-10', 10, 'BARC Physics 2027 – Test Series 10', 'published')
 ON CONFLICT (slot_id) DO NOTHING;

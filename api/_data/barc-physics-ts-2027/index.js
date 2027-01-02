@@ -16,8 +16,10 @@ const LOADERS = {
   'barc-physics-2027__test-04': () => require('./test-04.js'),
   'barc-physics-2027__test-05': () => require('./test-05.js'),
   'barc-physics-2027__test-06': () => require('./test-06.js'),
-  'barc-physics-2027__test-07': () => require('./test-07.js')
-  // Add test-08.js .. test-10.js here once uploaded & validated.
+  'barc-physics-2027__test-07': () => require('./test-07.js'),
+  'barc-physics-2027__test-08': () => require('./test-08.js'),
+  'barc-physics-2027__test-09': () => require('./test-09.js'),
+  'barc-physics-2027__test-10': () => require('./test-10.js')
 };
 
 const cache = {};

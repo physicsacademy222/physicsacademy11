@@ -4,7 +4,7 @@
  * Reused unified endpoint (zero extra Vercel Serverless Functions):
  *   1. Paid `iit-jam-physics-2027` slots (01–10): strictly gated behind HMAC-SHA256
  *      signed `pa_purchases` HttpOnly cookie (403 Forbidden if unpaid).
- *   2. Open-access `barc-physics-2027` slots (01–07 uploaded; 08–10 pending):
+ *   2. Open-access `barc-physics-2027` slots (all 10 test series 01–10 uploaded):
  *      lazy-loaded per slot from `api/_data/barc-physics-ts-2027/test-XX.js`
  *      so all 1,000 questions are NEVER bundled into the frontend.
  *

@@ -886,8 +886,8 @@
         protected: true
       };
     }
-    // BARC Physics 2027 – Test Series 01–07 published & server-backed; 08–10 remain coming_soon until uploaded
-    for (let i = 1; i <= 7; i++) {
+    // BARC Physics 2027 – all 10 Test Series (01–10) published & server-backed
+    for (let i = 1; i <= 10; i++) {
       const pad = String(i).padStart(2, '0');
       const id = `barc-physics-2027__test-${pad}`;
       out[id] = {
@@ -1078,7 +1078,7 @@
 
     // Reclaim redundant built-in question/key blobs from localStorage (never touches purchases,
     // attempts, history, live exam progress, or admin-edited/custom slots).
-    const SEED_VERSION = '2027-01-02-v15';
+    const SEED_VERSION = '2027-01-02-v16';
     if (memorySeed.built && localStorage.getItem('pa_ts_seed_version') !== SEED_VERSION) {
       const rawQ = readJson(STORAGE_KEYS.questions, {});
       const rawK = readJson(STORAGE_KEYS.keys, {});
