@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Physics Academy Online Test Series 2026–2027 &ndash; CSIR NET, TIFR, GATE &amp; IIT JAM</title>
-  <meta name="description" content="Physics Academy Online Test Series 2026–2027 for CSIR NET Physics, CSIR NET General Aptitude, TIFR Physics 2027, GATE General Aptitude 2027, and IIT JAM Physics 2027 — 3 free series plus 5 complete paid packages at ₹69 each with lifetime access." />
+  <meta name="description" content="Physics Academy Online Test Series 2026–2027 for CSIR NET Physics, CSIR NET General Aptitude, TIFR Physics 2027, GATE General Aptitude 2027, IIT JAM Physics 2027, BARC Physics 2027, and GATE Physics 2027 — complete paid packages at ₹69 each with lifetime access plus live open-access series." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -218,21 +218,7 @@
         </div>
       </div>
 
-      <!-- FREE TEST SERIES 2027 -->
-      <div id="tsFreeSection" style="margin-bottom:44px;">
-        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:22px;">
-          <div style="display:inline-flex; align-items:center; gap:8px; align-self:flex-start; padding:5px 14px; border-radius:999px; background:#ECFDF5; border:1px solid #A7F3D0; color:#047857; font-size:0.78rem; font-weight:800; letter-spacing:0.06em; text-transform:uppercase;">
-            <span>&#127873;</span> FREE TEST SERIES 2027
-          </div>
-          <h2 style="margin:0; font-size:clamp(1.45rem, 2.6vw, 2rem); font-weight:800; color:#0F172A; letter-spacing:-0.02em;">FREE TEST SERIES 2027</h2>
-          <p style="margin:0; color:#475569; font-size:0.98rem; line-height:1.6; max-width:780px;">
-            Prepare for national-level competitive physics examinations with completely free online test series, real examination simulations, performance analysis and detailed answer reviews.
-          </p>
-        </div>
-        <div class="ts-packages-grid" id="tsFreePackagesGrid"></div>
-      </div>
-
-      <!-- 5 Packages Grid (3 cols desktop / 2 tablet / 1 mobile) -->
+      <!-- Test Series Packages Grid (3 cols desktop / 2 tablet / 1 mobile) -->
       <div class="ts-packages-grid" id="tsPackagesGrid"></div>
     </div>
   </section>
@@ -365,7 +351,7 @@
   <script src="js/gate-ga-ts-2027.js?v=1"></script>
   <script src="js/csir-ga-ts-2027.js?v=2"></script>
   <script src="js/csir-physics-ts-2027.js?v=5"></script>
-  <script src="js/test-series-manager.js?v=20"></script>
+  <script src="js/test-series-manager.js?v=21"></script>
   <script src="js/test-series-ui.js?v=10"></script>
   <script src="js/app.js"></script>
   <script>
@@ -420,12 +406,9 @@
 
     function renderPackagesGrid(packages) {
       const mgr = window.TestSeriesManager;
-      const freeGrid = document.getElementById('tsFreePackagesGrid');
-      const freeSection = document.getElementById('tsFreeSection');
       const grid = document.getElementById('tsPackagesGrid');
       if (!grid) return;
 
-      const freePkgs = packages.filter((p) => p.isFreeSeries);
       const regularPkgs = packages.filter((p) => !p.isFreeSeries);
 
       const syncState = window.PurchaseStore ? window.PurchaseStore.getSyncState() : 'ready';
@@ -458,9 +441,6 @@
         const liveCardBadgeHtml = pkg.isLiveBadge
           ? `<span class="live-pill" style="position:static; transform:none; margin:0; display:inline-flex;"><span class="live-dot"></span>LIVE</span>`
           : '';
-        const freeBadgeHtml = pkg.isFreeSeries
-          ? `<span class="ts-free-badge" style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:#10B981;color:#FFFFFF;font-size:0.72rem;font-weight:800;letter-spacing:0.05em;box-shadow:0 0 10px rgba(16,185,129,0.55);">&#127873; FREE</span>`
-          : '';
         const statusBadges = isOpenSeries
           ? '<span class="pa-badge-purchased">Open Access</span>'
           : (isFreePkg
@@ -479,7 +459,6 @@
                 <div class="ts-pkg-icon-box">${mgr.getPackageIconSvg(pkg)}</div>
                 <div class="ts-pkg-badges">
                   ${liveCardBadgeHtml}
-                  ${freeBadgeHtml}
                   <span class="ts-brand-pill">Physics Academy</span>
                   <span class="ts-cbt-pill">${mgr.escapeHtml(pkg.mode)}</span>
                 </div>
@@ -546,11 +525,7 @@
           </article>`;
       };
 
-      if (freeSection && freeGrid) {
-        freeSection.style.display = freePkgs.length ? 'block' : 'none';
-        freeGrid.innerHTML = freePkgs.map(renderCard).join('');
-      }
-      if (!regularPkgs.length && !freePkgs.length) {
+      if (!regularPkgs.length) {
         grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:48px 20px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:16px; color:#475569;">
           No test series packages matched your selected filters. Try resetting filters or searching another examination.
         </div>`;
@@ -571,7 +546,7 @@
         ovGrid.innerHTML = `
           <div class="ts-overview-tile"><div class="ts-ov-num">${ov.totalPackages}</div><div class="ts-ov-lbl">Examination Test Series</div><div class="ts-ov-sub">CSIR NET, TIFR, GATE, IIT JAM &amp; BARC</div></div>
           <div class="ts-overview-tile"><div class="ts-ov-num">${ov.totalTests}</div><div class="ts-ov-lbl">Structured Online Tests</div><div class="ts-ov-sub">${ov.publishedTests} Published &middot; ${ov.upcomingTests} Scheduled/Upcoming</div></div>
-          <div class="ts-overview-tile"><div class="ts-ov-num">&#8377;69</div><div class="ts-ov-lbl">Per Paid Test Series</div><div class="ts-ov-sub">Lifetime access &middot; 3 Free Series</div></div>
+          <div class="ts-overview-tile"><div class="ts-ov-num">&#8377;69</div><div class="ts-ov-lbl">Per Paid Test Series</div><div class="ts-ov-sub">One-time payment &middot; Lifetime access</div></div>
           <div class="ts-overview-tile"><div class="ts-ov-num">LaTeX</div><div class="ts-ov-lbl">Detailed Mathematical Solutions</div><div class="ts-ov-sub">Stepwise calculations &amp; concepts</div></div>
           <div class="ts-overview-tile"><div class="ts-ov-num">CBT</div><div class="ts-ov-lbl">Real CBT Examination Experience</div><div class="ts-ov-sub">MCQ, MSQ &amp; NAT engine</div></div>
         `;
