@@ -53,13 +53,14 @@
     if (!pkg) return;
 
     const isFreePkg = Boolean(pkg.isFreeSeries || Number(pkg.priceInr) === 0);
+    const isFiveRupeeTenTest = Number(pkg.priceInr) === 5 && Number(pkg.totalTests) === 10;
     const enrolled = isFreePkg ? true : mgr.isUserEnrolled(pkg.slug);
     const stats = mgr.getPackageDynamicStats(pkg.slug);
     const primaryCtaLabel = isFreePkg
       ? 'Access Free Test Series'
       : (enrolled
-        ? (stats.completedCount > 0 ? 'Continue Test Series' : 'Access Test Series')
-        : `Enroll Now &ndash; &#8377;${pkg.priceInr}`);
+        ? (isFiveRupeeTenTest ? 'Access All 10 Tests' : (stats.completedCount > 0 ? 'Continue Test Series' : 'Access Test Series'))
+        : (isFiveRupeeTenTest ? `Unlock All 10 Tests &ndash; &#8377;${pkg.priceInr}` : `Enroll Now &ndash; &#8377;${pkg.priceInr}`));
 
     const unitsHtml = (pkg.syllabus || []).map((u, idx) => `
       <div class="ts-syllabus-unit">
@@ -219,13 +220,14 @@
 
     let paymentCompleted = false;
     try {
+      const apiSlug = pkg.razorpayPackageId || pkg.slug;
       if (statusBox) statusBox.innerHTML = '<div class="ts-gateway-ready">Creating verified payment order...</div>';
       const apiBase = cfg.paymentApiBaseUrl || global.location.origin;
       const createRes = await fetch(`${apiBase}${cfg.endpoints.createOrder}`, {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ packageSlug: pkg.slug, productType: 'test-series' })
+        body: JSON.stringify({ packageSlug: apiSlug, productType: 'test-series' })
       });
       const orderData = await createRes.json().catch(() => ({}));
       if (!createRes.ok || !orderData.orderId) {
@@ -269,7 +271,7 @@
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,
-                packageSlug: pkg.slug,
+                packageSlug: pkg.razorpayPackageId || pkg.slug,
                 productType: 'test-series'
               })
             });
@@ -318,7 +320,7 @@
               statusBox.innerHTML = `<div class="ts-gateway-ready" style="padding:14px;">
                 <div style="font-weight:800; color:#065F46; margin-bottom:6px;">Payment Successful!</div>
                 <p style="margin:0 0 8px;">Your <strong>${mgr.escapeHtml(pkg.title)}</strong> package has been unlocked successfully. You now have <strong>lifetime access</strong> to all ${pkg.totalTests} Test Series. No additional payment is required.<br/>Payment ID: <code>${mgr.escapeHtml(response.razorpay_payment_id)}</code> &middot; Access Code: <code>${mgr.escapeHtml(verifyData.accessCode || response.razorpay_payment_id)}</code></p>
-                <a href="${destUrl}" class="btn-primary" style="display:inline-block; padding:7px 14px; font-size:0.85rem; background:linear-gradient(135deg,#059669,#10B981); color:#FFFFFF;">Access Test Series &rarr;</a>
+                <a href="${destUrl}" class="btn-primary" style="display:inline-block; padding:7px 14px; font-size:0.85rem; background:linear-gradient(135deg,#059669,#10B981); color:#FFFFFF;">Access All ${pkg.totalTests} Tests &rarr;</a>
               </div>`;
             }
             if (typeof global.showToast === 'function') {

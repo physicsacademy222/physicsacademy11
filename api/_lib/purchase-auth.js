@@ -167,6 +167,27 @@ const PACKAGE_CATALOG = {
     isFree: false,
     legacyCutoffUnix: LEGACY_PRICE_CUTOFF_TEST_SERIES
   },
+  // ── GATE & BARC Physics 2027 Full-Length Test Series (₹5 = 500 paise, lifetime access) ──
+  'test-series::gate_physics_test_series_2027': {
+    slug: 'gate_physics_test_series_2027',
+    name: 'GATE Physics 2027 Test Series',
+    productType: 'test-series',
+    priceInr: 5,
+    amountPaise: 500,
+    totalTests: 10,
+    isFree: false,
+    legacyCutoffUnix: 0
+  },
+  'test-series::barc_physics_test_series_2027': {
+    slug: 'barc_physics_test_series_2027',
+    name: 'BARC Physics 2027 Test Series',
+    productType: 'test-series',
+    priceInr: 5,
+    amountPaise: 500,
+    totalTests: 10,
+    isFree: false,
+    legacyCutoffUnix: 0
+  },
 
   // ── 8 Paid Online Examinations (productType: 'online-exam', ₹49 = 4900 paise) ──
   'online-exam::csir-net-2027-mock1': {
@@ -285,6 +306,8 @@ const SLUG_ALIASES = {
   'test-series::series_tifr_2027': 'tifr-physics-2027',
   'test-series::series_gate_ga_2027': 'gate-ga-2027',
   'test-series::test-series-iit-jam-physics-2027': 'iit-jam-physics-2027',
+  'test-series::gate-physics-2027': 'gate_physics_test_series_2027',
+  'test-series::barc-physics-2027': 'barc_physics_test_series_2027',
   'quiz-2027::new-year-physics-quiz-2027': 'new-year-physics-quiz-2027',
   'quiz-2027::quiz-2027': 'new-year-physics-quiz-2027',
   'quiz-2027::physics-quiz-2027': 'new-year-physics-quiz-2027',

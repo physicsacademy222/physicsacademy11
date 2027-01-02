@@ -37,6 +37,8 @@
     'test-series::series_tifr_2027': 'tifr-physics-2027',
     'test-series::series_gate_ga_2027': 'gate-ga-2027',
     'test-series::test-series-iit-jam-physics-2027': 'iit-jam-physics-2027',
+    'test-series::gate-physics-2027': 'gate_physics_test_series_2027',
+    'test-series::barc-physics-2027': 'barc_physics_test_series_2027',
     'quiz-2027::quiz-2027': 'new-year-physics-quiz-2027',
     'quiz-2027::physics-quiz-2027': 'new-year-physics-quiz-2027',
     'quiz-2027::nyq27': 'new-year-physics-quiz-2027',

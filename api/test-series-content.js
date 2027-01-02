@@ -4,11 +4,10 @@
  * Reused unified endpoint (zero extra Vercel Serverless Functions):
  *   1. Paid `iit-jam-physics-2027` slots (01–10): strictly gated behind HMAC-SHA256
  *      signed `pa_purchases` HttpOnly cookie (403 Forbidden if unpaid).
- *   2. Open-access `barc-physics-2027` slots (all 10 test series 01–10 uploaded):
- *      lazy-loaded per slot from `api/_data/barc-physics-ts-2027/test-XX.js`
- *      so all 1,000 questions are NEVER bundled into the frontend.
- *   3. Open-access `gate-physics-2027` slots (all 10 test series 01–10 uploaded):
- *      lazy-loaded per slot from `api/_data/gate-physics-ts-2027/test-XX.js`.
+ *   2. Paid `barc_physics_test_series_2027` slots (`barc-physics-2027__01..10`, ₹5):
+ *      strictly gated behind signed `pa_purchases` cookie (403 Forbidden if unpaid).
+ *   3. Paid `gate_physics_test_series_2027` slots (`gate-physics-2027__01..10`, ₹5):
+ *      strictly gated behind signed `pa_purchases` cookie (403 Forbidden if unpaid).
  *
  * SECURITY: Answer keys and solutions are ALWAYS stripped before returning.
  */
@@ -16,12 +15,15 @@
 
 const {
   readPurchasesFromRequest,
+  canonicalSlugFor,
   setCorsHeaders
 } = require('./_lib/purchase-auth');
 const { hasBarcSlot, getBarcSlot } = require('./_data/barc-physics-ts-2027/index.js');
 const { hasGateSlot, getGateSlot } = require('./_data/gate-physics-ts-2027/index.js');
 
 const PROTECTED_PACKAGE_SLUG = 'iit-jam-physics-2027';
+const BARC_PACKAGE_SLUG = 'barc_physics_test_series_2027';
+const GATE_PACKAGE_SLUG = 'gate_physics_test_series_2027';
 const PROTECTED_PACKAGE_TYPE = 'test-series';
 
 let cachedData = null;
@@ -62,11 +64,15 @@ function stripQuestionForExam(q, idx) {
   });
 }
 
-function hasValidPackageAccess(req) {
+function hasValidPackageAccess(req, targetSlug) {
   const state = readPurchasesFromRequest(req);
   if (!state || !state.valid || !Array.isArray(state.purchases)) return false;
+  const canonicalTarget = canonicalSlugFor(targetSlug || PROTECTED_PACKAGE_SLUG, PROTECTED_PACKAGE_TYPE);
   return state.purchases.some(
-    (p) => p && p.package_type === PROTECTED_PACKAGE_TYPE && p.package_id === PROTECTED_PACKAGE_SLUG
+    (p) =>
+      p &&
+      p.package_type === PROTECTED_PACKAGE_TYPE &&
+      canonicalSlugFor(p.package_id, PROTECTED_PACKAGE_TYPE) === canonicalTarget
   );
 }
 
@@ -85,8 +91,16 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ error: 'slotId query parameter is required.' });
     }
 
-    // ── Branch A: BARC Physics 2027 (OCES/DGFS) — open access, lazy per-test file ──
+    // ── Branch A: BARC Physics 2027 (OCES/DGFS) — strictly purchase-gated (₹5, lifetime) ──
     if (slotId.startsWith('barc-physics-2027__')) {
+      if (!hasValidPackageAccess(req, BARC_PACKAGE_SLUG)) {
+        return res.status(403).json({
+          error: 'Purchase required to access BARC Physics 2027 Test Series (₹5 one-time, lifetime access).',
+          locked: true,
+          packageSlug: BARC_PACKAGE_SLUG,
+          priceInr: 5
+        });
+      }
       if (!hasBarcSlot(slotId)) {
         return res.status(404).json({
           error: 'This BARC Physics 2027 test series is coming soon — questions are not yet uploaded.',
@@ -107,8 +121,16 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // ── Branch A2: GATE Physics 2027 (Live Test Series) — open access, lazy per-test file ──
+    // ── Branch A2: GATE Physics 2027 (Live Test Series) — strictly purchase-gated (₹5, lifetime) ──
     if (slotId.startsWith('gate-physics-2027__')) {
+      if (!hasValidPackageAccess(req, GATE_PACKAGE_SLUG)) {
+        return res.status(403).json({
+          error: 'Purchase required to access GATE Physics 2027 Test Series (₹5 one-time, lifetime access).',
+          locked: true,
+          packageSlug: GATE_PACKAGE_SLUG,
+          priceInr: 5
+        });
+      }
       if (!hasGateSlot(slotId)) {
         return res.status(404).json({
           error: 'This GATE Physics 2027 test series is coming soon — questions have not yet been published.',
@@ -130,7 +152,7 @@ module.exports = async function handler(req, res) {
     }
 
     // ── Branch B: Paid IIT JAM Physics 2027 — strictly purchase-gated ──
-    if (!hasValidPackageAccess(req)) {
+    if (!hasValidPackageAccess(req, PROTECTED_PACKAGE_SLUG)) {
       return res.status(403).json({
         error: 'Purchase required to access IIT JAM Physics 2027 Test Series.',
         locked: true,

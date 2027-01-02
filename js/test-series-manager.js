@@ -428,6 +428,7 @@
     },
     {
       slug: 'barc-physics-2027',
+      razorpayPackageId: 'barc_physics_test_series_2027',
       title: 'BARC Physics 2027',
       subtitle: 'OCES/DGFS Online Test Series',
       isLiveBadge: true,
@@ -437,14 +438,14 @@
       subjectFilter: 'Physics',
       session: '2027',
       totalTests: 10,
-      priceInr: 0,
+      priceInr: 5,
       isFreeSeries: false,
       testPattern: '100 Physics MCQs (+3 / −1 / 0)',
       difficulty: 'M.Sc. Physics',
       mode: 'Online CBT',
       questionTypes: '100 MCQs · 300 Marks · 120 Min',
       coverage: 'Physics only — M.Sc. Physics level (no General Aptitude/English/GK)',
-      validity: 'Open access — Start Test enabled once each test is uploaded & validated',
+      validity: 'One-Time Payment · Lifetime Access · 10 Full-Length Tests',
       description: 'Dedicated BARC OCES/DGFS Physics 2027 Online Computer-Based Test Series featuring 10 modular full-length tests of 100 Physics-only MCQs each (300 marks, 120 minutes, +3 correct, −1 incorrect, 0 unattempted), built-in virtual scientific calculator, KaTeX equations, performance analysis, and post-submission answer review. Practice pattern subject to the official BARC 2027 examination notification.',
       themeKey: 'orange-amber',
       gradient: 'linear-gradient(135deg, #DC2626 0%, #EA580C 100%)',
@@ -489,6 +490,7 @@
     },
     {
       slug: 'gate-physics-2027',
+      razorpayPackageId: 'gate_physics_test_series_2027',
       title: 'GATE Physics 2027',
       subtitle: 'Full-Length Live Mock Test Series',
       isLiveBadge: true,
@@ -498,14 +500,14 @@
       subjectFilter: 'Physics',
       session: '2027',
       totalTests: 10,
-      priceInr: 0,
+      priceInr: 5,
       isFreeSeries: false,
       testPattern: '65 Qs · 100 Marks · MCQ, MSQ & NAT',
       difficulty: 'GATE Standard',
       mode: 'Online CBT',
       questionTypes: 'MCQ, MSQ and NAT',
       coverage: 'Part A – General Aptitude (15 Marks) + Part B – Physics (85 Marks)',
-      validity: 'Open access — All 10 full-length live tests available (Tests 1–10 Live)',
+      validity: 'One-Time Payment · Lifetime Access · 10 Full-Length Tests',
       description: 'Dedicated GATE Physics 2027 Full-Length Live Mock Test Series featuring 10 structured CBT examinations strictly matching the GATE PH pattern: 65 text-based & LaTeX questions (10 General Aptitude = 15 marks + 55 Physics = 85 marks = 100 marks), 180-minute persistent deadline timer, virtual scientific calculator, MCQ (−1/3, −2/3), MSQ (exact set match, 0 negative), NAT (range/tolerance, 0 negative), full-precision scoring, and detailed post-submission analysis.',
       themeKey: 'royal-violet',
       gradient: 'linear-gradient(135deg, #1E3A8A 0%, #7C3AED 100%)',
@@ -718,6 +720,7 @@
             }
           }
           if (def.slug === 'iit-jam-physics-2027' || def.slug === 'barc-physics-2027' || def.slug === 'gate-physics-2027') {
+            if (def.razorpayPackageId) merged.razorpayPackageId = def.razorpayPackageId;
             merged.title = def.title;
             merged.subtitle = def.subtitle;
             merged.isLiveBadge = def.isLiveBadge;
@@ -1056,7 +1059,7 @@
 
     // Reclaim redundant built-in question/key blobs from localStorage (never touches purchases,
     // attempts, history, live exam progress, or admin-edited/custom slots).
-    const SEED_VERSION = '2027-01-02-v21';
+    const SEED_VERSION = '2027-01-02-v22';
     if (memorySeed.built && localStorage.getItem('pa_ts_seed_version') !== SEED_VERSION) {
       // Remove retired free test series entries from cached packages/slots only
       const rawPkgs = readJson(STORAGE_KEYS.packages, null);

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Physics Academy Online Test Series 2026–2027 &ndash; CSIR NET, TIFR, GATE &amp; IIT JAM</title>
-  <meta name="description" content="Physics Academy Online Test Series 2026–2027 for CSIR NET Physics, CSIR NET General Aptitude, TIFR Physics 2027, GATE General Aptitude 2027, IIT JAM Physics 2027, BARC Physics 2027, and GATE Physics 2027 — complete paid packages at ₹69 each with lifetime access plus live open-access series." />
+  <meta name="description" content="Physics Academy Online Test Series 2026–2027 for CSIR NET Physics, CSIR NET General Aptitude, TIFR Physics 2027, GATE General Aptitude 2027, IIT JAM Physics 2027 (₹69), plus BARC Physics 2027 and GATE Physics 2027 (₹5 each) with permanent lifetime access." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -346,13 +346,13 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-auth.js"></script>
   <script src="js/platform-config.js?v=3"></script>
-  <script src="js/purchase-store.js?v=3"></script>
+  <script src="js/purchase-store.js?v=4"></script>
   <script src="js/tifr-physics-ts-2027.js?v=4"></script>
   <script src="js/gate-ga-ts-2027.js?v=1"></script>
   <script src="js/csir-ga-ts-2027.js?v=2"></script>
   <script src="js/csir-physics-ts-2027.js?v=5"></script>
-  <script src="js/test-series-manager.js?v=21"></script>
-  <script src="js/test-series-ui.js?v=10"></script>
+  <script src="js/test-series-manager.js?v=22"></script>
+  <script src="js/test-series-ui.js?v=11"></script>
   <script src="js/app.js"></script>
   <script>
     function setQuickExamChip(btn, val) {
@@ -423,15 +423,16 @@
         const isFreePkg = Boolean(pkg.isFreeSeries || Number(pkg.priceInr) === 0);
         const isBarc = pkg.slug === 'barc-physics-2027';
         const isGate = pkg.slug === 'gate-physics-2027';
-        const isOpenSeries = isBarc || isGate;
-        const enrolled = (isFreePkg || isOpenSeries) ? true : stats.enrolled;
-        const primaryBtnLabel = isOpenSeries
-          ? 'View Test Series'
-          : (isFreePkg
-            ? 'Access Free Test Series'
-            : (enrolled
-              ? (stats.completedCount > 0 ? 'Continue Test Series' : 'Access Test Series')
-              : (isChecking ? 'Checking Access...' : `Enroll Now &ndash; &#8377;${pkg.priceInr}`)));
+        const isFiveRupeeSeries = isBarc || isGate;
+        const restoreSlug = pkg.razorpayPackageId || pkg.slug;
+        const enrolled = isFreePkg ? true : stats.enrolled;
+        const primaryBtnLabel = isFreePkg
+          ? 'Access Free Test Series'
+          : (enrolled
+            ? (isFiveRupeeSeries ? 'Access All 10 Tests' : (stats.completedCount > 0 ? 'Continue Test Series' : 'Access Test Series'))
+            : (isChecking
+              ? 'Checking Access...'
+              : (isFiveRupeeSeries ? `Unlock All 10 Tests &ndash; &#8377;${pkg.priceInr}` : `Enroll Now &ndash; &#8377;${pkg.priceInr}`)));
 
         const topicChips = (pkg.topics || []).slice(0, 6).map((t) => `<span class="ts-topic-chip">${mgr.escapeHtml(t)}</span>`).join('');
         const extraTopics = (pkg.topics || []).length > 6 ? `<span class="ts-topic-chip">+${pkg.topics.length - 6} more</span>` : '';
@@ -441,15 +442,16 @@
         const liveCardBadgeHtml = pkg.isLiveBadge
           ? `<span class="live-pill" style="position:static; transform:none; margin:0; display:inline-flex;"><span class="live-dot"></span>LIVE</span>`
           : '';
-        const statusBadges = isOpenSeries
-          ? '<span class="pa-badge-purchased">Open Access</span>'
-          : (isFreePkg
-            ? '<span class="pa-badge-purchased">FREE</span>'
-            : (enrolled
-              ? '<span class="pa-purchased-badges"><span class="pa-badge-purchased">&#128275; Unlocked</span><span class="pa-badge-lifetime">Lifetime Access</span></span>'
-              : (isChecking
-                ? '<span class="pa-badge-checking">Checking Access...</span>'
-                : '<span class="pa-badge-locked">&#128274; Locked</span>')));
+        const fiveOnlyBadgeHtml = isFiveRupeeSeries
+          ? `<span style="display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:999px; background:linear-gradient(135deg,#F59E0B,#D97706); color:#FFFFFF; font-size:0.72rem; font-weight:900; letter-spacing:0.05em; box-shadow:0 2px 8px rgba(217,119,6,0.45);">&#8377;5 ONLY</span>`
+          : '';
+        const statusBadges = isFreePkg
+          ? '<span class="pa-badge-purchased">FREE</span>'
+          : (enrolled
+            ? '<span class="pa-purchased-badges"><span class="pa-badge-purchased">&#128275; Unlocked</span><span class="pa-badge-lifetime">Lifetime Access</span></span>'
+            : (isChecking
+              ? '<span class="pa-badge-checking">Checking Access...</span>'
+              : '<span class="pa-badge-locked">&#128274; Locked</span>'));
 
         return `
           <article class="ts-pkg-card">
@@ -459,6 +461,7 @@
                 <div class="ts-pkg-icon-box">${mgr.getPackageIconSvg(pkg)}</div>
                 <div class="ts-pkg-badges">
                   ${liveCardBadgeHtml}
+                  ${fiveOnlyBadgeHtml}
                   <span class="ts-brand-pill">Physics Academy</span>
                   <span class="ts-cbt-pill">${mgr.escapeHtml(pkg.mode)}</span>
                 </div>
@@ -488,7 +491,9 @@
               </div>
 
               <div class="ts-pkg-coverage">
-                <strong>Coverage:</strong> ${mgr.escapeHtml(pkg.coverage)} &middot; <strong>Validity:</strong> ${mgr.escapeHtml(pkg.validity)}
+                ${isFiveRupeeSeries
+                  ? `<strong>One-Time Payment &middot; Lifetime Access &middot; 10 Full-Length Tests</strong><br/><strong>Coverage:</strong> ${mgr.escapeHtml(pkg.coverage)}`
+                  : `<strong>Coverage:</strong> ${mgr.escapeHtml(pkg.coverage)} &middot; <strong>Validity:</strong> ${mgr.escapeHtml(pkg.validity)}`}
               </div>
 
               <div class="ts-topics-wrap">${topicChips}${extraTopics}</div>
@@ -498,20 +503,18 @@
               <div class="ts-pkg-footer">
                 <div class="ts-price-row">
                   <div>
-                    ${isGate
-                      ? `<span class="ts-price-tag" style="color:#4F46E5;">Live Series</span><span class="ts-price-note"> GA 15 + Physics 85</span>`
-                      : (isBarc
-                        ? `<span class="ts-price-tag" style="color:#DC2626;">+3 / &minus;1</span><span class="ts-price-note"> Open ${pkg.totalTests}-Test Series</span>`
-                        : (isFreePkg
-                          ? `<span class="ts-price-tag" style="color:#059669;">FREE</span><span class="ts-price-note"> Open ${pkg.totalTests}-Test Series</span>`
-                          : `<span class="ts-price-tag">&#8377;${pkg.priceInr}</span><span class="ts-price-note"> Complete ${pkg.totalTests}-Test Package</span>`))
+                    ${isFreePkg
+                      ? `<span class="ts-price-tag" style="color:#059669;">FREE</span><span class="ts-price-note"> Open ${pkg.totalTests}-Test Series</span>`
+                      : (isFiveRupeeSeries
+                        ? `<span class="ts-price-tag" style="color:#B45309;">&#8377;${pkg.priceInr}</span><span class="ts-price-note"> One-Time &middot; Lifetime &middot; All ${pkg.totalTests} Tests</span>`
+                        : `<span class="ts-price-tag">&#8377;${pkg.priceInr}</span><span class="ts-price-note"> Complete ${pkg.totalTests}-Test Package</span>`)
                     }
                   </div>
                   ${statusBadges}
                 </div>
 
                 ${enrolled
-                  ? `<a href="test-series-detail.html?series=${encodeURIComponent(pkg.slug)}" class="ts-btn-primary" style="background:${(isFreePkg || isOpenSeries) ? pkg.gradient : 'linear-gradient(135deg,#059669,#10B981)'};">${primaryBtnLabel} &rarr;</a>`
+                  ? `<a href="test-series-detail.html?series=${encodeURIComponent(pkg.slug)}" class="ts-btn-primary" style="background:${isFreePkg ? pkg.gradient : 'linear-gradient(135deg,#059669,#10B981)'};">${primaryBtnLabel} &rarr;</a>`
                   : `<button type="button" data-ts-enroll="${mgr.escapeHtml(pkg.slug)}" class="ts-btn-primary" style="background:${pkg.gradient}; ${isChecking ? 'opacity:0.7;' : ''}" ${isChecking ? 'disabled' : ''} onclick="TestSeriesUI.handleEnrollClick('${mgr.escapeHtml(pkg.slug)}')">${primaryBtnLabel}</button>`
                 }
 
@@ -519,7 +522,7 @@
                   <a href="test-series-detail.html?series=${encodeURIComponent(pkg.slug)}" class="ts-btn-sec">View Test Schedule</a>
                   <button type="button" class="ts-btn-sec" onclick="TestSeriesUI.openSyllabusModal('${mgr.escapeHtml(pkg.slug)}')">View Syllabus</button>
                 </div>
-                ${!isFreePkg && !enrolled ? `<div style="margin-top:6px; text-align:center;"><button type="button" class="pa-restore-text-btn" onclick="PurchaseStore.openRestorePurchaseModal({ productType: 'test-series', packageSlug: '${mgr.escapeHtml(pkg.slug)}', packageTitle: '${mgr.escapeHtml(pkg.title).replace(/'/g, "\\'")}' })">Already paid? Restore Purchase</button></div>` : ''}
+                ${!isFreePkg && !enrolled ? `<div style="margin-top:6px; text-align:center;"><button type="button" class="pa-restore-text-btn" onclick="PurchaseStore.openRestorePurchaseModal({ productType: 'test-series', packageSlug: '${mgr.escapeHtml(restoreSlug)}', packageTitle: '${mgr.escapeHtml(pkg.title).replace(/'/g, "\\'")}' })">Already paid? Restore Purchase</button></div>` : ''}
               </div>
             </div>
           </article>`;
@@ -531,7 +534,7 @@
         </div>`;
       } else {
         const restoreBar = `<div style="grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:10px 14px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px;">
-          <span style="font-size:0.84rem; color:#334155;"><strong>Already purchased a Test Series?</strong> One-time &#8377;69 grants permanent lifetime access across sessions and devices.</span>
+          <span style="font-size:0.84rem; color:#334155;"><strong>Already purchased a Test Series?</strong> One-time payment grants permanent lifetime access across sessions and devices.</span>
           <button type="button" class="pa-restore-link-btn" onclick="PurchaseStore.openRestorePurchaseModal()">&#8635; Restore Purchase</button>
         </div>`;
         grid.innerHTML = (legacyBanner || offlineBanner ? `<div style="grid-column:1/-1;">${legacyBanner}${offlineBanner}</div>` : '') + restoreBar + regularPkgs.map(renderCard).join('');
@@ -546,7 +549,7 @@
         ovGrid.innerHTML = `
           <div class="ts-overview-tile"><div class="ts-ov-num">${ov.totalPackages}</div><div class="ts-ov-lbl">Examination Test Series</div><div class="ts-ov-sub">CSIR NET, TIFR, GATE, IIT JAM &amp; BARC</div></div>
           <div class="ts-overview-tile"><div class="ts-ov-num">${ov.totalTests}</div><div class="ts-ov-lbl">Structured Online Tests</div><div class="ts-ov-sub">${ov.publishedTests} Published &middot; ${ov.upcomingTests} Scheduled/Upcoming</div></div>
-          <div class="ts-overview-tile"><div class="ts-ov-num">&#8377;69</div><div class="ts-ov-lbl">Per Paid Test Series</div><div class="ts-ov-sub">One-time payment &middot; Lifetime access</div></div>
+          <div class="ts-overview-tile"><div class="ts-ov-num">&#8377;5 / &#8377;69</div><div class="ts-ov-lbl">Per Test Series Package</div><div class="ts-ov-sub">One-time payment &middot; Lifetime access</div></div>
           <div class="ts-overview-tile"><div class="ts-ov-num">LaTeX</div><div class="ts-ov-lbl">Detailed Mathematical Solutions</div><div class="ts-ov-sub">Stepwise calculations &amp; concepts</div></div>
           <div class="ts-overview-tile"><div class="ts-ov-num">CBT</div><div class="ts-ov-lbl">Real CBT Examination Experience</div><div class="ts-ov-sub">MCQ, MSQ &amp; NAT engine</div></div>
         `;
