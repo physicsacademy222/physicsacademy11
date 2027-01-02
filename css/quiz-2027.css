@@ -1187,3 +1187,81 @@
   .q27-lightbox { padding: 8px; }
   .q27-lightbox-body { padding: 8px; }
 }
+
+/* ── Official Flyer & Brochure Download Buttons ── */
+.q27-downloads-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+  flex-wrap: nowrap;
+}
+.q27-btn-dl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+.q27-btn-dl svg {
+  flex-shrink: 0;
+}
+.q27-btn-dl-flyer {
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+}
+.q27-btn-dl-brochure {
+  background: linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%);
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.28);
+}
+.q27-btn-dl:hover:not(.is-disabled):not([aria-disabled="true"]) {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  color: #FFFFFF;
+}
+.q27-btn-dl-flyer:hover:not(.is-disabled):not([aria-disabled="true"]) {
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.38);
+}
+.q27-btn-dl-brochure:hover:not(.is-disabled):not([aria-disabled="true"]) {
+  box-shadow: 0 12px 26px rgba(124, 58, 237, 0.38);
+}
+.q27-btn-dl:active:not(.is-disabled):not([aria-disabled="true"]) {
+  transform: translateY(0);
+}
+.q27-btn-dl.is-disabled,
+.q27-btn-dl[aria-disabled="true"] {
+  background: #CBD5E1;
+  color: #475569;
+  box-shadow: none;
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: 0.8;
+}
+.q27-btn-dl.is-downloading {
+  opacity: 0.85;
+  cursor: wait;
+}
+@media (max-width: 640px) {
+  .q27-downloads-row {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .q27-btn-dl {
+    width: 100%;
+    padding: 12px 18px;
+  }
+}

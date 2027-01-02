@@ -29,7 +29,7 @@
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/quiz-2027.css?v=3" />
+  <link rel="stylesheet" href="css/quiz-2027.css?v=4" />
 
   <!-- Favicon & Google Search Branding -->
   <meta name="application-name" content="Physics Academy" />
@@ -147,6 +147,16 @@
             <div class="q27-cta-row">
               <button type="button" id="q27TopRegBtn" class="q27-btn-register" onclick="Quiz2027.openRegisterModal()">REGISTER NOW &ndash; &#8377;49</button>
               <button type="button" class="q27-btn-ghost" onclick="Quiz2027.openResumeModal()">&#8635; Already Paid? Restore Access</button>
+            </div>
+            <div class="q27-downloads-row" id="q27OfficialDownloads" aria-label="Official Physics Quiz 2027 downloads">
+              <a id="q27FlyerBtn" class="q27-btn-dl q27-btn-dl-flyer is-disabled" href="#" download="New-Year-Physics-Quiz-2027-Flyer.jpeg" aria-disabled="true">
+                <i data-lucide="download" width="18" height="18"></i>
+                <span>Download Official Flyer</span>
+              </a>
+              <a id="q27BrochureBtn" class="q27-btn-dl q27-btn-dl-brochure is-disabled" href="#" download="Physics-Academy-New-Year-Physics-Quiz-2027.pdf" aria-disabled="true">
+                <i data-lucide="file-text" width="18" height="18"></i>
+                <span>Download Official Brochure (PDF)</span>
+              </a>
             </div>
             <div id="q27DeadlineText" class="q27-reg-deadline-note">Registration Period (IST): 01 January 2027 (12:00 AM IST) &ndash; 10 January 2027 (11:59 PM IST)</div>
           </div>
@@ -701,6 +711,71 @@
       </div>
     </div>
   </footer>
+
+  <!-- ═══ OFFICIAL SUPABASE DOWNLOAD URLS (Edit these two variables anytime) ═══ -->
+  <script>
+    const PHYSICS_QUIZ_FLYER_URL = 'https://pikgzmzxcutuywetrect.supabase.co/storage/v1/object/public/aaa/WhatsApp%20Image%202027-01-01%20at%208.51.48%20PM.jpeg';
+    const PHYSICS_QUIZ_BROCHURE_URL = 'https://pikgzmzxcutuywetrect.supabase.co/storage/v1/object/public/aaa/Physics-Academy-New-Year-Physics-Quiz-2027.pdf';
+
+    (function initOfficialQuizDownloads() {
+      function isValidPublicUrl(url) {
+        return typeof url === 'string' && /^https:\/\/[^\s]+$/i.test(url.trim());
+      }
+      function toDownloadHref(url, fileName) {
+        const clean = url.trim();
+        const sep = clean.includes('?') ? '&' : '?';
+        return `${clean}${sep}download=${encodeURIComponent(fileName)}`;
+      }
+      function wireButton(btnId, rawUrl, fileName) {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+        if (!isValidPublicUrl(rawUrl)) {
+          btn.setAttribute('href', '#');
+          btn.setAttribute('aria-disabled', 'true');
+          btn.classList.add('is-disabled');
+          return;
+        }
+        const directUrl = rawUrl.trim();
+        const dlHref = toDownloadHref(directUrl, fileName);
+        btn.setAttribute('href', dlHref);
+        btn.setAttribute('download', fileName);
+        btn.setAttribute('rel', 'noopener');
+        btn.removeAttribute('aria-disabled');
+        btn.classList.remove('is-disabled');
+
+        btn.addEventListener('click', async function (evt) {
+          if (evt.metaKey || evt.ctrlKey || evt.shiftKey || evt.button !== 0) return;
+          evt.preventDefault();
+          if (btn.classList.contains('is-downloading')) return;
+          const labelEl = btn.querySelector('span');
+          const origText = labelEl ? labelEl.textContent : '';
+          btn.classList.add('is-downloading');
+          if (labelEl) labelEl.textContent = 'Downloading...';
+          try {
+            const resp = await fetch(dlHref, { mode: 'cors' });
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            const blob = await resp.blob();
+            const objUrl = URL.createObjectURL(blob);
+            const tmp = document.createElement('a');
+            tmp.href = objUrl;
+            tmp.download = fileName;
+            document.body.appendChild(tmp);
+            tmp.click();
+            tmp.remove();
+            setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
+          } catch (err) {
+            window.open(dlHref, '_blank', 'noopener');
+          } finally {
+            btn.classList.remove('is-downloading');
+            if (labelEl) labelEl.textContent = origText;
+          }
+        });
+      }
+
+      wireButton('q27FlyerBtn', PHYSICS_QUIZ_FLYER_URL, 'New-Year-Physics-Quiz-2027-Flyer.jpeg');
+      wireButton('q27BrochureBtn', PHYSICS_QUIZ_BROCHURE_URL, 'Physics-Academy-New-Year-Physics-Quiz-2027.pdf');
+    })();
+  </script>
 
   <script src="js/platform-config.js?v=3"></script>
   <script src="js/purchase-store.js?v=3"></script>
