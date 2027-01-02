@@ -104,7 +104,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-auth.js"></script>
   <script src="js/platform-config.js?v=3"></script>
-  <script src="js/purchase-store.js?v=2"></script>
+  <script src="js/purchase-store.js?v=3"></script>
   <script src="js/test-series-manager.js?v=11"></script>
   <script src="js/test-series-ui.js?v=8"></script>
   <script src="js/gate-ga-mock-tests.js?v=20"></script>
@@ -259,7 +259,7 @@
                 ${enrolled
                   ? `<a href="#mtSlotsContainer" class="ts-promo-cta" style="background:#FFFFFF; color:#065F46;">${stats.completedCount > 0 ? 'Continue Mock Tests' : 'View Tests'} &rarr;</a>`
                   : `<button type="button" class="ts-promo-cta" style="border:none; cursor:pointer; ${isChecking ? 'opacity:0.75;' : ''}" ${isChecking ? 'disabled' : ''} onclick="MockTestUI.handleEnrollClick('${mgr.escapeHtml(pkg.slug)}')">${isChecking ? 'Checking Access...' : `Pay &#8377;${pkg.priceInr}`}</button>`}
-                ${!enrolled ? `<button type="button" class="ts-btn-sec" style="background:rgba(255,255,255,0.16); color:#FFFFFF; border-color:rgba(255,255,255,0.45);" onclick="PurchaseStore.openRestorePurchaseModal({ packageTitle: '${mgr.escapeHtml(pkg.title).replace(/'/g, "\\'")}' })">&#8635; Restore Purchase</button>` : ''}
+                ${!enrolled ? `<button type="button" class="ts-btn-sec" style="background:rgba(255,255,255,0.16); color:#FFFFFF; border-color:rgba(255,255,255,0.45);" onclick="PurchaseStore.openRestorePurchaseModal({ productType: 'mock-test', packageSlug: '${mgr.escapeHtml(pkg.slug)}', packageTitle: '${mgr.escapeHtml(pkg.title).replace(/'/g, "\\'")}' })">&#8635; Restore Purchase</button>` : ''}
                 <button type="button" class="ts-btn-sec" style="background:rgba(255,255,255,0.16); color:#FFFFFF; border-color:rgba(255,255,255,0.4);" onclick="MockTestUI.openPatternSyllabusModal('${mgr.escapeHtml(pkg.slug)}')">Exam Pattern &amp; Syllabus</button>
               </div>
             </div>

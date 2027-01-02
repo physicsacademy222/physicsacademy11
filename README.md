@@ -93,6 +93,15 @@ Navigate to `admin.html`. In demo mode:
 3. Add to `.env` file
 4. **Never expose RAZORPAY_KEY_SECRET on the client side** — use a backend API
 
+### Universal Lifetime Purchase Recovery System
+All existing and future paid products (Physics Quizzes, Mock Tests, Test Series, Online Examinations, and competitive exams) share one centralized recovery component and backend endpoint:
+- **Frontend modal & store:** `js/purchase-store.js` (`PurchaseStore.openRestorePurchaseModal(...)`)
+- **Backend endpoint:** `api/restore-purchase.js` (reusing `api/_lib/purchase-auth.js`, keeping total Vercel Serverless Functions at **9 / 12**)
+- **Recovery fields (strict):** Only **Razorpay Payment ID or Order ID** and **Registered Email Address or Mobile Number used during payment**. Never require a Registration ID as a customer-facing recovery field.
+- **Verification:** Live Razorpay check for captured status, INR currency, refund status, verified original amount (including legacy pricing), constant-time email/mobile ownership match, rate limiting (`HTTP 429`), and strict product binding (never unlocking unrelated products).
+- **Manual fallback:** Older payments lacking metadata return `HTTP 422` (`manualReviewRequired: true`) and direct students to `contact.html`.
+- See `AGENTS.md` for mandatory engineering rules on adding future paid products.
+
 ### Configuring Social Media & Contact Details
 Update the footer links in `index.html` and other pages, or manage via admin dashboard.
 

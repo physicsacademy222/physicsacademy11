@@ -166,7 +166,7 @@
       ${noticeHtml}
       <div id="mtCheckoutStatusBox"></div>
       <div style="margin:8px 0 4px; text-align:right;">
-        <button type="button" class="pa-restore-text-btn" onclick="MockTestUI.closeModal(); if(window.PurchaseStore) PurchaseStore.openRestorePurchaseModal({ packageTitle: '${mgr.escapeHtml(pkg.title).replace(/'/g, "\\'")}' });">
+        <button type="button" class="pa-restore-text-btn" onclick="MockTestUI.closeModal(); if(window.PurchaseStore) PurchaseStore.openRestorePurchaseModal({ productType: 'mock-test', packageSlug: '${mgr.escapeHtml(pkg.slug)}', packageTitle: '${mgr.escapeHtml(pkg.title).replace(/'/g, "\\'")}' });">
           Already paid? Restore Purchase
         </button>
       </div>

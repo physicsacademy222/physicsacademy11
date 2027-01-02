@@ -673,7 +673,7 @@
     }  </style>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script src="js/platform-config.js?v=3"></script>
-  <script src="js/purchase-store.js?v=2"></script>
+  <script src="js/purchase-store.js?v=3"></script>
   <style>
     .exam-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
     @media (max-width: 1200px) { .exam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -842,6 +842,9 @@
       <p style="font-size:1.08rem; font-weight:700; color:#0F172A; margin-bottom:8px;">Experience the Real Examination Before the Actual Exam</p>
       <p>Prepare for national-level competitive physics examinations through realistic online mock examinations. Experience exam-pattern question papers, a computer-based examination interface, time-bound assessments, national-level rankings and detailed performance analysis.</p>
       <p style="font-size:0.78rem; color:#64748B; margin-top:8px;">Independent realistic mock examinations for preparation and practice &mdash; not official examinations conducted by the respective examination authorities.</p>
+      <div style="margin-top:16px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="pa-restore-link-btn" onclick="if(window.PurchaseStore) PurchaseStore.openRestorePurchaseModal({ onRestored: function(){ if(typeof refreshOnlineExamPurchaseCards==='function') refreshOnlineExamPurchaseCards(); } })">&#8635; Restore Your Purchase</button>
+      </div>
     </div>
 
     <div class="container" style="margin-top: 40px;">
@@ -874,9 +877,10 @@
               <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports</strong> &ndash; Analyse scores, accuracy and performance.</span></li>
               <li><span class="pa-benefit-ico" style="background:#ECFEFF; color:#0891B2;"><i data-lucide="target" width="14" height="14"></i></span><span><strong>Examination Readiness</strong> &ndash; Improve confidence, speed and problem-solving skills.</span></li>
             </ul>
-            <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('CSIR NET Physical Sciences 2027 – Advanced Mock Test 01', 180, 75, 277.5, 0.25, 'csir-net-2027-mock1', 'CSIR NET Physical Science 2027')" style="background:linear-gradient(135deg,#059669,#2563EB,#1E3A8A); width:100%;">
+            <button class="btn-exam" data-oe-slug="csir-net-2027-mock1" onclick="enrollOnlineExamWithRazorpay('CSIR NET Physical Sciences 2027 – Advanced Mock Test 01', 180, 75, 277.5, 0.25, 'csir-net-2027-mock1', 'CSIR NET Physical Science 2027')" style="background:linear-gradient(135deg,#059669,#2563EB,#1E3A8A); width:100%;">
               Enroll Now – ₹49 &rarr;
             </button>
+            <div style="margin-top:6px; text-align:center;" data-oe-restore="csir-net-2027-mock1"><button type="button" class="pa-restore-text-btn" onclick="if(window.PurchaseStore) PurchaseStore.openRestorePurchaseModal({ productType: 'online-exam', packageSlug: 'csir-net-2027-mock1', packageTitle: 'CSIR NET Physical Science 2027 Online Exam', onRestored: function(){ refreshOnlineExamPurchaseCards(); } })">Already Paid? Restore Access</button></div>
           </div>
         </div>
         <div class="pa-reg-card">
@@ -906,9 +910,10 @@
               <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports</strong> &ndash; Analyse scores, accuracy and performance.</span></li>
               <li><span class="pa-benefit-ico" style="background:#ECFEFF; color:#0891B2;"><i data-lucide="target" width="14" height="14"></i></span><span><strong>Examination Readiness</strong> &ndash; Improve confidence, speed and problem-solving skills.</span></li>
             </ul>
-            <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('IIT JAM Physics 2027 – Model Paper 1', 180, 60, 100, 0.333333, 'iit-jam-2027-paper1', 'IIT JAM Physics 2027')" style="background:linear-gradient(135deg,#2563EB,#06B6D4); width:100%;">
+            <button class="btn-exam" data-oe-slug="iit-jam-2027-paper1" onclick="enrollOnlineExamWithRazorpay('IIT JAM Physics 2027 – Model Paper 1', 180, 60, 100, 0.333333, 'iit-jam-2027-paper1', 'IIT JAM Physics 2027')" style="background:linear-gradient(135deg,#2563EB,#06B6D4); width:100%;">
               Enroll Now – ₹49 &rarr;
             </button>
+            <div style="margin-top:6px; text-align:center;" data-oe-restore="iit-jam-2027-paper1"><button type="button" class="pa-restore-text-btn" onclick="if(window.PurchaseStore) PurchaseStore.openRestorePurchaseModal({ productType: 'online-exam', packageSlug: 'iit-jam-2027-paper1', packageTitle: 'IIT JAM Physics 2027 Online Exam', onRestored: function(){ refreshOnlineExamPurchaseCards(); } })">Already Paid? Restore Access</button></div>
           </div>
         </div>
         <div class="pa-reg-card">
@@ -938,9 +943,10 @@
               <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports</strong> &ndash; Analyse scores, accuracy and performance.</span></li>
               <li><span class="pa-benefit-ico" style="background:#ECFEFF; color:#0891B2;"><i data-lucide="target" width="14" height="14"></i></span><span><strong>Examination Readiness</strong> &ndash; Improve confidence, speed and problem-solving skills.</span></li>
             </ul>
-            <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('GATE Physics 2027 — Original Practice Paper', 180, 65, 100, 0.333333, 'gate-physics-2027-paper1', 'GATE Physics 2027')" style="background:linear-gradient(135deg,#EA580C,#F59E0B); width:100%;">
+            <button class="btn-exam" data-oe-slug="gate-physics-2027-paper1" onclick="enrollOnlineExamWithRazorpay('GATE Physics 2027 — Original Practice Paper', 180, 65, 100, 0.333333, 'gate-physics-2027-paper1', 'GATE Physics 2027')" style="background:linear-gradient(135deg,#EA580C,#F59E0B); width:100%;">
               Enroll Now – ₹49 &rarr;
             </button>
+            <div style="margin-top:6px; text-align:center;" data-oe-restore="gate-physics-2027-paper1"><button type="button" class="pa-restore-text-btn" onclick="if(window.PurchaseStore) PurchaseStore.openRestorePurchaseModal({ productType: 'online-exam', packageSlug: 'gate-physics-2027-paper1', packageTitle: 'GATE Physics 2027 Online Exam', onRestored: function(){ refreshOnlineExamPurchaseCards(); } })">Already Paid? Restore Access</button></div>
           </div>
         </div>
         <div class="pa-reg-card">
@@ -970,9 +976,10 @@
               <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports</strong> &ndash; Analyse scores, accuracy and performance.</span></li>
               <li><span class="pa-benefit-ico" style="background:#ECFEFF; color:#0891B2;"><i data-lucide="target" width="14" height="14"></i></span><span><strong>Examination Readiness</strong> &ndash; Improve confidence, speed and problem-solving skills.</span></li>
             </ul>
-            <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('TIFR Physics 2027 – Expected Model Question Paper 1', 180, 40, 150, 1, 'tifr-physics-2027-paper1', 'TIFR Physics 2027')" style="background:linear-gradient(135deg,#0D9488,#06B6D4); width:100%;">
+            <button class="btn-exam" data-oe-slug="tifr-physics-2027-paper1" onclick="enrollOnlineExamWithRazorpay('TIFR Physics 2027 – Expected Model Question Paper 1', 180, 40, 150, 1, 'tifr-physics-2027-paper1', 'TIFR Physics 2027')" style="background:linear-gradient(135deg,#0D9488,#06B6D4); width:100%;">
               Enroll Now – ₹49 &rarr;
             </button>
+            <div style="margin-top:6px; text-align:center;" data-oe-restore="tifr-physics-2027-paper1"><button type="button" class="pa-restore-text-btn" onclick="if(window.PurchaseStore) PurchaseStore.openRestorePurchaseModal({ productType: 'online-exam', packageSlug: 'tifr-physics-2027-paper1', packageTitle: 'TIFR Physics 2027 Online Exam', onRestored: function(){ refreshOnlineExamPurchaseCards(); } })">Already Paid? Restore Access</button></div>
           </div>
         </div>
         <div class="pa-reg-card">
@@ -1002,9 +1009,10 @@
               <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports</strong> &ndash; Analyse scores, accuracy and performance.</span></li>
               <li><span class="pa-benefit-ico" style="background:#ECFEFF; color:#0891B2;"><i data-lucide="target" width="14" height="14"></i></span><span><strong>Examination Readiness</strong> &ndash; Improve confidence, speed and problem-solving skills.</span></li>
             </ul>
-            <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('JEST Physics 2027 — Original Practice Paper', 180, 40, 100, 0.25, 'jest-physics-2027-paper1', 'JEST Physics 2027')" style="background:linear-gradient(135deg,#7C3AED,#EC4899); width:100%;">
+            <button class="btn-exam" data-oe-slug="jest-physics-2027-paper1" onclick="enrollOnlineExamWithRazorpay('JEST Physics 2027 — Original Practice Paper', 180, 40, 100, 0.25, 'jest-physics-2027-paper1', 'JEST Physics 2027')" style="background:linear-gradient(135deg,#7C3AED,#EC4899); width:100%;">
               Enroll Now – ₹49 &rarr;
             </button>
+            <div style="margin-top:6px; text-align:center;" data-oe-restore="jest-physics-2027-paper1"><button type="button" class="pa-restore-text-btn" onclick="if(window.PurchaseStore) PurchaseStore.openRestorePurchaseModal({ productType: 'online-exam', packageSlug: 'jest-physics-2027-paper1', packageTitle: 'JEST Physics 2027 Online Exam', onRestored: function(){ refreshOnlineExamPurchaseCards(); } })">Already Paid? Restore Access</button></div>
           </div>
         </div>
         <div class="pa-reg-card">
@@ -1034,9 +1042,10 @@
               <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports</strong> &ndash; Analyse scores, accuracy and performance.</span></li>
               <li><span class="pa-benefit-ico" style="background:#ECFEFF; color:#0891B2;"><i data-lucide="target" width="14" height="14"></i></span><span><strong>Examination Readiness</strong> &ndash; Improve confidence, speed and problem-solving skills.</span></li>
             </ul>
-            <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('CUET PG Physics 2027 — Mock Test 1', 90, 75, 300, 0.25, 'cuet-pg-2027-mock1', 'CUET PG Physics 2027')" style="background:linear-gradient(135deg,#059669,#14B8A6); width:100%;">
+            <button class="btn-exam" data-oe-slug="cuet-pg-2027-mock1" onclick="enrollOnlineExamWithRazorpay('CUET PG Physics 2027 — Mock Test 1', 90, 75, 300, 0.25, 'cuet-pg-2027-mock1', 'CUET PG Physics 2027')" style="background:linear-gradient(135deg,#059669,#14B8A6); width:100%;">
               Enroll Now – ₹49 &rarr;
             </button>
+            <div style="margin-top:6px; text-align:center;" data-oe-restore="cuet-pg-2027-mock1"><button type="button" class="pa-restore-text-btn" onclick="if(window.PurchaseStore) PurchaseStore.openRestorePurchaseModal({ productType: 'online-exam', packageSlug: 'cuet-pg-2027-mock1', packageTitle: 'CUET PG Physics 2027 Online Exam', onRestored: function(){ refreshOnlineExamPurchaseCards(); } })">Already Paid? Restore Access</button></div>
           </div>
         </div>
         <div class="pa-reg-card">
@@ -1066,9 +1075,10 @@
               <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports</strong> &ndash; Analyse scores, accuracy and performance.</span></li>
               <li><span class="pa-benefit-ico" style="background:#ECFEFF; color:#0891B2;"><i data-lucide="target" width="14" height="14"></i></span><span><strong>Examination Readiness</strong> &ndash; Improve confidence, speed and problem-solving skills.</span></li>
             </ul>
-            <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('BARC Physics 2027 – Full-Length Model Examination', 120, 100, 300, 0.333333, 'barc-physics-2027', 'BARC Physics 2027')" style="background:linear-gradient(135deg,#EF4444,#F97316); width:100%;">
+            <button class="btn-exam" data-oe-slug="barc-physics-2027" onclick="enrollOnlineExamWithRazorpay('BARC Physics 2027 – Full-Length Model Examination', 120, 100, 300, 0.333333, 'barc-physics-2027', 'BARC Physics 2027')" style="background:linear-gradient(135deg,#EF4444,#F97316); width:100%;">
               Enroll Now – ₹49 &rarr;
             </button>
+            <div style="margin-top:6px; text-align:center;" data-oe-restore="barc-physics-2027"><button type="button" class="pa-restore-text-btn" onclick="if(window.PurchaseStore) PurchaseStore.openRestorePurchaseModal({ productType: 'online-exam', packageSlug: 'barc-physics-2027', packageTitle: 'BARC Physics 2027 Online Exam', onRestored: function(){ refreshOnlineExamPurchaseCards(); } })">Already Paid? Restore Access</button></div>
           </div>
         </div>
         <div class="pa-reg-card">
@@ -1098,9 +1108,10 @@
               <li><span class="pa-benefit-ico" style="background:#F5F3FF; color:#7C3AED;"><i data-lucide="bar-chart-2" width="14" height="14"></i></span><span><strong>Detailed Performance Reports</strong> &ndash; Analyse scores, accuracy and performance.</span></li>
               <li><span class="pa-benefit-ico" style="background:#ECFEFF; color:#0891B2;"><i data-lucide="target" width="14" height="14"></i></span><span><strong>Examination Readiness</strong> &ndash; Improve confidence, speed and problem-solving skills.</span></li>
             </ul>
-            <button class="btn-exam" onclick="enrollOnlineExamWithRazorpay('SET Physics 2027', 120, 100, 400, 0.25, 'set-physics-2027', 'SET Physics 2027')" style="background:linear-gradient(135deg,#6D28D9,#4F46E5); width:100%;">
+            <button class="btn-exam" data-oe-slug="set-physics-2027" onclick="enrollOnlineExamWithRazorpay('SET Physics 2027', 120, 100, 400, 0.25, 'set-physics-2027', 'SET Physics 2027')" style="background:linear-gradient(135deg,#6D28D9,#4F46E5); width:100%;">
               Enroll Now – ₹49 &rarr;
             </button>
+            <div style="margin-top:6px; text-align:center;" data-oe-restore="set-physics-2027"><button type="button" class="pa-restore-text-btn" onclick="if(window.PurchaseStore) PurchaseStore.openRestorePurchaseModal({ productType: 'online-exam', packageSlug: 'set-physics-2027', packageTitle: 'SET Physics 2027 Online Exam', onRestored: function(){ refreshOnlineExamPurchaseCards(); } })">Already Paid? Restore Access</button></div>
           </div>
         </div>
       </div>
@@ -1769,7 +1780,7 @@
               <div><strong>&#128274; ${isMt ? 'This Mock Test Is Locked' : 'This Test Is Locked'}:</strong> Purchase the complete <strong>${mgr.escapeHtml(pkg.title)}</strong> package (&#8377;${pkg.priceInr} one-time &middot; permanent lifetime access) to unlock all published tests in this package.</div>
               <div style="display:flex; gap:10px; flex-wrap:wrap;">
                 <a href="${detailHref}" class="btn-primary" style="padding:8px 14px; font-size:0.86rem; text-decoration:none;">&larr; Go to Package Page</a>
-                <button type="button" class="pa-restore-link-btn" onclick="if(window.PurchaseStore) PurchaseStore.openRestorePurchaseModal({ packageTitle: '${mgr.escapeHtml(pkg.title).replace(/'/g, "\\'")}', onRestored: function(){ window.location.reload(); } })">&#8635; Already Paid? Restore Purchase</button>
+                <button type="button" class="pa-restore-link-btn" onclick="if(window.PurchaseStore) PurchaseStore.openRestorePurchaseModal({ productType: '${isMt ? 'mock-test' : 'test-series'}', packageSlug: '${mgr.escapeHtml(pkg.slug)}', packageTitle: '${mgr.escapeHtml(pkg.title).replace(/'/g, "\\'")}', onRestored: function(p, data){ if(!data || data.matchesExpected !== false) window.location.reload(); } })">&#8635; Already Paid? Restore Purchase</button>
               </div>
             </div>`;
         }
@@ -2098,13 +2109,30 @@
       }
     }
 
+    function refreshOnlineExamPurchaseCards() {
+      if (!window.PurchaseStore) return;
+      document.querySelectorAll('button[data-oe-slug]').forEach((btn) => {
+        const slug = btn.getAttribute('data-oe-slug');
+        if (!slug) return;
+        const unlocked = window.PurchaseStore.hasVerifiedPurchase(slug, 'online-exam');
+        const restoreWrap = document.querySelector(`[data-oe-restore="${slug}"]`);
+        if (unlocked) {
+          btn.style.background = 'linear-gradient(135deg,#059669,#10B981)';
+          btn.innerHTML = 'Unlocked &ndash; Start Exam &rarr;';
+          if (restoreWrap) {
+            restoreWrap.innerHTML = '<span class="pa-badge-purchased">&#10003; Lifetime Access Unlocked</span>';
+          }
+        }
+      });
+    }
+
     async function enrollOnlineExamWithRazorpay(examName, mins, qCount, maxMarks, negFrac, slug, displayTitle) {
-      if (localStorage.getItem('pa_online_exam_unlocked_' + slug)) {
+      if (window.PurchaseStore && window.PurchaseStore.hasVerifiedPurchase(slug, 'online-exam')) {
         startExamSelection(examName, mins, qCount, maxMarks, negFrac, slug);
         return;
       }
       const cfg = window.PA_PLATFORM_CONFIG || {};
-      if (!cfg.razorpayKeyId || typeof window.Razorpay !== 'function') {
+      if (typeof window.Razorpay !== 'function') {
         if (typeof showToast === 'function') showToast('Razorpay Checkout is not loaded. Please refresh.', 'error');
         return;
       }
@@ -2112,6 +2140,7 @@
         if (typeof showToast === 'function') showToast('Creating ₹49 order for ' + displayTitle + '...', 'info');
         const res = await fetch(`${cfg.paymentApiBaseUrl || window.location.origin}/api/create-order`, {
           method: 'POST',
+          credentials: 'include',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ packageSlug: slug, productType: 'online-exam' })
         });
@@ -2128,6 +2157,7 @@
           handler: async function (resp) {
             const vRes = await fetch(`${cfg.paymentApiBaseUrl || window.location.origin}/api/verify-payment`, {
               method: 'POST',
+              credentials: 'include',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 razorpay_order_id: resp.razorpay_order_id,
@@ -2142,7 +2172,10 @@
               if (typeof showToast === 'function') showToast(vData.error || 'Payment verification failed.', 'error');
               return;
             }
-            localStorage.setItem('pa_online_exam_unlocked_' + slug, vData.accessCode || resp.razorpay_payment_id);
+            if (window.PurchaseStore && vData.purchase) {
+              window.PurchaseStore.saveVerifiedPurchase(vData.purchase, vData.accessToken);
+            }
+            refreshOnlineExamPurchaseCards();
             if (typeof showToast === 'function') showToast('Payment verified! Opening ' + displayTitle + '...', 'success');
             startExamSelection(examName, mins, qCount, maxMarks, negFrac, slug);
           }
@@ -3811,9 +3844,13 @@
     }
 
     // Auto-initialize if opened with tsSlot, paper query parameter, or active attempt
+    window.addEventListener('pa:purchases-updated', refreshOnlineExamPurchaseCards);
     document.addEventListener('DOMContentLoaded', async () => {
       refreshGateCardUI();
       refreshSetCardUI();
+      if (window.PurchaseStore && typeof window.PurchaseStore.syncFromServer === 'function') {
+        window.PurchaseStore.syncFromServer().then(() => refreshOnlineExamPurchaseCards());
+      }
       const urlParams = new URLSearchParams(window.location.search);
       const mtSlot = urlParams.get('mtSlot');
       const tsSlot = urlParams.get('tsSlot');

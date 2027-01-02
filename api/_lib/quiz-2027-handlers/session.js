@@ -1,14 +1,13 @@
 /**
  * Physics Academy — New Year Physics Quiz 2027
  * GET  /api/quiz-2027?route=session -> IST registration window + verified HttpOnly cookie session
- * POST /api/quiz-2027?route=session -> Secure registration recovery (NO exposed access tokens!)
+ * POST /api/quiz-2027?route=session -> Universal recovery delegate (NO Registration ID required!)
  *   Supports:
- *     1) { registrationId, paymentId } verified LIVE against Razorpay Payments + Orders API
- *        (works even if Supabase is offline; accepts both ₹49 / 4900 paise and legacy ₹5 / 500 paise
- *         so existing paid candidates never have to pay again!)
- *     2) { registrationId, email } verified against Supabase when reachable
+ *     1) { referenceId (pay_... or order_...), verificationContact (email or 10-digit phone) }
+ *        verified LIVE against Razorpay Payments + Orders API (accepts ₹49 and legacy ₹5 payments)
+ *     2) Backward-compatible legacy { registrationId, paymentId } if called by older clients
  *
- * SECURITY: Never returns raw access tokens or answer keys in JSON.
+ * SECURITY: Never returns raw access tokens or answer keys in JSON. Checks refunds & rate limits.
  */
 'use strict';
 
@@ -17,84 +16,18 @@ const {
   getRegistrationWindowStatus,
   readTokenFromRequest,
   setSessionCookie,
-  supabaseRest,
+  hydrateQuizSession,
   fetchRazorpayPayment,
   fetchRazorpayOrder,
-  computeParticipationCertId,
   setCorsHeaders,
   parseJsonBody
 } = require('../quiz-2027-auth.js');
-
-async function hydrateFromSupabase(session) {
-  const regId = session.regId;
-  const out = {
-    registration: {
-      registrationId: regId,
-      fullName: session.name,
-      email: session.email || '',
-      qualification: session.qual,
-      institution: session.inst,
-      paymentId: session.payId,
-      orderId: session.ordId,
-      paymentStatus: 'Payment Successful',
-      paidAt: session.paidAt
-    },
-    attempt: session.startedAt ? {
-      startedAt: session.startedAt,
-      expiresAt: session.expiresAt,
-      status: session.res ? 'submitted' : 'in_progress'
-    } : null,
-    result: session.res ? Object.assign({}, session.res, {
-      participationEligible: true,
-      participationCertId: session.res.participationCertId || computeParticipationCertId(regId),
-      ans: undefined
-    }) : null
-  };
-
-  const attRes = await supabaseRest(`/quiz_2027_attempts?registration_id=eq.${encodeURIComponent(regId)}&select=*`);
-  if (attRes.ok && Array.isArray(attRes.data) && attRes.data[0]) {
-    const att = attRes.data[0];
-    out.attempt = {
-      attemptId: att.attempt_id,
-      startedAt: Date.parse(att.started_at),
-      expiresAt: Date.parse(att.expires_at),
-      submittedAt: att.submitted_at,
-      status: att.status,
-      timeTakenSec: att.time_taken_sec
-    };
-  }
-
-  const resDb = await supabaseRest(`/quiz_2027_results?registration_id=eq.${encodeURIComponent(regId)}&select=*`);
-  if (resDb.ok && Array.isArray(resDb.data) && resDb.data[0]) {
-    const r = resDb.data[0];
-    const [certDb, scDb] = await Promise.all([
-      supabaseRest(`/quiz_2027_certificates?registration_id=eq.${encodeURIComponent(regId)}&select=certificate_id,issue_date`),
-      supabaseRest(`/quiz_2027_scorecards?registration_id=eq.${encodeURIComponent(regId)}&select=scorecard_id,issued_at`)
-    ]);
-    const totalMarks = Number(r.total_marks || 0);
-    const eligible = Boolean(r.certificate_eligible && totalMarks >= QUIZ_2027_META.certificateMinMarks);
-    out.result = {
-      totalQuestions: r.total_questions,
-      attempted: r.attempted_questions,
-      unattempted: r.unattempted_questions,
-      correct: r.correct_answers,
-      incorrect: r.incorrect_answers,
-      totalMarks,
-      maxMarks: r.max_marks,
-      percentage: Number(r.percentage),
-      timeTakenSec: r.time_taken_sec,
-      certificateEligible: eligible,
-      participationEligible: true,
-      participationCertId: computeParticipationCertId(regId),
-      examDate: r.exam_date,
-      certificateId: eligible && (certDb.ok && certDb.data && certDb.data[0]) ? certDb.data[0].certificate_id : null,
-      issueDate: (certDb.ok && certDb.data && certDb.data[0]) ? certDb.data[0].issue_date : r.exam_date,
-      scorecardId: (scDb.ok && scDb.data && scDb.data[0]) ? scDb.data[0].scorecard_id : null
-    };
-  }
-
-  return out;
-}
+const {
+  fetchRazorpayOrderPayments,
+  verifyCustomerOwnership,
+  isPaymentRefunded,
+  checkRateLimit
+} = require('../purchase-auth.js');
 
 module.exports = async function handler(req, res) {
   setCorsHeaders(req, res, 'GET, POST, OPTIONS');
@@ -103,117 +36,142 @@ module.exports = async function handler(req, res) {
   const win = getRegistrationWindowStatus();
 
   if (req.method === 'POST') {
+    const rate = checkRateLimit(req, 'quiz-2027-session', 15, 5 * 60 * 1000);
+    if (!rate.allowed) {
+      res.setHeader('Retry-After', String(rate.retryAfterSec));
+      return res.status(429).json({
+        error: `Too many recovery attempts. Please wait ${Math.ceil(rate.retryAfterSec / 60)} minute(s) and try again.`
+      });
+    }
+
     try {
       const body = parseJsonBody(req);
-      const regId = String(body.registrationId || '').trim().toUpperCase();
-      const paymentId = String(body.paymentId || '').trim();
-      const email = String(body.email || '').trim().toLowerCase();
+      const rawRef = String(body.referenceId || body.paymentId || body.orderId || '').trim();
+      const verificationContact = String(body.verificationContact || body.email || body.phone || '').trim();
+      const legacyRegId = String(body.registrationId || '').trim().toUpperCase();
 
       // Explicitly reject legacy raw-token paste attempts
       if (body.accessToken) {
         return res.status(410).json({
-          error: 'Registration Access Tokens have been retired for security. Please recover your paid registration using your Registration ID with your Razorpay Payment ID or registered Email Address.'
+          error: 'Registration Access Tokens have been retired for security. Please use Restore Your Purchase with your Razorpay Payment ID or Order ID and registered email or mobile number.'
         });
       }
 
-      if (!/^PA-NYQ27-[A-F0-9]{8}$/.test(regId)) {
+      if (!rawRef) {
         return res.status(400).json({
-          error: 'Please enter a valid Registration ID (format: PA-NYQ27-XXXXXXXX).'
+          error: 'Please enter your Razorpay Payment ID (starts with pay_) or Order ID (starts with order_).'
         });
       }
-
-      let recoveredSession = null;
-
-      // Path 1: Live verification against Razorpay (Registration ID + Payment ID)
-      if (paymentId) {
-        if (!/^pay_[A-Za-z0-9]{8,30}$/.test(paymentId)) {
-          return res.status(400).json({ error: 'Please enter a valid Razorpay Payment ID (starts with pay_).' });
-        }
-        const { RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET } = process.env;
-        if (!RAZORPAY_KEY_ID || !RAZORPAY_KEY_SECRET) {
-          return res.status(503).json({ error: 'Payment gateway is temporarily unavailable for recovery.' });
-        }
-        let payment;
-        try {
-          payment = await fetchRazorpayPayment(paymentId, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET);
-        } catch (e) {
-          return res.status(502).json({ error: 'Could not verify payment with Razorpay right now. Please try again shortly.' });
-        }
-        if (!payment || payment.status !== 'captured' || !payment.order_id) {
-          return res.status(404).json({ error: 'No captured payment was found matching that Payment ID.' });
-        }
-        let order;
-        try {
-          order = await fetchRazorpayOrder(payment.order_id, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET);
-        } catch (e) {
-          return res.status(502).json({ error: 'Could not confirm order details with Razorpay right now. Please try again shortly.' });
-        }
-        const notes = (order && order.notes && typeof order.notes === 'object') ? order.notes : {};
-        const productType = notes.productType || notes.product_type || '';
-        const orderRegId = String(notes.registration_id || notes.registrationId || '').trim().toUpperCase();
-        const validAmount = Number(payment.amount) === QUIZ_2027_META.feePaise
-          || Number(payment.amount) === QUIZ_2027_META.legacyFeePaise;
-
-        if (productType !== 'quiz-2027' || orderRegId !== regId || !validAmount) {
-          return res.status(403).json({
-            error: 'That Payment ID does not match the provided Quiz 2027 Registration ID.'
-          });
-        }
-        const paidAt = payment.created_at
-          ? new Date(Number(payment.created_at) * 1000).toISOString()
-          : new Date().toISOString();
-
-        recoveredSession = {
-          regId: orderRegId,
-          payId: payment.id,
-          ordId: payment.order_id,
-          name: String(notes.full_name || 'Candidate').trim().slice(0, 120),
-          email: String(notes.email || payment.email || '').trim().toLowerCase().slice(0, 160),
-          qual: String(notes.qualification || 'Physics Aspirant').trim().slice(0, 80),
-          inst: String(notes.institution || 'Not Applicable').trim().slice(0, 160),
-          paidAt,
-          status: 'payment_successful'
-        };
-      } else if (email) {
-        // Path 2: Supabase lookup (Registration ID + registered Email)
-        const regRes = await supabaseRest(
-          `/quiz_2027_registrations?registration_id=eq.${encodeURIComponent(regId)}&select=*`
-        );
-        if (regRes.unreachable) {
-          return res.status(503).json({
-            error: 'Email recovery is temporarily unavailable. Please recover using your Registration ID and Razorpay Payment ID (starts with pay_).'
-          });
-        }
-        const row = (regRes.ok && Array.isArray(regRes.data) && regRes.data[0]) ? regRes.data[0] : null;
-        if (!row || row.payment_status !== 'payment_successful') {
-          return res.status(404).json({ error: 'No paid registration found matching those details.' });
-        }
-        if (!row.email || String(row.email).trim().toLowerCase() !== email) {
-          return res.status(403).json({ error: 'Email address does not match this Registration ID.' });
-        }
-        const payRes = await supabaseRest(
-          `/quiz_2027_payments?registration_id=eq.${encodeURIComponent(regId)}&status=eq.payment_successful&select=razorpay_order_id,razorpay_payment_id,paid_at`
-        );
-        const payRow = (payRes.ok && Array.isArray(payRes.data) && payRes.data[0]) ? payRes.data[0] : null;
-        recoveredSession = {
-          regId: row.registration_id,
-          payId: payRow ? (payRow.razorpay_payment_id || '') : '',
-          ordId: payRow ? (payRow.razorpay_order_id || '') : '',
-          name: row.full_name,
-          email: row.email || '',
-          qual: row.qualification,
-          inst: row.institution,
-          paidAt: (payRow && payRow.paid_at) ? payRow.paid_at : row.updated_at,
-          status: 'payment_successful'
-        };
-      } else {
+      const isPaymentRef = /^pay_[A-Za-z0-9]+$/.test(rawRef);
+      const isOrderRef = /^order_[A-Za-z0-9]+$/.test(rawRef);
+      if (!isPaymentRef && !isOrderRef) {
         return res.status(400).json({
-          error: 'Please enter your Razorpay Payment ID (or the email address used during registration) to recover your session.'
+          error: 'Invalid reference format. Payment ID starts with "pay_" and Order ID starts with "order_".'
         });
       }
+
+      const { RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET } = process.env;
+      if (!RAZORPAY_KEY_ID || !RAZORPAY_KEY_SECRET) {
+        return res.status(503).json({ error: 'Payment gateway is temporarily unavailable for recovery.' });
+      }
+
+      let payment = null;
+      let order = null;
+      try {
+        if (isPaymentRef) {
+          payment = await fetchRazorpayPayment(rawRef, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET);
+          if (payment && payment.order_id) {
+            order = await fetchRazorpayOrder(payment.order_id, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET).catch(() => null);
+          }
+        } else {
+          const [ord, paysResp] = await Promise.all([
+            fetchRazorpayOrder(rawRef, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET),
+            fetchRazorpayOrderPayments(rawRef, RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET)
+          ]);
+          order = ord;
+          const items = (paysResp && Array.isArray(paysResp.items)) ? paysResp.items : [];
+          payment =
+            items.find((p) => p.status === 'captured') ||
+            items.find((p) => p.status === 'authorized') ||
+            items.find((p) => p.status === 'refunded') ||
+            items[0] ||
+            null;
+        }
+      } catch (e) {
+        if (e && (e.status === 404 || e.status === 400)) {
+          return res.status(404).json({ error: 'No matching Razorpay payment or order found.' });
+        }
+        return res.status(502).json({ error: 'Could not verify payment with Razorpay right now. Please try again shortly.' });
+      }
+
+      if (!payment || !payment.order_id || !order) {
+        return res.status(404).json({ error: 'No matching payment record was found for that reference.' });
+      }
+
+      const notes = (order.notes && typeof order.notes === 'object') ? order.notes : {};
+      const orderRegId = String(notes.registration_id || notes.registrationId || '').trim().toUpperCase();
+
+      // Ownership: prefer contact (email/phone) — NO Registration ID required!
+      // Keep backward compat if legacy caller supplied { registrationId, paymentId } without contact.
+      const hasContactMatch = verificationContact
+        ? verifyCustomerOwnership(payment, verificationContact, order)
+        : false;
+      const hasLegacyRegMatch = (!verificationContact && legacyRegId && /^PA-NYQ27-[A-F0-9]{8}$/.test(legacyRegId) && orderRegId === legacyRegId);
+
+      if (!verificationContact && !legacyRegId) {
+        return res.status(400).json({
+          error: 'Please enter the exact email address or 10-digit mobile number used during Razorpay Checkout.'
+        });
+      }
+      if (!hasContactMatch && !hasLegacyRegMatch) {
+        return res.status(403).json({
+          error: 'Could not verify purchase ownership. Please enter the exact email address or 10-digit mobile number used during Razorpay Checkout.'
+        });
+      }
+
+      if (isPaymentRefunded(payment)) {
+        return res.status(403).json({
+          refunded: true,
+          error: 'This payment has been refunded and cannot be used to restore access.'
+        });
+      }
+      if (payment.status === 'authorized') {
+        return res.status(202).json({
+          pending: true,
+          error: 'Your payment is authorized and awaiting capture from Razorpay. Please try again shortly.'
+        });
+      }
+      if (payment.status !== 'captured' || String(payment.currency || '').toUpperCase() !== 'INR') {
+        return res.status(400).json({ error: `Payment is not captured in INR (status: ${payment.status}).` });
+      }
+
+      const productType = notes.productType || notes.product_type || '';
+      const validAmount = Number(payment.amount) === QUIZ_2027_META.feePaise
+        || Number(payment.amount) === QUIZ_2027_META.legacyFeePaise;
+      if (productType !== 'quiz-2027' || !orderRegId || !validAmount) {
+        return res.status(403).json({
+          error: 'This payment does not belong to New Year Physics Quiz 2027.'
+        });
+      }
+
+      const paidAt = payment.created_at
+        ? new Date(Number(payment.created_at) * 1000).toISOString()
+        : new Date().toISOString();
+
+      const recoveredSession = {
+        regId: orderRegId,
+        payId: payment.id,
+        ordId: payment.order_id,
+        name: String(notes.full_name || 'Candidate').trim().slice(0, 120),
+        email: String(notes.email || payment.email || '').trim().toLowerCase().slice(0, 160),
+        qual: String(notes.qualification || 'Physics Aspirant').trim().slice(0, 80),
+        inst: String(notes.institution || 'Not Applicable').trim().slice(0, 160),
+        paidAt,
+        status: 'payment_successful'
+      };
 
       setSessionCookie(req, res, recoveredSession);
-      const hydrated = await hydrateFromSupabase(recoveredSession);
+      const hydrated = await hydrateQuizSession(recoveredSession);
       return res.status(200).json(Object.assign({
         ok: true,
         authenticated: true,
@@ -236,7 +194,7 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  const hydrated = await hydrateFromSupabase(found.session);
+  const hydrated = await hydrateQuizSession(found.session);
   return res.status(200).json(Object.assign({
     ok: true,
     authenticated: true,

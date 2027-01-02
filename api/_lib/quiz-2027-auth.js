@@ -176,9 +176,7 @@ function readTokenFromRequest(req) {
   return null;
 }
 
-function setSessionCookie(req, res, sessionObj) {
-  const token = signSessionToken(sessionObj);
-  if (!token) return '';
+function buildQuizSessionCookieHeader(req, token) {
   const host = String((req.headers && req.headers.host) || '').toLowerCase();
   const isLocal = host.startsWith('localhost') || host.startsWith('127.0.0.1');
   const proto = String((req.headers && req.headers['x-forwarded-proto']) || '');
@@ -195,10 +193,87 @@ function setSessionCookie(req, res, sessionObj) {
   if (host === 'physicsacademy.online' || host.endsWith('.physicsacademy.online')) {
     attrs.push('Domain=.physicsacademy.online');
   }
+  return attrs.join('; ');
+}
+
+function setSessionCookie(req, res, sessionObj) {
+  const token = signSessionToken(sessionObj);
+  if (!token) return '';
   if (token.length <= 3800) {
-    res.setHeader('Set-Cookie', attrs.join('; '));
+    res.setHeader('Set-Cookie', buildQuizSessionCookieHeader(req, token));
   }
   return token;
+}
+
+async function hydrateQuizSession(session) {
+  const regId = session.regId;
+  const out = {
+    registration: {
+      registrationId: regId,
+      fullName: session.name,
+      email: session.email || '',
+      qualification: session.qual,
+      institution: session.inst,
+      paymentId: session.payId,
+      orderId: session.ordId,
+      paymentStatus: 'payment_successful',
+      paidAt: session.paidAt
+    },
+    attempt: session.startedAt ? {
+      startedAt: session.startedAt,
+      expiresAt: session.expiresAt,
+      status: session.res ? 'submitted' : 'in_progress'
+    } : null,
+    result: session.res ? Object.assign({}, session.res, {
+      participationEligible: true,
+      participationCertId: session.res.participationCertId || computeParticipationCertId(regId),
+      ans: undefined
+    }) : null
+  };
+
+  const attRes = await supabaseRest(`/quiz_2027_attempts?registration_id=eq.${encodeURIComponent(regId)}&select=*`);
+  if (attRes.ok && Array.isArray(attRes.data) && attRes.data[0]) {
+    const att = attRes.data[0];
+    out.attempt = {
+      attemptId: att.attempt_id,
+      startedAt: Date.parse(att.started_at),
+      expiresAt: Date.parse(att.expires_at),
+      submittedAt: att.submitted_at,
+      status: att.status,
+      timeTakenSec: att.time_taken_sec
+    };
+  }
+
+  const resDb = await supabaseRest(`/quiz_2027_results?registration_id=eq.${encodeURIComponent(regId)}&select=*`);
+  if (resDb.ok && Array.isArray(resDb.data) && resDb.data[0]) {
+    const r = resDb.data[0];
+    const [certDb, scDb] = await Promise.all([
+      supabaseRest(`/quiz_2027_certificates?registration_id=eq.${encodeURIComponent(regId)}&select=certificate_id,issue_date`),
+      supabaseRest(`/quiz_2027_scorecards?registration_id=eq.${encodeURIComponent(regId)}&select=scorecard_id,issued_at`)
+    ]);
+    const totalMarks = Number(r.total_marks || 0);
+    const eligible = Boolean(r.certificate_eligible && totalMarks >= QUIZ_2027_META.certificateMinMarks);
+    out.result = {
+      totalQuestions: r.total_questions,
+      attempted: r.attempted_questions,
+      unattempted: r.unattempted_questions,
+      correct: r.correct_answers,
+      incorrect: r.incorrect_answers,
+      totalMarks,
+      maxMarks: r.max_marks,
+      percentage: Number(r.percentage),
+      timeTakenSec: r.time_taken_sec,
+      certificateEligible: eligible,
+      participationEligible: true,
+      participationCertId: computeParticipationCertId(regId),
+      examDate: r.exam_date,
+      certificateId: eligible && (certDb.ok && certDb.data && certDb.data[0]) ? certDb.data[0].certificate_id : null,
+      issueDate: (certDb.ok && certDb.data && certDb.data[0]) ? certDb.data[0].issue_date : r.exam_date,
+      scorecardId: (scDb.ok && scDb.data && scDb.data[0]) ? scDb.data[0].scorecard_id : null
+    };
+  }
+
+  return out;
 }
 
 function hashToken(tok) {
@@ -319,7 +394,9 @@ module.exports = {
   signSessionToken,
   verifySessionToken,
   readTokenFromRequest,
+  buildQuizSessionCookieHeader,
   setSessionCookie,
+  hydrateQuizSession,
   hashToken,
   generateRegistrationId,
   computeCertificateId,

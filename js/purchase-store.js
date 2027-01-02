@@ -36,7 +36,11 @@
     'test-series::series_csir_ga_2026': 'csir-net-ga-dec-2026',
     'test-series::series_tifr_2027': 'tifr-physics-2027',
     'test-series::series_gate_ga_2027': 'gate-ga-2027',
-    'test-series::test-series-iit-jam-physics-2027': 'iit-jam-physics-2027'
+    'test-series::test-series-iit-jam-physics-2027': 'iit-jam-physics-2027',
+    'quiz-2027::quiz-2027': 'new-year-physics-quiz-2027',
+    'quiz-2027::physics-quiz-2027': 'new-year-physics-quiz-2027',
+    'quiz-2027::nyq27': 'new-year-physics-quiz-2027',
+    'quiz-2027::nyq-2027': 'new-year-physics-quiz-2027'
   };
 
   // In-memory authoritative state populated strictly from server-verified responses
@@ -60,6 +64,7 @@
     const t = String(rawType || '').trim().toLowerCase();
     if (t === 'mock-test' || t === 'mock_test' || t === 'mock' || t === 'mt') return 'mock-test';
     if (t === 'online-exam' || t === 'online_exam' || t === 'oe') return 'online-exam';
+    if (t === 'quiz-2027' || t === 'quiz_2027' || t === 'physics-quiz' || t === 'physics_quiz' || t === 'quiz' || t === 'qz') return 'quiz-2027';
     return 'test-series';
   }
 
@@ -438,11 +443,11 @@
 
     const prefillRef = escapeHtml(opts.paymentId || opts.orderId || '');
     const hintPkg = opts.packageTitle
-      ? `<div style="background:#EFF6FF; border:1px solid #BFDBFE; color:#1E40AF; padding:9px 12px; border-radius:10px; font-size:0.8rem;">Package: <strong>${escapeHtml(opts.packageTitle)}</strong></div>`
+      ? `<div style="background:#EFF6FF; border:1px solid #BFDBFE; color:#1E40AF; padding:9px 12px; border-radius:10px; font-size:0.8rem;">Product: <strong>${escapeHtml(opts.packageTitle)}</strong></div>`
       : '';
 
     root.innerHTML = `
-      <div class="pa-rp-backdrop" role="dialog" aria-modal="true" aria-label="Restore Purchase" onclick="if(event.target===this)PurchaseStore.closeRestoreModal()">
+      <div class="pa-rp-backdrop" role="dialog" aria-modal="true" aria-label="Restore Your Purchase" onclick="if(event.target===this)PurchaseStore.closeRestoreModal()">
         <div class="pa-rp-card">
           <div class="pa-rp-head">
             <div>
@@ -454,7 +459,7 @@
           <form class="pa-rp-body" id="paRestorePurchaseForm">
             ${hintPkg}
             <p style="margin:0; color:#475569; line-height:1.5;">
-              Already paid via Razorpay? Restore your permanent lifetime access instantly — works across refreshes, cleared browsers, and new devices. No login required.
+              Already paid via Razorpay? Restore your permanent lifetime access instantly &mdash; works across refreshes, cleared browsers, and new devices. No Registration ID or login required.
             </p>
             <div class="pa-rp-field">
               <label for="paRpRefInput">Razorpay Payment ID or Order ID</label>
@@ -462,13 +467,13 @@
               <div style="font-size:0.72rem; color:#64748B; margin-top:4px;">Found in your Razorpay payment receipt email/SMS or UPI app.</div>
             </div>
             <div class="pa-rp-field">
-              <label for="paRpContactInput">Email or 10-Digit Mobile Used at Checkout</label>
+              <label for="paRpContactInput">Registered Email Address or Mobile Number used during payment</label>
               <input id="paRpContactInput" type="text" required placeholder="e.g. yourname@gmail.com or 9876543210" autocomplete="off" />
               <div style="font-size:0.72rem; color:#64748B; margin-top:4px;">Verified securely against your Razorpay receipt to protect your purchase.</div>
             </div>
             <div id="paRpStatusBox"></div>
             <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; margin-top:4px;">
-              <button type="button" class="btn-outline" onclick="PurchaseStore.closeRestoreModal()">Cancel</button>
+              <button type="button" class="btn-outline" style="padding:10px 16px; border-radius:10px; border:1px solid #CBD5E1; background:#FFFFFF; color:#334155; font-weight:700; cursor:pointer;" onclick="PurchaseStore.closeRestoreModal()">Cancel</button>
               <button type="submit" id="paRpSubmitBtn" class="btn-primary" style="background:linear-gradient(135deg,#059669,#10B981); border:none; color:#FFFFFF; padding:10px 18px; border-radius:10px; font-weight:700; cursor:pointer;">Verify &amp; Restore Access</button>
             </div>
             <div style="font-size:0.74rem; color:#64748B; border-top:1px solid #E2E8F0; padding-top:10px; line-height:1.45;">
@@ -501,14 +506,30 @@
           const cfg = global.PA_PLATFORM_CONFIG || {};
           const apiBase = cfg.paymentApiBaseUrl || global.location.origin;
           const endpoint = (cfg.endpoints && cfg.endpoints.restorePurchase) || '/api/restore-purchase';
+          const reqPayload = { referenceId, verificationContact };
+          if (opts.productType) reqPayload.expectedProductType = opts.productType;
+          if (opts.packageSlug) reqPayload.expectedPackageSlug = opts.packageSlug;
+
           const res = await fetch(`${apiBase}${endpoint}`, {
             method: 'POST',
             credentials: 'include',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ referenceId, verificationContact })
+            body: JSON.stringify(reqPayload)
           });
           const data = await res.json().catch(() => ({}));
 
+          if (res.status === 429) {
+            if (statusBox) {
+              statusBox.innerHTML = `<div class="pa-rp-msg-warn"><strong>Please Wait:</strong> ${escapeHtml(data.error || 'Too many attempts. Please try again in a few minutes.')}</div>`;
+            }
+            return;
+          }
+          if (res.status === 403 && data.refunded) {
+            if (statusBox) {
+              statusBox.innerHTML = `<div class="pa-rp-msg-err"><strong>Payment Refunded:</strong> ${escapeHtml(data.error || 'This payment was refunded and cannot restore access.')}</div>`;
+            }
+            return;
+          }
           if (res.status === 202 && data.pending) {
             if (statusBox) {
               statusBox.innerHTML = `<div class="pa-rp-msg-warn"><strong>Payment Capture Pending:</strong> ${escapeHtml(data.error)}</div>`;
@@ -517,7 +538,7 @@
           }
           if (res.status === 422 && data.manualReviewRequired) {
             if (statusBox) {
-              statusBox.innerHTML = `<div class="pa-rp-msg-warn"><strong>Manual Verification Required:</strong> ${escapeHtml(data.error)}<br/>Reference: <code>${escapeHtml(data.paymentId || referenceId)}</code></div>`;
+              statusBox.innerHTML = `<div class="pa-rp-msg-warn"><strong>Manual Verification Required:</strong> ${escapeHtml(data.error)}<br/>Reference: <code>${escapeHtml(data.paymentId || referenceId)}</code><div style="margin-top:6px;"><a href="contact.html" style="color:#92400E; font-weight:800; text-decoration:underline;">Contact Physics Academy Support &rarr;</a></div></div>`;
             }
             return;
           }
@@ -531,23 +552,44 @@
             saveVerifiedPurchase(data.purchase, data.accessToken);
           }
 
-          const dest = data.purchase.package_type === 'mock-test'
-            ? `mock-test-detail.html?package=${encodeURIComponent(data.purchase.package_id)}`
-            : `test-series-detail.html?series=${encodeURIComponent(data.purchase.package_id)}`;
+          let dest = 'mock-test.html';
+          let openLabel = 'Open My Unlocked Package';
+          if (data.purchase.package_type === 'mock-test') {
+            dest = `mock-test-detail.html?package=${encodeURIComponent(data.purchase.package_id)}`;
+          } else if (data.purchase.package_type === 'test-series') {
+            dest = `test-series-detail.html?series=${encodeURIComponent(data.purchase.package_id)}`;
+          } else if (data.purchase.package_type === 'online-exam') {
+            dest = 'online-exam.html';
+            openLabel = 'Open Online Examinations';
+          } else if (data.purchase.package_type === 'quiz-2027') {
+            dest = 'physics-quiz-2027.html';
+            openLabel = 'Continue to New Year Physics Quiz 2027';
+          }
+
+          if (data.matchesExpected === false && opts.packageTitle) {
+            if (statusBox) {
+              statusBox.innerHTML = `<div class="pa-rp-msg-warn">
+                <strong>Different Product Verified:</strong> This payment belongs to <strong>${escapeHtml(data.purchase.package_name)}</strong>, not <strong>${escapeHtml(opts.packageTitle)}</strong>.
+                <div style="margin-top:4px; font-size:0.78rem;">Your verified purchase for <strong>${escapeHtml(data.purchase.package_name)}</strong> has been restored without unlocking unrelated products.</div>
+                <div style="margin-top:8px;"><a href="${dest}" style="color:#92400E; font-weight:800; text-decoration:underline;">${openLabel} &rarr;</a></div>
+              </div>`;
+            }
+            return;
+          }
 
           if (statusBox) {
             statusBox.innerHTML = `<div class="pa-rp-msg-ok">
               <strong>Purchase Restored Successfully!</strong><br/>
               <strong>${escapeHtml(data.purchase.package_name)}</strong> is now permanently unlocked (Lifetime Access).
-              ${data.purchase.legacy_price ? '<div style="margin-top:4px; font-size:0.78rem;">Matched verified legacy order.</div>' : ''}
-              <div style="margin-top:8px;"><a href="${dest}" style="color:#065F46; font-weight:800; text-decoration:underline;">Open My Unlocked Package &rarr;</a></div>
+              ${data.purchase.legacy_price ? '<div style="margin-top:4px; font-size:0.78rem;">Matched verified original payment amount.</div>' : ''}
+              <div style="margin-top:8px;"><a href="${dest}" style="color:#065F46; font-weight:800; text-decoration:underline;">${openLabel} &rarr;</a></div>
             </div>`;
           }
           if (typeof global.showToast === 'function') {
             global.showToast(`${data.purchase.package_name} unlocked!`, 'success');
           }
           if (typeof opts.onRestored === 'function') {
-            opts.onRestored(data.purchase);
+            opts.onRestored(data.purchase, data);
           }
         } catch (err) {
           if (statusBox) {

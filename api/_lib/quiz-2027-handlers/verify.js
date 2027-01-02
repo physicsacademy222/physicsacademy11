@@ -18,6 +18,7 @@ const {
   setCorsHeaders,
   parseJsonBody
 } = require('../quiz-2027-auth.js');
+const { isPaymentRefunded } = require('../purchase-auth.js');
 
 module.exports = async function handler(req, res) {
   setCorsHeaders(req, res, 'POST, OPTIONS');
@@ -79,6 +80,13 @@ module.exports = async function handler(req, res) {
         registrationId: orderRegId,
         paymentId: razorpay_payment_id,
         error: 'Payment is authorized and awaiting capture from Razorpay. Please do not pay again.'
+      });
+    }
+    if (isPaymentRefunded(payment)) {
+      return res.status(403).json({
+        verified: false,
+        refunded: true,
+        error: 'This payment has been refunded and cannot confirm registration.'
       });
     }
     if (payment.status !== 'captured') {
@@ -157,7 +165,7 @@ module.exports = async function handler(req, res) {
         institution,
         paymentId: razorpay_payment_id,
         orderId: razorpay_order_id,
-        paymentStatus: 'Payment Successful',
+        paymentStatus: 'payment_successful',
         paidAt,
         amountInr: QUIZ_2027_META.feeInr
       }

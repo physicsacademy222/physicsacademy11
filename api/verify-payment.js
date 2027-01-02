@@ -20,6 +20,7 @@ const {
   fetchRazorpayPayment,
   fetchRazorpayOrder,
   extractPackageFromOrderOrPayment,
+  isPaymentRefunded,
   readPurchasesFromRequest,
   mergePurchaseLists,
   setPurchasesCookie,
@@ -95,6 +96,14 @@ module.exports = async function handler(req, res) {
         paymentId: razorpay_payment_id,
         orderId: razorpay_order_id,
         error: 'Payment is authorized and awaiting capture from Razorpay. Please do not pay again — click Restore Purchase shortly.'
+      });
+    }
+
+    if (isPaymentRefunded(payment)) {
+      return res.status(403).json({
+        verified: false,
+        refunded: true,
+        error: 'This payment has been refunded and cannot unlock the package.'
       });
     }
 

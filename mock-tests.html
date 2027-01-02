@@ -273,7 +273,7 @@
 
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script src="js/platform-config.js?v=3"></script>
-  <script src="js/purchase-store.js?v=2"></script>
+  <script src="js/purchase-store.js?v=3"></script>
   <script src="js/test-series-manager.js?v=11"></script>
   <script src="js/test-series-ui.js?v=8"></script>
   <script src="js/gate-ga-mock-tests.js?v=20"></script>
@@ -406,7 +406,7 @@
                   <a href="mock-test-detail.html?package=${encodeURIComponent(pkg.slug)}" class="ts-btn-sec">View Mock Tests</a>
                   <button type="button" class="ts-btn-sec" onclick="MockTestUI.openPatternSyllabusModal('${mgr.escapeHtml(pkg.slug)}')">Exam Pattern &amp; Syllabus</button>
                 </div>
-                ${!enrolled ? `<div style="margin-top:6px; text-align:center;"><button type="button" class="pa-restore-text-btn" onclick="PurchaseStore.openRestorePurchaseModal({ packageTitle: '${mgr.escapeHtml(pkg.title).replace(/'/g, "\\'")}' })">Already paid? Restore Purchase</button></div>` : ''}
+                ${!enrolled ? `<div style="margin-top:6px; text-align:center;"><button type="button" class="pa-restore-text-btn" onclick="PurchaseStore.openRestorePurchaseModal({ productType: 'mock-test', packageSlug: '${mgr.escapeHtml(pkg.slug)}', packageTitle: '${mgr.escapeHtml(pkg.title).replace(/'/g, "\\'")}' })">Already paid? Restore Purchase</button></div>` : ''}
               </div>
             </div>
           </article>`;

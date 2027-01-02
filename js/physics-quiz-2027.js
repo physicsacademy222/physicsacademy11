@@ -1,8 +1,9 @@
 /**
  * Physics Academy — New Year Physics Quiz 2027 Client Engine
  * Handles IST registration window, Razorpay ₹49 registration & verification,
- * internal HttpOnly cookie session + secure Registration ID recovery (NO exposed
- * access tokens!), 60-min CBT examination with movable/collapsible Scientific
+ * internal HttpOnly cookie session + universal Restore Your Purchase recovery
+ * (Payment ID / Order ID + Email / Mobile — NO Registration ID or exposed access
+ * tokens!), 60-min CBT examination with movable/collapsible Scientific
  * Calculator & auto-save, server-side evaluation, post-submission Answer Review
  * with solutions, and three authorized PDF documents (Participation Certificate,
  * Excellence Certificate, Scorecard) embedding the official Manoj TM signature.
@@ -218,15 +219,41 @@
   }
 
   function openResumeModal() {
-    const msg = el('q27ResumeMsg');
-    if (msg) msg.innerHTML = '';
-    el('q27ResumeModal').classList.add('open');
-    document.body.style.overflow = 'hidden';
+    if (global.PurchaseStore && typeof global.PurchaseStore.openRestorePurchaseModal === 'function') {
+      global.PurchaseStore.openRestorePurchaseModal({
+        productType: 'quiz-2027',
+        packageSlug: 'new-year-physics-quiz-2027',
+        packageTitle: 'New Year Physics Quiz 2027',
+        onRestored: function (purchase, payload) {
+          applyRestoredSession(purchase, payload);
+        }
+      });
+      return;
+    }
+    if (typeof global.showToast === 'function') {
+      global.showToast('Purchase recovery module is still loading. Please refresh and try again.', 'error');
+    }
   }
 
   function closeResumeModal() {
-    el('q27ResumeModal').classList.remove('open');
-    document.body.style.overflow = '';
+    if (global.PurchaseStore && typeof global.PurchaseStore.closeRestoreModal === 'function') {
+      global.PurchaseStore.closeRestoreModal();
+    }
+  }
+
+  async function applyRestoredSession(purchase, payload) {
+    if (!purchase || purchase.package_type !== 'quiz-2027') return;
+    if (payload && payload.quizSession && payload.quizSession.registration) {
+      state.registration = payload.quizSession.registration;
+      state.attempt = payload.quizSession.attempt || null;
+      state.result = payload.quizSession.result || null;
+    } else {
+      await loadSession();
+    }
+    closeResumeModal();
+    if (state.registration && state.registration.paymentStatus === 'payment_successful') {
+      await routeAuthenticatedUser();
+    }
   }
 
   function openSubmitModal() {
@@ -412,43 +439,7 @@
     }
   }
 
-  // ── Secure Registration Recovery (NO exposed access tokens) ──
-  async function submitResumeRegistration(ev) {
-    if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
-    const registrationId = (el('q27RecRegId').value || '').trim().toUpperCase();
-    const paymentId = (el('q27RecPayId').value || '').trim();
-    const email = (el('q27RecEmail').value || '').trim().toLowerCase();
-    const msg = el('q27ResumeMsg');
-
-    if (!registrationId) {
-      msg.innerHTML = '<div class="q27-alert q27-alert-err">Please enter your Registration ID.</div>';
-      return;
-    }
-    if (!paymentId && !email) {
-      msg.innerHTML = '<div class="q27-alert q27-alert-err">Please enter your Razorpay Payment ID or the email address used during registration.</div>';
-      return;
-    }
-    msg.innerHTML = '<div class="q27-alert q27-alert-warn">Verifying your registration securely...</div>';
-    try {
-      const res = await fetch(`${apiBase()}/api/quiz-2027?route=session`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ registrationId, paymentId, email })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.authenticated) {
-        throw new Error(data.error || 'Could not verify registration details.');
-      }
-      state.registration = data.registration;
-      state.attempt = data.attempt;
-      state.result = data.result;
-      closeResumeModal();
-      routeAuthenticatedUser();
-    } catch (err) {
-      msg.innerHTML = `<div class="q27-alert q27-alert-err">${escapeHtml(friendlyError(err, 'Unable to verify your registration right now. Please try again.'))}</div>`;
-    }
-  }
+  // Legacy standalone recovery form removed — handled universally by PurchaseStore.openRestorePurchaseModal()
 
   // ── Session Loading & Routing ──
   async function loadSession() {
@@ -1812,8 +1803,6 @@
 
     const regForm = el('q27RegForm');
     if (regForm) regForm.addEventListener('submit', submitRegistration);
-    const resumeForm = el('q27ResumeForm');
-    if (resumeForm) resumeForm.addEventListener('submit', submitResumeRegistration);
 
     await loadSession();
     if (state.registration && state.registration.paymentStatus === 'payment_successful') {
@@ -1829,6 +1818,7 @@
     submitRegistration,
     openResumeModal,
     closeResumeModal,
+    applyRestoredSession,
     startExamination,
     selectOption,
     saveAndNext,

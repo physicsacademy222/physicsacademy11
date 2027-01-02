@@ -166,6 +166,92 @@ const PACKAGE_CATALOG = {
     totalTests: 10,
     isFree: false,
     legacyCutoffUnix: LEGACY_PRICE_CUTOFF_TEST_SERIES
+  },
+
+  // ── 8 Paid Online Examinations (productType: 'online-exam', ₹49 = 4900 paise) ──
+  'online-exam::csir-net-2027-mock1': {
+    slug: 'csir-net-2027-mock1',
+    name: 'CSIR NET Physical Science 2027 Online Exam',
+    productType: 'online-exam',
+    priceInr: 49,
+    amountPaise: 4900,
+    isFree: false,
+    legacyCutoffUnix: 0
+  },
+  'online-exam::iit-jam-2027-paper1': {
+    slug: 'iit-jam-2027-paper1',
+    name: 'IIT JAM Physics 2027 Online Exam',
+    productType: 'online-exam',
+    priceInr: 49,
+    amountPaise: 4900,
+    isFree: false,
+    legacyCutoffUnix: 0
+  },
+  'online-exam::gate-physics-2027-paper1': {
+    slug: 'gate-physics-2027-paper1',
+    name: 'GATE Physics 2027 Online Exam',
+    productType: 'online-exam',
+    priceInr: 49,
+    amountPaise: 4900,
+    isFree: false,
+    legacyCutoffUnix: 0
+  },
+  'online-exam::tifr-physics-2027-paper1': {
+    slug: 'tifr-physics-2027-paper1',
+    name: 'TIFR Physics 2027 Online Exam',
+    productType: 'online-exam',
+    priceInr: 49,
+    amountPaise: 4900,
+    isFree: false,
+    legacyCutoffUnix: 0
+  },
+  'online-exam::jest-physics-2027-paper1': {
+    slug: 'jest-physics-2027-paper1',
+    name: 'JEST Physics 2027 Online Exam',
+    productType: 'online-exam',
+    priceInr: 49,
+    amountPaise: 4900,
+    isFree: false,
+    legacyCutoffUnix: 0
+  },
+  'online-exam::cuet-pg-2027-mock1': {
+    slug: 'cuet-pg-2027-mock1',
+    name: 'CUET PG Physics 2027 Online Exam',
+    productType: 'online-exam',
+    priceInr: 49,
+    amountPaise: 4900,
+    isFree: false,
+    legacyCutoffUnix: 0
+  },
+  'online-exam::barc-physics-2027': {
+    slug: 'barc-physics-2027',
+    name: 'BARC Physics 2027 Online Exam',
+    productType: 'online-exam',
+    priceInr: 49,
+    amountPaise: 4900,
+    isFree: false,
+    legacyCutoffUnix: 0
+  },
+  'online-exam::set-physics-2027': {
+    slug: 'set-physics-2027',
+    name: 'SET Physics 2027 Online Exam',
+    productType: 'online-exam',
+    priceInr: 49,
+    amountPaise: 4900,
+    isFree: false,
+    legacyCutoffUnix: 0
+  },
+
+  // ── New Year Physics Quiz 2027 (₹49 current; preserves legacy ₹5 buyers) ──
+  'quiz-2027::new-year-physics-quiz-2027': {
+    slug: 'new-year-physics-quiz-2027',
+    name: 'New Year Physics Quiz 2027',
+    productType: 'quiz-2027',
+    priceInr: 49,
+    amountPaise: 4900,
+    acceptedAmountsPaise: [500, 4900],
+    isFree: false,
+    legacyCutoffUnix: 0
   }
 };
 
@@ -198,13 +284,19 @@ const SLUG_ALIASES = {
   'test-series::series_csir_ga_2026': 'csir-net-ga-dec-2026',
   'test-series::series_tifr_2027': 'tifr-physics-2027',
   'test-series::series_gate_ga_2027': 'gate-ga-2027',
-  'test-series::test-series-iit-jam-physics-2027': 'iit-jam-physics-2027'
+  'test-series::test-series-iit-jam-physics-2027': 'iit-jam-physics-2027',
+  'quiz-2027::new-year-physics-quiz-2027': 'new-year-physics-quiz-2027',
+  'quiz-2027::quiz-2027': 'new-year-physics-quiz-2027',
+  'quiz-2027::physics-quiz-2027': 'new-year-physics-quiz-2027',
+  'quiz-2027::nyq27': 'new-year-physics-quiz-2027',
+  'quiz-2027::nyq-2027': 'new-year-physics-quiz-2027'
 };
 
 function normalizeProductType(rawType) {
   const t = String(rawType || '').trim().toLowerCase();
   if (t === 'mock-test' || t === 'mock_test' || t === 'mock' || t === 'mt') return 'mock-test';
   if (t === 'online-exam' || t === 'online_exam' || t === 'oe') return 'online-exam';
+  if (t === 'quiz-2027' || t === 'quiz_2027' || t === 'physics-quiz' || t === 'physics_quiz' || t === 'quiz' || t === 'qz') return 'quiz-2027';
   return 'test-series';
 }
 
@@ -308,12 +400,14 @@ function shortTypeCode(productType) {
   const t = normalizeProductType(productType);
   if (t === 'mock-test') return 'mt';
   if (t === 'online-exam') return 'oe';
+  if (t === 'quiz-2027') return 'qz';
   return 'ts';
 }
 
 function expandTypeCode(code) {
   if (code === 'mt' || code === 'mock-test') return 'mock-test';
   if (code === 'oe' || code === 'online-exam') return 'online-exam';
+  if (code === 'qz' || code === 'quiz-2027') return 'quiz-2027';
   return 'test-series';
 }
 
@@ -610,14 +704,37 @@ async function fetchRazorpayOrderPayments(orderId, keyId, keySecret) {
 function extractPackageFromOrderOrPayment(payment, order) {
   const orderNotes = (order && order.notes && typeof order.notes === 'object') ? order.notes : {};
   const payNotes = (payment && payment.notes && typeof payment.notes === 'object') ? payment.notes : {};
+  const receipt = String((order && order.receipt) || '');
+  const rawType = orderNotes.productType || orderNotes.product_type || orderNotes.packageType || orderNotes.package_type || payNotes.productType || payNotes.product_type || payNotes.packageType || payNotes.package_type || '';
+  const normRawType = String(rawType || '').trim().toLowerCase();
+
+  // New Year Physics Quiz 2027 orders carry product_type='quiz-2027', quiz_id, registration_id, or receipt pa_nyq27_*
+  if (
+    normRawType === 'quiz-2027' ||
+    normRawType === 'quiz_2027' ||
+    normRawType === 'physics-quiz' ||
+    normRawType === 'quiz' ||
+    receipt.startsWith('pa_nyq27_') ||
+    Boolean(orderNotes.quiz_id || payNotes.quiz_id)
+  ) {
+    const rawQuizSlug = orderNotes.quiz_id || payNotes.quiz_id || orderNotes.packageSlug || 'new-year-physics-quiz-2027';
+    const cat = lookupCatalogEntry(rawQuizSlug, 'quiz-2027') || PACKAGE_CATALOG['quiz-2027::new-year-physics-quiz-2027'];
+    return {
+      slug: cat.slug,
+      productType: 'quiz-2027',
+      catalog: cat,
+      registrationId: String(orderNotes.registration_id || orderNotes.registrationId || payNotes.registration_id || '').trim().toUpperCase(),
+      notes: Object.assign({}, payNotes, orderNotes)
+    };
+  }
+
   const rawSlug = orderNotes.packageSlug || orderNotes.packageId || orderNotes.package_id || payNotes.packageSlug || payNotes.packageId || payNotes.package_id || '';
-  const rawType = orderNotes.productType || orderNotes.packageType || orderNotes.package_type || payNotes.productType || payNotes.packageType || payNotes.package_type || '';
   if (!rawSlug) return null;
 
   let inferredType = rawType;
   if (!inferredType) {
-    const receipt = String((order && order.receipt) || '');
     if (receipt.startsWith('pa_mt_')) inferredType = 'mock-test';
+    else if (receipt.startsWith('pa_oe_')) inferredType = 'online-exam';
     else if (receipt.startsWith('pa_ts_')) inferredType = 'test-series';
     else if (String(rawSlug).includes('-mock-')) inferredType = 'mock-test';
     else inferredType = 'test-series';
@@ -626,7 +743,8 @@ function extractPackageFromOrderOrPayment(payment, order) {
   return {
     slug: cat ? cat.slug : canonicalSlugFor(rawSlug, inferredType),
     productType: cat ? cat.productType : normalizeProductType(inferredType),
-    catalog: cat
+    catalog: cat,
+    notes: Object.assign({}, payNotes, orderNotes)
   };
 }
 
@@ -640,17 +758,79 @@ function normalizeEmail(email) {
   return String(email || '').trim().toLowerCase();
 }
 
-function verifyCustomerOwnership(payment, verificationContact) {
+function verifyCustomerOwnership(payment, verificationContact, order) {
   const input = String(verificationContact || '').trim();
   if (!input || !payment) return false;
+  const orderNotes = (order && order.notes && typeof order.notes === 'object') ? order.notes : {};
+  const payNotes = (payment && payment.notes && typeof payment.notes === 'object') ? payment.notes : {};
+
   if (input.includes('@')) {
     const inEmail = normalizeEmail(input);
-    const payEmail = normalizeEmail(payment.email);
-    return Boolean(inEmail && payEmail && timingSafeEqualHexOrStr(inEmail, payEmail));
+    if (!inEmail) return false;
+    const candidates = [
+      payment.email,
+      orderNotes.email,
+      orderNotes.customerEmail,
+      payNotes.email,
+      payNotes.customerEmail
+    ].map(normalizeEmail).filter(Boolean);
+    return candidates.some((c) => timingSafeEqualHexOrStr(inEmail, c));
   }
+
   const inPhone = normalizePhoneLast10(input);
-  const payPhone = normalizePhoneLast10(payment.contact);
-  return Boolean(inPhone && payPhone && timingSafeEqualHexOrStr(inPhone, payPhone));
+  if (!inPhone) return false;
+  const phoneCandidates = [
+    payment.contact,
+    orderNotes.customerPhone,
+    orderNotes.phone,
+    orderNotes.contact,
+    payNotes.customerPhone,
+    payNotes.phone,
+    payNotes.contact
+  ].map(normalizePhoneLast10).filter(Boolean);
+  return phoneCandidates.some((c) => timingSafeEqualHexOrStr(inPhone, c));
+}
+
+function isPaymentRefunded(payment) {
+  if (!payment) return false;
+  if (String(payment.status || '').toLowerCase() === 'refunded') return true;
+  if (String(payment.refund_status || '').toLowerCase() === 'full') return true;
+  const amt = Number(payment.amount || 0);
+  const refunded = Number(payment.amount_refunded || 0);
+  return amt > 0 && refunded >= amt;
+}
+
+// Lightweight per-instance sliding-window rate limiter (no external DB required)
+const _rateBuckets = new Map();
+
+function getClientIp(req) {
+  const fwd = String((req && req.headers && (req.headers['x-forwarded-for'] || req.headers['x-real-ip'])) || '');
+  if (fwd) return fwd.split(',')[0].trim().slice(0, 64);
+  return String((req && req.socket && req.socket.remoteAddress) || 'unknown').slice(0, 64);
+}
+
+function checkRateLimit(req, bucketName, maxHits, windowMs) {
+  const limit = Number(maxHits || 15);
+  const win = Number(windowMs || 5 * 60 * 1000);
+  const now = Date.now();
+  const key = `${bucketName}::${getClientIp(req)}`;
+  // Prune stale buckets periodically when map grows
+  if (_rateBuckets.size > 500) {
+    for (const [k, arr] of _rateBuckets.entries()) {
+      const kept = arr.filter((t) => now - t < win);
+      if (kept.length === 0) _rateBuckets.delete(k);
+      else _rateBuckets.set(k, kept);
+    }
+  }
+  const existing = (_rateBuckets.get(key) || []).filter((t) => now - t < win);
+  if (existing.length >= limit) {
+    const oldest = existing[0];
+    const retryAfterSec = Math.max(1, Math.ceil((win - (now - oldest)) / 1000));
+    return { allowed: false, retryAfterSec };
+  }
+  existing.push(now);
+  _rateBuckets.set(key, existing);
+  return { allowed: true, retryAfterSec: 0 };
 }
 
 module.exports = {
@@ -671,6 +851,7 @@ module.exports = {
   verifyCookieToken,
   readPurchasesFromRequest,
   mergePurchaseLists,
+  buildSetCookieHeader,
   setPurchasesCookie,
   setCorsHeaders,
   parseJsonBody,
@@ -679,5 +860,7 @@ module.exports = {
   fetchRazorpayOrder,
   fetchRazorpayOrderPayments,
   extractPackageFromOrderOrPayment,
-  verifyCustomerOwnership
+  verifyCustomerOwnership,
+  isPaymentRefunded,
+  checkRateLimit
 };

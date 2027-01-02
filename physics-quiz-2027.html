@@ -146,7 +146,7 @@
 
             <div class="q27-cta-row">
               <button type="button" id="q27TopRegBtn" class="q27-btn-register" onclick="Quiz2027.openRegisterModal()">REGISTER NOW &ndash; &#8377;49</button>
-              <button type="button" class="q27-btn-ghost" onclick="Quiz2027.openResumeModal()">Already Registered? Resume Exam</button>
+              <button type="button" class="q27-btn-ghost" onclick="Quiz2027.openResumeModal()">&#8635; Already Paid? Restore Access</button>
             </div>
             <div id="q27DeadlineText" class="q27-reg-deadline-note">Registration Period (IST): 01 January 2027 (12:00 AM IST) &ndash; 10 January 2027 (11:59 PM IST)</div>
           </div>
@@ -272,6 +272,9 @@
             <div class="q27-promo-item">Registration: 01 January &ndash; 10 January 2027</div>
           </div>
           <button type="button" id="q27BottomRegBtn" class="q27-btn-register" onclick="Quiz2027.openRegisterModal()">REGISTER NOW &ndash; &#8377;49</button>
+          <div style="margin-top:10px;">
+            <button type="button" class="q27-btn-ghost" style="padding:8px 18px; font-size:0.86rem;" onclick="Quiz2027.openResumeModal()">&#8635; Restore Your Purchase</button>
+          </div>
           <p style="font-size:0.78rem; color:#64748B; margin:12px 0 0;">This is a genuine academic physics assessment for conceptual practice and self-evaluation.</p>
         </div>
       </section>
@@ -296,7 +299,7 @@
           </div>
 
           <div class="q27-alert" style="background:#EFF6FF; border:1px solid #BFDBFE; color:#1E3A8A; margin:12px 0; font-size:0.84rem;">
-            Your registration session is securely saved in this browser. Note down your <strong>Registration ID</strong> above in case you need to resume on another device using your Razorpay Payment ID or email address.
+            Your registration session is securely saved. To resume on another browser or device, simply click <strong>Restore Your Purchase</strong> and enter your <strong>Razorpay Payment ID or Order ID</strong> along with your <strong>registered email address or mobile number</strong>. No Registration ID is needed to recover access.
           </div>
 
           <h2 style="font-family:'Poppins',sans-serif; font-size:1.12rem; color:#1E3A8A; margin:20px 0 8px;">Examination Pattern</h2>
@@ -605,37 +608,7 @@
     </div>
   </div>
 
-  <!-- ════════════════ MODAL: SECURE REGISTRATION RECOVERY ════════════════ -->
-  <div id="q27ResumeModal" class="q27-backdrop" role="dialog" aria-modal="true" aria-label="Resume Paid Registration" onclick="if(event.target===this)Quiz2027.closeResumeModal()">
-    <div class="q27-modal">
-      <div class="q27-modal-head">
-        <div>
-          <div style="font-size:0.74rem; opacity:0.88; font-weight:700; text-transform:uppercase;">Paid Candidate Access</div>
-          <h3>Resume Paid Registration</h3>
-        </div>
-        <button type="button" class="q27-modal-close" aria-label="Close" onclick="Quiz2027.closeResumeModal()">&times;</button>
-      </div>
-      <form id="q27ResumeForm" class="q27-modal-body">
-        <p style="margin:0; font-size:0.86rem; color:#475569; line-height:1.5;">
-          Enter your <strong>Registration ID</strong> together with your <strong>Razorpay Payment ID</strong> (recommended) or the email address used during registration to restore your exam, results, certificates and scorecard without paying again.
-        </p>
-        <div class="q27-field">
-          <label for="q27RecRegId">Registration ID *</label>
-          <input type="text" id="q27RecRegId" required maxlength="24" placeholder="e.g. PA-NYQ27-A1B2C3D4" autocomplete="off" />
-        </div>
-        <div class="q27-field">
-          <label for="q27RecPayId">Razorpay Payment ID <span style="font-weight:500; color:#64748B;">(from Razorpay receipt)</span></label>
-          <input type="text" id="q27RecPayId" maxlength="40" placeholder="e.g. pay_XXXXXXXXXXXXXX" autocomplete="off" />
-        </div>
-        <div class="q27-field">
-          <label for="q27RecEmail">Registered Email Address <span style="font-weight:500; color:#64748B;">(if Payment ID unavailable)</span></label>
-          <input type="email" id="q27RecEmail" maxlength="160" placeholder="e.g. yourname@gmail.com" autocomplete="email" />
-        </div>
-        <div id="q27ResumeMsg"></div>
-        <button type="submit" class="q27-btn-register" style="width:100%;">Verify &amp; Resume</button>
-      </form>
-    </div>
-  </div>
+  <!-- Universal Restore Your Purchase modal is provided dynamically by js/purchase-store.js -->
 
   <!-- ════════════════ MODAL: SUBMIT CONFIRMATION ════════════════ -->
   <div id="q27SubmitModal" class="q27-backdrop" role="dialog" aria-modal="true" aria-label="Confirm Submission">
@@ -730,7 +703,8 @@
   </footer>
 
   <script src="js/platform-config.js?v=3"></script>
+  <script src="js/purchase-store.js?v=3"></script>
   <script src="js/app.js"></script>
-  <script src="js/physics-quiz-2027.js?v=7"></script>
+  <script src="js/physics-quiz-2027.js?v=8"></script>
 </body>
 </html>
