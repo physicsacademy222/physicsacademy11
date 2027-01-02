@@ -1302,10 +1302,27 @@
               </div>
             </div>
 
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin-top:10px; padding:12px; background:rgba(79,70,229,0.05); border:1px solid rgba(79,70,229,0.2); border-radius:10px;">
+              <div class="form-group"><label class="form-label" for="tsSlotReleaseDate">Release Date (IST)</label><input id="tsSlotReleaseDate" type="date" class="form-input" /></div>
+              <div class="form-group"><label class="form-label" for="tsSlotReleaseTime">Release Time (IST)</label><input id="tsSlotReleaseTime" type="time" class="form-input" /></div>
+              <div class="form-group"><label class="form-label" for="tsSlotWindowClose">Live Window Close</label><input id="tsSlotWindowClose" type="date" class="form-input" /></div>
+              <div class="form-group"><label class="form-label" for="tsSlotRegOpen">Reg. Open Date</label><input id="tsSlotRegOpen" type="date" class="form-input" /></div>
+              <div class="form-group"><label class="form-label" for="tsSlotRegClose">Reg. Close Date</label><input id="tsSlotRegClose" type="date" class="form-input" /></div>
+              <div class="form-group"><label class="form-label" for="tsSlotResultPub">Result Publish At</label><input id="tsSlotResultPub" type="text" class="form-input" placeholder="Leave blank for instant" /></div>
+              <div class="form-group"><label class="form-label" for="tsSlotPracticeMode">Practice Mode After Live</label>
+                <select id="tsSlotPracticeMode" class="form-input">
+                  <option value="true">Enabled</option>
+                  <option value="false">Disabled</option>
+                </select>
+              </div>
+            </div>
+
             <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
               <button type="button" class="btn-primary" onclick="saveTsSlotConfigFromAdmin()">Save Slot Settings &amp; Status</button>
+              <button type="button" class="btn-outline" onclick="validateGateSlotInAdmin()">Validate GATE Pattern (65 Qs / 100 m)</button>
               <a id="tsAdmPreviewSlotLink" href="online-exam.html" target="_blank" class="btn-outline">Preview/Launch Slot in CBT</a>
             </div>
+            <div id="tsGateValidationBox" style="margin-top:10px;"></div>
           </div>
 
           <!-- ADD SINGLE QUESTION FORM -->
@@ -1759,8 +1776,8 @@
   <script src="js/set2027-manager.js"></script>
   <script src="js/platform-config.js?v=3"></script>
   <script src="js/purchase-store.js?v=3"></script>
-  <script src="js/test-series-manager.js?v=15"></script>
-  <script src="js/test-series-ui.js?v=8"></script>
+  <script src="js/test-series-manager.js?v=16"></script>
+  <script src="js/test-series-ui.js?v=10"></script>
   <script src="js/gate-ga-mock-tests.js"></script>
   <script src="js/mock-test-manager.js?v=8"></script>
   <script src="js/mock-test-ui.js?v=6"></script>
@@ -2888,6 +2905,14 @@
       document.getElementById('tsSlotCategory').value = slot.testCategory || 'topic';
       document.getElementById('tsSlotStatus').value = slot.status || 'coming_soon';
       document.getElementById('tsSlotScheduledAt').value = slot.scheduledAt || '';
+      if (document.getElementById('tsSlotReleaseDate')) document.getElementById('tsSlotReleaseDate').value = slot.releaseDate || '';
+      if (document.getElementById('tsSlotReleaseTime')) document.getElementById('tsSlotReleaseTime').value = slot.releaseTime || '';
+      if (document.getElementById('tsSlotWindowClose')) document.getElementById('tsSlotWindowClose').value = slot.windowClose || '';
+      if (document.getElementById('tsSlotRegOpen')) document.getElementById('tsSlotRegOpen').value = slot.regOpen || '';
+      if (document.getElementById('tsSlotRegClose')) document.getElementById('tsSlotRegClose').value = slot.regClose || '';
+      if (document.getElementById('tsSlotResultPub')) document.getElementById('tsSlotResultPub').value = slot.resultPublishAt || '';
+      if (document.getElementById('tsSlotPracticeMode')) document.getElementById('tsSlotPracticeMode').value = slot.practiceMode === false ? 'false' : 'true';
+      if (document.getElementById('tsGateValidationBox')) document.getElementById('tsGateValidationBox').innerHTML = '';
       document.getElementById('tsSlotDuration').value = slot.durationMinutes || 90;
       document.getElementById('tsSlotMaxMarks').value = slot.maxMarks || 0;
       document.getElementById('tsSlotPosMark').value = slot.positiveMarks !== undefined ? slot.positiveMarks : 4;
@@ -2903,9 +2928,31 @@
       renderTsSlotQuestionsList(slot.id);
     }
 
+    function validateGateSlotInAdmin() {
+      const mgr = window.TestSeriesManager;
+      const slotId = document.getElementById('tsAdmSlotSelect')?.value;
+      const box = document.getElementById('tsGateValidationBox');
+      if (!slotId || !mgr || typeof mgr.validateGateSlotPublish !== 'function' || !box) return true;
+      const res = mgr.validateGateSlotPublish(slotId);
+      if (res.valid) {
+        box.innerHTML = `<div style="background:#ECFDF5; border:1px solid #6EE7B7; color:#065F46; padding:10px 12px; border-radius:8px; font-size:0.84rem;"><strong>&#10003; Validation Passed:</strong> ${res.summary.count} Qs &middot; ${res.summary.totalMarks} Marks (GA: ${res.summary.gaCount} Qs / ${res.summary.gaMarks} m &middot; Physics: ${res.summary.physCount} Qs / ${res.summary.physMarks} m). Ready to publish!</div>`;
+      } else {
+        box.innerHTML = `<div style="background:#FEF2F2; border:1px solid #FECACA; color:#991B1B; padding:10px 12px; border-radius:8px; font-size:0.84rem;"><strong>Publish Blocked &ndash; ${res.errors.length} issue(s):</strong><ul style="margin:6px 0 0; padding-left:18px;">${res.errors.slice(0, 12).map((e) => `<li>${mgr.escapeHtml(e)}</li>`).join('')}</ul></div>`;
+      }
+      return res.valid;
+    }
+
     function saveTsSlotConfigFromAdmin() {
       const mgr = window.TestSeriesManager;
       const slotId = document.getElementById('tsAdmSlotSelect')?.value;
+      const nextStatus = document.getElementById('tsSlotStatus').value;
+      // Enforce full GATE Section 14 validation before publishing any local GATE slot
+      if (slotId && slotId.startsWith('gate-physics-2027__') && nextStatus === 'published' && !mgr.isProtectedSlot(slotId)) {
+        if (!validateGateSlotInAdmin()) {
+          showToast('Fix GATE validation errors before publishing this test series.', 'error');
+          return;
+        }
+      }
       let sections = [];
       try {
         sections = JSON.parse(document.getElementById('tsSlotSectionsJson').value || '[]');
@@ -2916,8 +2963,15 @@
       mgr.saveSlotConfig(slotId, {
         title: document.getElementById('tsSlotTitle').value.trim() || 'Test',
         testCategory: document.getElementById('tsSlotCategory').value,
-        status: document.getElementById('tsSlotStatus').value,
+        status: nextStatus,
         scheduledAt: document.getElementById('tsSlotScheduledAt').value.trim(),
+        releaseDate: document.getElementById('tsSlotReleaseDate')?.value || '',
+        releaseTime: document.getElementById('tsSlotReleaseTime')?.value || '',
+        windowClose: document.getElementById('tsSlotWindowClose')?.value || '',
+        regOpen: document.getElementById('tsSlotRegOpen')?.value || '',
+        regClose: document.getElementById('tsSlotRegClose')?.value || '',
+        resultPublishAt: document.getElementById('tsSlotResultPub')?.value.trim() || '',
+        practiceMode: document.getElementById('tsSlotPracticeMode')?.value !== 'false',
         durationMinutes: parseInt(document.getElementById('tsSlotDuration').value || '90', 10),
         maxMarks: parseFloat(document.getElementById('tsSlotMaxMarks').value || '0'),
         positiveMarks: parseFloat(document.getElementById('tsSlotPosMark').value || '4'),

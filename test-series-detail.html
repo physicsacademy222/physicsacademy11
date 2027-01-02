@@ -122,8 +122,8 @@
   <script src="js/gate-ga-ts-2027.js?v=1"></script>
   <script src="js/csir-ga-ts-2027.js?v=2"></script>
   <script src="js/csir-physics-ts-2027.js?v=5"></script>
-  <script src="js/test-series-manager.js?v=15"></script>
-  <script src="js/test-series-ui.js?v=9"></script>
+  <script src="js/test-series-manager.js?v=16"></script>
+  <script src="js/test-series-ui.js?v=10"></script>
   <script src="js/app.js"></script>
   <script>
     let activeSlug = 'csir-net-physics-dec-2026';
@@ -198,10 +198,19 @@
         const maxMarks = mgr.getSlotComputedMaxMarks(s);
         const isPublished = s.status === 'published' && qCount > 0;
         const isScheduled = s.status === 'scheduled' && !isPublished;
+        const isGateSlot = s.packageSlug === 'gate-physics-2027';
         const attempt = stats.latestBySlot[s.id];
+        let hasLiveResume = false;
+        try { hasLiveResume = Boolean(localStorage.getItem('pa_ts_live_' + s.id)); } catch (e) {}
 
         let statusBadge = '<span class="ts-slot-status ts-st-coming">Coming Soon</span>';
-        if (isPublished) statusBadge = '<span class="ts-slot-status ts-st-published">Available (Published)</span>';
+        if (isGateSlot && typeof mgr.getSlotLiveStatus === 'function') {
+          const stInfo = mgr.getSlotLiveStatus(s, isPublished, Boolean(attempt));
+          const stCls = stInfo.key === 'live' ? 'ts-st-published'
+            : (stInfo.key === 'upcoming' ? 'ts-st-scheduled'
+              : (stInfo.key === 'completed' || stInfo.key === 'practice' ? 'ts-st-published' : 'ts-st-coming'));
+          statusBadge = `<span class="ts-slot-status ${stCls}">${mgr.escapeHtml(stInfo.label)}</span>`;
+        } else if (isPublished) statusBadge = '<span class="ts-slot-status ts-st-published">Available (Published)</span>';
         else if (isScheduled) statusBadge = `<span class="ts-slot-status ts-st-scheduled">Scheduled${s.scheduledAt ? ' &middot; ' + mgr.escapeHtml(s.scheduledAt) : ''}</span>`;
 
         let actionRow = '';
@@ -220,10 +229,11 @@
             <div style="display:flex; flex-direction:column; gap:8px; width:100%;">
               ${unlockedBadge ? `<div>${unlockedBadge}</div>` : ''}
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                ${hasLiveResume ? `<a href="online-exam.html?tsSlot=${encodeURIComponent(s.id)}" class="ts-btn-primary" style="background:linear-gradient(135deg, #2563EB, #4F46E5); color:#FFFFFF; border-radius:10px; flex:1; text-align:center;">Resume Test &rarr;</a>` : ''}
                 <a href="online-exam.html?tsSlot=${encodeURIComponent(s.id)}" class="ts-btn-primary" style="background:linear-gradient(135deg, #059669, #10B981); color:#FFFFFF; border-radius:10px; flex:1; text-align:center;">
                   ${attempt ? 'Reattempt Test &rarr;' : 'Start Test &rarr;'}
                 </a>
-                ${attempt ? `<button type="button" class="ts-btn-sec" onclick="TestSeriesUI.openAttemptReportModal('${mgr.escapeHtml(attempt.id)}')">View Analysis &amp; Solutions</button>` : ''}
+                ${attempt ? `<button type="button" class="ts-btn-sec" onclick="TestSeriesUI.openAttemptReportModal('${mgr.escapeHtml(attempt.id)}')">${isGateSlot ? 'View Result' : 'View Analysis &amp; Solutions'}</button>` : ''}
               </div>
             </div>`;
         }
@@ -238,23 +248,24 @@
           <div class="ts-slot-card">
             <div class="ts-slot-head">
               <div>
-                <div style="font-size:0.72rem; font-weight:700; color:${pkg.accentColor}; text-transform:uppercase;">${mgr.escapeHtml(formatCategoryLabel(s.testCategory))}</div>
-                <h3 style="font-size:1rem; font-weight:800; color:#0F172A; margin:2px 0;">${mgr.escapeHtml(s.packageSlug === 'barc-physics-2027' ? `BARC Physics 2027 – Test Series ${String(s.slotNumber).padStart(2, '0')}` : s.title)}</h3>
+                <div style="font-size:0.72rem; font-weight:700; color:${pkg.accentColor}; text-transform:uppercase;">${isGateSlot ? 'Full-Length Mock Examination' : mgr.escapeHtml(formatCategoryLabel(s.testCategory))}</div>
+                <h3 style="font-size:1rem; font-weight:800; color:#0F172A; margin:2px 0;">${mgr.escapeHtml(s.packageSlug === 'barc-physics-2027' ? `BARC Physics 2027 – Test Series ${String(s.slotNumber).padStart(2, '0')}` : (isGateSlot ? `GATE Physics 2027 – Test Series ${s.slotNumber}` : s.title))}</h3>
               </div>
               ${statusBadge}
             </div>
 
             <div class="ts-slot-meta">
-              <div><span>Questions</span><strong>${qCount > 0 ? qCount : (isScheduled ? 'TBD' : 'Pending')}</strong></div>
+              <div><span>Questions</span><strong>${qCount > 0 ? qCount : (isGateSlot ? '65 (Pending)' : (isScheduled ? 'TBD' : 'Pending'))}</strong></div>
               <div><span>Max Marks</span><strong>${maxMarks > 0 ? maxMarks : '&mdash;'}</strong></div>
               <div><span>Duration</span><strong>${s.durationMinutes} min</strong></div>
-              <div><span>Marking</span><strong>${s.packageSlug === 'iit-jam-physics-2027' ? '+1/+2 &middot; &minus;1/3, &minus;2/3' : `+${s.positiveMarks} / &minus;${s.negativeMarks}`}</strong></div>
+              <div><span>Marking</span><strong>${(s.packageSlug === 'iit-jam-physics-2027' || isGateSlot) ? '+1/+2 &middot; &minus;1/3, &minus;2/3' : `+${s.positiveMarks} / &minus;${s.negativeMarks}`}</strong></div>
             </div>
 
             <div style="font-size:0.76rem; color:#475569;">
-              Difficulty: <strong>${mgr.escapeHtml(s.difficulty || pkg.difficulty)}</strong> &middot;
-              Attempt Limit: <strong>${s.attemptLimit || 'Unlimited'}</strong> &middot;
-              Sections: <strong>${(s.sections || []).map((sec) => mgr.escapeHtml(sec.name)).join(', ')}</strong>
+              ${isGateSlot
+                ? `<strong>General Aptitude:</strong> 15 Marks &middot; <strong>Physics:</strong> 85 Marks &middot; <strong>MCQ, MSQ and NAT</strong>${s.releaseDate ? ` &middot; Release: <strong>${mgr.escapeHtml(s.releaseDate)}${s.releaseTime ? ' ' + mgr.escapeHtml(s.releaseTime) : ''}</strong>` : ''}`
+                : `Difficulty: <strong>${mgr.escapeHtml(s.difficulty || pkg.difficulty)}</strong> &middot; Attempt Limit: <strong>${s.attemptLimit || 'Unlimited'}</strong> &middot; Sections: <strong>${(s.sections || []).map((sec) => mgr.escapeHtml(sec.name)).join(', ')}</strong>`
+              }
             </div>
 
             ${attemptSummary}
@@ -280,7 +291,7 @@
             <div class="ts-pkg-badges" style="justify-content:flex-start; margin-bottom:10px;">
               <span class="ts-brand-pill">${mgr.escapeHtml(pkg.examination)}</span>
               <span class="ts-cbt-pill">${mgr.escapeHtml(pkg.mode)}</span>
-              <span class="ts-cbt-pill">${isFreePkg ? 'FREE' : (enrolled ? '&#128275; Unlocked &middot; Purchased Successfully &middot; Lifetime Access' : (isChecking ? 'Checking Access...' : '&#128274; Locked'))}</span>
+              <span class="ts-cbt-pill">${pkg.slug === 'gate-physics-2027' ? 'LIVE TEST SERIES' : (pkg.slug === 'barc-physics-2027' ? 'OPEN ACCESS' : (isFreePkg ? 'FREE' : (enrolled ? '&#128275; Unlocked &middot; Purchased Successfully &middot; Lifetime Access' : (isChecking ? 'Checking Access...' : '&#128274; Locked'))))}</span>
             </div>
             <h1 style="font-size:clamp(1.6rem,3vw,2.25rem); font-weight:900; color:#FFFFFF; margin:0 0 8px;">${mgr.escapeHtml(pkg.title)}</h1>
             <p style="max-width:780px; color:rgba(255,255,255,0.94); font-size:0.94rem; line-height:1.65; margin:0 0 18px;">${mgr.escapeHtml(pkg.description)}</p>
@@ -293,10 +304,10 @@
         </div>
 
         <div class="ts-detail-meta-grid">
-          <div class="ts-kpi-box"><span>Total Package Price</span><strong>${isFreePkg ? (pkg.slug === 'barc-physics-2027' ? 'Open Access' : 'FREE') : `&#8377;${pkg.priceInr} INR (One-Time)`}</strong></div>
+          <div class="ts-kpi-box"><span>Total Package Price</span><strong>${isFreePkg ? ((pkg.slug === 'barc-physics-2027' || pkg.slug === 'gate-physics-2027') ? 'Open Access' : 'FREE') : `&#8377;${pkg.priceInr} INR (One-Time)`}</strong></div>
           <div class="ts-kpi-box"><span>Total Configured Tests</span><strong>${stats.totalTests} Tests</strong></div>
           <div class="ts-kpi-box"><span>Available / Upcoming / Done</span><strong>${stats.availableCount} / ${stats.upcomingCount} / ${stats.completedCount}</strong></div>
-          <div class="ts-kpi-box"><span>Access &amp; Validity</span><strong>${isFreePkg ? (pkg.slug === 'barc-physics-2027' ? 'M.Sc. Physics &middot; +3 / &minus;1' : 'FREE &middot; Open Access') : (enrolled ? 'Purchased Successfully &middot; Lifetime Access' : (isChecking ? 'Checking...' : 'Locked'))}</strong></div>
+          <div class="ts-kpi-box"><span>Access &amp; Validity</span><strong>${isFreePkg ? (pkg.slug === 'barc-physics-2027' ? 'M.Sc. Physics &middot; +3 / &minus;1' : (pkg.slug === 'gate-physics-2027' ? 'GA 15 + Physics 85 &middot; 180 Min' : 'FREE &middot; Open Access')) : (enrolled ? 'Purchased Successfully &middot; Lifetime Access' : (isChecking ? 'Checking...' : 'Locked'))}</strong></div>
         </div>
 
         <div class="glass-card" style="padding:20px; margin-bottom:22px;">

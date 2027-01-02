@@ -18,6 +18,7 @@ const {
 } = require('./_lib/purchase-auth');
 
 const { hasBarcSlot, getBarcSlot } = require('./_data/barc-physics-ts-2027/index.js');
+const { hasGateSlot, getGateSlot } = require('./_data/gate-physics-ts-2027/index.js');
 const PROTECTED_PACKAGE_SLUG = 'iit-jam-physics-2027';
 const PROTECTED_PACKAGE_TYPE = 'test-series';
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -137,6 +138,11 @@ function evaluateProtectedTest(entry, body) {
   const sectionMap = {};
   const topicMap = {};
   const diffMap = {};
+  const typeMap = {
+    MCQ: { name: 'MCQ', correct: 0, incorrect: 0, unattempted: 0, attempted: 0, total: 0, marksObtained: 0, maxMarks: 0 },
+    MSQ: { name: 'MSQ', correct: 0, incorrect: 0, unattempted: 0, attempted: 0, total: 0, marksObtained: 0, maxMarks: 0 },
+    NAT: { name: 'NAT', correct: 0, incorrect: 0, unattempted: 0, attempted: 0, total: 0, marksObtained: 0, maxMarks: 0 }
+  };
   const perQuestion = [];
 
   questions.forEach((q, idx) => {
@@ -169,6 +175,9 @@ function evaluateProtectedTest(entry, body) {
     topicMap[topic].timeSec += timeSec;
     diffMap[diff].total++;
     diffMap[diff].maxMarks += posM;
+    if (!typeMap[qType]) typeMap[qType] = { name: qType, correct: 0, incorrect: 0, unattempted: 0, attempted: 0, total: 0, marksObtained: 0, maxMarks: 0 };
+    typeMap[qType].total++;
+    typeMap[qType].maxMarks += posM;
 
     const g = gradeQuestion(q, qKey, resp);
     let status = 'unattempted';
@@ -178,6 +187,7 @@ function evaluateProtectedTest(entry, body) {
       attempted++;
       topicMap[topic].attempted++;
       diffMap[diff].attempted++;
+      typeMap[qType].attempted++;
       if (g.isCorrect) {
         correct++;
         positiveMarks += posM;
@@ -186,6 +196,7 @@ function evaluateProtectedTest(entry, body) {
         sectionMap[sec].correct++;
         topicMap[topic].correct++;
         diffMap[diff].correct++;
+        typeMap[qType].correct++;
       } else {
         incorrect++;
         negativeMarks += negM;
@@ -194,15 +205,18 @@ function evaluateProtectedTest(entry, body) {
         sectionMap[sec].incorrect++;
         topicMap[topic].incorrect++;
         diffMap[diff].incorrect++;
+        typeMap[qType].incorrect++;
       }
     } else {
       unattempted++;
       sectionMap[sec].unattempted++;
+      typeMap[qType].unattempted++;
     }
 
     sectionMap[sec].marksObtained += delta;
     topicMap[topic].marksObtained += delta;
     diffMap[diff].marksObtained += delta;
+    typeMap[qType].marksObtained += delta;
 
     let selectedDisplay = 'Not Answered';
     let correctDisplay = 'Not Available';
@@ -298,6 +312,23 @@ function evaluateProtectedTest(entry, body) {
     maxMarks: Number(d.maxMarks.toFixed(2))
   }));
 
+  const questionTypeBreakdown = Object.values(typeMap)
+    .filter((t) => t.total > 0)
+    .map((t) => ({
+      name: t.name,
+      correct: t.correct,
+      incorrect: t.incorrect,
+      unattempted: t.unattempted,
+      attempted: t.attempted,
+      total: t.total,
+      accuracy: t.attempted > 0 ? Number(((t.correct / t.attempted) * 100).toFixed(1)) : 0,
+      marksObtained: Number(t.marksObtained.toFixed(2)),
+      maxMarks: Number(t.maxMarks.toFixed(2))
+    }));
+
+  const durationSecTotal = Math.max(0, Number(entry.durationMinutes || 180) * 60);
+  const remainingTimeSec = Math.max(0, durationSecTotal - totalTimeSec);
+
   const strongTopics = topicBreakdown.filter((t) => t.attempted > 0 && t.accuracy >= 70).map((t) => t.name);
   const weakTopics = topicBreakdown.filter((t) => t.attempted > 0 && t.accuracy < 50).map((t) => t.name);
 
@@ -315,10 +346,12 @@ function evaluateProtectedTest(entry, body) {
     percentage: maxMarks > 0 ? Number(((netScore / maxMarks) * 100).toFixed(2)) : 0,
     accuracy,
     timeTakenSec: totalTimeSec,
+    remainingTimeSec,
     avgTimePerQuestionSec,
     sectionBreakdown,
     topicBreakdown,
     difficultyBreakdown,
+    questionTypeBreakdown,
     strongTopics,
     weakTopics,
     perQuestion
@@ -345,6 +378,16 @@ module.exports = async function handler(req, res) {
       }
       const barcEntry = getBarcSlot(slotId);
       const evaluation = evaluateProtectedTest(barcEntry, body);
+      return res.status(200).json(evaluation);
+    }
+
+    // ── Branch A2: GATE Physics 2027 (Live Test Series) — server-side grading (100 max, full precision) ──
+    if (slotId.startsWith('gate-physics-2027__')) {
+      if (!hasGateSlot(slotId)) {
+        return res.status(404).json({ error: 'GATE Physics 2027 test series slot is not yet published.' });
+      }
+      const gateEntry = getGateSlot(slotId);
+      const evaluation = evaluateProtectedTest(gateEntry, body);
       return res.status(200).json(evaluation);
     }
 

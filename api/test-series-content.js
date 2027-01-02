@@ -7,6 +7,8 @@
  *   2. Open-access `barc-physics-2027` slots (all 10 test series 01–10 uploaded):
  *      lazy-loaded per slot from `api/_data/barc-physics-ts-2027/test-XX.js`
  *      so all 1,000 questions are NEVER bundled into the frontend.
+ *   3. Open-access `gate-physics-2027` slots (01–03 uploaded; 04–10 pending):
+ *      lazy-loaded per slot from `api/_data/gate-physics-ts-2027/test-XX.js`.
  *
  * SECURITY: Answer keys and solutions are ALWAYS stripped before returning.
  */
@@ -17,6 +19,7 @@ const {
   setCorsHeaders
 } = require('./_lib/purchase-auth');
 const { hasBarcSlot, getBarcSlot } = require('./_data/barc-physics-ts-2027/index.js');
+const { hasGateSlot, getGateSlot } = require('./_data/gate-physics-ts-2027/index.js');
 
 const PROTECTED_PACKAGE_SLUG = 'iit-jam-physics-2027';
 const PROTECTED_PACKAGE_TYPE = 'test-series';
@@ -100,6 +103,28 @@ module.exports = async function handler(req, res) {
         title: entry.title || slotId,
         durationMinutes: Number(entry.durationMinutes || 120),
         totalMarks: Number(entry.totalMarks || 300),
+        questions
+      });
+    }
+
+    // ── Branch A2: GATE Physics 2027 (Live Test Series) — open access, lazy per-test file ──
+    if (slotId.startsWith('gate-physics-2027__')) {
+      if (!hasGateSlot(slotId)) {
+        return res.status(404).json({
+          error: 'This GATE Physics 2027 test series is coming soon — questions have not yet been published.',
+          comingSoon: true,
+          packageSlug: 'gate-physics-2027'
+        });
+      }
+      const entry = getGateSlot(slotId);
+      const questions = entry.questions.map((q, idx) => stripQuestionForExam(q, idx));
+      return res.status(200).json({
+        ok: true,
+        slotId,
+        packageSlug: 'gate-physics-2027',
+        title: entry.title || slotId,
+        durationMinutes: Number(entry.durationMinutes || 180),
+        totalMarks: Number(entry.totalMarks || 100),
         questions
       });
     }

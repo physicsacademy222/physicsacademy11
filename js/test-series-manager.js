@@ -582,6 +582,71 @@
         { unit: 'Solid State Physics', details: 'Crystal structures, Bravais lattices, Miller indices, Bragg diffraction, Debye model, free electron gas, semiconductors & superconductivity.' },
         { unit: 'Electronics & Digital Electronics', details: 'Diodes, Zener regulators, rectifiers, BJT/FET amplifiers, operational amplifiers, modulation, number systems, Boolean algebra, logic gates & ADC.' }
       ]
+    },
+    {
+      slug: 'gate-physics-2027',
+      title: 'GATE Physics 2027',
+      subtitle: 'Full-Length Live Mock Test Series',
+      isLiveBadge: true,
+      examination: 'GATE PH',
+      examFilter: 'GATE',
+      subject: 'Physics',
+      subjectFilter: 'Physics',
+      session: '2027',
+      totalTests: 10,
+      priceInr: 0,
+      isFreeSeries: false,
+      testPattern: '65 Qs · 100 Marks · MCQ, MSQ & NAT',
+      difficulty: 'GATE Standard',
+      mode: 'Online CBT',
+      questionTypes: 'MCQ, MSQ and NAT',
+      coverage: 'Part A – General Aptitude (15 Marks) + Part B – Physics (85 Marks)',
+      validity: 'Open access — Live tests unlock per uploaded schedule (Tests 1–3 Live, 4–10 Coming Soon)',
+      description: 'Dedicated GATE Physics 2027 Full-Length Live Mock Test Series featuring 10 structured CBT examinations strictly matching the GATE PH pattern: 65 text-based & LaTeX questions (10 General Aptitude = 15 marks + 55 Physics = 85 marks = 100 marks), 180-minute persistent deadline timer, virtual scientific calculator, MCQ (−1/3, −2/3), MSQ (exact set match, 0 negative), NAT (range/tolerance, 0 negative), full-precision scoring, and detailed post-submission analysis.',
+      themeKey: 'royal-violet',
+      gradient: 'linear-gradient(135deg, #1E3A8A 0%, #7C3AED 100%)',
+      accentColor: '#4F46E5',
+      secondaryColor: '#7C3AED',
+      softBg: 'rgba(79, 70, 229, 0.09)',
+      defaultDurationMin: 180,
+      defaultMaxMarks: 100,
+      defaultPositiveMarks: 1,
+      defaultNegativeMarks: 0.3333333333333333,
+      defaultSections: [
+        { name: 'General Aptitude', positiveMarks: 1, negativeMarks: 0.3333333333333333 },
+        { name: 'Physics', positiveMarks: 1, negativeMarks: 0.3333333333333333 }
+      ],
+      topics: [
+        'General Aptitude (15 Marks)',
+        'Mathematical Physics',
+        'Classical Mechanics',
+        'Electromagnetic Theory',
+        'Quantum Mechanics',
+        'Thermodynamics & Stat. Mech.',
+        'Atomic & Molecular Physics',
+        'Solid State Physics',
+        'Electronics',
+        'Nuclear & Particle Physics'
+      ],
+      highlights: [
+        '10 Full-Length Tests (65 Qs · 100 Marks · 180 Minutes)',
+        'Part A General Aptitude (15 Marks) + Part B Physics (85 Marks)',
+        'MCQ (−1/3 & −2/3), MSQ (No Partial, 0 Neg) & NAT (0 Neg)',
+        '5-Status GATE Question Palette & Persistent 180-Min Timer',
+        'Built-in Virtual Scientific Calculator & Full KaTeX Math',
+        'Section, Subject, Topic & MCQ/MSQ/NAT Result Dashboard'
+      ],
+      syllabus: [
+        { unit: 'Part A – General Aptitude (15 Marks · Q1–Q10)', details: 'Verbal aptitude, quantitative aptitude, analytical aptitude, and text-based spatial aptitude. Q1–Q5 carry 1 mark each; Q6–Q10 carry 2 marks each.' },
+        { unit: 'Mathematical Physics', details: 'Vector calculus, matrices & eigenvalues, complex analysis & residues, differential equations, Fourier/Laplace transforms, Beta/Gamma functions, tensors & special functions.' },
+        { unit: 'Classical Mechanics', details: 'Lagrangian & Hamiltonian mechanics, Poisson brackets, action-angle variables, central force motion, small oscillations, rigid bodies & special relativity.' },
+        { unit: 'Electromagnetic Theory', details: 'Electrostatics, boundary value problems, method of images, magnetostatics, Maxwell equations, EM waves, Poynting vector, radiation & waveguides.' },
+        { unit: 'Quantum Mechanics', details: 'Operators & commutators, potential wells/steps, harmonic oscillator, angular momentum, spin, perturbation theory & scattering.' },
+        { unit: 'Thermodynamics & Statistical Mechanics', details: 'Laws of thermodynamics, free energies, Maxwell relations, ensembles, Ising model, Maxwell–Boltzmann, Bose–Einstein & Fermi–Dirac statistics.' },
+        { unit: 'Atomic & Molecular Physics', details: 'Atomic spectra, Zeeman effect, Hund\'s rules, laser cooling & linewidth, rotational/vibrational/Raman spectroscopy & Doppler broadening.' },
+        { unit: 'Solid State Physics', details: 'Crystal structures, Bragg diffraction, graphene & band dispersion, effective mass, density of states, semiconductors, Hall effect & BCS superconductivity.' },
+        { unit: 'Electronics & Nuclear / Particle Physics', details: 'BJT, op-amps, Schmitt trigger, Boolean algebra & NAND gates, solar cells, nuclear shell model, mirror nuclei, beta decay, Rutherford scattering & conservation laws.' }
+      ]
     }
   ];
 
@@ -697,17 +762,26 @@
         id: `${pkg.slug}__test-${numStr}`,
         packageSlug: pkg.slug,
         slotNumber: i,
-        title: pkg.slug === 'barc-physics-2027' ? `BARC Physics 2027 – Test Series ${numStr}` : `Test ${numStr}`,
-        testCategory: pkg.slug === 'barc-physics-2027' ? 'full' : 'topic',
+        title: pkg.slug === 'barc-physics-2027'
+          ? `BARC Physics 2027 – Test Series ${numStr}`
+          : (pkg.slug === 'gate-physics-2027' ? `GATE Physics 2027 – Test Series ${i}` : `Test ${numStr}`),
+        testCategory: (pkg.slug === 'barc-physics-2027' || pkg.slug === 'gate-physics-2027') ? 'full' : 'topic',
         sections: clone(pkg.defaultSections || [{ name: 'Physics', positiveMarks: 4, negativeMarks: 1 }]),
         durationMinutes: pkg.defaultDurationMin || 90,
-        maxMarks: pkg.slug === 'barc-physics-2027' ? 300 : 0,
+        maxMarks: pkg.slug === 'barc-physics-2027' ? 300 : (pkg.slug === 'gate-physics-2027' ? 100 : 0),
         positiveMarks: pkg.defaultPositiveMarks !== undefined ? pkg.defaultPositiveMarks : 4,
         negativeMarks: pkg.defaultNegativeMarks !== undefined ? pkg.defaultNegativeMarks : 1,
         difficulty: pkg.difficulty || 'Examination-oriented',
-        attemptLimit: pkg.slug === 'barc-physics-2027' ? 'Unlimited' : 3,
+        attemptLimit: (pkg.slug === 'barc-physics-2027' || pkg.slug === 'gate-physics-2027') ? 'Unlimited' : 3,
         status: 'coming_soon', // 'coming_soon' | 'scheduled' | 'draft' | 'published'
         scheduledAt: '',
+        releaseDate: '',
+        releaseTime: '',
+        regOpen: '',
+        regClose: '',
+        windowClose: '',
+        resultPublishAt: '',
+        practiceMode: true,
         instructions: '',
         updatedAt: null
       });
@@ -739,7 +813,7 @@
               merged.highlights = clone(def.highlights);
             }
           }
-          if (def.slug === 'iit-jam-physics-2027' || def.slug === 'barc-physics-2027') {
+          if (def.slug === 'iit-jam-physics-2027' || def.slug === 'barc-physics-2027' || def.slug === 'gate-physics-2027') {
             merged.title = def.title;
             merged.subtitle = def.subtitle;
             merged.isLiveBadge = def.isLiveBadge;
@@ -807,15 +881,17 @@
             id: `${pkg.slug}__test-${numStr}`,
             packageSlug: pkg.slug,
             slotNumber: i,
-            title: pkg.slug === 'barc-physics-2027' ? `BARC Physics 2027 – Test Series ${numStr}` : `Test ${numStr}`,
-            testCategory: pkg.slug === 'barc-physics-2027' ? 'full' : 'topic',
+            title: pkg.slug === 'barc-physics-2027'
+              ? `BARC Physics 2027 – Test Series ${numStr}`
+              : (pkg.slug === 'gate-physics-2027' ? `GATE Physics 2027 – Test Series ${i}` : `Test ${numStr}`),
+            testCategory: (pkg.slug === 'barc-physics-2027' || pkg.slug === 'gate-physics-2027') ? 'full' : 'topic',
             sections: clone(pkg.defaultSections || [{ name: 'Physics', positiveMarks: 4, negativeMarks: 1 }]),
             durationMinutes: pkg.defaultDurationMin || 90,
-            maxMarks: pkg.slug === 'barc-physics-2027' ? 300 : 0,
+            maxMarks: pkg.slug === 'barc-physics-2027' ? 300 : (pkg.slug === 'gate-physics-2027' ? 100 : 0),
             positiveMarks: pkg.defaultPositiveMarks !== undefined ? pkg.defaultPositiveMarks : 4,
             negativeMarks: pkg.defaultNegativeMarks !== undefined ? pkg.defaultNegativeMarks : 1,
             difficulty: pkg.difficulty || 'Examination-oriented',
-            attemptLimit: pkg.slug === 'barc-physics-2027' ? 'Unlimited' : 3,
+            attemptLimit: (pkg.slug === 'barc-physics-2027' || pkg.slug === 'gate-physics-2027') ? 'Unlimited' : 3,
             status: 'coming_soon',
             scheduledAt: '',
             instructions: '',
@@ -899,6 +975,23 @@
         maxMarks: 300,
         positiveMarks: 3,
         negativeMarks: 1,
+        testCategory: 'full',
+        protected: true
+      };
+    }
+    // GATE Physics 2027 – Test Series 1–3 published & server-backed; 4–10 remain empty & coming_soon
+    for (let i = 1; i <= 3; i++) {
+      const pad = String(i).padStart(2, '0');
+      const id = `gate-physics-2027__test-${pad}`;
+      out[id] = {
+        pkgSlug: 'gate-physics-2027',
+        title: `GATE Physics 2027 – Test Series ${i}`,
+        status: 'published',
+        questionCount: 65,
+        durationMinutes: 180,
+        maxMarks: 100,
+        positiveMarks: 1,
+        negativeMarks: 0.3333333333333333,
         testCategory: 'full',
         protected: true
       };
@@ -1078,7 +1171,7 @@
 
     // Reclaim redundant built-in question/key blobs from localStorage (never touches purchases,
     // attempts, history, live exam progress, or admin-edited/custom slots).
-    const SEED_VERSION = '2027-01-02-v16';
+    const SEED_VERSION = '2027-01-02-v17';
     if (memorySeed.built && localStorage.getItem('pa_ts_seed_version') !== SEED_VERSION) {
       const rawQ = readJson(STORAGE_KEYS.questions, {});
       const rawK = readJson(STORAGE_KEYS.keys, {});
@@ -2061,6 +2154,109 @@
     };
   }
 
+  function validateGateSlotPublish(slotId) {
+    const errors = [];
+    const items = getAdminSlotQuestionsWithKeys(slotId);
+    if (items.length !== 65) errors.push(`Expected exactly 65 questions (found ${items.length}).`);
+
+    const seenNums = new Set();
+    let gaCount = 0;
+    let gaMarks = 0;
+    let physCount = 0;
+    let physMarks = 0;
+    let totalMarks = 0;
+
+    items.forEach((q, idx) => {
+      const n = Number(q.number);
+      if (!Number.isInteger(n) || n < 1 || n > 65) {
+        errors.push(`Invalid question number at index ${idx + 1}: ${q.number}.`);
+      } else if (seenNums.has(n)) {
+        errors.push(`Duplicate question number: Q${n}.`);
+      }
+      seenNums.add(n);
+
+      const m = Number(q.marks || 0);
+      const neg = Number(q.negMarks || 0);
+      const type = String(q.type || 'MCQ').toUpperCase();
+      const sec = String(q.section || 'Physics');
+      totalMarks += m;
+
+      if (sec === 'General Aptitude') { gaCount++; gaMarks += m; }
+      else { physCount++; physMarks += m; }
+
+      if (q.questionDiagramUrl || /<img\b/i.test(String(q.question || ''))) {
+        errors.push(`Q${n}: image-based questions are not allowed in GATE text/LaTeX series.`);
+      }
+      if (!String(q.question || '').trim()) {
+        errors.push(`Q${n}: question text is empty.`);
+      }
+
+      if (type === 'MCQ') {
+        const expectedNeg = m === 2 ? 2 / 3 : 1 / 3;
+        if (Math.abs(neg - expectedNeg) > 0.01) {
+          errors.push(`Q${n} (MCQ ${m}m): negative marks should be ${expectedNeg.toFixed(4)} (found ${neg}).`);
+        }
+        const ci = Number(q.correctIndex);
+        if (!Number.isInteger(ci) || ci < 0 || ci > 3) {
+          errors.push(`Q${n} (MCQ): missing valid correct option (A–D).`);
+        }
+        if (!Array.isArray(q.options) || q.options.length !== 4 || q.options.some((o) => !String(o || '').trim())) {
+          errors.push(`Q${n} (MCQ): requires 4 non-empty options.`);
+        }
+      } else if (type === 'MSQ') {
+        if (neg !== 0) errors.push(`Q${n} (MSQ): negative marks must be 0 (found ${neg}).`);
+        if (!Array.isArray(q.correctIndices) || q.correctIndices.length === 0) {
+          errors.push(`Q${n} (MSQ): missing valid correct options array.`);
+        }
+        if (!Array.isArray(q.options) || q.options.length !== 4 || q.options.some((o) => !String(o || '').trim())) {
+          errors.push(`Q${n} (MSQ): requires 4 non-empty options.`);
+        }
+      } else if (type === 'NAT') {
+        if (neg !== 0) errors.push(`Q${n} (NAT): negative marks must be 0 (found ${neg}).`);
+        const hasVal = q.correctAnswer !== undefined && q.correctAnswer !== null && String(q.correctAnswer).trim() !== '' && Number.isFinite(parseNumericValue(q.correctAnswer));
+        const hasRange = q.rangeMin !== undefined && q.rangeMax !== undefined && Number.isFinite(Number(q.rangeMin)) && Number.isFinite(Number(q.rangeMax));
+        if (!hasVal && !hasRange) {
+          errors.push(`Q${n} (NAT): missing valid numerical answer or min/max range.`);
+        }
+      }
+    });
+
+    for (let i = 1; i <= 65; i++) {
+      if (items.length === 65 && !seenNums.has(i)) errors.push(`Missing question Q${i}.`);
+    }
+    if (gaCount !== 10) errors.push(`Expected 10 General Aptitude questions (found ${gaCount}).`);
+    if (Math.abs(gaMarks - 15) > 0.01) errors.push(`Expected General Aptitude total = 15 marks (found ${gaMarks}).`);
+    if (physCount !== 55) errors.push(`Expected 55 Physics questions (found ${physCount}).`);
+    if (Math.abs(physMarks - 85) > 0.01) errors.push(`Expected Physics total = 85 marks (found ${physMarks}).`);
+    if (Math.abs(totalMarks - 100) > 0.01) errors.push(`Expected total marks = 100 (found ${totalMarks}).`);
+
+    return { valid: errors.length === 0, errors, summary: { count: items.length, gaCount, gaMarks, physCount, physMarks, totalMarks } };
+  }
+
+  function getSlotLiveStatus(slot, isPublished, hasAttempt) {
+    if (!isPublished) {
+      if (slot && (slot.status === 'scheduled' || slot.releaseDate)) return { key: 'upcoming', label: 'Upcoming' };
+      return { key: 'coming_soon', label: 'Coming Soon' };
+    }
+    if (slot && slot.releaseDate) {
+      const startIso = `${slot.releaseDate}T${slot.releaseTime || '00:00'}:00+05:30`;
+      const startMs = Date.parse(startIso);
+      if (Number.isFinite(startMs) && Date.now() < startMs) {
+        return { key: 'upcoming', label: 'Upcoming' };
+      }
+    }
+    if (slot && slot.windowClose) {
+      const endMs = Date.parse(slot.windowClose.includes('T') ? slot.windowClose : `${slot.windowClose}T23:59:59+05:30`);
+      if (Number.isFinite(endMs) && Date.now() > endMs) {
+        if (hasAttempt) return { key: 'completed', label: 'Completed' };
+        if (slot.practiceMode !== false) return { key: 'practice', label: 'Available for Practice' };
+        return { key: 'completed', label: 'Completed' };
+      }
+    }
+    if (hasAttempt) return { key: 'completed', label: 'Completed' };
+    return { key: 'live', label: 'Live Now' };
+  }
+
   function buildAuthRedirectUrl(targetRelativeUrl) {
     const dest = encodeURIComponent(targetRelativeUrl || window.location.href);
     return `login.html?redirect=${dest}`;
@@ -2110,6 +2306,8 @@
     getPackageDynamicStats,
     getPackageIllustrationSvg,
     getPackageIconSvg,
+    validateGateSlotPublish,
+    getSlotLiveStatus,
     buildAuthRedirectUrl
   };
 })(window);

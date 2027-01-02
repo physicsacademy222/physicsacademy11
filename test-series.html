@@ -365,8 +365,8 @@
   <script src="js/gate-ga-ts-2027.js?v=1"></script>
   <script src="js/csir-ga-ts-2027.js?v=2"></script>
   <script src="js/csir-physics-ts-2027.js?v=5"></script>
-  <script src="js/test-series-manager.js?v=15"></script>
-  <script src="js/test-series-ui.js?v=9"></script>
+  <script src="js/test-series-manager.js?v=16"></script>
+  <script src="js/test-series-ui.js?v=10"></script>
   <script src="js/app.js"></script>
   <script>
     function setQuickExamChip(btn, val) {
@@ -439,8 +439,10 @@
         const stats = mgr.getPackageDynamicStats(pkg.slug);
         const isFreePkg = Boolean(pkg.isFreeSeries || Number(pkg.priceInr) === 0);
         const isBarc = pkg.slug === 'barc-physics-2027';
-        const enrolled = isFreePkg ? true : stats.enrolled;
-        const primaryBtnLabel = isBarc
+        const isGate = pkg.slug === 'gate-physics-2027';
+        const isOpenSeries = isBarc || isGate;
+        const enrolled = (isFreePkg || isOpenSeries) ? true : stats.enrolled;
+        const primaryBtnLabel = isOpenSeries
           ? 'View Test Series'
           : (isFreePkg
             ? 'Access Free Test Series'
@@ -459,7 +461,7 @@
         const freeBadgeHtml = pkg.isFreeSeries
           ? `<span class="ts-free-badge" style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:#10B981;color:#FFFFFF;font-size:0.72rem;font-weight:800;letter-spacing:0.05em;box-shadow:0 0 10px rgba(16,185,129,0.55);">&#127873; FREE</span>`
           : '';
-        const statusBadges = isBarc
+        const statusBadges = isOpenSeries
           ? '<span class="pa-badge-purchased">Open Access</span>'
           : (isFreePkg
             ? '<span class="pa-badge-purchased">FREE</span>'
@@ -488,7 +490,12 @@
 
             <div class="ts-pkg-body">
               <div class="ts-pkg-specs">
-                ${isBarc ? `
+                ${isGate ? `
+                <div class="ts-spec-cell"><span>Total Tests</span><strong>${pkg.totalTests} (${stats.availableCount} Live)</strong></div>
+                <div class="ts-spec-cell"><span>Questions / Marks</span><strong>65 Qs &middot; 100 Marks</strong></div>
+                <div class="ts-spec-cell"><span>Duration</span><strong>180 Minutes</strong></div>
+                <div class="ts-spec-cell"><span>Question Types</span><strong>MCQ, MSQ and NAT</strong></div>
+                ` : (isBarc ? `
                 <div class="ts-spec-cell"><span>Total Test Series</span><strong>${pkg.totalTests} (${stats.availableCount} Live)</strong></div>
                 <div class="ts-spec-cell"><span>Questions / Marks</span><strong>100 Qs &middot; 300 Marks</strong></div>
                 <div class="ts-spec-cell"><span>Duration</span><strong>120 Minutes</strong></div>
@@ -498,7 +505,7 @@
                 <div class="ts-spec-cell"><span>Total Tests</span><strong>${pkg.totalTests} Tests (${stats.availableCount} Live)</strong></div>
                 <div class="ts-spec-cell"><span>Pattern / Types</span><strong>${mgr.escapeHtml(pkg.questionTypes || pkg.testPattern)}</strong></div>
                 <div class="ts-spec-cell"><span>Difficulty</span><strong>${mgr.escapeHtml(pkg.difficulty)}</strong></div>
-                `}
+                `)}
               </div>
 
               <div class="ts-pkg-coverage">
@@ -512,18 +519,20 @@
               <div class="ts-pkg-footer">
                 <div class="ts-price-row">
                   <div>
-                    ${isBarc
-                      ? `<span class="ts-price-tag" style="color:#DC2626;">+3 / &minus;1</span><span class="ts-price-note"> Open ${pkg.totalTests}-Test Series</span>`
-                      : (isFreePkg
-                        ? `<span class="ts-price-tag" style="color:#059669;">FREE</span><span class="ts-price-note"> Open ${pkg.totalTests}-Test Series</span>`
-                        : `<span class="ts-price-tag">&#8377;${pkg.priceInr}</span><span class="ts-price-note"> Complete ${pkg.totalTests}-Test Package</span>`)
+                    ${isGate
+                      ? `<span class="ts-price-tag" style="color:#4F46E5;">Live Series</span><span class="ts-price-note"> GA 15 + Physics 85</span>`
+                      : (isBarc
+                        ? `<span class="ts-price-tag" style="color:#DC2626;">+3 / &minus;1</span><span class="ts-price-note"> Open ${pkg.totalTests}-Test Series</span>`
+                        : (isFreePkg
+                          ? `<span class="ts-price-tag" style="color:#059669;">FREE</span><span class="ts-price-note"> Open ${pkg.totalTests}-Test Series</span>`
+                          : `<span class="ts-price-tag">&#8377;${pkg.priceInr}</span><span class="ts-price-note"> Complete ${pkg.totalTests}-Test Package</span>`))
                     }
                   </div>
                   ${statusBadges}
                 </div>
 
                 ${enrolled
-                  ? `<a href="test-series-detail.html?series=${encodeURIComponent(pkg.slug)}" class="ts-btn-primary" style="background:${isFreePkg ? pkg.gradient : 'linear-gradient(135deg,#059669,#10B981)'};">${primaryBtnLabel} &rarr;</a>`
+                  ? `<a href="test-series-detail.html?series=${encodeURIComponent(pkg.slug)}" class="ts-btn-primary" style="background:${(isFreePkg || isOpenSeries) ? pkg.gradient : 'linear-gradient(135deg,#059669,#10B981)'};">${primaryBtnLabel} &rarr;</a>`
                   : `<button type="button" data-ts-enroll="${mgr.escapeHtml(pkg.slug)}" class="ts-btn-primary" style="background:${pkg.gradient}; ${isChecking ? 'opacity:0.7;' : ''}" ${isChecking ? 'disabled' : ''} onclick="TestSeriesUI.handleEnrollClick('${mgr.escapeHtml(pkg.slug)}')">${primaryBtnLabel}</button>`
                 }
 

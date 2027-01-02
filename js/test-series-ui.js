@@ -538,6 +538,52 @@
         <strong>${d.marksObtained} / ${d.maxMarks}</strong>
       </div>`).join('');
 
+    const secKpisHtml = (attempt.sectionBreakdown || []).map((s) => `
+      <div class="ts-kpi-box"><span>${mgr.escapeHtml(s.name)} Score</span><strong>${Number(s.marksObtained || 0).toFixed(2)} / ${Number(s.maxMarks || 0).toFixed(0)}</strong></div>`).join('');
+
+    const remSec = attempt.remainingTimeSec !== undefined
+      ? Math.max(0, Number(attempt.remainingTimeSec))
+      : null;
+
+    const qTypeRows = Array.isArray(attempt.questionTypeBreakdown) && attempt.questionTypeBreakdown.length
+      ? attempt.questionTypeBreakdown
+      : (() => {
+          const m = {};
+          (attempt.perQuestion || []).forEach((q) => {
+            const t = String(q.type || 'MCQ').toUpperCase();
+            if (!m[t]) m[t] = { name: t, correct: 0, incorrect: 0, unattempted: 0, attempted: 0, total: 0, marksObtained: 0, maxMarks: 0 };
+            m[t].total++;
+            m[t].maxMarks += Number(q.maxMarks || 0);
+            if (q.status === 'correct') { m[t].correct++; m[t].attempted++; }
+            else if (q.status === 'incorrect') { m[t].incorrect++; m[t].attempted++; }
+            else { m[t].unattempted++; }
+            m[t].marksObtained += Number(q.marksObtained || 0);
+          });
+          return Object.values(m).map((x) => Object.assign(x, {
+            accuracy: x.attempted > 0 ? Number(((x.correct / x.attempted) * 100).toFixed(1)) : 0,
+            marksObtained: Number(x.marksObtained.toFixed(2)),
+            maxMarks: Number(x.maxMarks.toFixed(2))
+          }));
+        })();
+
+    const qTypeHtml = qTypeRows.map((qt) => `
+      <div class="ts-diff-row">
+        <span><strong>${mgr.escapeHtml(qt.name)}</strong> (${qt.total} Qs)</span>
+        <span>${qt.correct} &#10003; / ${qt.incorrect} &#10007; / ${qt.unattempted} skip</span>
+        <span>${qt.accuracy}% acc</span>
+        <strong>${qt.marksObtained} / ${qt.maxMarks}</strong>
+      </div>`).join('');
+
+    const historyRowsHtml = slotHistory.length > 0
+      ? slotHistory.slice().reverse().map((ha) => `
+        <div class="ts-diff-row">
+          <span>Attempt #${ha.attemptNumber} &middot; ${mgr.escapeHtml(ha.dateLabel || '')}</span>
+          <span>${ha.correct}&#10003; / ${ha.incorrect}&#10007; / ${ha.unattempted} skip</span>
+          <span>${ha.accuracy}% acc</span>
+          <strong>${Number(ha.score || 0).toFixed(2)} / ${Number(ha.maxMarks || 0).toFixed(0)}</strong>
+        </div>`).join('')
+      : '';
+
     const comparisonHtml = compPrev
       ? (() => {
           const sDelta = Number((attempt.score - compPrev.score).toFixed(2));
@@ -553,13 +599,15 @@
     return `
       <div class="ts-analytics-wrap">
         <div class="ts-kpi-grid-ext">
-          <div class="ts-kpi-box"><span>Total Score</span><strong>${attempt.score} / ${attempt.maxMarks}</strong></div>
+          <div class="ts-kpi-box"><span>Total Score</span><strong>${Number(attempt.score || 0).toFixed(2)} / ${attempt.maxMarks}</strong></div>
           <div class="ts-kpi-box"><span>Marks Percentage</span><strong style="color:#1D4ED8;">${Number(attempt.maxMarks > 0 ? (attempt.score / attempt.maxMarks) * 100 : 0).toFixed(2)}%</strong></div>
-          <div class="ts-kpi-box"><span>Positive Marks</span><strong style="color:#059669;">+${attempt.positiveMarks}</strong></div>
-          <div class="ts-kpi-box"><span>Negative Marks</span><strong style="color:#DC2626;">&minus;${attempt.negativeMarks}</strong></div>
+          ${secKpisHtml}
+          <div class="ts-kpi-box"><span>Positive Marks</span><strong style="color:#059669;">+${Number(attempt.positiveMarks || 0).toFixed(2)}</strong></div>
+          <div class="ts-kpi-box"><span>Negative Marks</span><strong style="color:#DC2626;">&minus;${Number(attempt.negativeMarks || 0).toFixed(2)}</strong></div>
           <div class="ts-kpi-box"><span>Accuracy</span><strong>${attempt.accuracy}%</strong></div>
           <div class="ts-kpi-box"><span>Correct / Incorrect / Unattempted</span><strong>${attempt.correct} / ${attempt.incorrect} / ${attempt.unattempted}</strong></div>
-          <div class="ts-kpi-box"><span>Total Time / Avg per Q</span><strong>${mgr.formatDurationMMSS(attempt.timeTakenSec)} (${attempt.avgTimePerQuestionSec}s)</strong></div>
+          <div class="ts-kpi-box"><span>Time Taken / Avg per Q</span><strong>${mgr.formatDurationMMSS(attempt.timeTakenSec)} (${attempt.avgTimePerQuestionSec}s)</strong></div>
+          ${remSec !== null ? `<div class="ts-kpi-box"><span>Remaining Time</span><strong>${mgr.formatDurationMMSS(remSec)}</strong></div>` : ''}
         </div>
 
         ${comparisonHtml}
@@ -584,10 +632,22 @@
           ${buildProgressionLineSvg('Accuracy Progression (%)', accSeries, '#10B981', '%')}
         </div>
 
+        ${qTypeHtml ? `
+          <div class="ts-chart-card" style="margin-top:14px;">
+            <div class="ts-chart-title">Question-Type Performance (MCQ / MSQ / NAT)</div>
+            <div class="ts-diff-list">${qTypeHtml}</div>
+          </div>` : ''}
+
         ${(attempt.difficultyBreakdown && attempt.difficultyBreakdown.length) ? `
           <div class="ts-chart-card" style="margin-top:14px;">
             <div class="ts-chart-title">Difficulty-Wise Analysis</div>
             <div class="ts-diff-list">${diffHtml}</div>
+          </div>` : ''}
+
+        ${historyRowsHtml ? `
+          <div class="ts-chart-card" style="margin-top:14px;">
+            <div class="ts-chart-title">Previous Attempt History (${slotHistory.length} Attempt${slotHistory.length === 1 ? '' : 's'})</div>
+            <div class="ts-diff-list">${historyRowsHtml}</div>
           </div>` : ''}
 
         <div class="ts-percentile-note">
@@ -712,7 +772,7 @@
     const html = `
       <div class="ts-report-tabs">
         <button type="button" class="ts-filter-chip active" onclick="TestSeriesUI.switchReportTab(this, 'analytics')">Performance Analysis &amp; Charts</button>
-        <button type="button" class="ts-filter-chip" onclick="TestSeriesUI.switchReportTab(this, 'solutions')">Detailed Solution Review</button>
+        <button type="button" class="ts-filter-chip" onclick="TestSeriesUI.switchReportTab(this, 'solutions')">View Detailed Solutions</button>
       </div>
       <div id="tsReportTabAnalytics">${renderAnalyticsDashboardHtml(attempt, allForUser)}</div>
       <div id="tsReportTabSolutions" style="display:none;">${renderSolutionReviewHtml(attempt)}</div>
